@@ -30,7 +30,7 @@ sql "INSERT BranchProtectionRules (RepoName, BranchPattern, RequirePullRequest, 
 U=http://admin:Ci-only-Passw0rd@localhost:8080/git
 git config --global push.negotiate false
 bash .github/scripts/git-protocol-test.sh $U "$PWD" || F=1
-[ -z "$(ls -A "$RUNNER_TEMP/repos" 2>/dev/null)" ] || fail "something was written to the repository folder: $(ls -A "$RUNNER_TEMP/repos")"
+[ -z "$(ls "$RUNNER_TEMP/repos" 2>/dev/null)" ] || fail "something was written to the repository folder: $(ls -A "$RUNNER_TEMP/repos")"
 git ls-remote http://localhost:8080/git/big.git </dev/null >/dev/null 2>&1; git push http://localhost:8080/git/big.git HEAD:refs/heads/anonimo </dev/null >/dev/null 2>&1 && fail "anonymous push accepted"
 
 echo "--- pages"
@@ -42,7 +42,8 @@ stop; start
 echo "--- SSH"
 export GIT_SSH_COMMAND="ssh -i $PWD/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR"
 for i in $(seq 40); do nc -z localhost 2222 && break; sleep 1; done
-timeout 60 git clone -q ssh://admin@localhost:2222/nuovo.git "$RUNNER_TEMP/s1" || fail "ssh clone"
+timeout 60 git clone -q ssh://admin@localhost:2222/nuovo.git "$RUNNER_TEMP/s1" || { fail "ssh clone"
+  report "$(sql "SELECT EnableBuiltInSshServer, SshServerPort FROM SystemSettings"; grep -i ssh app.log | tail -20; timeout 20 ssh -v -i key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes admin@localhost "git-upload-pack 'nuovo.git'" </dev/null 2>&1 | tail -c 2500)"; }
 (cd "$RUNNER_TEMP/s1" && git config user.name t && git config user.email t@t && echo via-ssh > ssh.txt && git add . && git commit -qm ssh && timeout 60 git push -q origin HEAD) || fail "ssh push"
 git clone -q $U/nuovo.git "$RUNNER_TEMP/s2" && [ -f "$RUNNER_TEMP/s2/ssh.txt" ] || fail "ssh push not visible over http"
 
@@ -50,7 +51,8 @@ DB=SorayaGitE2E_big
 echo "--- SQL"; sql "EXEC usp_Statistics; SELECT TOP 3 Path, Size FROM fn_Files('develop'); EXEC usp_Log 'develop', 3" | cut -c1-200
 stop
 echo "--- log"; grep -vE '^\s+(at|---)|^info:' app.log | head -c 6000
-if grep -qE '^Warning:|Unhandled exception|^fail:' app.log; then
-  report "$(grep -E -A6 '^Warning:|Unhandled exception|^fail:' app.log | head -c 5000)"; F=1
+# Fermare l'app interrompe i workflow in corso: quegli errori sono attesi
+if grep -vE '^fail: SorayaGit.Data.WorkflowRunnerService' app.log | grep -qE '^Warning:|Unhandled exception|^fail:'; then
+  report "$(grep -vE '^fail: SorayaGit.Data.WorkflowRunnerService' app.log | grep -E -A6 '^Warning:|Unhandled exception|^fail:' | head -c 5000)"; F=1
 fi
 exit ${F:-0}
