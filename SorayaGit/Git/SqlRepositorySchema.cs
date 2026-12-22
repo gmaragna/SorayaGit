@@ -215,7 +215,7 @@ public static class SqlRepositorySchema
             SET NOCOUNT ON;
             SELECT CASE Type WHEN 1 THEN 'commit' WHEN 2 THEN 'tree' WHEN 3 THEN 'blob' ELSE 'tag' END AS Type,
                    COUNT_BIG(*) AS Objects, SUM(Size) AS Bytes, SUM(DATALENGTH(Data)) AS StoredBytes, MAX(Size) AS Largest
-            FROM dbo.Objects GROUP BY Type ORDER BY Type;
+            FROM dbo.Objects o GROUP BY o.Type ORDER BY o.Type;
         END
         """,
         """
