@@ -12,6 +12,7 @@ namespace SorayaGit.Git;
 internal sealed class LineWriter
 {
     private const int FlushRows = 50_000, FlushBytes = 32 << 20;
+    private const int MaxRenamePairs = 100_000;
     private const long CachedCharacters = 60_000_000;
 
     private sealed record Version(long[] Ids, string[] Lines);
@@ -109,6 +110,7 @@ internal sealed class LineWriter
         var parents = row.Parents.Select(TreeOf).ToList();
         var changes = new List<Change>();
         Compare(parents.Count > 0 ? parents[0] : null, row.Tree, "", changes);
+        var renamed = Renames(changes);
         foreach (var change in changes)
         {
             _changes.Rows.Add(id.ToBytes(), change.Path, Value(change.Old), Value(change.New));
@@ -118,7 +120,7 @@ internal sealed class LineWriter
             if (!change.Old.IsZero) origins.Add(change.Old);
             // The lines that a merge brings in belong to who wrote them in the other branch
             foreach (var tree in parents.Skip(1)) if (Find(tree, change.Path) is { IsZero: false } other) origins.Add(other);
-            if (origins.Count == 0 && Renamed(change, changes) is { } source) origins.Add(source);
+            if (origins.Count == 0 && renamed.TryGetValue(change, out var source)) origins.Add(source);
             AddBlob(change.New, id, origins);
         }
         if (_commits.Rows.Count + _changes.Rows.Count > FlushRows) Flush();
@@ -126,19 +128,63 @@ internal sealed class LineWriter
         static object Value(Oid id) => id.IsZero ? DBNull.Value : id.ToBytes();
     }
 
-    /// <summary>A file with the same name that this commit removes elsewhere, if at least half the lines are the same.</summary>
-    private Oid? Renamed(Change added, List<Change> changes)
+    /// <summary>
+    /// Pairs new files with those the same commit removes, like git does: at least half the text must be the same.
+    /// The most similar pairs go first, and with the same similarity those that keep the file name.
+    /// </summary>
+    private Dictionary<Change, Oid> Renames(List<Change> changes)
     {
-        if (GitText.Split(_items.Read(added.New)!.Data) is not { Length: > 0 } text) return null;
-        Oid? best = null;
-        var bestScore = 0.5;
-        foreach (var candidate in changes.Where(c => c.New.IsZero && Path.GetFileName(c.Path) == Path.GetFileName(added.Path)).Take(20))
+        var result = new Dictionary<Change, Oid>();
+        var added = changes.Where(c => c.Old.IsZero && _new.Contains(c.New)).ToList();
+        if (added.Count == 0) return result;
+        // What was moved without changes is already explained
+        var moved = changes.Where(c => c.Old.IsZero).Select(c => c.New).ToHashSet();
+        var removed = changes.Where(c => c.New.IsZero && !moved.Contains(c.Old)).ToList();
+        if (removed.Count == 0) return result;
+
+        // Comparing everything with everything would take too long in huge reorganizations
+        var sameNameOnly = (long)added.Count * removed.Count > MaxRenamePairs;
+        var sources = removed.Select(c => (Change: c, Text: Lines(c.Old) is { } old ? new Content(old.Lines) : null)).Where(s => s.Text != null).ToList();
+        var pairs = new List<(Change Added, Change Removed, double Score, bool SameName)>();
+        foreach (var file in added)
         {
-            if (Lines(candidate.Old) is not { } old) continue;
-            var score = (double)LineDiff.Match(old.Lines, text).Count(m => m >= 0) / Math.Max(old.Lines.Length, text.Length);
-            if (score >= bestScore) (best, bestScore) = (candidate.Old, score);
+            if (GitText.Split(_items.Read(file.New)!.Data) is not { Length: > 0 } lines) continue;
+            var text = new Content(lines);
+            foreach (var source in sources)
+            {
+                var sameName = Path.GetFileName(source.Change.Path) == Path.GetFileName(file.Path);
+                if (sameNameOnly && !sameName) continue;
+                var score = text.Similarity(source.Text!);
+                if (score >= 0.5) pairs.Add((file, source.Change, score, sameName));
+            }
         }
-        return best;
+        var used = new HashSet<Change>();
+        foreach (var pair in pairs.OrderByDescending(p => p.Score).ThenByDescending(p => p.SameName))
+            if (!result.ContainsKey(pair.Added) && used.Add(pair.Removed)) result[pair.Added] = pair.Removed.Old;
+        return result;
+    }
+
+    /// <summary>How many characters each distinct line of a file takes: enough to tell how much two files share.</summary>
+    private sealed class Content
+    {
+        private readonly Dictionary<string, int> _count = new(StringComparer.Ordinal);
+        private readonly long _length;
+
+        public Content(string[] lines)
+        {
+            foreach (var line in lines)
+            {
+                _count[line] = _count.GetValueOrDefault(line) + 1;
+                _length += line.Length;
+            }
+        }
+
+        public double Similarity(Content other)
+        {
+            double longest = Math.Max(_length, other._length);
+            if (Math.Min(_length, other._length) < longest / 2) return 0; // they cannot share half of it
+            return _count.Sum(l => (long)Math.Min(l.Value, other._count.GetValueOrDefault(l.Key)) * l.Key.Length) / longest;
+        }
     }
 
     private void AddBlob(Oid id, Oid? commit, List<Oid> origins)
@@ -207,23 +253,20 @@ internal sealed class LineWriter
     private Version? Lines(Oid id)
     {
         if (_versions.TryGetValue(id, out var known)) return known;
-        Flush(); // it may be one of the versions written just now
+        FlushFiles(); // it may be one of the versions written just now
         using var command = new SqlCommand("""
-            SELECT l.Id, l.Ending, l.Text
+            SELECT p.Position, l.Id, l.Ending, l.Text
             FROM dbo.Blobs b INNER LOOP JOIN dbo.BlobLines p ON p.BlobId = b.Id
             INNER LOOP JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
-            WHERE b.Sha = @Sha ORDER BY b.Id, p.Position, l.Id
+            WHERE b.Sha = @Sha OPTION (MAXDOP 1)
             """, _connection, _transaction) { CommandTimeout = 300 };
         command.Parameters.Add("@Sha", SqlDbType.Binary, 20).Value = id.ToBytes();
         using var reader = command.ExecuteReader();
-        var ids = new List<long>();
-        var lines = new List<string>();
-        while (reader.Read())
-        {
-            ids.Add(reader.GetInt64(0));
-            lines.Add(reader.GetString(2) + GitText.EndingText(reader.GetByte(1)));
-        }
-        var version = ids.Count == 0 ? null : new Version([.. ids], [.. lines]);
+        // Sorted here: SQL Server would reserve far more memory than needed, and wait for it
+        var rows = new List<(int Position, long Id, string Text)>();
+        while (reader.Read()) rows.Add((reader.GetInt32(0), reader.GetInt64(1), reader.GetString(3) + GitText.EndingText(reader.GetByte(2))));
+        rows.Sort((a, b) => a.Position != b.Position ? a.Position.CompareTo(b.Position) : a.Id.CompareTo(b.Id));
+        var version = rows.Count == 0 ? null : new Version([.. rows.Select(r => r.Id)], [.. rows.Select(r => r.Text)]);
         Remember(id, version);
         return version;
     }
@@ -297,24 +340,56 @@ internal sealed class LineWriter
 
     private void Flush()
     {
-        Copy("dbo.Lines", _lines);
-        Copy("dbo.Blobs", _blobs);
-        Copy("dbo.BlobLines", _runs);
-        Copy("dbo.Trees", _trees);
-        Copy("dbo.TreeItems", _treeItems);
-        Copy("dbo.Binaries", _binaries);
-        Copy("dbo.Commits", _commits);
-        Copy("dbo.Changes", _changes);
+        FlushFiles();
+        CopyOrdered("dbo.Trees", _trees, "Id");
+        CopyOrdered("dbo.TreeItems", _treeItems, "TreeId", "Position");
+        CopyStaged("dbo.Binaries", _binaries);
+        CopyStaged("dbo.Commits", _commits);
+        CopyStaged("dbo.Changes", _changes);
         _binaryBytes = 0;
     }
 
-    private void Copy(string name, DataTable table)
+    /// <summary>Called for many files: the other tables wait, since their temporary tables stay locked until the push ends.</summary>
+    private void FlushFiles()
+    {
+        CopyOrdered("dbo.Lines", _lines, "Id");
+        CopyOrdered("dbo.Blobs", _blobs, "Id");
+        CopyOrdered("dbo.BlobLines", _runs, "BlobId", "Position");
+    }
+
+    /// <summary>Rows are already in the order of the table: without saying so, SQL Server would reserve tens of MB to sort even a few.</summary>
+    private void CopyOrdered(string name, DataTable table, params string[] key)
+    {
+        if (table.Rows.Count > 0) Copy(name, table, key);
+        table.Clear();
+    }
+
+    /// <summary>
+    /// For tables that sort their rows for each index: a bulk copy reserves memory for thousands of rows of the largest
+    /// size, whatever it gets, and with little memory it waits for minutes. From a temporary table the real size is known.
+    /// </summary>
+    private void CopyStaged(string name, DataTable table)
     {
         if (table.Rows.Count == 0) return;
+        var columns = string.Join(", ", table.Columns.Cast<DataColumn>().Select(c => c.ColumnName));
+        Execute($"SELECT TOP (0) {columns} INTO #staging FROM {name}");
+        Copy("#staging", table);
+        Execute($"INSERT {name} ({columns}) SELECT {columns} FROM #staging; DROP TABLE #staging");
+        table.Clear();
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = new SqlCommand(sql, _connection, _transaction) { CommandTimeout = 0 };
+        command.ExecuteNonQuery();
+    }
+
+    private void Copy(string name, DataTable table, params string[] key)
+    {
         using var copy = new SqlBulkCopy(_connection, SqlBulkCopyOptions.CheckConstraints, _transaction) { DestinationTableName = name, BulkCopyTimeout = 0 };
         foreach (DataColumn column in table.Columns) copy.ColumnMappings.Add(column.ColumnName, column.ColumnName);
+        foreach (var column in key) copy.ColumnOrderHints.Add(column, SortOrder.Ascending);
         copy.WriteToServer(table);
-        table.Clear();
     }
 
     private static DataTable Table(params (string Name, Type Type)[] columns)

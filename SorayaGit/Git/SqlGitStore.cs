@@ -322,17 +322,23 @@ public sealed class SqlGitStore : IGitStore
         foreach (var (id, items) in trees.Values) Add(id, GitType.Tree, GitText.JoinTree(items));
 
         reader.NextResult();
-        var blobs = new Dictionary<int, (Oid Id, MemoryStream Data)>();
-        while (reader.Read()) blobs[reader.GetInt32(0)] = (Id(1), new MemoryStream((int)reader.GetInt64(2)));
+        var blobs = new Dictionary<int, (Oid Id, int Size, List<(int Position, long Line, byte Ending, string Text)> Lines)>();
+        while (reader.Read()) blobs[reader.GetInt32(0)] = (Id(1), (int)reader.GetInt64(2), []);
         reader.NextResult();
-        // Line by line, but a character can be cut in two only between UTF-16 pairs, and the writer never does that
         while (reader.Read())
+            blobs[reader.GetInt32(0)].Lines.Add((reader.GetInt32(1), reader.GetInt64(2), reader.GetByte(3), reader.GetString(4)));
+        foreach (var (id, size, lines) in blobs.Values)
         {
-            var data = blobs[reader.GetInt32(0)].Data;
-            data.Write(Encoding.UTF8.GetBytes(reader.GetString(2)));
-            data.Write(reader.GetByte(1) switch { 0 => ""u8, 1 => "\n"u8, _ => "\r\n"u8 });
+            lines.Sort((a, b) => a.Position != b.Position ? a.Position.CompareTo(b.Position) : a.Line.CompareTo(b.Line));
+            var data = new MemoryStream(size);
+            // Line by line, but a character can be cut in two only between UTF-16 pairs, and the writer never does that
+            foreach (var line in lines)
+            {
+                data.Write(Encoding.UTF8.GetBytes(line.Text));
+                data.Write(line.Ending switch { 0 => ""u8, 1 => "\n"u8, _ => "\r\n"u8 });
+            }
+            Add(id, GitType.Blob, data.ToArray());
         }
-        foreach (var (id, data) in blobs.Values) Add(id, GitType.Blob, data.ToArray());
         return result;
 
         void Add(Oid id, GitType type, byte[] data)

@@ -225,27 +225,29 @@ public static class SqlRepositorySchema
             SELECT c.Sha, c.Tree, c.Parents, c.AuthorName, c.AuthorEmail, c.AuthoredAt, c.CommitterName, c.CommitterEmail, c.CommittedAt, c.Message
             FROM @Ids i INNER LOOP JOIN dbo.Commits c ON c.Sha = i.Sha WHERE c.IsExact = 1 OPTION (RECOMPILE);
 
-            DECLARE @Found TABLE (Id int NOT NULL PRIMARY KEY, Sha binary(20) NOT NULL, Size bigint NOT NULL);
-            INSERT @Found SELECT t.Id, t.Sha, t.Size FROM @Ids i INNER LOOP JOIN dbo.Trees t ON t.Sha = i.Sha OPTION (RECOMPILE);
+            -- Numbered as they come, so that nothing has to be sorted: sorting needs memory, and waits when there is little
+            DECLARE @Found TABLE (N int IDENTITY NOT NULL PRIMARY KEY, Id int NOT NULL, Sha binary(20) NOT NULL, Size bigint NOT NULL);
+            INSERT @Found (Id, Sha, Size) SELECT t.Id, t.Sha, t.Size FROM @Ids i INNER LOOP JOIN dbo.Trees t ON t.Sha = i.Sha OPTION (RECOMPILE);
             SELECT Id, Sha FROM @Found;
             SELECT f.Id, e.Mode, e.Name, e.Sha
             FROM @Found f INNER LOOP JOIN dbo.TreeItems e ON e.TreeId = f.Id
-            ORDER BY f.Id, e.Position OPTION (RECOMPILE);
+            ORDER BY f.N, e.Position OPTION (RECOMPILE);
 
             DELETE @Found;
-            INSERT @Found SELECT b.Id, b.Sha, b.Size FROM @Ids i INNER LOOP JOIN dbo.Blobs b ON b.Sha = i.Sha OPTION (RECOMPILE);
+            INSERT @Found (Id, Sha, Size) SELECT b.Id, b.Sha, b.Size FROM @Ids i INNER LOOP JOIN dbo.Blobs b ON b.Sha = i.Sha OPTION (RECOMPILE);
             SELECT Id, Sha, Size FROM @Found;
-            SELECT f.Id, l.Ending, l.Text
+            -- In no order: to sort them SQL Server would reserve over 100 MB for a few files. The reader does it
+            SELECT f.Id, p.Position, l.Id, l.Ending, l.Text
             FROM @Found f INNER LOOP JOIN dbo.BlobLines p ON p.BlobId = f.Id
             INNER LOOP JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
-            ORDER BY f.Id, p.Position, l.Id OPTION (RECOMPILE, MAXDOP 1);
+            OPTION (RECOMPILE, MAXDOP 1);
         END
         """,
         """
         CREATE OR ALTER PROCEDURE dbo.usp_ExistingObjects @Ids dbo.ShaList READONLY AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT o.Sha FROM @Ids i JOIN dbo.vw_Objects o ON o.Sha = i.Sha OPTION (RECOMPILE);
+            SELECT o.Sha FROM @Ids i INNER LOOP JOIN dbo.vw_Objects o ON o.Sha = i.Sha OPTION (RECOMPILE);
         END
         """,
         """

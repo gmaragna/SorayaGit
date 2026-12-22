@@ -349,6 +349,31 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
     }
 
     [SqlStorageFact]
+    public void A_Renamed_And_Changed_File_Keeps_Its_Lines()
+    {
+        var path = NewRepository();
+        string first, second;
+        List<object?[]> Query(string sql) => SqlStorageFixture.Query(DatabaseOf(path), sql);
+        string Text(string name) => string.Concat(Enumerable.Range(1, 20).Select(i => $"{name} riga {i}\n"));
+        using (var repo = GitStorage.Open(path))
+        {
+            first = Commit(repo, "main", "uno", ("uno.txt", Text("uno")), ("due.txt", Text("due")), ("via.txt", Text("via")));
+            Blob Blob(string text) => repo.ObjectDatabase.CreateBlob(new MemoryStream(Encoding.UTF8.GetBytes(text)));
+            // The names are swapped around on purpose: the content decides
+            var tree = TreeDefinition.From(repo.Head.Tip.Tree).Remove("uno.txt").Remove("due.txt").Remove("via.txt")
+                .Add("a/due.txt", Blob(Text("uno") + "coda\n"), Mode.NonExecutableFile)
+                .Add("b/altro.md", Blob("testa\n" + Text("due")), Mode.NonExecutableFile)
+                .Add("c/via.txt", Blob(Text("nuovo")), Mode.NonExecutableFile);
+            var commit = repo.ObjectDatabase.CreateCommit(Author, Author, "due", repo.ObjectDatabase.CreateTree(tree), [repo.Head.Tip], false);
+            repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], commit.Id);
+            second = commit.Sha;
+        }
+        Assert.Equal(["a/due.txt|coda", "b/altro.md|testa"], Query($"SELECT Path, Text FROM vw_Blame WHERE WrittenIn = '{second}' AND Path NOT LIKE 'c/%' ORDER BY Path").Select(r => $"{r[0]}|{r[1]}"));
+        Assert.Equal(40, Query($"SELECT 1 FROM vw_Blame WHERE WrittenIn = '{first}'").Count);
+        Assert.Equal(60 + 2 + 20, Query("SELECT 1 FROM Lines").Count);
+    }
+
+    [SqlStorageFact]
     public async Task Large_Files_Are_Checked_And_Streamed()
     {
         var store = GitStorage.Sql!.Store(GitStorage.NameOf(NewRepository())!);
