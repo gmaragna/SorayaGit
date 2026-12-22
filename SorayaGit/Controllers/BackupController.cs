@@ -47,8 +47,12 @@ public class BackupController : ControllerBase
             await using (var gzipStream = new GZipStream(fileStream, CompressionLevel.Optimal))
             await using (var tarWriter = new TarWriter(gzipStream))
             {
-                // Add SQLite database
-                if (System.IO.File.Exists(dbPath))
+                // Add SQLite database (a server database is backed up with its own tools)
+                if (dbPath == null)
+                {
+                    _logger.LogWarning("Backup contains repositories only: back up the database server separately");
+                }
+                else if (System.IO.File.Exists(dbPath))
                 {
                     await tarWriter.WriteEntryAsync(dbPath, "database/sorayagit.db");
                 }
@@ -125,6 +129,11 @@ public class BackupController : ControllerBase
 
                     if (entryName.StartsWith("database/"))
                     {
+                        if (dbPath == null)
+                        {
+                            _logger.LogWarning("Skipping SQLite database in backup: this server uses another database engine");
+                            continue;
+                        }
                         targetPath = dbPath;
                     }
                     else if (entryName.StartsWith("repos/"))
@@ -175,9 +184,13 @@ public class BackupController : ControllerBase
         }
     }
 
-    private string GetDbPath()
+    /// <summary>Path of the SQLite file, or null when the data lives on a database server.</summary>
+    private string? GetDbPath()
     {
-        var connString = _config.GetConnectionString("Default") ?? "Data Source=/data/sorayagit.db";
+        var active = new DatabaseConfigService(_config).GetActiveConfig();
+        if (active.IsSqlServer || active.IsPostgres) return null;
+
+        var connString = active.ConnectionString;
         // Extract path from "Data Source=..." connection string
         var parts = connString.Split('=', 2);
         return parts.Length > 1 ? parts[1].Trim() : "/data/sorayagit.db";

@@ -282,7 +282,7 @@ A self-hosted Git server with a GitHub-like web interface built with ASP.NET Cor
 |-----------|-----------|
 | Backend | ASP.NET Core 10.0 |
 | Frontend | Blazor Server (interactive server-side rendering) |
-| Database | SQLite (default) or PostgreSQL via Entity Framework Core 10 |
+| Database | SQLite (default), SQL Server or PostgreSQL via Entity Framework Core 10 |
 | Git Engine | LibGit2Sharp |
 | Auth | BCrypt password hashing, session-based auth, PAT tokens, OAuth2 (8 providers + provider mode), TOTP 2FA, WebAuthn/Passkeys, LDAP/AD, SSPI |
 | SSH Server | Built-in SSH2 protocol implementation (ECDH, AES-CTR, HMAC-SHA2) |
@@ -349,7 +349,7 @@ The app starts at **http://localhost:5146**.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `Database__Provider` | Database engine: `sqlite` or `postgresql` | `sqlite` |
+| `Database__Provider` | Database engine: `sqlite`, `sqlserver` or `postgresql` | `sqlite` |
 | `ConnectionStrings__Default` | Database connection string | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Directory where Git repos are stored | `/repos` |
 | `Git__RequireAuth` | Require auth for Git HTTP operations | `true` |
@@ -886,6 +886,17 @@ No authentication required for public repositories. Add these URLs to any feed r
 SorayaGit uses **SQLite** by default — zero configuration, single-file database, perfect for personal use and small teams.
 
 For larger deployments (many concurrent users, high availability, or if you already run PostgreSQL), you can switch to **PostgreSQL**:
+
+### Using SQL Server
+
+Set the provider and the connection string (environment variables, `appsettings.json` or **Admin > Settings**), then restart:
+
+```bash
+Database__Provider=sqlserver
+ConnectionStrings__Default="Server=localhost;Database=SorayaGit;Trusted_Connection=True;TrustServerCertificate=True"
+```
+
+The database is created if it does not exist, and missing tables, columns and indexes are added at every startup. Tested on SQL Server 2022. Data is not migrated from SQLite, and the built-in backup covers repositories only: back up the database with SQL Server.
 
 ### Using PostgreSQL
 

@@ -769,5 +769,29 @@ public class AppDbContext : DbContext
             e.HasIndex(m => new { m.RepoName, m.State });
             e.HasIndex(m => new { m.RepoName, m.PullRequestNumber });
         });
+
+        if (Database.IsSqlServer())
+            ApplySqlServerConventions(modelBuilder);
+    }
+
+    /// <summary>
+    /// Keeps SQL Server consistent with SQLite, which the application code assumes.
+    /// </summary>
+    private static void ApplySqlServerConventions(ModelBuilder modelBuilder)
+    {
+        // Git paths, branches and tokens are case-sensitive; the usual SQL Server collations are not.
+        foreach (var property in modelBuilder.Model.GetEntityTypes().SelectMany(t => t.GetProperties()))
+        {
+            var storedAs = property.GetValueConverter()?.ProviderClrType ?? property.GetProviderClrType() ?? property.ClrType;
+            if (storedAs == typeof(string))
+                property.SetCollation("Latin1_General_100_BIN2");
+        }
+
+        // Indexed strings default to nvarchar(450): too short for deep file paths.
+        modelBuilder.Entity<CodeSearchIndex>().Property(i => i.FilePath).HasMaxLength(800);
+        modelBuilder.Entity<ReviewComment>().Property(c => c.FilePath).HasMaxLength(800);
+
+        // The SQL Server "time" type cannot hold 24 hours or more: store ticks.
+        modelBuilder.Entity<TimeEntry>().Property(t => t.Duration).HasConversion<long>();
     }
 }

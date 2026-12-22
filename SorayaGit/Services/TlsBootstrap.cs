@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
+using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
+using SorayaGit.Data;
 
 namespace SorayaGit.Services;
 
@@ -22,12 +24,16 @@ public static class TlsBootstrap
     private const string SelfSignedCertPath = "/data/tls/selfsigned.pfx";
 
     /// <summary>
-    /// Read TLS settings directly from the SQLite database before DI is available.
+    /// Read TLS settings directly from the SQLite or SQL Server database before DI is available.
     /// Falls back to defaults if the database or table doesn't exist yet.
     /// </summary>
     public static TlsSettings ReadTlsSettings(IConfiguration config)
     {
         var defaults = new TlsSettings(false, 8443, 8443, false, "none", "", "", "", "");
+
+        var active = new DatabaseConfigService(config).GetActiveConfig();
+        if (active.IsSqlServer)
+            return ReadFromSqlServer(active.ConnectionString) ?? defaults;
 
         // Determine the database path from the connection string
         var connStr = config.GetConnectionString("DefaultConnection")
@@ -94,6 +100,30 @@ public static class TlsBootstrap
         }
 
         return defaults;
+    }
+
+    private static TlsSettings? ReadFromSqlServer(string connectionString)
+    {
+        try
+        {
+            using var conn = new SqlConnection(connectionString);
+            conn.Open();
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = @"SELECT TOP 1 EnableHttps, HttpsPort, HttpsExternalPort, HttpsRedirect,
+                TlsCertSource, TlsCertPath, TlsKeyPath, TlsPfxPath, TlsPfxPassword FROM SystemSettings ORDER BY Id";
+
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read()) return null;
+            return new TlsSettings(
+                reader.GetBoolean(0), reader.GetInt32(1), reader.GetInt32(2), reader.GetBoolean(3),
+                reader.GetString(4), reader.GetString(5), reader.GetString(6), reader.GetString(7), reader.GetString(8));
+        }
+        catch (SqlException)
+        {
+            // Database or table may not exist yet on first run
+            return null;
+        }
     }
 
     /// <summary>

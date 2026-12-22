@@ -100,21 +100,18 @@ builder.Services.AddRateLimiter(options =>
             }));
 });
 
-// Core infrastructure — supports SQLite (default) and PostgreSQL
+// Core infrastructure — supports SQLite (default), SQL Server and PostgreSQL
 // Priority: environment variables > database.json > appsettings.json
 var dbConfigService = new DatabaseConfigService(builder.Configuration);
-var dbConfig = dbConfigService.GetCurrentConfig();
-var dbProvider = (builder.Configuration["Database:Provider"]
-    ?? dbConfig.Provider
-    ?? "sqlite").ToLowerInvariant();
-var connectionString = builder.Configuration.GetConnectionString("Default")
-    ?? dbConfig.ConnectionString
-    ?? "Data Source=sorayagit.db";
+var dbConfig = dbConfigService.GetActiveConfig();
+var connectionString = dbConfig.ConnectionString;
 
 builder.Services.AddSingleton<IDatabaseConfigService>(dbConfigService);
 builder.Services.AddDbContextFactory<AppDbContext>(options =>
 {
-    if (dbProvider is "postgresql" or "postgres" or "npgsql")
+    if (dbConfig.IsSqlServer)
+        options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure());
+    else if (dbConfig.IsPostgres)
         options.UseNpgsql(connectionString);
     else
         options.UseSqlite(connectionString);
@@ -224,6 +221,12 @@ if (!isTestHost)
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    if (db.Database.IsSqlServer())
+    {
+        SqlServerSchema.EnsureUpToDate(db, Console.WriteLine);
+    }
+    else
+    { // SQLite schema (body not re-indented, to keep merges from upstream simple)
     db.Database.Migrate();
 
     // Ensure all schema additions exist (idempotent — safe to re-run)
@@ -663,6 +666,8 @@ using (var scope = app.Services.CreateScope())
     db.Database.ExecuteSqlRaw(@"CREATE INDEX IF NOT EXISTS ""IX_MergeQueueEntries_RepoName_State"" ON ""MergeQueueEntries"" (""RepoName"", ""State"");");
     db.Database.ExecuteSqlRaw(@"CREATE INDEX IF NOT EXISTS ""IX_MergeQueueEntries_RepoName_PullRequestNumber"" ON ""MergeQueueEntries"" (""RepoName"", ""PullRequestNumber"");");
 
+    } // end of SQLite schema
+
     // One-time fixup: workflow runs stored with stripped ".git" suffix need to match the DB repo name
     try
     {
@@ -824,6 +829,9 @@ using (var scope = app.Services.CreateScope())
     // suffix (it belongs to the on-disk folder only). Older UI code stored the folder
     // name verbatim, which broke owner/permission lookups for non-admin users.
     // Skip any row whose clean name would collide with an existing clean row.
+    // SQL Server databases are newer than that bug, and their schema is already complete.
+    if (!db.Database.IsSqlServer())
+    {
     try
     {
         db.Database.ExecuteSqlRaw(@"
@@ -841,6 +849,7 @@ using (var scope = app.Services.CreateScope())
 
     // From 20260712: import-as-mirror — imports can register an ongoing pull mirror
     try { db.Database.ExecuteSqlRaw(@"ALTER TABLE ""MigrationTasks"" ADD COLUMN ""SetupMirror"" INTEGER NOT NULL DEFAULT 0;"); } catch { }
+    }
 
     // From 20260712: the admin-configured project root (SystemSettings.ProjectRoot)
     // must win over appsettings everywhere. Dozens of call sites read

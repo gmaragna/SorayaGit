@@ -257,7 +257,7 @@ Un server Git self-hosted con un'interfaccia web simile a GitHub, costruito con 
 |-----------|-----------|
 | Backend | ASP.NET Core 10.0 |
 | Frontend | Blazor Server (rendering interattivo lato server) |
-| Database | SQLite (predefinito) o PostgreSQL tramite Entity Framework Core 10 |
+| Database | SQLite (predefinito), SQL Server o PostgreSQL tramite Entity Framework Core 10 |
 | Git Engine | LibGit2Sharp |
 | Auth | Hashing password BCrypt, autenticazione basata su sessione, token PAT, OAuth2 (8 provider + modalità provider), TOTP 2FA, WebAuthn/Passkey, LDAP/AD, SSPI |
 | Server SSH | Implementazione protocollo SSH2 integrata (ECDH, AES-CTR, HMAC-SHA2) |
@@ -314,7 +314,7 @@ L'applicazione si avvia su **http://localhost:5146**.
 
 | Variabile | Descrizione | Predefinito |
 |----------|-------------|---------|
-| `Database__Provider` | Motore database: `sqlite` o `postgresql` | `sqlite` |
+| `Database__Provider` | Motore database: `sqlite`, `sqlserver` o `postgresql` | `sqlite` |
 | `ConnectionStrings__Default` | Stringa di connessione al database | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Directory dove vengono salvati i repository Git | `/repos` |
 | `Git__RequireAuth` | Richiedi autenticazione per operazioni Git HTTP | `true` |
@@ -848,6 +848,17 @@ Nessuna autenticazione richiesta per i repository pubblici. Aggiungi questi URL 
 SorayaGit usa **SQLite** per impostazione predefinita — nessuna configurazione necessaria, database a file singolo, perfetto per uso personale e piccoli team.
 
 Per deployment più grandi (molti utenti concorrenti, alta disponibilità, o se usi già PostgreSQL), puoi passare a **PostgreSQL**:
+
+### Utilizzare SQL Server
+
+Imposta il provider e la stringa di connessione (variabili d'ambiente, `appsettings.json` o **Admin > Settings**), poi riavvia:
+
+```bash
+Database__Provider=sqlserver
+ConnectionStrings__Default="Server=localhost;Database=SorayaGit;Trusted_Connection=True;TrustServerCertificate=True"
+```
+
+Il database viene creato se non esiste, e a ogni avvio si aggiungono tabelle, colonne e indici mancanti. Provato su SQL Server 2022. I dati non vengono migrati da SQLite, e il backup integrato copre solo i repository: il database va salvato con SQL Server.
 
 ### Utilizzare PostgreSQL
 

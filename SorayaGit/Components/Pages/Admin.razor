@@ -263,6 +263,7 @@ else
                             <label class="form-label">@L["Admin_DatabaseProvider"]</label>
                             <select class="form-select" @bind="DbConfig.Provider">
                                 <option value="sqlite">@L["Admin_SqliteOption"]</option>
+                                <option value="sqlserver">SQL Server</option>
                                 <option value="postgresql">@L["Admin_PostgresqlOption"]</option>
                             </select>
                         </div>
@@ -270,7 +271,11 @@ else
                             <label class="form-label">@L["Admin_ConnectionString"]</label>
                             <input type="text" class="form-control font-monospace" @bind="DbConfig.ConnectionString" />
                             <small class="form-text text-muted">
-                                @if (DbConfig.Provider == "postgresql")
+                                @if (DbConfig.Provider == "sqlserver")
+                                {
+                                    <span>@L["Admin_ExampleLabel"] <code>Server=localhost;Database=SorayaGit;Trusted_Connection=True;TrustServerCertificate=True</code></span>
+                                }
+                                else if (DbConfig.Provider == "postgresql")
                                 {
                                     <span>@L["Admin_ExampleLabel"] <code>Host=localhost;Database=sorayagit;Username=mypg;Password=secret</code></span>
                                 }

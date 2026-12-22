@@ -46,7 +46,7 @@ Then visit **http://localhost:8080** — default login: `admin` / `admin`
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `Database__Provider` | `sqlite` or `postgresql` | `sqlite` |
+| `Database__Provider` | `sqlite`, `sqlserver` or `postgresql` | `sqlite` |
 | `ConnectionStrings__Default` | Database connection string | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Repository storage directory | `/repos` |
 | `Git__RequireAuth` | Require auth for Git HTTP | `true` |

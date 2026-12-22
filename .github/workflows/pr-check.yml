@@ -13,6 +13,16 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Ci-only-Passw0rd # throwaway container, reachable only from this job
+        ports:
+          - 1433:1433
+    env:
+      TEST_SQLSERVER: "Server=localhost,1433;User Id=sa;Password=Ci-only-Passw0rd;TrustServerCertificate=True"
     steps:
       - uses: actions/checkout@v7
 
@@ -31,8 +41,40 @@ jobs:
         env:
           DOTNET_GCHeapHardLimit: "0x100000000"
 
+      - name: Wait for SQL Server
+        run: |
+          for i in $(seq 60); do
+            docker logs "${{ job.services.sqlserver.id }}" 2>&1 | grep -q "SQL Server is now ready for client connections" && exit 0
+            sleep 2
+          done
+          echo "::error::SQL Server did not start"; exit 1
+
       - name: Test
-        run: dotnet test --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./coverage
+        run: |
+          set -o pipefail
+          dotnet test --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./coverage 2>&1 | tee test.log
+      - name: Report failed tests
+        if: failure()
+        run: |
+          [ -f test.log ] && grep -A12 "\[FAIL\]\|Error Message:" test.log | head -90 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=Failed tests::/' || true
+
+      - name: Start the app on SQL Server
+        run: |
+          mkdir -p "$RUNNER_TEMP/repos"
+          export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitSmoke"
+          export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080
+          for run in first second; do
+            dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot SorayaGit > app.log 2>&1 &
+            pid=$!
+            ok=""
+            for i in $(seq 40); do curl -fs http://localhost:8080/health && ok=1 && break; sleep 2; done
+            curl -fsS -o /dev/null -w "setup: %{http_code}\n" http://localhost:8080/setup || ok=""
+            sleep 5; kill $pid; wait $pid || true
+            echo "--- $run run"; cat app.log
+            if [ -z "$ok" ] || grep -E "^Warning:|Exception|^fail:" app.log; then
+              sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App on SQL Server::/' <(head -c 5000 app.log); exit 1
+            fi
+          done
 
       - uses: actions/upload-artifact@v7
         with:

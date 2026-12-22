@@ -6,11 +6,18 @@ public class DatabaseConfig
 {
     public string Provider { get; set; } = "sqlite";
     public string ConnectionString { get; set; } = "Data Source=sorayagit.db";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsSqlServer => Provider.ToLowerInvariant() is "sqlserver" or "mssql";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsPostgres => Provider.ToLowerInvariant() is "postgresql" or "postgres" or "npgsql";
 }
 
 public interface IDatabaseConfigService
 {
     DatabaseConfig GetCurrentConfig();
+    DatabaseConfig GetActiveConfig();
     void SaveConfig(DatabaseConfig config);
     string GetConfigFilePath();
 }
@@ -59,6 +66,23 @@ public class DatabaseConfigService : IDatabaseConfigService
         }
 
         // Fall back to what's in appsettings / env vars (the active config)
+        return new DatabaseConfig
+        {
+            Provider = _configuration["Database:Provider"] ?? "sqlite",
+            ConnectionString = _configuration.GetConnectionString("Default") ?? "Data Source=sorayagit.db"
+        };
+    }
+
+    /// <summary>
+    /// The configuration to start with: the Database__Provider environment variable wins, then
+    /// database.json (saved from Admin > Settings), then appsettings. Provider and connection
+    /// string always come from the same source, so they can never be mixed up.
+    /// </summary>
+    public DatabaseConfig GetActiveConfig()
+    {
+        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("Database__Provider")))
+            return GetCurrentConfig();
+
         return new DatabaseConfig
         {
             Provider = _configuration["Database:Provider"] ?? "sqlite",
