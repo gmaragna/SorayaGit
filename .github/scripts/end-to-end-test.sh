@@ -5,7 +5,7 @@ SA=$(sed -E 's/.*Password=([^;]+).*/\1/' <<<"$TEST_SQLSERVER")
 C=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -1)
 sql(){ docker exec "$C" /opt/mssql-tools18/bin/sqlcmd -C -b -h -1 -W -S localhost -U sa -P "$SA" -d "${DB:-SorayaGitE2E}" -Q "SET NOCOUNT ON; SET QUOTED_IDENTIFIER ON; $1"; }
 fail(){ echo "::error title=End to end::$1"; F=1; }
-report(){ sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App log::/' <<<"$1"; }
+report(){ sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App log::/' <<<"$(tr -d '\r' <<<"$1")"; }
 export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitE2E"
 export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080 RESET_ADMIN_PASSWORD=Ci-only-Passw0rd Ssh__DataDir="$RUNNER_TEMP/ssh"
 start(){
