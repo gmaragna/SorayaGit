@@ -9,7 +9,7 @@ report(){ sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App log::/' <<<"
 export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitE2E"
 export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080 RESET_ADMIN_PASSWORD=Ci-only-Passw0rd Ssh__DataDir="$RUNNER_TEMP/ssh"
 start(){
-  dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot "$PWD/SorayaGit" >> app.log 2>&1 & PID=$!
+  env Logging__LogLevel__Microsoft.EntityFrameworkCore=Warning dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot "$PWD/SorayaGit" >> app.log 2>&1 & PID=$!
   for i in $(seq 60); do curl -fs http://localhost:8080/health >/dev/null && return; sleep 1; done
   fail "the app did not start"; report "$(tail -c 5000 app.log)"; exit 1
 }
@@ -20,9 +20,7 @@ ssh-keygen -q -t ed25519 -N '' -f key; FP=$(ssh-keygen -lf key.pub | cut -d' ' -
 TOKEN=mypg_ci-only-token; HASH=$(printf %s $TOKEN | sha256sum | cut -d' ' -f1)
 sql "INSERT PersonalAccessTokens (Username, Name, Token, TokenHash, TokenPrefix, Scopes, CreatedAt, AllowedRoutes) VALUES ('admin','ci','','$HASH','mypg','[]',SYSUTCDATETIME(),'[]')" || fail "token"
 sql "INSERT SshKeys (Username, Title, [Key], Fingerprint, CreatedAt) VALUES ('admin','ci','$(cat key.pub)','$FP',SYSUTCDATETIME())" || fail "ssh key"
-curl -s -o /dev/null http://localhost:8080/ ; sql "IF NOT EXISTS (SELECT 1 FROM SystemSettings) SELECT 'no settings'"
 start
-sql "UPDATE SystemSettings SET EnableBuiltInSshServer = 1, SshServerPort = 2222"
 api(){ curl -sS -w '\n%{http_code}\n' -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; }
 for r in big nuovo vuoto; do api -d "{\"name\":\"$r\"}" http://localhost:8080/api/v1/repos | tail -1 | grep -q 201 || fail "create $r"; done
 sql "INSERT BranchProtectionRules (RepoName, BranchPattern, RequirePullRequest, RequiredApprovals, RequireStatusChecks, RequiredStatusChecks, PreventForcePush, PreventDeletion, RequireLinearHistory, RestrictPushes, AllowedPushUsers, RequireCodeOwnersApproval, RequireSignedCommits, ProtectedFilePatterns, CreatedAt, UpdatedAt) VALUES ('big','vietato',1,0,0,'[]',0,0,0,1,'[]',0,0,'[]',SYSUTCDATETIME(),SYSUTCDATETIME())" || fail "rule"
@@ -37,6 +35,7 @@ echo "--- pages"
 for p in / /repo/big /repo/big/commits /explore /search?q=GitStorage /repo/big/insights; do
   code=$(curl -s -o page.html -w '%{http_code}' "http://localhost:8080$p"); echo "$code $p"; [ "$code" -lt 500 ] || fail "page $p: $code"; done
 echo "--- API"; for p in branches commits contents; do api http://localhost:8080/api/v1/repos/big/$p | tail -c 300; done
+sql "UPDATE SystemSettings SET EnableBuiltInSshServer = 1, SshServerPort = 2222"
 stop; start
 
 echo "--- SSH"
