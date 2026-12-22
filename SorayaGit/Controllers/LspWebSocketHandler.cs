@@ -65,15 +65,15 @@ public static class LspWebSocketHandler
             var repoPath = Path.Combine(projectRoot, repoName);
 
             // Validate path exists — check bare repo variants
-            if (!Directory.Exists(repoPath))
+            if (!GitStorage.Exists(repoPath))
             {
                 var dotGit = repoPath + ".git";
-                if (Directory.Exists(dotGit))
+                if (GitStorage.Exists(dotGit))
                     repoPath = dotGit;
                 else
                 {
                     var nested = Path.Combine(repoPath, repoName + ".git");
-                    if (Directory.Exists(nested))
+                    if (GitStorage.Exists(nested))
                         repoPath = nested;
                 }
             }

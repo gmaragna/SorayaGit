@@ -47,8 +47,8 @@ public class DependencyService : IDependencyService
         try
         {
             var repoPath = await ResolveRepoPathAsync(repoName);
-            if (!Repository.IsValid(repoPath)) return null;
-            using var repo = new Repository(repoPath);
+            if (!GitStorage.IsValid(repoPath)) return null;
+            using var repo = GitStorage.Open(repoPath);
             return repo.Head?.Tip?.Sha;
         }
         catch (Exception ex)
@@ -65,8 +65,8 @@ public class DependencyService : IDependencyService
         var result = new List<DependencyItem>();
         try
         {
-            if (!Repository.IsValid(repoPath)) return result;
-            using var repo = new Repository(repoPath);
+            if (!GitStorage.IsValid(repoPath)) return result;
+            using var repo = GitStorage.Open(repoPath);
             var tip = (!string.IsNullOrEmpty(branch) ? repo.Branches[branch]?.Tip : null) ?? repo.Head?.Tip;
             if (tip == null) return result;
             CollectManifests(tip.Tree, "", result, depth: 0);

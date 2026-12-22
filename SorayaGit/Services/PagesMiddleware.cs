@@ -72,7 +72,7 @@ public sealed class PagesMiddleware
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var branch = repo.Branches[pagesBranch];
             if (branch?.Tip == null)
             {
@@ -121,10 +121,10 @@ public sealed class PagesMiddleware
     private static string? ResolveRepoPath(string projectRoot, string repoName)
     {
         var path = Path.Combine(projectRoot, repoName);
-        if (Repository.IsValid(path)) return path;
-        if (Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         var nested = Path.Combine(path, repoName + ".git");
-        if (Repository.IsValid(nested)) return nested;
+        if (GitStorage.IsValid(nested)) return nested;
         return null;
     }
 }

@@ -226,10 +226,10 @@ public class RepositoryService : IRepositoryService
 
         // Determine paths
         var sourcePath = Path.Combine(projectRoot, sourceRepoName);
-        if (!LibGit2Sharp.Repository.IsValid(sourcePath))
+        if (!GitStorage.IsValid(sourcePath))
         {
             sourcePath = Path.Combine(projectRoot, sourceRepoName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(sourcePath))
+            if (!GitStorage.IsValid(sourcePath))
             {
                 _logger.LogWarning("Source repo not found for fork: {Source}", sourceRepoName);
                 return null;
@@ -242,13 +242,13 @@ public class RepositoryService : IRepositoryService
         var forkedPath = Path.Combine(projectRoot, forkedRepoName);
 
         // If a stale directory exists from a previously deleted fork, clean it up
-        if (Directory.Exists(forkedPath))
+        if (GitStorage.Exists(forkedPath))
         {
             var hasDbRecord = await db.RepositoryForks.AnyAsync(f => f.ForkedRepo == forkedRepoName);
             if (!hasDbRecord)
             {
                 _logger.LogInformation("Cleaning up stale fork directory: {Path}", forkedPath);
-                try { Directory.Delete(forkedPath, true); }
+                try { GitStorage.Delete(forkedPath); }
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "Failed to clean up stale fork directory: {Path}", forkedPath);
@@ -262,7 +262,7 @@ public class RepositoryService : IRepositoryService
         }
 
         // Clone the bare repo
-        LibGit2Sharp.Repository.Clone(sourcePath, forkedPath, new CloneOptions { IsBare = true });
+        GitStorage.Clone(sourcePath, forkedPath);
 
         // Create DB records
         var fork = new RepositoryFork
@@ -279,7 +279,7 @@ public class RepositoryService : IRepositoryService
         var sourceMeta = await db.Repositories.FirstOrDefaultAsync(r => r.Name.ToLower() == sourceRepoName.ToLower());
         db.Repositories.Add(new Repository
         {
-            Name = forkedRepoName,
+            Name = CanonicalName(forkedRepoName),
             Owner = newOwner,
             Description = sourceMeta?.Description,
             ForkedFrom = sourceDisplayName,
@@ -394,25 +394,34 @@ public class RepositoryService : IRepositoryService
 
         // Find the forked repo path on disk
         var forkedPath = Path.Combine(projectRoot, forkedRepoName);
-        if (!LibGit2Sharp.Repository.IsValid(forkedPath))
+        if (!GitStorage.IsValid(forkedPath))
         {
             forkedPath = Path.Combine(projectRoot, forkedRepoName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(forkedPath))
+            if (!GitStorage.IsValid(forkedPath))
                 return (false, "Forked repository not found on disk");
         }
 
         // Find the upstream repo path
         var upstreamName = forkedMeta.ForkedFrom;
         var upstreamPath = Path.Combine(projectRoot, upstreamName);
-        if (!LibGit2Sharp.Repository.IsValid(upstreamPath))
+        if (!GitStorage.IsValid(upstreamPath))
         {
             upstreamPath = Path.Combine(projectRoot, upstreamName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(upstreamPath))
+            if (!GitStorage.IsValid(upstreamPath))
                 return (false, "Upstream repository not found on disk");
         }
 
         try
         {
+            if (GitStorage.Sql != null)
+            {
+                var updated = GitStorage.SyncFork(upstreamPath, forkedPath);
+                forkedMeta.UpdatedAt = DateTime.UtcNow;
+                await db.SaveChangesAsync();
+                _logger.LogInformation("Fork {ForkedRepo} synced with upstream {Upstream}, {Count} branches updated", forkedRepoName, upstreamName, updated);
+                return (true, $"Successfully synced with upstream. {updated} branch(es) updated.");
+            }
+
             using var forkedRepo = new LibGit2Sharp.Repository(forkedPath);
 
             // Add or update the "upstream" remote
@@ -546,8 +555,8 @@ public class RepositoryService : IRepositoryService
         var contributors = new List<ContributorInfo>();
         try
         {
-            if (!LibGit2Sharp.Repository.IsValid(repoPath)) return Task.FromResult(contributors);
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            if (!GitStorage.IsValid(repoPath)) return Task.FromResult(contributors);
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return Task.FromResult(contributors);
 
@@ -631,14 +640,14 @@ public class RepositoryService : IRepositoryService
     public async Task<bool> SetDefaultBranchAsync(string repoName, string branchName, string projectRoot)
     {
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-        if (!Directory.Exists(repoPath) || !LibGit2Sharp.Repository.IsValid(repoPath))
+        if (!GitStorage.Exists(repoPath) || !GitStorage.IsValid(repoPath))
             return false;
 
         try
         {
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var branch = repo.Branches[branchName];
             if (branch == null) return false;
 
@@ -686,7 +695,7 @@ public class RepositoryService : IRepositoryService
 
         // Check filesystem
         var newPath = Path.Combine(projectRoot, newName);
-        if (Directory.Exists(newPath))
+        if (GitStorage.Exists(newPath))
             return (false, $"A directory named '{newName}' already exists on disk.");
 
         // Find the old repo record
@@ -696,17 +705,17 @@ public class RepositoryService : IRepositoryService
 
         // Rename directory on disk
         var oldPath = Path.Combine(projectRoot, oldName);
-        if (!Directory.Exists(oldPath))
+        if (!GitStorage.Exists(oldPath))
         {
             // Try with .git suffix
             oldPath = Path.Combine(projectRoot, oldName + ".git");
-            if (!Directory.Exists(oldPath))
+            if (!GitStorage.Exists(oldPath))
                 return (false, "Repository directory not found on disk.");
         }
 
         try
         {
-            Directory.Move(oldPath, newPath);
+            GitStorage.Move(oldPath, newPath);
         }
         catch (Exception ex)
         {

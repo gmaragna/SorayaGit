@@ -513,7 +513,7 @@
             var systemSettings = await AdminService.GetSystemSettingsAsync();
             var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : Config["Git:ProjectRoot"] ?? "/repos";
             var repoPath = Path.Combine(projectRoot, RepoName);
-            if (!Directory.Exists(repoPath)) repoPath = Path.Combine(projectRoot, RepoName + ".git");
+            if (!GitStorage.Exists(repoPath)) repoPath = Path.Combine(projectRoot, RepoName + ".git");
             await SecretScanService.FullScanAsync(RepoName, repoPath);
             secretAlerts = await SecretScanService.GetResultsAsync(RepoName, secretFilter);
         }
@@ -541,7 +541,7 @@
         {
             var projectRoot = Config["Git:ProjectRoot"] ?? "/repos";
             var repoPath = Path.Combine(projectRoot, RepoName);
-            if (!Directory.Exists(repoPath))
+            if (!GitStorage.Exists(repoPath))
                 repoPath = Path.Combine(projectRoot, RepoName + ".git");
 
             await SecurityService.ScanRepositoryAsync(RepoName, repoPath);

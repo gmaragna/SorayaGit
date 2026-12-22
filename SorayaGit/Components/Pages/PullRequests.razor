@@ -1364,8 +1364,8 @@
         try
         {
             var repoPath = GetRepoPathSync();
-            if (repoPath == null || !LibGit2Sharp.Repository.IsValid(repoPath)) return;
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            if (repoPath == null || !GitStorage.IsValid(repoPath)) return;
+            using var repo = GitStorage.Open(repoPath);
             if (repo.Head?.Tip == null) return;
             var entry = repo.Head.Tip.Tree[".github/PULL_REQUEST_TEMPLATE.md"];
             if (entry?.Target is LibGit2Sharp.Blob blob)
@@ -1381,9 +1381,9 @@
         try
         {
             var repoPath = await GetRepoPath();
-            if (repoPath != null && LibGit2Sharp.Repository.IsValid(repoPath))
+            if (repoPath != null && GitStorage.IsValid(repoPath))
             {
-                using var repo = new LibGit2Sharp.Repository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 branches = repo.Branches.Where(b => !b.IsRemote).Select(b => b.FriendlyName).ToList();
             }
         }
@@ -1401,9 +1401,9 @@
         try
         {
             var repoPath = GetRepoPathSync();
-            if (repoPath == null || !LibGit2Sharp.Repository.IsValid(repoPath)) return;
+            if (repoPath == null || !GitStorage.IsValid(repoPath)) return;
 
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var sourceBranch = repo.Branches[currentPR.SourceBranch];
             var targetBranch = repo.Branches[currentPR.TargetBranch];
             if (sourceBranch?.Tip == null || targetBranch?.Tip == null) return;
@@ -1446,7 +1446,7 @@
         try
         {
             var repoPath = GetRepoPathSync();
-            if (repoPath == null || !LibGit2Sharp.Repository.IsValid(repoPath)) return;
+            if (repoPath == null || !GitStorage.IsValid(repoPath)) return;
 
             var changedFiles = filePatches.Select(p => p.Path).ToList();
             if (!changedFiles.Any()) return;
@@ -1617,10 +1617,10 @@
                         var systemSettings = await AdminService.GetSystemSettingsAsync();
                         var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : Config["Git:ProjectRoot"] ?? "/repos";
                         var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
-                        if (!LibGit2Sharp.Repository.IsValid(repoPath)) repoPath += ".git";
-                        if (LibGit2Sharp.Repository.IsValid(repoPath))
+                        if (!GitStorage.IsValid(repoPath)) repoPath += ".git";
+                        if (GitStorage.IsValid(repoPath))
                         {
-                            using var repo = new LibGit2Sharp.Repository(repoPath);
+                            using var repo = GitStorage.Open(repoPath);
                             var branch = repo.Branches[currentPR.SourceBranch];
                             if (branch != null && !branch.IsCurrentRepositoryHead)
                                 repo.Branches.Remove(branch);
@@ -1758,8 +1758,8 @@
             : Config["Git:ProjectRoot"] ?? "/repos";
 
         var path = System.IO.Path.Combine(projectRoot, RepoName);
-        if (LibGit2Sharp.Repository.IsValid(path)) return path;
-        if (LibGit2Sharp.Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 
@@ -1768,8 +1768,8 @@
         // Synchronous path resolution using config fallback
         var projectRoot = Config["Git:ProjectRoot"] ?? "/repos";
         var path = System.IO.Path.Combine(projectRoot, RepoName);
-        if (LibGit2Sharp.Repository.IsValid(path)) return path;
-        if (LibGit2Sharp.Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 
@@ -2021,13 +2021,13 @@
             var systemSettings = await AdminService.GetSystemSettingsAsync();
             repoPath = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : Config["Git:ProjectRoot"] ?? "/repos";
             repoPath = Path.Combine(repoPath, RepoName);
-            if (!Directory.Exists(repoPath)) repoPath += ".git";
+            if (!GitStorage.Exists(repoPath)) repoPath += ".git";
 
             // Find the merge commit SHA
             string? mergeSha = null;
-            if (LibGit2Sharp.Repository.IsValid(repoPath))
+            if (GitStorage.IsValid(repoPath))
             {
-                using var repo = new LibGit2Sharp.Repository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 var targetBranch = repo.Branches[currentPR.TargetBranch];
                 if (targetBranch?.Tip != null)
                 {

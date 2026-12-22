@@ -147,13 +147,16 @@ public class MigrationService : IMigrationService
                 cloneUrl = $"https://oauth2:{task.AuthToken}@{uri.Host}{uri.PathAndQuery}";
             }
 
+            // With SQL Server the clone goes to a temporary folder and from there to the database
+            using var download = GitStorage.TemporaryFolder(repoPath);
+
             // Clone bare repository using git CLI
             var process = new Process
             {
                 StartInfo = new ProcessStartInfo
                 {
                     FileName = "git",
-                    Arguments = $"clone --bare \"{cloneUrl}\" \"{repoPath}\"",
+                    Arguments = $"clone --bare \"{cloneUrl}\" \"{download.Path}\"",
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
@@ -168,6 +171,13 @@ public class MigrationService : IMigrationService
             if (process.ExitCode != 0)
             {
                 throw new Exception($"Git clone failed: {stderr}");
+            }
+
+            if (GitStorage.Sql != null)
+            {
+                GitStorage.Create(repoPath);
+                try { await GitStorage.ImportAsync(download.Path, repoPath); }
+                catch { GitStorage.Delete(repoPath); throw; }
             }
 
             task.ProgressPercent = 40;

@@ -136,7 +136,7 @@ public sealed class LspProcessManager : IDisposable
             var tempDir = Path.Combine(Path.GetTempPath(), "lsp-workdir", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
 
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
 
             // Resolve the branch
             var targetBranch = repo.Branches[branch]
@@ -163,7 +163,7 @@ public sealed class LspProcessManager : IDisposable
         }
     }
 
-    private static void WriteTree(Repository repo, Tree tree, string basePath)
+    private static void WriteTree(LibGit2Sharp.IRepository repo, Tree tree, string basePath)
     {
         foreach (var entry in tree)
         {

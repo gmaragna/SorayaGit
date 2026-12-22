@@ -556,13 +556,14 @@ public class WorkflowRunnerService : BackgroundService
                 {
                     _logger.LogInformation("Copying repo from {RepoPath} into workflow container", repoMount);
 
+                    using var exported = await GitStorage.ExportAsync(repoMount);
                     var tempClone = Path.Combine(Path.GetTempPath(), $"wf-{run.Id}-{Guid.NewGuid():N}");
                     try
                     {
                         var cloneProc = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
                         {
                             FileName = "git",
-                            Arguments = $"clone \"{repoMount}\" \"{tempClone}\"",
+                            Arguments = $"clone \"{exported.Path}\" \"{tempClone}\"",
                             RedirectStandardOutput = true,
                             RedirectStandardError = true,
                             UseShellExecute = false,
@@ -986,7 +987,7 @@ public class WorkflowRunnerService : BackgroundService
             var repoPath = GetRepoPath(run.RepoName, projectRoot);
             if (repoPath == null) return false;
 
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             if (repo.Tags[newTag] != null) return false;
 
             var commitObj = repo.Lookup(new LibGit2Sharp.ObjectId(run.CommitSha));
@@ -1192,8 +1193,8 @@ public class WorkflowRunnerService : BackgroundService
     private static string? GetRepoPath(string repoName, string projectRoot)
     {
         var path = Path.Combine(projectRoot, repoName);
-        if (Directory.Exists(path)) return path;
-        if (Directory.Exists(path + ".git")) return path + ".git";
+        if (GitStorage.Exists(path)) return path;
+        if (GitStorage.Exists(path + ".git")) return path + ".git";
         return null;
     }
 }

@@ -224,6 +224,9 @@ using (var scope = app.Services.CreateScope())
     if (db.Database.IsSqlServer())
     {
         SqlServerSchema.EnsureUpToDate(db, Console.WriteLine);
+        // Every repository gets a database of its own, unless Git:Storage is "disk"
+        if (!string.Equals(builder.Configuration["Git:Storage"], "disk", StringComparison.OrdinalIgnoreCase))
+            GitStorage.UseSqlServer(connectionString);
     }
     else
     { // SQLite schema (body not re-indented, to keep merges from upstream simple)
@@ -778,7 +781,7 @@ using (var scope = app.Services.CreateScope())
             if (!allRepoNames.Contains(f.ForkedRepo)) return true;
             // Also check if the forked repo exists on disk
             var diskPath = Path.Combine(forkCleanupRoot, f.ForkedRepo);
-            return !Directory.Exists(diskPath) && !Directory.Exists(diskPath + ".git");
+            return !GitStorage.Exists(diskPath) && !GitStorage.Exists(diskPath + ".git");
         }).ToList();
 
         if (orphanedForks.Count > 0)
@@ -793,7 +796,7 @@ using (var scope = app.Services.CreateScope())
                 if (deadRepo != null)
                 {
                     var diskPath = Path.Combine(forkCleanupRoot, deadRepo.Name);
-                    if (!Directory.Exists(diskPath) && !Directory.Exists(diskPath + ".git"))
+                    if (!GitStorage.Exists(diskPath) && !GitStorage.Exists(diskPath + ".git"))
                     {
                         db.Repositories.Remove(deadRepo);
                         Console.WriteLine($"==> Removed dead repo record: {deadRepo.Name}");

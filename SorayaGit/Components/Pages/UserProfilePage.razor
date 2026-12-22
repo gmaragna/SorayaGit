@@ -449,24 +449,24 @@
         var rootPath = "/repos";
 
         var systemSettings = await AdminService.GetSystemSettingsAsync();
-        if (!string.IsNullOrEmpty(systemSettings.ProjectRoot) && Directory.Exists(systemSettings.ProjectRoot))
+        if (!string.IsNullOrEmpty(systemSettings.ProjectRoot) && GitStorage.RootExists(systemSettings.ProjectRoot))
             rootPath = systemSettings.ProjectRoot;
 
-        if (string.IsNullOrEmpty(rootPath) || !Directory.Exists(rootPath))
+        if (string.IsNullOrEmpty(rootPath) || !GitStorage.RootExists(rootPath))
         {
             var configuredPath = Config["Git:ProjectRoot"];
             if (!string.IsNullOrEmpty(configuredPath) && Directory.Exists(configuredPath))
                 rootPath = configuredPath;
         }
 
-        if (!Directory.Exists(rootPath)) return;
+        if (!GitStorage.RootExists(rootPath)) return;
 
-        foreach (var dir in Directory.GetDirectories(rootPath))
+        foreach (var dir in GitStorage.List(rootPath))
         {
-            if (!LibGit2Sharp.Repository.IsValid(dir)) continue;
+            if (!GitStorage.IsValid(dir)) continue;
             try
             {
-                using var gitRepo = new LibGit2Sharp.Repository(dir);
+                using var gitRepo = GitStorage.Open(dir);
                 var latestCommit = gitRepo.Commits.FirstOrDefault();
                 var repoName = System.IO.Path.GetFileName(dir);
 

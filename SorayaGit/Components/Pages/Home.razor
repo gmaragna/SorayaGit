@@ -522,6 +522,8 @@
             catch { }
         }
 
+        if (GitStorage.Sql != null) pathsToScan = [RootPath]; // the list comes from the database
+
         // Batch-load all repo metadata and the user's stars up front to avoid an N+1
         // (previously 2 DB round-trips per repository inside the loop below).
         var metaByName = new Dictionary<string, SorayaGit.Models.Repository>(StringComparer.OrdinalIgnoreCase);
@@ -544,14 +546,14 @@
 
         foreach (var scanPath in pathsToScan)
         {
-            var directories = Directory.GetDirectories(scanPath);
+            var directories = GitStorage.List(scanPath);
             foreach (var dir in directories)
             {
-                if (Repository.IsValid(dir))
+                if (GitStorage.IsValid(dir))
                 {
                     try
                     {
-                        using var gitRepo = new Repository(dir);
+                        using var gitRepo = GitStorage.Open(dir);
                         var latestCommit = gitRepo.Commits.FirstOrDefault();
                         var repoName = Path.GetFileName(dir);
 
@@ -773,7 +775,7 @@
             }
 
             // Ensure the base directory exists
-            if (!Directory.Exists(basePath))
+            if (GitStorage.Sql == null && !Directory.Exists(basePath))
                 Directory.CreateDirectory(basePath);
 
             var fullPath = SorayaGit.Services.SafePath.CombineUnder(basePath, folderName);
@@ -783,7 +785,7 @@
                 return;
             }
 
-            if (Directory.Exists(fullPath))
+            if (GitStorage.Exists(fullPath))
             {
                 createError = "A repository with that name already exists.";
                 return;
@@ -834,7 +836,7 @@
 
     private void CommitFolderToNewRepo(string repoPath)
     {
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var author = new Signature(UserService.Username, UserService.Email, DateTimeOffset.Now);
         var treeDef = new TreeDefinition();
 
@@ -857,7 +859,7 @@
     /// Adds the selected README / .gitignore / LICENSE files to the initial commit's tree,
     /// skipping any path already provided by uploaded files.
     /// </summary>
-    private void AddGeneratedInitFiles(Repository repo, TreeDefinition treeDef)
+    private void AddGeneratedInitFiles(LibGit2Sharp.IRepository repo, TreeDefinition treeDef)
     {
         void AddIfAbsent(string path, string content)
         {
@@ -890,7 +892,7 @@
 
     private void CommitZipToNewRepo(string repoPath)
     {
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var author = new Signature(UserService.Username, UserService.Email, DateTimeOffset.Now);
         var treeDef = new TreeDefinition();
 

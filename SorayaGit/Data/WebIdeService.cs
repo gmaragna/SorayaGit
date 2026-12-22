@@ -61,15 +61,15 @@ public class WebIdeService : IWebIdeService
             ? systemSettings.ProjectRoot
             : _config["Git:ProjectRoot"] ?? _config["Git:ReposPath"] ?? "/repos";
         var path = System.IO.Path.Combine(projectRoot, repoName);
-        if (Repository.IsValid(path)) return path;
+        if (GitStorage.IsValid(path)) return path;
         var dotGit = path + ".git";
-        if (Repository.IsValid(dotGit)) return dotGit;
+        if (GitStorage.IsValid(dotGit)) return dotGit;
         var nested = System.IO.Path.Combine(path, repoName + ".git");
-        if (Repository.IsValid(nested)) return nested;
+        if (GitStorage.IsValid(nested)) return nested;
         return path;
     }
 
-    private static Branch ResolveBranch(Repository repo, string branch)
+    private static Branch ResolveBranch(LibGit2Sharp.IRepository repo, string branch)
     {
         return repo.Branches[branch]
             ?? repo.Branches["main"]
@@ -82,7 +82,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 return new List<TreeNode>();
@@ -116,7 +116,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null) return null;
 
@@ -135,7 +135,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 throw new FileNotFoundException($"Branch '{branch}' not found or has no commits.");
@@ -157,7 +157,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 return new List<FileContent>();
@@ -190,7 +190,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             var tipCommit = targetBranch?.Tip;
 
@@ -260,7 +260,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             var tipCommit = targetBranch?.Tip;
 
@@ -301,7 +301,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             var tipCommit = targetBranch?.Tip;
             if (tipCommit == null)
@@ -364,7 +364,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             var tipCommit = targetBranch?.Tip;
             if (tipCommit == null)
@@ -425,7 +425,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 return new List<SearchResult>();
@@ -499,7 +499,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 return new List<BlameHunk>();
@@ -533,7 +533,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null)
                 return new List<FileHistoryEntry>();
@@ -628,7 +628,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = ResolveBranch(repo, branch);
             if (targetBranch?.Tip == null) return new List<CommitGraphEntry>();
 
@@ -695,7 +695,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var source = ResolveBranch(repo, sourceBranch);
             if (source?.Tip == null)
                 throw new InvalidOperationException($"Source branch '{sourceBranch}' not found.");
@@ -712,7 +712,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             return repo.Stashes.Select((s, i) => new StashEntry(i, s.Message, s.Index.Committer.When)).ToList();
         });
     }
@@ -722,7 +722,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var sig = new Signature(username, email, DateTimeOffset.Now);
             repo.Stashes.Add(sig, message ?? "WIP");
         });
@@ -733,7 +733,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             if (repo.Stashes.Count() == 0) throw new InvalidOperationException("No stashes to pop.");
             repo.Stashes.Pop(0);
         });
@@ -744,7 +744,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             if (index >= repo.Stashes.Count()) throw new InvalidOperationException("Stash index out of range.");
             repo.Stashes.Apply(index);
         });
@@ -755,7 +755,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             if (index >= repo.Stashes.Count()) throw new InvalidOperationException("Stash index out of range.");
             repo.Stashes.Remove(index);
         });
@@ -766,7 +766,7 @@ public class WebIdeService : IWebIdeService
         var repoPath = await GetRepoPathAsync(repoName);
         return await Task.Run(() =>
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
 
             // Resolve branches strictly — don't fall back for diff comparison
             var baseBranchObj = repo.Branches[baseBranch];

@@ -99,10 +99,10 @@ public class SecretScanController : ControllerBase
         var systemSettings = await adminService.GetSystemSettingsAsync();
         var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!LibGit2Sharp.Repository.IsValid(repoPath) && !LibGit2Sharp.Repository.IsValid(repoPath + ".git"))
+        if (!GitStorage.IsValid(repoPath) && !GitStorage.IsValid(repoPath + ".git"))
             return NotFound(new { error = "Repository not found" });
 
-        if (LibGit2Sharp.Repository.IsValid(repoPath + ".git")) repoPath += ".git";
+        if (GitStorage.IsValid(repoPath + ".git")) repoPath += ".git";
 
         var results = await _secretScanService.FullScanAsync(repoName, repoPath);
         return Ok(new { count = results.Count, alerts = results.Take(20).Select(r => new { r.FilePath, r.LineNumber, r.SecretType }) });

@@ -48,7 +48,7 @@ public class LfsController : ControllerBase
                 if (existing != null)
                 {
                     var filePath = GetLfsObjectPath(repoName, obj.Oid);
-                    if (filePath != null && System.IO.File.Exists(filePath))
+                    if (filePath != null && (GitStorage.Sql != null || System.IO.File.Exists(filePath)))
                     {
                         responseObjects.Add(new
                         {
@@ -122,15 +122,26 @@ public class LfsController : ControllerBase
         var filePath = GetLfsObjectPath(repoName, oid);
         if (filePath == null)
             return BadRequest(new { message = "Invalid object id." });
-        var dir = Path.GetDirectoryName(filePath)!;
-        Directory.CreateDirectory(dir);
-
-        await using (var fs = new FileStream(filePath, FileMode.Create))
+        long size;
+        if (GitStorage.Sql != null)
         {
-            await Request.Body.CopyToAsync(fs);
+            if (!GitStorage.Exists(repoName)) return NotFound(new { message = "Repository not found." });
+            var saved = await GitStorage.Sql.Store(GitStorage.NameOf(repoName)!).SaveLfsAsync(oid, Request.Body, HttpContext.RequestAborted);
+            if (saved == null) return UnprocessableEntity(new { message = "The content does not match the object id." });
+            size = saved.Value;
         }
+        else
+        {
+            var dir = Path.GetDirectoryName(filePath)!;
+            Directory.CreateDirectory(dir);
 
-        var fileInfo = new FileInfo(filePath);
+            await using (var fs = new FileStream(filePath, FileMode.Create))
+            {
+                await Request.Body.CopyToAsync(fs);
+            }
+
+            size = new FileInfo(filePath).Length;
+        }
 
         using var db = _dbFactory.CreateDbContext();
         var existing = await db.LfsObjects.FirstOrDefaultAsync(o => o.RepoName == repoName && o.Oid == oid);
@@ -140,13 +151,13 @@ public class LfsController : ControllerBase
             {
                 RepoName = repoName,
                 Oid = oid,
-                Size = fileInfo.Length,
+                Size = size,
                 CreatedAt = DateTime.UtcNow
             });
             await db.SaveChangesAsync();
         }
 
-        _logger.LogInformation("LFS object uploaded: {Repo}/{Oid} ({Size} bytes)", repoName, oid, fileInfo.Length);
+        _logger.LogInformation("LFS object uploaded: {Repo}/{Oid} ({Size} bytes)", repoName, oid, size);
         return Ok();
     }
 
@@ -154,9 +165,16 @@ public class LfsController : ControllerBase
     /// Download an LFS object.
     /// </summary>
     [HttpGet("/git/{repoName}.git/info/lfs/objects/{oid}")]
-    public IActionResult Download(string repoName, string oid)
+    public async Task<IActionResult> Download(string repoName, string oid)
     {
         var filePath = GetLfsObjectPath(repoName, oid);
+        if (GitStorage.Sql != null)
+        {
+            if (filePath == null || !GitStorage.Exists(repoName)
+                || await GitStorage.Sql.Store(GitStorage.NameOf(repoName)!).OpenLfsAsync(oid, HttpContext.RequestAborted) is not { } content)
+                return NotFound(new { message = "Object not found." });
+            return File(content, "application/octet-stream");
+        }
         if (filePath == null || !System.IO.File.Exists(filePath))
             return NotFound(new { message = "Object not found." });
 

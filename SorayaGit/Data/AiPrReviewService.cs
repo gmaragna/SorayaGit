@@ -110,7 +110,7 @@ public class AiPrReviewService : IAiPrReviewService
         var repoPath = await GetRepoPathAsync(repoName);
         if (repoPath == null) return null;
 
-        using var repo = new GitRepository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var source = repo.Branches[sourceBranch];
         var target = repo.Branches[targetBranch];
         if (source?.Tip == null || target?.Tip == null) return null;
@@ -147,8 +147,8 @@ public class AiPrReviewService : IAiPrReviewService
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 

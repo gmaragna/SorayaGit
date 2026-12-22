@@ -43,15 +43,15 @@ public class FeedController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName + ".git");
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             repoPath = Path.Combine(projectRoot, repoName);
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             return NotFound();
 
         var entries = new List<AtomEntry>();
         try
         {
-            using var gitRepo = new LibGit2Sharp.Repository(repoPath);
+            using var gitRepo = GitStorage.Open(repoPath);
             foreach (var commit in gitRepo.Commits.Take(30))
             {
                 entries.Add(new AtomEntry
@@ -173,15 +173,15 @@ public class FeedController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName + ".git");
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             repoPath = Path.Combine(projectRoot, repoName);
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             return NotFound();
 
         var entries = new List<AtomEntry>();
         try
         {
-            using var gitRepo = new LibGit2Sharp.Repository(repoPath);
+            using var gitRepo = GitStorage.Open(repoPath);
             foreach (var tag in gitRepo.Tags.OrderByDescending(t => (t.Target as LibGit2Sharp.Commit)?.Author.When ?? DateTimeOffset.MinValue).Take(30))
             {
                 var commit = tag.Target as LibGit2Sharp.Commit;

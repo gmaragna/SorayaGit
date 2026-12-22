@@ -235,7 +235,7 @@ public class MergeQueueProcessorService : BackgroundService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var source = repo.Branches[pr.SourceBranch];
             var target = repo.Branches[pr.TargetBranch];
             if (source?.Tip == null || target?.Tip == null)
@@ -338,8 +338,8 @@ public class MergeQueueProcessorService : BackgroundService
     private static string? ResolveRepoPath(string projectRoot, string repoName)
     {
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

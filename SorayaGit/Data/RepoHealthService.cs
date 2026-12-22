@@ -76,13 +76,13 @@ public class RepoHealthService : IRepoHealthService
         var systemSettings = await _adminService.GetSystemSettingsAsync();
         var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!GitRepository.IsValid(repoPath)) repoPath = Path.Combine(projectRoot, repoName + ".git");
+        if (!GitStorage.IsValid(repoPath)) repoPath = Path.Combine(projectRoot, repoName + ".git");
 
-        if (GitRepository.IsValid(repoPath))
+        if (GitStorage.IsValid(repoPath))
         {
             try
             {
-                using var gitRepo = new GitRepository(repoPath);
+                using var gitRepo = GitStorage.Open(repoPath);
                 var head = gitRepo.Head;
                 if (head?.Tip != null)
                 {

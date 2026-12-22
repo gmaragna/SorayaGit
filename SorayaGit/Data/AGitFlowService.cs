@@ -42,10 +42,10 @@ public class AGitFlowService : IAGitFlowService
         if (string.IsNullOrEmpty(targetBranch))
             return null;
 
-        if (!Repository.IsValid(repoDir))
+        if (!GitStorage.IsValid(repoDir))
             return null;
 
-        using var repo = new Repository(repoDir);
+        using var repo = GitStorage.Open(repoDir);
 
         // The push deposited commits at the target ref — find the tip
         var pushedRef = repo.Refs[targetRef];

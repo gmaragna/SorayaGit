@@ -309,10 +309,10 @@
         try
         {
             var projectRoot = await GetProjectRoot();
-            if (!Directory.Exists(projectRoot))
+            if (!GitStorage.RootExists(projectRoot))
                 return;
 
-            var directories = Directory.GetDirectories(projectRoot);
+            var directories = GitStorage.List(projectRoot);
             foreach (var dir in directories)
             {
                 var repoName = Path.GetFileName(dir);
@@ -341,13 +341,13 @@
         try
         {
             var projectRoot = await GetProjectRoot();
-            if (!Directory.Exists(projectRoot))
+            if (!GitStorage.RootExists(projectRoot))
                 return;
 
-            var directories = Directory.GetDirectories(projectRoot);
+            var directories = GitStorage.List(projectRoot);
             foreach (var dir in directories)
             {
-                if (!LibGit2Sharp.Repository.IsValid(dir))
+                if (!GitStorage.IsValid(dir))
                     continue;
 
                 var repoName = Path.GetFileName(dir);
@@ -355,7 +355,7 @@
 
                 try
                 {
-                    using var repo = new LibGit2Sharp.Repository(dir);
+                    using var repo = GitStorage.Open(dir);
                     var headCommit = repo.Head.Tip;
 
                     if (headCommit == null)
@@ -416,10 +416,10 @@
         try
         {
             var projectRoot = await GetProjectRoot();
-            if (!Directory.Exists(projectRoot))
+            if (!GitStorage.RootExists(projectRoot))
                 return;
 
-            var directories = Directory.GetDirectories(projectRoot);
+            var directories = GitStorage.List(projectRoot);
             foreach (var dir in directories)
             {
                 var repoName = Path.GetFileName(dir);
@@ -443,10 +443,10 @@
         try
         {
             var projectRoot = await GetProjectRoot();
-            if (!Directory.Exists(projectRoot))
+            if (!GitStorage.RootExists(projectRoot))
                 return;
 
-            var directories = Directory.GetDirectories(projectRoot);
+            var directories = GitStorage.List(projectRoot);
             foreach (var dir in directories)
             {
                 var repoName = Path.GetFileName(dir);

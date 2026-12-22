@@ -10,8 +10,8 @@ public static class BareRepo
     /// </summary>
     public static void Create(string path)
     {
-        LibGit2Sharp.Repository.Init(path, isBare: true);
-        using var repo = new LibGit2Sharp.Repository(path);
+        GitStorage.Create(path);
+        using var repo = GitStorage.Open(path);
         repo.Refs.UpdateTarget("HEAD", "refs/heads/main");
     }
 }

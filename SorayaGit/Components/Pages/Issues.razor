@@ -1018,10 +1018,10 @@
             var systemSettings = await AdminService.GetSystemSettingsAsync();
             var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : Config["Git:ProjectRoot"] ?? "/repos";
             var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
-            if (!LibGit2Sharp.Repository.IsValid(repoPath)) repoPath += ".git";
-            if (LibGit2Sharp.Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath)) repoPath += ".git";
+            if (GitStorage.IsValid(repoPath))
             {
-                using var repo = new LibGit2Sharp.Repository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 var head = repo.Head;
                 if (head?.Tip != null)
                 {
@@ -1185,8 +1185,8 @@
         try
         {
             var repoPath = GetRepoPathSync();
-            if (repoPath == null || !LibGit2Sharp.Repository.IsValid(repoPath)) return;
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            if (repoPath == null || !GitStorage.IsValid(repoPath)) return;
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return;
             var tree = head.Tip.Tree;
@@ -1203,8 +1203,8 @@
     {
         var projectRoot = Config["Git:ProjectRoot"] ?? "/repos";
         var path = System.IO.Path.Combine(projectRoot, RepoName);
-        if (LibGit2Sharp.Repository.IsValid(path)) return path;
-        if (LibGit2Sharp.Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 

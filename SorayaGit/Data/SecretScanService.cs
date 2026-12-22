@@ -87,7 +87,7 @@ public class SecretScanService : ISecretScanService
     {
         var results = new List<SecretScanResult>();
 
-        if (!GitRepository.IsValid(repoPath)) return results;
+        if (!GitStorage.IsValid(repoPath)) return results;
 
         using var db = _dbFactory.CreateDbContext();
         var patterns = await db.SecretScanPatterns.Where(p => p.IsEnabled).ToListAsync();
@@ -100,7 +100,7 @@ public class SecretScanService : ISecretScanService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup<Commit>(sha);
             if (commit == null) return results;
 
@@ -171,7 +171,7 @@ public class SecretScanService : ISecretScanService
     {
         var results = new List<SecretScanResult>();
 
-        if (!GitRepository.IsValid(repoPath)) return results;
+        if (!GitStorage.IsValid(repoPath)) return results;
 
         using var db = _dbFactory.CreateDbContext();
         var patterns = await db.SecretScanPatterns.Where(p => p.IsEnabled).ToListAsync();
@@ -184,7 +184,7 @@ public class SecretScanService : ISecretScanService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return results;
 

@@ -337,8 +337,8 @@ public class WorkflowService : IWorkflowService
         var files = new List<string>();
         try
         {
-            if (!LibGit2Sharp.Repository.IsValid(repoPath)) return files;
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            if (!GitStorage.IsValid(repoPath)) return files;
+            using var repo = GitStorage.Open(repoPath);
             var commitObj = repo.Lookup(new LibGit2Sharp.ObjectId(sha));
             if (commitObj is not LibGit2Sharp.Commit commit) return files;
 
@@ -1062,8 +1062,8 @@ public class WorkflowService : IWorkflowService
         catch { }
 
         var path = Path.Combine(projectRoot, repoName);
-        if (LibGit2Sharp.Repository.IsValid(path)) return path;
-        if (LibGit2Sharp.Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

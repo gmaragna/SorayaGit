@@ -87,7 +87,11 @@ public class AdminService : IAdminService
         };
 
         var projectRoot = _configuration["ProjectRoot"] ?? "";
-        if (Directory.Exists(projectRoot))
+        if (GitStorage.Sql != null)
+        {
+            stats.TotalStorageUsed = GitStorage.Sql.TotalBytes();
+        }
+        else if (Directory.Exists(projectRoot))
         {
             long totalSize = 0;
             foreach (var dir in Directory.GetDirectories(projectRoot))

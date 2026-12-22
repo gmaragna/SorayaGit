@@ -104,9 +104,9 @@ public class CodeOwnersService : ICodeOwnersService
     {
         try
         {
-            if (!GitRepository.IsValid(repoPath)) return null;
+            if (!GitStorage.IsValid(repoPath)) return null;
 
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var branchRef = repo.Branches[branch];
             if (branchRef?.Tip == null) return null;
 

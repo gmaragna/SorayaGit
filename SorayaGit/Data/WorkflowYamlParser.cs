@@ -92,11 +92,11 @@ public class WorkflowYamlParser
     {
         var workflows = new List<WorkflowDefinition>();
 
-        if (!Repository.IsValid(repoPath)) return workflows;
+        if (!GitStorage.IsValid(repoPath)) return workflows;
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return workflows;
 
@@ -329,11 +329,11 @@ public class WorkflowYamlParser
     /// </summary>
     public List<StepDefinition>? ParseCompositeAction(string repoPath, string actionPath)
     {
-        if (!Repository.IsValid(repoPath)) return null;
+        if (!GitStorage.IsValid(repoPath)) return null;
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return null;
 
@@ -382,7 +382,7 @@ public class WorkflowYamlParser
     /// </summary>
     public WorkflowDefinition? ResolveReusableWorkflow(string repoPath, string workflowRef)
     {
-        if (!Repository.IsValid(repoPath)) return null;
+        if (!GitStorage.IsValid(repoPath)) return null;
 
         // workflowRef is like "./.github/workflows/build.yml" or "owner/repo/.github/workflows/build.yml@main"
         // We only support local workflows (starting with ./)
@@ -392,7 +392,7 @@ public class WorkflowYamlParser
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var head = repo.Head;
             if (head?.Tip == null) return null;
 

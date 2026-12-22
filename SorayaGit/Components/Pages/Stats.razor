@@ -378,12 +378,12 @@
         var systemSettings = await AdminService.GetSystemSettingsAsync();
         var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot) ? systemSettings.ProjectRoot : Config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
-        if (!GitRepository.IsValid(repoPath)) repoPath += ".git";
-        if (!GitRepository.IsValid(repoPath)) return;
+        if (!GitStorage.IsValid(repoPath)) repoPath += ".git";
+        if (!GitStorage.IsValid(repoPath)) return;
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             branchCount = repo.Branches.Where(b => !b.IsRemote).Count();
             tagCount = repo.Tags.Count();
 

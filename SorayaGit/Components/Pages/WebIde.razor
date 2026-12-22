@@ -1058,17 +1058,17 @@
             branches = await Task.Run(() =>
             {
                 var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
-                if (!LibGit2Sharp.Repository.IsValid(repoPath))
+                if (!GitStorage.IsValid(repoPath))
                 {
                     repoPath = repoPath + ".git";
-                    if (!LibGit2Sharp.Repository.IsValid(repoPath))
+                    if (!GitStorage.IsValid(repoPath))
                     {
                         repoPath = System.IO.Path.Combine(projectRoot, RepoName, RepoName + ".git");
                     }
                 }
                 try
                 {
-                    using var repo = new LibGit2Sharp.Repository(repoPath);
+                    using var repo = GitStorage.Open(repoPath);
                     return repo.Branches
                         .Where(b => !b.IsRemote)
                         .Select(b => b.FriendlyName)

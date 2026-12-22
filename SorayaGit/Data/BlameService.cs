@@ -40,7 +40,7 @@ public class BlameService : IBlameService
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
 
             // Resolve branch/ref to a commit
             var commit = ResolveCommit(repo, branchOrRef);
@@ -96,7 +96,7 @@ public class BlameService : IBlameService
         }
     }
 
-    private static Commit? ResolveCommit(Repository repo, string branchOrRef)
+    private static Commit? ResolveCommit(LibGit2Sharp.IRepository repo, string branchOrRef)
     {
         // Try as branch name first
         var branch = repo.Branches[branchOrRef];
@@ -124,10 +124,10 @@ public class BlameService : IBlameService
     private static string? ResolveRepoPath(string projectRoot, string repoName)
     {
         var path = Path.Combine(projectRoot, repoName);
-        if (Repository.IsValid(path)) return path;
-        if (Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         var nested = Path.Combine(path, repoName + ".git");
-        if (Repository.IsValid(nested)) return nested;
+        if (GitStorage.IsValid(nested)) return nested;
         return null;
     }
 }

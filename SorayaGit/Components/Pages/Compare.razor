@@ -283,21 +283,21 @@
     private string GetRepoFullPath()
     {
         var path = System.IO.Path.Combine(RootPath, RepoName);
-        if (Repository.IsValid(path)) return path;
-        if (Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         var nested = System.IO.Path.Combine(path, RepoName + ".git");
-        if (Repository.IsValid(nested)) return nested;
+        if (GitStorage.IsValid(nested)) return nested;
         return path;
     }
 
     private void LoadBranches()
     {
         var repoPath = GetRepoFullPath();
-        if (!Repository.IsValid(repoPath)) return;
+        if (!GitStorage.IsValid(repoPath)) return;
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             branches = repo.Branches.Where(b => !b.IsRemote).Select(b => b.FriendlyName).ToList();
 
             if (branches.Any())
@@ -336,7 +336,7 @@
         }
 
         var repoPath = GetRepoFullPath();
-        if (!Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             error = L["Compare_RepoNotFound"];
             return;
@@ -344,7 +344,7 @@
 
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var baseBranch = repo.Branches[selectedBase];
             var headBranch = repo.Branches[selectedHead];
 

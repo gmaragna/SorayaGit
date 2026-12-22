@@ -25,6 +25,8 @@ jobs:
       TEST_SQLSERVER: "Server=localhost,1433;User Id=sa;Password=Ci-only-Passw0rd;TrustServerCertificate=True"
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the end-to-end test pushes this very repository
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -37,7 +39,10 @@ jobs:
           restore-keys: nuget-
 
       - name: Build
-        run: dotnet build --configuration Release -maxcpucount:1
+        run: |
+          set -o pipefail
+          dotnet build --configuration Release -maxcpucount:1 2>&1 | tee build.log || {
+            grep -E ' error ' build.log | sed -E 's/ \[.*//' | sort -u | head -60 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=Build::/'; exit 1; }
         env:
           DOTNET_GCHeapHardLimit: "0x100000000"
 
@@ -58,23 +63,19 @@ jobs:
         run: |
           [ -f test.log ] && grep -A12 "\[FAIL\]\|Error Message:" test.log | head -90 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=Failed tests::/' || true
 
-      - name: Start the app on SQL Server
+      - name: Test repositories stored in SQL Server
+        env:
+          TEST_SQLSTORAGE: "1"
         run: |
-          mkdir -p "$RUNNER_TEMP/repos"
-          export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitSmoke"
-          export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080
-          for run in first second; do
-            dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot "$PWD/SorayaGit" > app.log 2>&1 &
-            pid=$!
-            ok=""
-            for i in $(seq 40); do curl -fs http://localhost:8080/health && ok=1 && break; sleep 2; done
-            curl -fsS -o /dev/null -w "setup: %{http_code}\n" http://localhost:8080/setup || ok=""
-            sleep 5; kill $pid || true; wait $pid || true
-            echo "--- $run run"; cat app.log
-            if [ -z "$ok" ] || grep -E "^Warning:|Exception|^fail:" app.log; then
-              sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App on SQL Server::/' <(head -c 5000 app.log); exit 1
-            fi
-          done
+          set -o pipefail
+          dotnet test --configuration Release --no-build --verbosity normal --filter SqlStorageTests 2>&1 | tee test.log
+      - name: Report failed storage tests
+        if: failure()
+        run: |
+          grep -A14 "\[FAIL\]\|Error Message:" test.log | head -120 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=Failed storage tests::/' || true
+
+      - name: Run the app on SQL Server with the real git client
+        run: bash .github/scripts/end-to-end-test.sh
 
       - uses: actions/upload-artifact@v7
         with:

@@ -125,9 +125,9 @@ public class PullRequestService : IPullRequestService
         try
         {
             var repoPath = await GetRepoPath(repoName);
-            if (repoPath != null && GitRepository.IsValid(repoPath))
+            if (repoPath != null && GitStorage.IsValid(repoPath))
             {
-                using var repo = new GitRepository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 var source = repo.Branches[sourceBranch];
                 var target = repo.Branches[targetBranch];
 
@@ -199,7 +199,7 @@ public class PullRequestService : IPullRequestService
                 var wfRepoPath = await GetRepoPath(repoName);
                 if (wfRepoPath != null)
                 {
-                    using var wfRepo = new GitRepository(wfRepoPath);
+                    using var wfRepo = GitStorage.Open(wfRepoPath);
                     var tip = wfRepo.Branches[sourceBranch]?.Tip;
                     var sha = tip?.Sha ?? "HEAD";
                     await _workflowService.TriggerPullRequestWorkflowsAsync(
@@ -298,11 +298,11 @@ public class PullRequestService : IPullRequestService
             if (protectionRule.RequireCodeOwnersApproval)
             {
                 var coRepoPath = await GetRepoPath(repoName);
-                if (coRepoPath != null && GitRepository.IsValid(coRepoPath))
+                if (coRepoPath != null && GitStorage.IsValid(coRepoPath))
                 {
                     try
                     {
-                        using var coRepo = new GitRepository(coRepoPath);
+                        using var coRepo = GitStorage.Open(coRepoPath);
                         var coSource = coRepo.Branches[pr.SourceBranch];
                         var coTarget = coRepo.Branches[pr.TargetBranch];
 
@@ -343,11 +343,11 @@ public class PullRequestService : IPullRequestService
         }
 
         var repoPath = await GetRepoPath(repoName);
-        if (repoPath == null || !GitRepository.IsValid(repoPath)) return (false, "Repository not found on disk");
+        if (repoPath == null || !GitStorage.IsValid(repoPath)) return (false, "Repository not found on disk");
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var sourceBranch = repo.Branches[pr.SourceBranch];
             var targetBranch = repo.Branches[pr.TargetBranch];
             if (sourceBranch?.Tip == null) return (false, $"Branch '{pr.SourceBranch}' not found");
@@ -438,11 +438,11 @@ public class PullRequestService : IPullRequestService
             if (protectionRule.RequireCodeOwnersApproval)
             {
                 var coRepoPath = await GetRepoPath(repoName);
-                if (coRepoPath != null && GitRepository.IsValid(coRepoPath))
+                if (coRepoPath != null && GitStorage.IsValid(coRepoPath))
                 {
                     try
                     {
-                        using var coRepo = new GitRepository(coRepoPath);
+                        using var coRepo = GitStorage.Open(coRepoPath);
                         var coSource = coRepo.Branches[pr.SourceBranch];
                         var coTarget = coRepo.Branches[pr.TargetBranch];
 
@@ -475,12 +475,12 @@ public class PullRequestService : IPullRequestService
         }
 
         var repoPath = await GetRepoPath(repoName);
-        if (repoPath == null || !GitRepository.IsValid(repoPath))
+        if (repoPath == null || !GitStorage.IsValid(repoPath))
             return (false, "Repository not found on disk");
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var sourceBranch = repo.Branches[pr.SourceBranch];
             var targetBranch = repo.Branches[pr.TargetBranch];
 
@@ -725,9 +725,9 @@ public class PullRequestService : IPullRequestService
 
             // Collect commit messages from the merged branch
             var mergeRepoPath = await GetRepoPath(repoName);
-            if (mergeRepoPath != null && GitRepository.IsValid(mergeRepoPath))
+            if (mergeRepoPath != null && GitStorage.IsValid(mergeRepoPath))
             {
-                using var mergeRepo = new GitRepository(mergeRepoPath);
+                using var mergeRepo = GitStorage.Open(mergeRepoPath);
                 var mergeTargetBranch = mergeRepo.Branches[pr.TargetBranch];
                 if (mergeTargetBranch?.Tip != null)
                 {
@@ -985,8 +985,8 @@ public class PullRequestService : IPullRequestService
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

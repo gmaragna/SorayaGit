@@ -72,10 +72,10 @@ public class CodeSearchIndexerService : BackgroundService, ICodeSearchIndexerSer
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!LibGit2Sharp.Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
             {
                 _logger.LogWarning("Repository directory not found on disk for '{RepoName}'", repoName);
                 return;
@@ -84,7 +84,7 @@ public class CodeSearchIndexerService : BackgroundService, ICodeSearchIndexerSer
 
         try
         {
-            using var gitRepo = new LibGit2Sharp.Repository(repoPath);
+            using var gitRepo = GitStorage.Open(repoPath);
             var branch = gitRepo.Head;
             if (branch?.Tip == null) return;
 
@@ -118,7 +118,7 @@ public class CodeSearchIndexerService : BackgroundService, ICodeSearchIndexerSer
         }
     }
 
-    private async Task IndexTree(LibGit2Sharp.Repository repo, Tree tree, string prefix, string repoName, AppDbContext db, HashSet<string> indexedPaths)
+    private async Task IndexTree(LibGit2Sharp.IRepository repo, Tree tree, string prefix, string repoName, AppDbContext db, HashSet<string> indexedPaths)
     {
         foreach (var entry in tree)
         {

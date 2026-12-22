@@ -111,16 +111,16 @@ public class UserProfileService : IUserProfileService
     {
         var activities = new List<UserActivity>();
         var repoPath = GetReposRoot();
-        if (repoPath == null || !Directory.Exists(repoPath)) return activities;
+        if (repoPath == null || !GitStorage.RootExists(repoPath)) return activities;
 
         try
         {
-            foreach (var dir in Directory.GetDirectories(repoPath))
+            foreach (var dir in GitStorage.List(repoPath))
             {
-                if (!GitRepository.IsValid(dir)) continue;
+                if (!GitStorage.IsValid(dir)) continue;
                 try
                 {
-                    using var repo = new GitRepository(dir);
+                    using var repo = GitStorage.Open(dir);
                     var repoName = Path.GetFileName(dir);
                     var displayName = repoName.EndsWith(".git") ? repoName[..^4] : repoName;
                     var seen = new HashSet<string>();
@@ -233,16 +233,16 @@ public class UserProfileService : IUserProfileService
     {
         var counts = new Dictionary<DateTime, int>();
         var repoPath = GetReposRoot();
-        if (repoPath == null || !Directory.Exists(repoPath)) return counts;
+        if (repoPath == null || !GitStorage.RootExists(repoPath)) return counts;
 
         try
         {
-            foreach (var dir in Directory.GetDirectories(repoPath))
+            foreach (var dir in GitStorage.List(repoPath))
             {
-                if (!GitRepository.IsValid(dir)) continue;
+                if (!GitStorage.IsValid(dir)) continue;
                 try
                 {
-                    using var repo = new GitRepository(dir);
+                    using var repo = GitStorage.Open(dir);
                     var seen = new HashSet<string>();
                     foreach (var branch in repo.Branches.Where(b => !b.IsRemote))
                     {
@@ -282,16 +282,16 @@ public class UserProfileService : IUserProfileService
         try
         {
             var settings = _adminService.GetSystemSettingsAsync().GetAwaiter().GetResult();
-            if (!string.IsNullOrEmpty(settings.ProjectRoot) && Directory.Exists(settings.ProjectRoot))
+            if (!string.IsNullOrEmpty(settings.ProjectRoot) && GitStorage.RootExists(settings.ProjectRoot))
                 return settings.ProjectRoot;
         }
         catch { }
 
         var configured = _config["Git:ProjectRoot"];
-        if (!string.IsNullOrEmpty(configured) && Directory.Exists(configured))
+        if (!string.IsNullOrEmpty(configured) && GitStorage.RootExists(configured))
             return configured;
 
-        return Directory.Exists("/repos") ? "/repos" : null;
+        return GitStorage.RootExists("/repos") ? "/repos" : null;
     }
 
     public async Task<UserStatistics> GetStatisticsAsync(string username)

@@ -23,6 +23,7 @@ public class GitHooksService : IGitHooksService
     public Task<Dictionary<string, string>> GetHooksAsync(string repoPath)
     {
         var hooks = new Dictionary<string, string>();
+        if (GitStorage.Sql != null) return Task.FromResult(hooks);
 
         foreach (var hookName in SupportedHooks)
         {
@@ -49,7 +50,7 @@ public class GitHooksService : IGitHooksService
 
     public Task<bool> SaveHookAsync(string repoPath, string hookName, string content)
     {
-        if (!SupportedHooks.Contains(hookName))
+        if (!SupportedHooks.Contains(hookName) || GitStorage.Sql != null) // scripts need a folder
             return Task.FromResult(false);
 
         try
@@ -85,7 +86,7 @@ public class GitHooksService : IGitHooksService
 
     public Task<bool> DeleteHookAsync(string repoPath, string hookName)
     {
-        if (!SupportedHooks.Contains(hookName))
+        if (!SupportedHooks.Contains(hookName) || GitStorage.Sql != null) // scripts need a folder
             return Task.FromResult(false);
 
         try

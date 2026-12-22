@@ -103,7 +103,7 @@ public class WorkflowSchedulerService : BackgroundService
                 string branch = "main", sha = "HEAD", message = "Scheduled run";
                 try
                 {
-                    using var repo = new GitRepository(repoPath);
+                    using var repo = GitStorage.Open(repoPath);
                     if (repo.Head?.Tip != null)
                     {
                         branch = repo.Head.FriendlyName;
@@ -326,11 +326,11 @@ public class WorkflowSchedulerService : BackgroundService
             ? systemSettings.ProjectRoot
             : config["Git:ProjectRoot"] ?? "/repos";
 
-        if (!Directory.Exists(projectRoot)) return;
+        if (!GitStorage.RootExists(projectRoot)) return;
 
-        foreach (var dir in Directory.GetDirectories(projectRoot))
+        foreach (var dir in GitStorage.List(projectRoot))
         {
-            if (!GitRepository.IsValid(dir)) continue;
+            if (!GitStorage.IsValid(dir)) continue;
             var repoName = Path.GetFileName(dir);
             try
             {
@@ -347,8 +347,8 @@ public class WorkflowSchedulerService : BackgroundService
     private static string? FindRepoPath(string projectRoot, string repoName)
     {
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

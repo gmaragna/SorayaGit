@@ -78,9 +78,9 @@ public class BranchProtectionService : IBranchProtectionService
         // Install pre-receive hook for push enforcement
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
             repoPath = repoPath + ".git";
-        if (Directory.Exists(repoPath))
+        if (GitStorage.Exists(repoPath))
             InstallPreReceiveHook(repoPath, repoName);
 
         return rule;
@@ -146,6 +146,8 @@ public class BranchProtectionService : IBranchProtectionService
 
     public void InstallPreReceiveHook(string repoPath, string repoName)
     {
+        if (GitStorage.Sql != null) return; // pushes are checked in GitTransport
+
         try
         {
             var hooksDir = Path.Combine(repoPath, "hooks");

@@ -37,6 +37,9 @@ public class BackupController : ControllerBase
         if (user == null || !user.IsAdmin)
             return Forbid();
 
+        if (GitStorage.Sql != null)
+            return BadRequest("Repositories are SQL Server databases: back them up and restore them with SQL Server.");
+
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var dbPath = GetDbPath();
 
@@ -99,6 +102,9 @@ public class BackupController : ControllerBase
 
         if (file == null || file.Length == 0)
             return BadRequest("No file uploaded.");
+
+        if (GitStorage.Sql != null)
+            return BadRequest("Repositories are SQL Server databases: back them up and restore them with SQL Server.");
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var dbPath = GetDbPath();

@@ -158,10 +158,10 @@
         try
         {
             var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
-            if (!GitRepository.IsValid(repoPath)) repoPath += ".git";
-            if (!GitRepository.IsValid(repoPath)) return;
+            if (!GitStorage.IsValid(repoPath)) repoPath += ".git";
+            if (!GitStorage.IsValid(repoPath)) return;
 
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             if (repo.Head?.Tip == null) return;
 
             ScanTree(repo.Head.Tip.Tree, "");

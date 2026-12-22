@@ -179,9 +179,9 @@ public class SecurityService : ISecurityService
     {
         var dependencies = new List<Dependency>();
 
-        if (!LibGit2Sharp.Repository.IsValid(repoPath)) return dependencies;
+        if (!GitStorage.IsValid(repoPath)) return dependencies;
 
-        using var repo = new LibGit2Sharp.Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var head = repo.Head;
         if (head?.Tip == null) return dependencies;
 

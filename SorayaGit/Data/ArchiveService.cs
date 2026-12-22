@@ -32,10 +32,10 @@ public class ArchiveService : IArchiveService
     {
         resolvedRef = "";
 
-        if (!Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
             return null;
 
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
 
         // Resolve the ref to a commit
         var commit = ResolveCommit(repo, gitRef);
@@ -61,7 +61,7 @@ public class ArchiveService : IArchiveService
         return ms;
     }
 
-    private static Commit? ResolveCommit(Repository repo, string? gitRef)
+    private static Commit? ResolveCommit(LibGit2Sharp.IRepository repo, string? gitRef)
     {
         if (string.IsNullOrEmpty(gitRef))
         {

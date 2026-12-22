@@ -117,7 +117,7 @@ public class GpgKeyService : IGpgKeyService
             result.TrustLevel = "signed";
 
             // Get author info from LibGit2Sharp
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup(commitSha) as LibGit2Sharp.Commit;
             if (commit != null)
             {
@@ -181,7 +181,7 @@ public class GpgKeyService : IGpgKeyService
                 result.IsSigned = true;
                 result.TrustLevel = "signed";
 
-                using var repo = new LibGit2Sharp.Repository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 var commit = repo.Lookup(sha) as LibGit2Sharp.Commit;
                 if (commit != null)
                 {
@@ -226,7 +226,7 @@ public class GpgKeyService : IGpgKeyService
 
         try
         {
-            using var repo = new LibGit2Sharp.Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var tag = repo.Tags[tagName];
             if (tag == null)
                 return result;
@@ -280,6 +280,7 @@ public class GpgKeyService : IGpgKeyService
     {
         try
         {
+            using var exported = await GitStorage.ExportAsync(repoPath, [treeSha, .. parentShas]);
             var args = new List<string> { "commit-tree", treeSha };
             foreach (var parent in parentShas)
             {
@@ -298,7 +299,7 @@ public class GpgKeyService : IGpgKeyService
             var psi = new System.Diagnostics.ProcessStartInfo
             {
                 FileName = "git",
-                WorkingDirectory = repoPath,
+                WorkingDirectory = exported.Path,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 RedirectStandardInput = false,
@@ -330,6 +331,8 @@ public class GpgKeyService : IGpgKeyService
                 return null;
             }
 
+            await GitStorage.ImportCommitAsync(exported, sha, repoPath);
+
             return sha;
         }
         catch (Exception ex)
@@ -343,6 +346,13 @@ public class GpgKeyService : IGpgKeyService
     {
         try
         {
+            if (GitStorage.Sql != null)
+            {
+                var text = GitStorage.ReadRaw(repoPath, tagSha) is { } raw ? Encoding.UTF8.GetString(raw) : "";
+                var start = text.IndexOf("-----BEGIN PGP ", StringComparison.Ordinal);
+                return start < 0 ? null : text[start..];
+            }
+
             // Try git cat-file for tag objects (similar to commit signature extraction)
             var psi = new System.Diagnostics.ProcessStartInfo
             {
@@ -388,6 +398,9 @@ public class GpgKeyService : IGpgKeyService
     {
         try
         {
+            if (GitStorage.Sql != null)
+                return GitStorage.ReadRaw(repoPath, commitSha) is { } raw ? ExtractGpgSigFromCommitContent(Encoding.UTF8.GetString(raw)) : null;
+
             // Resolve the git directory (handle both bare and non-bare repos)
             var gitDir = repoPath;
             var dotGit = System.IO.Path.Combine(repoPath, ".git");

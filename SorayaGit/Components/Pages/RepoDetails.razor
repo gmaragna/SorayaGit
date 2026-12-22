@@ -3487,7 +3487,7 @@ else
         graphMaxLane = 0;
         try
         {
-            using var repo = new Repository(RepoFullPath);
+            using var repo = GitStorage.Open(RepoFullPath);
             var allTips = repo.Branches.Select(b => b.Tip).Where(t => t != null).ToList();
             if (!allTips.Any()) return;
 
@@ -3594,7 +3594,7 @@ else
         if (string.IsNullOrEmpty(Path)) return;
         try
         {
-            using var repo = new Repository(RepoFullPath);
+            using var repo = GitStorage.Open(RepoFullPath);
             var result = repo.Blame(Path);
             var allLines = fileContent.Split('\n');
             int hunkIndex = 0;
@@ -3770,11 +3770,11 @@ else
     private string GetRepoFullPath()
     {
         var path = System.IO.Path.Combine(RootPath, RepoName);
-        if (Repository.IsValid(path)) return path;
-        if (Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         // Check for nested repo (e.g., /repos/RepoName/RepoName.git)
         var nested = System.IO.Path.Combine(path, RepoName + ".git");
-        if (Repository.IsValid(nested)) return nested;
+        if (GitStorage.IsValid(nested)) return nested;
         return path;
     }
 
@@ -3848,7 +3848,7 @@ else
             // Populate branch list for default branch selector
             try
             {
-                using var branchRepo = new LibGit2Sharp.Repository(RepoFullPath);
+                using var branchRepo = GitStorage.Open(RepoFullPath);
                 availableBranches = branchRepo.Branches.Where(b => !b.IsRemote).Select(b => b.FriendlyName).ToList();
                 selectedDefaultBranch = meta.DefaultBranch ?? currentBranch;
             }
@@ -4166,7 +4166,7 @@ else
             if (string.IsNullOrWhiteSpace(newReleaseNewTagName)) { releaseError = "Please enter a tag name."; return; }
             try
             {
-                using var repo = new Repository(RepoFullPath);
+                using var repo = GitStorage.Open(RepoFullPath);
                 if (latestCommit != null)
                     repo.ApplyTag(newReleaseNewTagName.Trim(), latestCommit.Sha);
                 newReleaseTagName = newReleaseNewTagName.Trim();
@@ -4302,11 +4302,11 @@ else
     private void LoadRepoData()
     {
         var fullPath = RepoFullPath;
-        if (!Repository.IsValid(fullPath)) { notFound = true; return; }
+        if (!GitStorage.IsValid(fullPath)) { notFound = true; return; }
 
         try
         {
-            using var repo = new Repository(fullPath);
+            using var repo = GitStorage.Open(fullPath);
             isEmpty = !repo.Refs.Any() && !repo.Commits.Any();
             notFound = false;
 
@@ -4417,7 +4417,7 @@ else
         catch { notFound = true; }
     }
 
-    private GitCommit MapCommit(Commit c, LibGit2Sharp.Repository? repo = null)
+    private GitCommit MapCommit(Commit c, LibGit2Sharp.IRepository? repo = null)
     {
         var gc = new GitCommit
         {
@@ -4827,7 +4827,7 @@ else
         return string.Join("/", result.Reverse());
     }
 
-    private void LoadCommitDetail(Repository repo, Commit c)
+    private void LoadCommitDetail(LibGit2Sharp.IRepository repo, Commit c)
     {
         commitPatches.Clear();
         var parent = c.Parents.FirstOrDefault();
@@ -4878,7 +4878,7 @@ else
         }
     }
 
-    private void LoadTree(Tree tree, Repository? repo = null)
+    private void LoadTree(Tree tree, LibGit2Sharp.IRepository? repo = null)
     {
         treeItems.Clear();
         foreach (var entry in tree)
@@ -4898,7 +4898,7 @@ else
             {
                 try
                 {
-                    using var bgRepo = new Repository(repoPath);
+                    using var bgRepo = GitStorage.Open(repoPath);
                     foreach (var item in items)
                     {
                         try
@@ -5294,7 +5294,7 @@ else
 
     private void CreateBranch()
     {
-        using var repo = new Repository(RepoFullPath);
+        using var repo = GitStorage.Open(RepoFullPath);
         var target = repo.Lookup<Commit>(latestCommit?.Sha);
         if (target != null) repo.CreateBranch(newBranchName, target);
         currentBranch = newBranchName; showNewBranchModal = false; LoadRepoData();
@@ -5305,7 +5305,7 @@ else
         if (!UserService.IsLoggedIn || branchName == currentBranch) return;
         try
         {
-            using var repo = new Repository(RepoFullPath);
+            using var repo = GitStorage.Open(RepoFullPath);
             var branch = repo.Branches[branchName];
             if (branch != null)
             {
@@ -5318,7 +5318,7 @@ else
 
     private void CreateTag()
     {
-        using var repo = new Repository(RepoFullPath);
+        using var repo = GitStorage.Open(RepoFullPath);
         if (latestCommit != null) repo.ApplyTag(newTagName, latestCommit.Sha);
         showNewTagModal = false; LoadRepoData();
     }
@@ -5328,7 +5328,7 @@ else
         if (!UserService.IsLoggedIn) return;
         var targetPath = activeTab == "edit" ? Path : (string.IsNullOrEmpty(Path) ? newFileName : $"{Path}/{newFileName}");
         if (string.IsNullOrEmpty(targetPath)) return;
-        using var repo = new Repository(RepoFullPath);
+        using var repo = GitStorage.Open(RepoFullPath);
         var blob = repo.ObjectDatabase.CreateBlob(new MemoryStream(Encoding.UTF8.GetBytes(editingContent)));
         var tip = repo.Branches[currentBranch]?.Tip ?? repo.Branches["main"]?.Tip ?? repo.Branches["master"]?.Tip ?? repo.Head.Tip;
         var treeDef = tip != null ? TreeDefinition.From(tip.Tree) : new TreeDefinition();
@@ -5347,7 +5347,7 @@ else
     private void DeleteFileCommit()
     {
         if (!UserService.IsLoggedIn) return;
-        using var repo = new Repository(RepoFullPath);
+        using var repo = GitStorage.Open(RepoFullPath);
         var tip = repo.Branches[currentBranch]?.Tip;
         if (tip == null) return;
         var treeDef = TreeDefinition.From(tip.Tree);
@@ -5371,9 +5371,9 @@ else
             await RepoService.DeleteRepositoryAsync(dirName);
 
             // Then delete from disk
-            if (Repository.IsValid(repoPath))
+            if (GitStorage.IsValid(repoPath))
             {
-                using (var repo = new Repository(repoPath))
+                using (var repo = GitStorage.Open(repoPath))
                 {
                 }
             }
@@ -5389,6 +5389,11 @@ else
 
     private void DeleteDirectory(string path)
     {
+        if (GitStorage.Sql != null)
+        {
+            GitStorage.Delete(path);
+            return;
+        }
         if (!Directory.Exists(path)) return;
 
         foreach (var file in Directory.GetFiles(path, "*", SearchOption.AllDirectories))
@@ -5617,7 +5622,7 @@ else
         try
         {
             var fullPath = RepoFullPath;
-            using var repo = new Repository(fullPath);
+            using var repo = GitStorage.Open(fullPath);
 
             var author = new Signature(UserService.Username, UserService.Email, DateTimeOffset.Now);
             var tip = repo.Branches[currentBranch]?.Tip ?? repo.Branches["main"]?.Tip ?? repo.Branches["master"]?.Tip ?? repo.Head?.Tip;
@@ -5764,7 +5769,7 @@ else
         try
         {
             var fullPath = RepoFullPath;
-            using var repo = new Repository(fullPath);
+            using var repo = GitStorage.Open(fullPath);
 
             var author = new Signature(UserService.Username, UserService.Email, DateTimeOffset.Now);
             var tip = repo.Branches[currentBranch]?.Tip ?? repo.Branches["main"]?.Tip ?? repo.Branches["master"]?.Tip ?? repo.Head?.Tip;

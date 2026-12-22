@@ -49,9 +49,9 @@ public class HooksController : ControllerBase
                     ? systemSettings.ProjectRoot
                     : _config["Git:ProjectRoot"] ?? "/repos";
                 var repoDir = Path.Combine(projectRoot, request.RepoName);
-                if (!repoDir.EndsWith(".git") && !Directory.Exists(repoDir)) repoDir += ".git";
+                if (!repoDir.EndsWith(".git") && !GitStorage.Exists(repoDir)) repoDir += ".git";
 
-                if (Directory.Exists(repoDir))
+                if (GitStorage.Exists(repoDir))
                 {
                     var scanResults = await _secretScanService.ScanPushAsync(request.RepoName, repoDir, refUpdate.NewSha);
                     if (scanResults != null && scanResults.Any(r => r.State == SecretScanResultState.Open))

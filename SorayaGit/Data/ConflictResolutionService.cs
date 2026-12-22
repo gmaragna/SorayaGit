@@ -40,12 +40,12 @@ public class ConflictResolutionService : IConflictResolutionService
     public async Task<List<MergeConflict>> GetConflictsAsync(string repoName, string sourceBranch, string targetBranch)
     {
         var repoPath = await GetRepoPath(repoName);
-        if (repoPath == null || !GitRepository.IsValid(repoPath))
+        if (repoPath == null || !GitStorage.IsValid(repoPath))
             return new();
 
         var conflicts = new List<MergeConflict>();
 
-        using var repo = new GitRepository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var source = repo.Branches[sourceBranch];
         var target = repo.Branches[targetBranch];
 
@@ -107,7 +107,7 @@ public class ConflictResolutionService : IConflictResolutionService
     public async Task<(bool Success, string? Error)> ApplyResolutionsAsync(string repoName, int prNumber, string resolvedBy, Dictionary<string, string> resolvedFiles)
     {
         var repoPath = await GetRepoPath(repoName);
-        if (repoPath == null || !GitRepository.IsValid(repoPath))
+        if (repoPath == null || !GitStorage.IsValid(repoPath))
             return (false, "Repository not found on disk");
 
         using var db = _dbFactory.CreateDbContext();
@@ -122,7 +122,7 @@ public class ConflictResolutionService : IConflictResolutionService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var sourceBranch = repo.Branches[pr.SourceBranch];
             var targetBranch = repo.Branches[pr.TargetBranch];
 
@@ -213,8 +213,8 @@ public class ConflictResolutionService : IConflictResolutionService
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

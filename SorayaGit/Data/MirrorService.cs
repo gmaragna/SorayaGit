@@ -98,9 +98,9 @@ public class MirrorService : IMirrorService
     {
         // Repos live on disk as either "{name}" or "{name}.git".
         var repoPath = Path.Combine(projectRoot, mirror.RepoName);
-        if (!Directory.Exists(repoPath) && Directory.Exists(repoPath + ".git"))
+        if (!GitStorage.Exists(repoPath) && GitStorage.Exists(repoPath + ".git"))
             repoPath += ".git";
-        if (!Directory.Exists(repoPath))
+        if (!GitStorage.Exists(repoPath))
         {
             await UpdateSyncStatus(mirror.Id, "error", $"Local repository directory not found under {projectRoot}");
             return;
@@ -126,11 +126,18 @@ public class MirrorService : IMirrorService
             args = $"push --mirror \"{remoteUrl}\"";
         }
 
+        if (GitStorage.Sql != null && await GitStorage.IsSameAsRemoteAsync(repoPath, remoteUrl))
+        {
+            await UpdateSyncStatus(mirror.Id, "success", null);
+            return;
+        }
+
+        using var exported = await GitStorage.ExportAsync(repoPath);
         var psi = new ProcessStartInfo
         {
             FileName = "git",
             Arguments = args,
-            WorkingDirectory = repoPath,
+            WorkingDirectory = exported.Path,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false
@@ -150,6 +157,7 @@ public class MirrorService : IMirrorService
 
             if (process.ExitCode == 0)
             {
+                if (mirror.Direction == MirrorDirection.Pull) await GitStorage.ImportAsync(exported.Path, repoPath);
                 await UpdateSyncStatus(mirror.Id, "success", null);
                 _logger.LogInformation("Mirror sync successful for {Repo} ({Direction})", mirror.RepoName, mirror.Direction);
             }

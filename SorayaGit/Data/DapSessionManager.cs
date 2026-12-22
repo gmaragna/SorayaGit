@@ -180,7 +180,7 @@ public sealed class DapSessionManager : IDisposable
             var tempDir = Path.Combine(Path.GetTempPath(), "dap-workdir", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
 
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var targetBranch = repo.Branches[branch]
                 ?? repo.Branches["main"]
                 ?? repo.Branches["master"]
@@ -203,7 +203,7 @@ public sealed class DapSessionManager : IDisposable
         }
     }
 
-    private static void WriteTree(Repository repo, Tree tree, string basePath)
+    private static void WriteTree(LibGit2Sharp.IRepository repo, Tree tree, string basePath)
     {
         foreach (var entry in tree)
         {

@@ -104,7 +104,7 @@ public class DependencyUpdateService : IDependencyUpdateService
         if (!configs.Any()) return;
 
         var repoPath = await GetRepoPath(repoName);
-        if (repoPath == null || !GitRepository.IsValid(repoPath)) return;
+        if (repoPath == null || !GitStorage.IsValid(repoPath)) return;
 
         var httpClient = _httpClientFactory.CreateClient();
         httpClient.Timeout = TimeSpan.FromSeconds(30);
@@ -161,7 +161,7 @@ public class DependencyUpdateService : IDependencyUpdateService
     {
         var updates = new List<(string, string, string, string)>();
 
-        using var repo = new GitRepository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var head = repo.Head;
         if (head?.Tip == null) return updates;
 
@@ -182,7 +182,7 @@ public class DependencyUpdateService : IDependencyUpdateService
         return updates;
     }
 
-    private static async Task<List<(string, string, string, string)>> FindNuGetUpdatesAsync(GitRepository repo, HttpClient httpClient)
+    private static async Task<List<(string, string, string, string)>> FindNuGetUpdatesAsync(LibGit2Sharp.IRepository repo, HttpClient httpClient)
     {
         var updates = new List<(string, string, string, string)>();
         var tree = repo.Head.Tip.Tree;
@@ -214,7 +214,7 @@ public class DependencyUpdateService : IDependencyUpdateService
         return updates;
     }
 
-    private static async Task<List<(string, string, string, string)>> FindNpmUpdatesAsync(GitRepository repo, HttpClient httpClient)
+    private static async Task<List<(string, string, string, string)>> FindNpmUpdatesAsync(LibGit2Sharp.IRepository repo, HttpClient httpClient)
     {
         var updates = new List<(string, string, string, string)>();
         var tree = repo.Head.Tip.Tree;
@@ -256,7 +256,7 @@ public class DependencyUpdateService : IDependencyUpdateService
         return updates;
     }
 
-    private static async Task<List<(string, string, string, string)>> FindPyPIUpdatesAsync(GitRepository repo, HttpClient httpClient)
+    private static async Task<List<(string, string, string, string)>> FindPyPIUpdatesAsync(LibGit2Sharp.IRepository repo, HttpClient httpClient)
     {
         var updates = new List<(string, string, string, string)>();
         var tree = repo.Head.Tip.Tree;
@@ -295,7 +295,7 @@ public class DependencyUpdateService : IDependencyUpdateService
     {
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var defaultBranch = repo.Head;
             if (defaultBranch?.Tip == null) return false;
 
@@ -385,8 +385,8 @@ public class DependencyUpdateService : IDependencyUpdateService
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

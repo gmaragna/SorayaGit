@@ -122,10 +122,10 @@ public class GpgKeysController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!LibGit2Sharp.Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
                 return NotFound(new { error = $"Repository '{repoName}' not found" });
         }
 
@@ -149,10 +149,10 @@ public class GpgKeysController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!LibGit2Sharp.Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
                 return NotFound(new { error = $"Repository '{repoName}' not found" });
         }
 

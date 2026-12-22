@@ -572,12 +572,12 @@
                 projectRoot = Config["Git:ProjectRoot"] ?? "/repos";
 
             var repoPath = Path.Combine(projectRoot, $"{RepoName}.git");
-            if (!Directory.Exists(repoPath))
+            if (!GitStorage.Exists(repoPath))
                 repoPath = Path.Combine(projectRoot, RepoName);
-            if (!GitRepository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
                 return;
 
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var defaultBranch = repo.Head;
             var staleCutoff = DateTime.UtcNow.AddDays(-60);
 
@@ -657,10 +657,10 @@
 
             var repoPath = Path.Combine(projectRoot, $"{RepoName}.git");
 
-            if (!Directory.Exists(repoPath))
+            if (!GitStorage.Exists(repoPath))
                 return;
 
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
 
             LoadContributors(repo);
             LoadCommitActivity(repo);
@@ -673,7 +673,7 @@
         }
     }
 
-    private void LoadContributors(GitRepository repo)
+    private void LoadContributors(LibGit2Sharp.IRepository repo)
     {
         var contributorDict = new Dictionary<string, Contributor>();
         var filter = new CommitFilter { IncludeReachableFrom = repo.Refs };
@@ -709,7 +709,7 @@
         totalCommits = repo.Commits.QueryBy(filter).Count();
     }
 
-    private void LoadCommitActivity(GitRepository repo)
+    private void LoadCommitActivity(LibGit2Sharp.IRepository repo)
     {
         var now = DateTime.UtcNow;
         var weeks = new Dictionary<DateTime, int>();
@@ -740,7 +740,7 @@
         }).OrderBy(w => w.WeekStart).ToList();
     }
 
-    private void LoadCodeFrequency(GitRepository repo)
+    private void LoadCodeFrequency(LibGit2Sharp.IRepository repo)
     {
         var now = DateTime.UtcNow;
         var weeks = new Dictionary<DateTime, CodeFrequency>();
@@ -777,7 +777,7 @@
         codeFrequency = weeks.Values.OrderBy(w => w.WeekStart).ToList();
     }
 
-    private void LoadBranches(GitRepository repo)
+    private void LoadBranches(LibGit2Sharp.IRepository repo)
     {
         branches = repo.Branches.Select(b => new BranchInfo
         {

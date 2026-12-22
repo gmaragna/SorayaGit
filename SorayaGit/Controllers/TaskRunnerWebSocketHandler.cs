@@ -55,21 +55,22 @@ public static class TaskRunnerWebSocketHandler
                 : config["Git:ProjectRoot"] ?? config["Git:ReposPath"] ?? "/repos";
             var repoPath = Path.Combine(projectRoot, repoName);
 
-            if (!Directory.Exists(repoPath))
+            if (!GitStorage.Exists(repoPath))
             {
                 var dotGit = repoPath + ".git";
-                if (Directory.Exists(dotGit))
+                if (GitStorage.Exists(dotGit))
                     repoPath = dotGit;
                 else
                 {
                     var nested = Path.Combine(repoPath, repoName + ".git");
-                    if (Directory.Exists(nested))
+                    if (GitStorage.Exists(nested))
                         repoPath = nested;
                 }
             }
 
             using var ws = await context.WebSockets.AcceptWebSocketAsync();
-            await HandleTaskSession(ws, repoPath, context.RequestAborted);
+            using var copy = GitStorage.Sql != null && GitStorage.Exists(repoPath) ? await GitStorage.CheckoutAsync(repoPath) : null;
+            await HandleTaskSession(ws, copy?.Path ?? repoPath, context.RequestAborted);
         });
     }
 

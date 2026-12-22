@@ -830,14 +830,14 @@ public sealed class SshSession : IDisposable
         if (!fullRepoPath.EndsWith(".git"))
             fullRepoPath += ".git";
 
-        if (operation == "git-receive-pack" && !Directory.Exists(fullRepoPath))
+        if (operation == "git-receive-pack" && !GitStorage.Exists(fullRepoPath))
         {
             // Auto-init bare repo for push
             BareRepo.Create(fullRepoPath);
             _logger.LogInformation("Auto-created bare repo at {Path} via SSH push by {User}", fullRepoPath, _authenticatedUser);
         }
 
-        if (!Directory.Exists(fullRepoPath))
+        if (!GitStorage.Exists(fullRepoPath))
         {
             await SendChannelData(channelId,
                 Encoding.UTF8.GetBytes($"Error: Repository '{repoName}' not found.\n"), ct);
@@ -858,6 +858,12 @@ public sealed class SshSession : IDisposable
             {
                 _logger.LogWarning(ex, "Failed to auto-install pre-receive hook during SSH push.");
             }
+        }
+
+        if (GitStorage.Sql != null)
+        {
+            await ServeFromDatabase(operation, fullRepoPath, repoName, channelId, ct);
+            return;
         }
 
         // Spawn git process
@@ -909,6 +915,84 @@ public sealed class SshSession : IDisposable
 
         await SendExitStatus(channelId, exitCode, ct);
         await SendChannelEofAndClose(channelId, ct);
+    }
+
+    /// <summary>Clone, fetch and push for repositories stored in SQL Server.</summary>
+    private async Task ServeFromDatabase(string operation, string fullRepoPath, string repoName, uint channelId, CancellationToken ct)
+    {
+        var fromClient = new System.IO.Pipelines.Pipe();
+        var reading = PipeClientTo(fromClient.Writer, ct);
+        var ok = false;
+        try
+        {
+            await Task.Run(() =>
+            {
+                using var output = new BufferedStream(new ChannelStream(data => SendChannelData(channelId, data, ct).GetAwaiter().GetResult()), 32000);
+                using var input = fromClient.Reader.AsStream();
+                SorayaGit.Git.GitTransport.ServeSsh(operation, fullRepoPath, _authenticatedUser ?? "", input, output, _scopeFactory);
+            }, ct);
+            ok = true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "SSH {Operation} on {Repo} failed", operation, repoName);
+            var message = ex is SorayaGit.Git.GitProtocolException ? ex.Message : "internal error";
+            await SendChannelExtendedData(channelId, 1, Encoding.UTF8.GetBytes($"Error: {message}\n"), ct);
+        }
+
+        if (ok && operation == "git-receive-pack")
+        {
+            try { await ProcessPostPush(fullRepoPath, repoName); }
+            catch (Exception ex) { _logger.LogWarning(ex, "Failed to process post-push hooks"); }
+        }
+        await SendExitStatus(channelId, ok ? 0 : 1, ct);
+        await SendChannelEofAndClose(channelId, ct);
+        await reading;
+    }
+
+    private async Task PipeClientTo(System.IO.Pipelines.PipeWriter writer, CancellationToken ct)
+    {
+        try
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                var packet = await ReadPacket(ct);
+                if (packet[0] == SSH_MSG_CHANNEL_DATA)
+                {
+                    var reader = new SshDataReader(packet, 1);
+                    reader.ReadUint32(); // channel id
+                    await writer.WriteAsync(reader.ReadBinary(), ct);
+                }
+                else if (packet[0] == SSH_MSG_CHANNEL_WINDOW_ADJUST)
+                {
+                    var reader = new SshDataReader(packet, 1);
+                    reader.ReadUint32(); // channel id
+                    _clientWindowSize += reader.ReadUint32();
+                }
+                else if (packet[0] is SSH_MSG_CHANNEL_EOF or SSH_MSG_CHANNEL_CLOSE or SSH_MSG_DISCONNECT) break;
+            }
+        }
+        catch (Exception) { /* connection closed */ }
+        finally { await writer.CompleteAsync(); }
+    }
+
+    private sealed class ChannelStream(Action<byte[]> send) : Stream
+    {
+        public override void Write(byte[] buffer, int offset, int count) => Write(buffer.AsSpan(offset, count));
+        public override void Write(ReadOnlySpan<byte> buffer)
+        {
+            for (; buffer.Length > 32000; buffer = buffer[32000..]) send(buffer[..32000].ToArray());
+            if (buffer.Length > 0) send(buffer.ToArray());
+        }
+        public override void Flush() { }
+        public override bool CanRead => false;
+        public override bool CanSeek => false;
+        public override bool CanWrite => true;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
     }
 
     private async Task PipeClientToProcess(Process process, CancellationToken ct)
@@ -983,9 +1067,9 @@ public sealed class SshSession : IDisposable
 
     private async Task ProcessPostPush(string repoDir, string repoName)
     {
-        if (!LibGit2Sharp.Repository.IsValid(repoDir)) return;
+        if (!GitStorage.IsValid(repoDir)) return;
 
-        using var repo = new LibGit2Sharp.Repository(repoDir);
+        using var repo = GitStorage.Open(repoDir);
         var defaultBranch = repo.Branches["main"] ?? repo.Branches["master"] ?? repo.Head;
         if (defaultBranch?.Tip == null) return;
 

@@ -39,12 +39,12 @@ public class MetricsController : ControllerBase
 
         // Calculate storage bytes
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
-        long storageBytes = 0;
+        long storageBytes = GitStorage.Sql?.TotalBytes() ?? 0;
         if (Directory.Exists(projectRoot))
         {
             try
             {
-                storageBytes = new DirectoryInfo(projectRoot)
+                storageBytes += new DirectoryInfo(projectRoot)
                     .EnumerateFiles("*", SearchOption.AllDirectories)
                     .Sum(f => f.Length);
             }

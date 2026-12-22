@@ -42,7 +42,7 @@ public class CherryPickRevertService : ICherryPickRevertService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup<Commit>(new ObjectId(commitSha));
             if (commit == null) return (false, $"Commit {commitSha} not found", null);
 
@@ -84,7 +84,7 @@ public class CherryPickRevertService : ICherryPickRevertService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup<Commit>(new ObjectId(commitSha));
             if (commit == null) return (false, $"Commit {commitSha} not found", null);
 
@@ -129,7 +129,7 @@ public class CherryPickRevertService : ICherryPickRevertService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup<Commit>(new ObjectId(commitSha));
             if (commit == null) return (false, $"Commit {commitSha} not found", null);
 
@@ -185,7 +185,7 @@ public class CherryPickRevertService : ICherryPickRevertService
 
         try
         {
-            using var repo = new GitRepository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var commit = repo.Lookup<Commit>(new ObjectId(commitSha));
             if (commit == null) return (false, $"Commit {commitSha} not found", null);
             messageShort = commit.MessageShort;
@@ -238,8 +238,8 @@ public class CherryPickRevertService : ICherryPickRevertService
             : _config["Git:ProjectRoot"] ?? "/repos";
 
         var path = Path.Combine(projectRoot, repoName);
-        if (GitRepository.IsValid(path)) return path;
-        if (GitRepository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 }

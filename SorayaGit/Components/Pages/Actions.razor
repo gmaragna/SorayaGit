@@ -741,8 +741,8 @@
     {
         var projectRoot = Config["Git:ProjectRoot"] ?? "/repos";
         var path = System.IO.Path.Combine(projectRoot, RepoName);
-        if (LibGit2Sharp.Repository.IsValid(path)) return path;
-        if (LibGit2Sharp.Repository.IsValid(path + ".git")) return path + ".git";
+        if (GitStorage.IsValid(path)) return path;
+        if (GitStorage.IsValid(path + ".git")) return path + ".git";
         return null;
     }
 
@@ -792,11 +792,11 @@
         var sha = "HEAD";
         var message = "Manual trigger";
 
-        if (repoPath != null && LibGit2Sharp.Repository.IsValid(repoPath))
+        if (repoPath != null && GitStorage.IsValid(repoPath))
         {
             try
             {
-                using var repo = new LibGit2Sharp.Repository(repoPath);
+                using var repo = GitStorage.Open(repoPath);
                 var head = repo.Head;
                 if (head?.Tip != null)
                 {

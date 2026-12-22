@@ -76,11 +76,11 @@ public class RepositoriesController : ControllerBase
             string? defaultBranch = null;
             int commitCount = 0;
 
-            if (Repository.IsValid(repoPath))
+            if (GitStorage.IsValid(repoPath))
             {
                 try
                 {
-                    using var repo = new Repository(repoPath);
+                    using var repo = GitStorage.Open(repoPath);
                     defaultBranch = repo.Head?.FriendlyName;
                     commitCount = repo.Commits.Count();
                 }
@@ -131,7 +131,7 @@ public class RepositoriesController : ControllerBase
         if (await _repoService.GetRepositoryAsync(repoNameClean) != null)
             return Conflict(new { error = $"Repository '{repoNameClean}' already exists" });
 
-        if (!Directory.Exists(projectRoot))
+        if (GitStorage.Sql == null && !Directory.Exists(projectRoot))
             Directory.CreateDirectory(projectRoot);
 
         var fullPath = Services.SafePath.CombineUnder(projectRoot, folderName);
@@ -139,7 +139,7 @@ public class RepositoriesController : ControllerBase
             return BadRequest(new { error = "Repository path is invalid" });
 
         // The folder may exist with or without the .git suffix — both layouts occur.
-        if (Directory.Exists(fullPath) || Directory.Exists(Path.Combine(projectRoot, repoNameClean)))
+        if (GitStorage.Exists(fullPath) || GitStorage.Exists(Path.Combine(projectRoot, repoNameClean)))
             return Conflict(new { error = $"Repository '{repoNameClean}' already exists on disk" });
 
         Services.BareRepo.Create(fullPath);
@@ -185,11 +185,11 @@ public class RepositoriesController : ControllerBase
         var branchNames = new List<string>();
         var tagNames = new List<string>();
 
-        if (Repository.IsValid(repoPath))
+        if (GitStorage.IsValid(repoPath))
         {
             try
             {
-                using var gitRepo = new Repository(repoPath);
+                using var gitRepo = GitStorage.Open(repoPath);
                 defaultBranch = gitRepo.Head?.FriendlyName;
                 commitCount = gitRepo.Commits.Count();
                 branchNames = gitRepo.Branches.Select(b => b.FriendlyName).ToList();
@@ -224,9 +224,9 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
+        if (!GitStorage.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
 
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         // Materialize before the repo is disposed — a lazy IEnumerable would be enumerated
         // by the JSON serializer after this method returns, against a disposed repo handle.
         var branches = repo.Branches.Select(b => new
@@ -247,9 +247,9 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
+        if (!GitStorage.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
 
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         // Materialize before the repo is disposed (see ListBranches).
         var tags = repo.Tags.Select(t => new
         {
@@ -268,9 +268,9 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
+        if (!GitStorage.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
 
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var targetBranch = (!string.IsNullOrWhiteSpace(branch) ? repo.Branches[branch] : null)
             ?? repo.Branches["main"] ?? repo.Branches["master"] ?? repo.Head;
         if (targetBranch?.Tip == null) return Ok(Array.Empty<object>());
@@ -299,9 +299,9 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
+        if (!GitStorage.IsValid(repoPath)) return NotFound(new { error = $"Repository '{repoName}' not found" });
 
-        using var repo = new Repository(repoPath);
+        using var repo = GitStorage.Open(repoPath);
         var targetBranch = (!string.IsNullOrWhiteSpace(branch) ? repo.Branches[branch] : null)
             ?? repo.Branches["main"] ?? repo.Branches["master"] ?? repo.Head;
         if (targetBranch?.Tip == null) return Ok(Array.Empty<object>());
@@ -382,10 +382,10 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-            if (!Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
                 return NotFound(new { error = $"Repository '{repoName}' not found" });
         }
 
@@ -531,17 +531,17 @@ public class RepositoriesController : ControllerBase
 
         var projectRoot = _config["Git:ProjectRoot"] ?? "/repos";
         var repoPath = Path.Combine(projectRoot, repoName);
-        if (!Repository.IsValid(repoPath))
+        if (!GitStorage.IsValid(repoPath))
         {
             repoPath = Path.Combine(projectRoot, repoName + ".git");
-            if (!Repository.IsValid(repoPath))
+            if (!GitStorage.IsValid(repoPath))
                 return NotFound(new { error = $"Repository '{repoName}' not found" });
         }
 
         var targetBranch = branch ?? "main";
         try
         {
-            using var repo = new Repository(repoPath);
+            using var repo = GitStorage.Open(repoPath);
             var branchRef = repo.Branches[targetBranch] ?? repo.Branches["main"] ?? repo.Branches["master"] ?? repo.Head;
             if (branchRef != null)
                 targetBranch = branchRef.FriendlyName;

@@ -49,10 +49,10 @@ public class TemplateService : ITemplateService
 
         // Find the template repo on disk
         var templatePath = Path.Combine(projectRoot, template.Name);
-        if (!LibGit2Sharp.Repository.IsValid(templatePath))
+        if (!GitStorage.IsValid(templatePath))
         {
             templatePath = Path.Combine(projectRoot, template.Name + ".git");
-            if (!LibGit2Sharp.Repository.IsValid(templatePath))
+            if (!GitStorage.IsValid(templatePath))
                 return null;
         }
 
@@ -60,21 +60,21 @@ public class TemplateService : ITemplateService
         if (newRepoPath == null)
             return null;
 
-        if (Directory.Exists(newRepoPath))
+        if (GitStorage.Exists(newRepoPath))
             return null;
 
         // Initialize a new bare repository
-        LibGit2Sharp.Repository.Init(newRepoPath, isBare: true);
+        GitStorage.Create(newRepoPath);
 
         try
         {
             // Read all files from the template repo's HEAD and create a fresh initial commit
-            using var templateRepo = new LibGit2Sharp.Repository(templatePath);
+            using var templateRepo = GitStorage.Open(templatePath);
             var headCommit = templateRepo.Head?.Tip;
 
             if (headCommit != null)
             {
-                using var newRepo = new LibGit2Sharp.Repository(newRepoPath);
+                using var newRepo = GitStorage.Open(newRepoPath);
                 var author = new Signature(newOwner, $"{newOwner}@localhost", DateTimeOffset.Now);
                 var treeDef = new TreeDefinition();
 
@@ -99,7 +99,7 @@ public class TemplateService : ITemplateService
         {
             _logger.LogError(ex, "Failed to copy template content from {Template} to {New}", template.Name, repoFolderName);
             // Clean up the partially created repo
-            try { Directory.Delete(newRepoPath, true); } catch { }
+            try { GitStorage.Delete(newRepoPath); } catch { }
             return null;
         }
 
@@ -197,7 +197,7 @@ public class TemplateService : ITemplateService
         return newRepo2;
     }
 
-    private void AddTreeEntries(LibGit2Sharp.Repository sourceRepo, TreeDefinition treeDef, Tree tree, string prefix)
+    private void AddTreeEntries(LibGit2Sharp.IRepository sourceRepo, TreeDefinition treeDef, Tree tree, string prefix)
     {
         foreach (var entry in tree)
         {
