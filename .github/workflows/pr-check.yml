@@ -69,7 +69,7 @@ jobs:
             ok=""
             for i in $(seq 40); do curl -fs http://localhost:8080/health && ok=1 && break; sleep 2; done
             curl -fsS -o /dev/null -w "setup: %{http_code}\n" http://localhost:8080/setup || ok=""
-            sleep 5; kill $pid; wait $pid || true
+            sleep 5; kill $pid || true; wait $pid || true
             echo "--- $run run"; cat app.log
             if [ -z "$ok" ] || grep -E "^Warning:|Exception|^fail:" app.log; then
               sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App on SQL Server::/' <(head -c 5000 app.log); exit 1
