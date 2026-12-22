@@ -230,6 +230,59 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
     }
 
     [SqlStorageFact]
+    public void Every_Line_Has_Its_History()
+    {
+        var path = NewRepository();
+        string first, second, third, fourth;
+        var store = GitStorage.Sql!.Store(GitStorage.NameOf(path)!);
+        int Update() => new LineIndexer(store, new SqlLineStore(store)).Update();
+        List<object?[]> Query(string sql) => SqlStorageFixture.Query(DatabaseOf(path), sql);
+
+        using (var repo = GitStorage.Open(path))
+        {
+            first = Commit(repo, "main", "uno", ("src/a.cs", "uno\ndue\ntré\n"), ("b.txt", "resta\n"));
+            second = Commit(repo, "main", "due", ("src/a.cs", "uno\nDUE nuovo\ntré\nquattro\n"));
+        }
+        Assert.Equal(2, Update());
+        Assert.Equal(0, Update());
+        var blame = Query("SELECT LineNumber, Text, WrittenIn, AuthorName FROM vw_Blame WHERE Path = 'src/a.cs' ORDER BY LineNumber");
+        Assert.Equal(["uno", "DUE nuovo", "tré", "quattro"], blame.Select(r => (string)r[1]!));
+        Assert.Equal([first, second, first, second], blame.Select(r => (string)r[2]!));
+        Assert.Equal("Niccolò", blame[0][3]);
+
+        var deleted = Query("EXEC usp_FindLines N'due', '%.cs', 1").Single();
+        Assert.Equal(("due", first, second), ((string)deleted[2]!, (string)deleted[5]!, (string)deleted[8]!));
+        Assert.Equal(2, Query("EXEC usp_FindLines N'due', '%.cs', 0").Single()[1]);
+        Assert.Equal(["uno", "due", "tré"], Query($"SELECT Text FROM fn_FileAt('src/a.cs', '{first}') ORDER BY LineNumber").Select(r => (string)r[0]!));
+
+        // A renamed file keeps its authors, and its lines do not count as deleted
+        using (var repo = GitStorage.Open(path))
+        {
+            var tree = TreeDefinition.From(repo.Head.Tip.Tree);
+            tree.Add("src/nuova/a.cs", repo.Head.Tip["src/a.cs"]).Remove("src/a.cs");
+            var commit = repo.ObjectDatabase.CreateCommit(Author, Author, "sposta", repo.ObjectDatabase.CreateTree(tree), [repo.Head.Tip], false);
+            repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], commit.Id);
+            third = commit.Sha;
+        }
+        Assert.Equal(1, Update());
+        Assert.Empty(Query("SELECT 1 FROM vw_Blame WHERE Path = 'src/a.cs'"));
+        Assert.Equal([first, second, first, second], Query("SELECT WrittenIn FROM vw_Blame WHERE Path = 'src/nuova/a.cs' ORDER BY LineNumber").Select(r => (string)r[0]!));
+        Assert.Single(Query("EXEC usp_FindLines N'due', '%', 1"));
+
+        // Rewriting the branch rewinds the index
+        using (var repo = GitStorage.Open(path))
+        {
+            repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], new ObjectId(first));
+            fourth = Commit(repo, "main", "altro", ("src/a.cs", "zero\nuno\ndue\ntré\n"));
+        }
+        Assert.Equal(1, Update());
+        Assert.Equal([fourth, first, first, first], Query("SELECT WrittenIn FROM vw_Blame WHERE Path = 'src/a.cs' ORDER BY LineNumber").Select(r => (string)r[0]!));
+        Assert.Empty(Query($"SELECT 1 FROM CodeCommits WHERE Sha = dbo.fn_Sha('{third}')"));
+        Assert.Equal(5L, Query("EXEC usp_CodeOwners").Single()[2]);
+        Assert.Equal(2, Query("EXEC usp_HotSpots").Count);
+    }
+
+    [SqlStorageFact]
     public async Task Large_Files_Are_Checked_And_Streamed()
     {
         var store = GitStorage.Sql!.Store(GitStorage.NameOf(NewRepository())!);

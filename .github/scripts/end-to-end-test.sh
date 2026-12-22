@@ -49,6 +49,14 @@ git clone -q $U/nuovo.git "$RUNNER_TEMP/s2" && [ -f "$RUNNER_TEMP/s2/ssh.txt" ] 
 timeout 120 git push -q ssh://admin@localhost:2222/vuoto.git HEAD:refs/heads/main || fail "large ssh push"
 timeout 120 git clone -q --bare ssh://admin@localhost:2222/vuoto.git "$RUNNER_TEMP/s3" && git -C "$RUNNER_TEMP/s3" fsck || fail "large ssh clone"
 
+echo "--- line index"
+DB=SorayaGitE2E_vuoto; N=$(git rev-list --count --first-parent HEAD)
+for i in $(seq 90); do [ "$(sql 'SELECT COUNT(*) FROM CodeCommits' | tr -d '[:space:]')" = "$N" ] && break; sleep 1; done
+echo "indexed after ${i}s: $(sql 'SELECT COUNT(*), SUM(CASE WHEN DiedIn IS NULL THEN 1 ELSE 0 END) FROM CodeLines') lines, $(sql "SELECT SUM(reserved_page_count)*8/1024 FROM sys.dm_db_partition_stats WHERE object_id = OBJECT_ID('CodeLines')") MB"
+for f in README.md SorayaGit/Program.cs; do
+  [ "$(sql "SELECT COUNT(*) FROM vw_Blame WHERE Path = '$f'" | tr -d '[:space:]')" = "$(git show HEAD:$f | awk 'END{print NR}')" ] || fail "line index of $f"
+done
+sql "EXEC usp_HotSpots 3; EXEC usp_CodeOwners; EXEC usp_FindLines 'mypersonalgit', '%.cs', 1, 2" | cut -c1-220
 DB=SorayaGitE2E_big
 echo "--- SQL"; sql "EXEC usp_Statistics; SELECT TOP 3 Path, Size FROM fn_Files('develop'); EXEC usp_Log 'develop', 3" | cut -c1-200
 stop

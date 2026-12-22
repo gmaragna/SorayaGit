@@ -24,7 +24,7 @@ public sealed record RawObject(Oid Id, GitType Type, byte[] Data)
 
 public sealed record CommitInfo(Oid Tree, Oid[] Parents);
 
-public readonly record struct TreeItem(Oid Id, bool IsTree, bool IsSubmodule);
+public readonly record struct TreeItem(Oid Id, bool IsTree, bool IsSubmodule, int NameStart, int NameLength);
 
 /// <summary>Reads just the links between objects.</summary>
 public static class GitLinks
@@ -63,7 +63,7 @@ public static class GitLinks
             var end = space < 0 ? -1 : Array.IndexOf(data, (byte)0, space);
             if (end < 0 || end + 21 > data.Length) throw new GitProtocolException("Malformed tree");
             var mode = Encoding.ASCII.GetString(data, position, space - position);
-            yield return new TreeItem(Oid.FromBytes(data.AsSpan(end + 1, 20)), mode is "40000" or "040000", mode == "160000");
+            yield return new TreeItem(Oid.FromBytes(data.AsSpan(end + 1, 20)), mode is "40000" or "040000", mode == "160000", space + 1, end - space - 1);
             position = end + 21;
         }
     }

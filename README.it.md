@@ -873,6 +873,16 @@ EXEC usp_Contributors;  EXEC usp_Statistics;
 EXEC usp_Maintenance;                               -- to be scheduled, e.g. weekly
 ```
 
+**Ogni riga di codice è una riga** dell'indice, con chi l'ha scritta e, se non c'è più, chi l'ha tolta. Segue il branch principale e si aggiorna in background dopo ogni push (`Git__LineIndex=false` lo spegne). Sono esclusi i file binari e quelli oltre 1 MB.
+
+```sql
+SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- chi ha scritto ogni riga
+EXEC usp_FindLines 'TODO', '%.cs';                                      -- cerca nelle righe attuali
+EXEC usp_FindLines 'password', '%', 1;                                  -- cerca nelle righe cancellate
+SELECT * FROM fn_FileAt('README.md', '<commit>') ORDER BY LineNumber;    -- un file nel passato
+EXEC usp_CodeOwners;  EXEC usp_HotSpots;                                 -- di chi è il codice, cosa cambia di più
+```
+
 In questa modalità gli script hook personalizzati non sono disponibili. Il terminale web e l'esecuzione dei task lavorano su una copia temporanea, le cui modifiche non vengono salvate.
 
 ### Utilizzare PostgreSQL

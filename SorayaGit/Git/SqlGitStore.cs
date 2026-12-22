@@ -28,6 +28,9 @@ public sealed class SqlGitStore : IGitStore
         SqlRepositorySchema.Ensure(connection);
     }
 
+    /// <summary>Raised after a branch or a tag has been saved.</summary>
+    public event Action? RefsChanged;
+
     public SqlConnection Open()
     {
         var connection = new SqlConnection(_connectionString);
@@ -180,6 +183,7 @@ public sealed class SqlGitStore : IGitStore
             }
         }
         transaction.Commit();
+        if (changes.Count > 0) RefsChanged?.Invoke();
     }
 
     /// <summary>Saves a large file, streaming it. Returns its size, or null if it is not what the id says.</summary>

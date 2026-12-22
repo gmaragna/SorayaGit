@@ -50,9 +50,23 @@ public sealed class SqlRepositories
         return StoreOf(database);
     }
 
+    /// <summary>Raised with the name of a database when its branches or tags change.</summary>
+    public event Action<string>? Changed;
+
+    internal IReadOnlyCollection<string> Databases => [.. _databases.Values];
+
+    /// <summary>Null when that database no longer belongs to a repository.</summary>
+    internal SqlGitStore? StoreOfDatabase(string database) =>
+        _databases.Values.Contains(database, StringComparer.OrdinalIgnoreCase) ? StoreOf(database) : null;
+
     private SqlGitStore StoreOf(string database)
     {
-        var lazy = _stores.GetOrAdd(database, d => new Lazy<SqlGitStore>(() => new SqlGitStore(ConnectionString(d))));
+        var lazy = _stores.GetOrAdd(database, d => new Lazy<SqlGitStore>(() =>
+        {
+            var store = new SqlGitStore(ConnectionString(d));
+            store.RefsChanged += () => Changed?.Invoke(d);
+            return store;
+        }));
         try
         {
             return lazy.Value;
@@ -113,6 +127,7 @@ public sealed class SqlRepositories
                 database = renamed;
                 _databases.TryRemove(oldName, out _);
                 _databases[newName] = renamed;
+                Changed?.Invoke(renamed);
             }
             finally
             {

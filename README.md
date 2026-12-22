@@ -911,6 +911,16 @@ EXEC usp_Contributors;  EXEC usp_Statistics;
 EXEC usp_Maintenance;                               -- to be scheduled, e.g. weekly
 ```
 
+**Every line of code is a row** of the line index, with who wrote it and, if it is gone, who removed it. It follows the main branch and is updated in the background after each push (`Git__LineIndex=false` turns it off). Binary files and files over 1 MB are left out.
+
+```sql
+SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- who wrote each line
+EXEC usp_FindLines 'TODO', '%.cs';                                      -- search the current lines
+EXEC usp_FindLines 'password', '%', 1;                                  -- search the deleted lines
+SELECT * FROM fn_FileAt('README.md', '<commit>') ORDER BY LineNumber;    -- a file in the past
+EXEC usp_CodeOwners;  EXEC usp_HotSpots;                                 -- whose code it is, what changes the most
+```
+
 Custom hook scripts are not available in this mode. The web terminal and the task runner work on a temporary copy, whose changes are not saved.
 
 ### Using PostgreSQL

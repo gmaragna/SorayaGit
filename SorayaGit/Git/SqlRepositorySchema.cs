@@ -95,6 +95,49 @@ public static class SqlRepositorySchema
             Data      varbinary(max) NOT NULL
         )
         """,
+        // The line index: every line of the main branch, from its first commit to the one that removed it
+        """
+        IF OBJECT_ID('dbo.CodeCommits') IS NULL
+        CREATE TABLE dbo.CodeCommits
+        (
+            Number int        NOT NULL CONSTRAINT PK_CodeCommits PRIMARY KEY CLUSTERED,
+            Sha    binary(20) NOT NULL CONSTRAINT UX_CodeCommits_Sha UNIQUE
+        )
+        """,
+        """
+        IF OBJECT_ID('dbo.CodeFiles') IS NULL
+        CREATE TABLE dbo.CodeFiles
+        (
+            Id   int           NOT NULL CONSTRAINT PK_CodeFiles PRIMARY KEY CLUSTERED,
+            Path nvarchar(800) COLLATE Latin1_General_100_BIN2 NOT NULL CONSTRAINT UX_CodeFiles_Path UNIQUE
+        )
+        """,
+        """
+        IF OBJECT_ID('dbo.CodeLines') IS NULL
+        CREATE TABLE dbo.CodeLines
+        (
+            FileId    int            NOT NULL,
+            Id        bigint         NOT NULL,
+            SortKey   bigint         NOT NULL, -- order of the lines, not the line number
+            BornIn    int            NOT NULL, -- CodeCommits.Number
+            DiedIn    int            NULL,     -- NULL: the line is still there
+            WrittenIn binary(20)     NOT NULL, -- Commits.Sha
+            Text      nvarchar(4000) COLLATE Latin1_General_100_CI_AS NOT NULL,
+            CONSTRAINT PK_CodeLines PRIMARY KEY CLUSTERED (FileId, Id)
+        ) WITH (DATA_COMPRESSION = PAGE)
+        """,
+        """
+        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_Alive', 'IndexID') IS NULL
+        CREATE NONCLUSTERED INDEX IX_CodeLines_Alive ON dbo.CodeLines (FileId, SortKey) INCLUDE (WrittenIn, BornIn) WHERE DiedIn IS NULL
+        """,
+        """
+        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_WrittenIn', 'IndexID') IS NULL
+        CREATE NONCLUSTERED INDEX IX_CodeLines_WrittenIn ON dbo.CodeLines (WrittenIn, BornIn) INCLUDE (DiedIn) WITH (DATA_COMPRESSION = PAGE)
+        """,
+        """
+        IF TYPE_ID('dbo.LineChanges') IS NULL
+        CREATE TYPE dbo.LineChanges AS TABLE (FileId int NOT NULL, Id bigint NOT NULL, SortKey bigint NOT NULL, DiedIn int NULL, PRIMARY KEY (FileId, Id))
+        """,
         "IF TYPE_ID('dbo.ShaList') IS NULL CREATE TYPE dbo.ShaList AS TABLE (Sha binary(20) NOT NULL PRIMARY KEY)",
         """
         IF TYPE_ID('dbo.RefChanges') IS NULL
@@ -199,6 +242,71 @@ public static class SqlRepositorySchema
             SELECT TOP (@Top) dbo.fn_Hex(c.Sha) AS Sha, c.AuthorName, c.AuthorEmail, c.CommittedAt, c.Message
             FROM #seen s JOIN dbo.Commits c ON c.Sha = s.Sha
             ORDER BY c.CommittedAt DESC, s.Level;
+        END
+        """,
+        """
+        -- Who wrote each line of the current version:  SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber
+        CREATE OR ALTER VIEW dbo.vw_Blame AS
+        SELECT f.Path, ROW_NUMBER() OVER (PARTITION BY l.FileId ORDER BY l.SortKey) AS LineNumber, l.Text,
+               c.AuthorName, c.AuthorEmail, c.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
+        FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId LEFT JOIN dbo.Commits c ON c.Sha = l.WrittenIn
+        WHERE l.DiedIn IS NULL
+        """,
+        """
+        -- A file as it was at a commit of the main branch:  SELECT * FROM fn_FileAt('README.md', 'main') ORDER BY LineNumber
+        CREATE OR ALTER FUNCTION dbo.fn_FileAt (@Path nvarchar(800), @Ref nvarchar(400)) RETURNS TABLE AS RETURN
+            SELECT ROW_NUMBER() OVER (ORDER BY l.SortKey) AS LineNumber, l.Text, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
+            FROM dbo.CodeCommits n
+            JOIN dbo.CodeFiles f ON f.Path = @Path
+            JOIN dbo.CodeLines l ON l.FileId = f.Id AND l.BornIn <= n.Number AND (l.DiedIn IS NULL OR l.DiedIn > n.Number)
+            WHERE n.Sha = dbo.fn_Resolve(@Ref)
+        """,
+        """
+        -- Lines that contain a text, now or, with @Deleted = 1, in the past:  EXEC usp_FindLines 'TODO', '%.cs', 1
+        CREATE OR ALTER PROCEDURE dbo.usp_FindLines @Text nvarchar(400), @Path nvarchar(400) = N'%', @Deleted bit = 0, @Top int = 200 AS
+        BEGIN
+            SET NOCOUNT ON;
+            SELECT TOP (@Top) f.Path,
+                   CASE WHEN l.DiedIn IS NULL THEN (SELECT COUNT(*) FROM dbo.CodeLines p WHERE p.FileId = l.FileId AND p.DiedIn IS NULL AND p.SortKey <= l.SortKey) END AS LineNumber,
+                   l.Text, w.AuthorName AS WrittenBy, w.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn,
+                   d.AuthorName AS DeletedBy, d.CommittedAt AS DeletedAt, dbo.fn_Hex(d.Sha) AS DeletedIn
+            FROM dbo.CodeLines l
+            JOIN dbo.CodeFiles f ON f.Id = l.FileId
+            LEFT JOIN dbo.Commits w ON w.Sha = l.WrittenIn
+            LEFT JOIN dbo.CodeCommits n ON n.Number = l.DiedIn
+            LEFT JOIN dbo.Commits d ON d.Sha = n.Sha
+            WHERE f.Path LIKE @Path AND CHARINDEX(@Text, l.Text) > 0
+              AND ((@Deleted = 0 AND l.DiedIn IS NULL)
+                -- A line that moved because its file was renamed was not deleted
+                OR (@Deleted = 1 AND l.DiedIn IS NOT NULL AND NOT EXISTS
+                    (SELECT 1 FROM dbo.CodeLines m WHERE m.WrittenIn = l.WrittenIn AND m.BornIn = l.DiedIn AND m.Text = l.Text)))
+            ORDER BY CASE WHEN @Deleted = 1 THEN d.CommittedAt END DESC, f.Path, l.SortKey
+            OPTION (RECOMPILE);
+        END
+        """,
+        """
+        -- Whose code is in the current version
+        CREATE OR ALTER PROCEDURE dbo.usp_CodeOwners @Path nvarchar(400) = N'%' AS
+        BEGIN
+            SET NOCOUNT ON;
+            SELECT c.AuthorEmail, MAX(c.AuthorName) AS AuthorName, COUNT_BIG(*) AS Lines, COUNT(DISTINCT l.FileId) AS Files,
+                   CAST(100.0 * COUNT_BIG(*) / SUM(COUNT_BIG(*)) OVER () AS decimal(5, 2)) AS Percentage
+            FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId JOIN dbo.Commits c ON c.Sha = l.WrittenIn
+            WHERE l.DiedIn IS NULL AND f.Path LIKE @Path
+            GROUP BY c.AuthorEmail ORDER BY COUNT_BIG(*) DESC;
+        END
+        """,
+        """
+        -- The files that get rewritten the most: Removed counts the lines deleted or replaced over time
+        CREATE OR ALTER PROCEDURE dbo.usp_HotSpots @Top int = 20, @Path nvarchar(400) = N'%' AS
+        BEGIN
+            SET NOCOUNT ON;
+            SELECT TOP (@Top) f.Path, SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) AS Lines,
+                   SUM(CASE WHEN l.DiedIn IS NOT NULL THEN 1 ELSE 0 END) AS Removed, COUNT(DISTINCT l.BornIn) AS Changes
+            FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId
+            WHERE f.Path LIKE @Path
+            GROUP BY f.Path HAVING SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) > 0
+            ORDER BY Removed DESC, f.Path;
         END
         """,
         """
