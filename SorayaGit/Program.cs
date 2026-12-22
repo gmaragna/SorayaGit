@@ -133,7 +133,6 @@ builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IReleaseService, ReleaseService>();
 builder.Services.AddSingleton<IActivityService, ActivityService>();
 builder.Services.AddSingleton<WorkflowYamlParser>();
-builder.Services.AddHostedService<SorayaGit.Git.LineIndexingService>();
 builder.Services.AddHostedService<WorkflowRunnerService>();
 builder.Services.AddSingleton<ISecurityService, SecurityService>();
 builder.Services.AddSingleton<IAdminService, AdminService>();

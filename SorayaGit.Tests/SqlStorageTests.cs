@@ -233,9 +233,7 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
     public void Every_Line_Has_Its_History()
     {
         var path = NewRepository();
-        string first, second, third, fourth;
-        var store = GitStorage.Sql!.Store(GitStorage.NameOf(path)!);
-        int Update() => new LineIndexer(store, new SqlLineStore(store)).Update();
+        string first, second, fourth;
         List<object?[]> Query(string sql) => SqlStorageFixture.Query(DatabaseOf(path), sql);
 
         using (var repo = GitStorage.Open(path))
@@ -243,16 +241,14 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
             first = Commit(repo, "main", "uno", ("src/a.cs", "uno\ndue\ntré\n"), ("b.txt", "resta\n"));
             second = Commit(repo, "main", "due", ("src/a.cs", "uno\nDUE nuovo\ntré\nquattro\n"));
         }
-        Assert.Equal(2, Update());
-        Assert.Equal(0, Update());
         var blame = Query("SELECT LineNumber, Text, WrittenIn, AuthorName FROM vw_Blame WHERE Path = 'src/a.cs' ORDER BY LineNumber");
         Assert.Equal(["uno", "DUE nuovo", "tré", "quattro"], blame.Select(r => (string)r[1]!));
         Assert.Equal([first, second, first, second], blame.Select(r => (string)r[2]!));
         Assert.Equal("Niccolò", blame[0][3]);
 
-        var rows = Query("SELECT Text, CommitSha, CancelCommitSha FROM vw_CodeLines WHERE Path = 'src/a.cs' ORDER BY Id");
-        Assert.Equal([("uno", first, null), ("due", first, second), ("tré", first, null), ("DUE nuovo", second, null), ("quattro", second, null)],
-            rows.Select(r => ((string)r[0]!, (string)r[1]!, r[2] as string)));
+        var rows = Query("SELECT Text, dbo.fn_Hex(WrittenIn) FROM Lines WHERE Text <> 'resta' ORDER BY Id");
+        Assert.Equal([("uno", first), ("due", first), ("tré", first), ("DUE nuovo", second), ("quattro", second)],
+            rows.Select(r => ((string)r[0]!, (string)r[1]!)));
         Assert.Equal(["+DUE nuovo", "-due", "+quattro"], Query($"EXEC usp_CommitLines '{second}'").Select(r => $"{r[1]}{r[2]}").Order(StringComparer.Ordinal).OrderBy(t => t.EndsWith("quattro")));
 
         var deleted = Query("EXEC usp_FindLines N'due', '%.cs', 1").Single();
@@ -267,24 +263,89 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
             tree.Add("src/nuova/a.cs", repo.Head.Tip["src/a.cs"]).Remove("src/a.cs");
             var commit = repo.ObjectDatabase.CreateCommit(Author, Author, "sposta", repo.ObjectDatabase.CreateTree(tree), [repo.Head.Tip], false);
             repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], commit.Id);
-            third = commit.Sha;
         }
-        Assert.Equal(1, Update());
         Assert.Empty(Query("SELECT 1 FROM vw_Blame WHERE Path = 'src/a.cs'"));
         Assert.Equal([first, second, first, second], Query("SELECT WrittenIn FROM vw_Blame WHERE Path = 'src/nuova/a.cs' ORDER BY LineNumber").Select(r => (string)r[0]!));
         Assert.Single(Query("EXEC usp_FindLines N'due', '%', 1"));
 
-        // Rewriting the branch rewinds the index
+        // The branch is rewritten: only what is reachable from it counts
         using (var repo = GitStorage.Open(path))
         {
             repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], new ObjectId(first));
             fourth = Commit(repo, "main", "altro", ("src/a.cs", "zero\nuno\ndue\ntré\n"));
         }
-        Assert.Equal(1, Update());
         Assert.Equal([fourth, first, first, first], Query("SELECT WrittenIn FROM vw_Blame WHERE Path = 'src/a.cs' ORDER BY LineNumber").Select(r => (string)r[0]!));
-        Assert.Empty(Query($"SELECT 1 FROM CodeCommits WHERE Sha = dbo.fn_Sha('{third}')"));
         Assert.Equal(5L, Query("EXEC usp_CodeOwners").Single()[2]);
         Assert.Equal(2, Query("EXEC usp_HotSpots").Count);
+    }
+
+    [SqlStorageFact]
+    public void Objects_Come_Back_Byte_For_Byte()
+    {
+        var path = NewRepository();
+        var store = GitStorage.Sql!.Store(GitStorage.NameOf(path)!);
+        byte[] Text(string text) => Encoding.UTF8.GetBytes(text);
+        var contents = new List<byte[]>
+        {
+            Text(""), Text("\n"), Text("\r\n"), Text("\r"), Text("a\rb\n"), Text("a\r\r\n"), Text("senza fine"), Text("uno\r\ndue\ntre\r\n\n\n"),
+            Text("\ufeffcon BOM\n"), Text("  spazi in fondo   \n\t\n"), Text("perché 😀\u2028x\n"), Text(new string('x', 4000) + "\n"), Text(new string('x', 4001) + "\r\n"),
+            Text(string.Concat(Enumerable.Repeat("a😀", 5000))), Text("a\0b\n"), new byte[] { 0xff, 0xfe, 10 }, new byte[] { 0xe9, 10 }, Enumerable.Range(0, 256).Select(i => (byte)i).ToArray()
+        };
+        var blobs = contents.Select(c => RawObject.Create(GitType.Blob, c)).ToList();
+        var tree = new MemoryStream();
+        for (var i = 0; i < blobs.Count; i++) { tree.Write(Text($"100644 f{i:00}è\0")); tree.Write(blobs[i].Id.ToBytes()); }
+        var good = RawObject.Create(GitType.Tree, tree.ToArray());
+        var odd = RawObject.Create(GitType.Tree, [.. Text("100644 "), 0xe9, 0, .. blobs[0].Id.ToBytes()]);
+        var empty = RawObject.Create(GitType.Tree, []);
+        RawObject Commit(string text) => RawObject.Create(GitType.Commit, Text(text));
+        const string who = "Nicolò <n@x.it> 1700000000";
+        var commits = new[]
+        {
+            Commit($"tree {good.Id}\nauthor {who} +0100\ncommitter Altro <> 1700000001 -0330\n\ntitolo\n\ncorpo"),
+            Commit($"tree {good.Id}\nauthor {who} -0000\ncommitter {who} +0000\n\n"),
+            Commit($"tree {good.Id}\nauthor {who} +0100\ncommitter {who} +0100\ngpgsig firma\n continua\n\nfirmato\n"),
+            Commit($"tree {empty.Id}\nauthor  strano<n@x.it> 1700000000 +0100\ncommitter {who} +0100\nencoding latin1\n\nx")
+        };
+        var tag = RawObject.Create(GitType.Tag, Text($"object {commits[0].Id}\ntype commit\ntag v1\ntagger {who} +0100\n\nversione\n"));
+        List<RawObject> all = [tag, .. commits, good, odd, empty, .. blobs];
+        store.Save(all, []);
+        store.Save(all, []); // nothing is written twice
+
+        // A new store on the same database: nothing comes from the cache
+        var read = new SqlGitStore(SqlStorageFixture.ConnectionString(DatabaseOf(path)));
+        var found = read.ReadMany(all.Select(o => o.Id).ToList());
+        Assert.Equal(all.Count, found.Count);
+        foreach (var item in all)
+        {
+            Assert.Equal(item.Data, found[item.Id].Data);
+            Assert.Equal((item.Type, (long)item.Data.Length), new SqlGitStore(SqlStorageFixture.ConnectionString(DatabaseOf(path))).ReadHeader(item.Id));
+        }
+        Assert.Equal(all.Select(o => o.Id.ToString()).Order(), read.AllIds().Select(i => i.ToString()).Order());
+        // a NUL, two that are not UTF-8, all the bytes; one tree; three commits; the tag
+        Assert.Equal(["1:3", "2:1", "3:4", "4:1"], SqlStorageFixture.Query(DatabaseOf(path), "SELECT CONCAT(Type, ':', COUNT(*)) FROM Binaries GROUP BY Type ORDER BY Type").Select(r => (string)r[0]!));
+        Assert.Empty(SqlStorageFixture.Query(DatabaseOf(path), "SELECT 1 FROM sys.tables WHERE name = 'Objects'"));
+    }
+
+    [SqlStorageFact]
+    public void A_Merge_Writes_No_New_Lines()
+    {
+        var path = NewRepository();
+        string first, left, right;
+        List<object?[]> Query(string sql) => SqlStorageFixture.Query(DatabaseOf(path), sql);
+        using (var repo = GitStorage.Open(path))
+        {
+            first = Commit(repo, "main", "uno", ("a.txt", "1\n2\n3\n4\n5\n"));
+            repo.CreateBranch("altro", repo.Head.Tip);
+            left = Commit(repo, "main", "sinistra", ("a.txt", "1 sinistra\n2\n3\n4\n5\n"));
+            right = Commit(repo, "altro", "destra", ("a.txt", "1\n2\n3\n4\n5 destra\n"));
+            var merged = repo.ObjectDatabase.MergeCommits(repo.Branches["main"].Tip, repo.Branches["altro"].Tip, new MergeTreeOptions());
+            var commit = repo.ObjectDatabase.CreateCommit(Author, Author, "unisce", merged.Tree, [repo.Branches["main"].Tip, repo.Branches["altro"].Tip], false);
+            repo.Refs.UpdateTarget(repo.Refs["refs/heads/main"], commit.Id);
+        }
+        Assert.Equal([left, first, first, first, right], Query("SELECT WrittenIn FROM vw_Blame WHERE Path = 'a.txt' ORDER BY LineNumber").Select(r => (string)r[0]!));
+        Assert.Equal(7, Query("SELECT 1 FROM Lines").Count);
+        Assert.Equal(["1", "2", "3", "4", "5 destra"], Query("SELECT Text FROM fn_FileAt('a.txt', 'altro') ORDER BY LineNumber").Select(r => (string)r[0]!));
+        Assert.Equal(right, Query("EXEC usp_FindLines N'5', '%', 1").Single()[8]);
     }
 
     [SqlStorageFact]

@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Data;
-using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using Microsoft.Data.SqlClient;
@@ -42,10 +41,7 @@ public sealed class SqlGitStore : IGitStore
     {
         if (Cache.TryGetValue((this, id), out RawObject? cached)) return cached;
         using var connection = Open();
-        using var command = new SqlCommand("SELECT Sha, Type, Size, Data FROM dbo.Objects WHERE Sha = @Sha", connection);
-        command.Parameters.Add("@Sha", SqlDbType.Binary, 20).Value = id.ToBytes();
-        using var reader = command.ExecuteReader(CommandBehavior.SingleRow);
-        return reader.Read() ? Load(reader) : null;
+        return Remember(ReadObjects(connection, null, [id])).SingleOrDefault();
     }
 
     public IReadOnlyDictionary<Oid, RawObject> ReadMany(IReadOnlyCollection<Oid> ids)
@@ -60,13 +56,7 @@ public sealed class SqlGitStore : IGitStore
         if (missing.Count == 0) return result;
 
         using var connection = Open();
-        using var command = Procedure(connection, "dbo.usp_ReadObjects", missing);
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            var item = Load(reader);
-            result[item.Id] = item;
-        }
+        foreach (var item in Remember(ReadObjects(connection, null, missing))) result[item.Id] = item;
         return result;
     }
 
@@ -74,7 +64,7 @@ public sealed class SqlGitStore : IGitStore
     {
         if (Cache.TryGetValue((this, id), out RawObject? cached)) return (cached!.Type, cached.Data.Length);
         using var connection = Open();
-        using var command = new SqlCommand("SELECT Type, Size FROM dbo.Objects WHERE Sha = @Sha", connection);
+        using var command = new SqlCommand("SELECT TOP (1) Type, Size FROM dbo.vw_Objects WHERE Sha = @Sha", connection);
         command.Parameters.Add("@Sha", SqlDbType.Binary, 20).Value = id.ToBytes();
         using var reader = command.ExecuteReader(CommandBehavior.SingleRow);
         return reader.Read() ? ((GitType)reader.GetByte(0), reader.GetInt64(1)) : null;
@@ -82,10 +72,15 @@ public sealed class SqlGitStore : IGitStore
 
     public IReadOnlySet<Oid> Existing(IReadOnlyCollection<Oid> ids)
     {
-        var result = new HashSet<Oid>();
-        if (ids.Count == 0) return result;
+        if (ids.Count == 0) return new HashSet<Oid>();
         using var connection = Open();
-        using var command = Procedure(connection, "dbo.usp_ExistingObjects", ids.Distinct());
+        return Existing(connection, null, ids);
+    }
+
+    internal static HashSet<Oid> Existing(SqlConnection connection, SqlTransaction? transaction, IReadOnlyCollection<Oid> ids)
+    {
+        var result = new HashSet<Oid>();
+        using var command = Procedure(connection, transaction, "dbo.usp_ExistingObjects", ids.Distinct());
         using var reader = command.ExecuteReader();
         while (reader.Read()) result.Add(Oid.FromBytes(reader.GetSqlBinary(0).Value));
         return result;
@@ -95,7 +90,7 @@ public sealed class SqlGitStore : IGitStore
     {
         hex = hex.ToLowerInvariant();
         using var connection = Open();
-        using var command = new SqlCommand("SELECT TOP (2) Sha FROM dbo.Objects WHERE Sha BETWEEN @From AND @To", connection);
+        using var command = new SqlCommand("SELECT TOP (2) Sha FROM dbo.vw_Objects WHERE Sha BETWEEN @From AND @To", connection);
         command.Parameters.Add("@From", SqlDbType.Binary, 20).Value = Convert.FromHexString(hex.PadRight(40, '0'));
         command.Parameters.Add("@To", SqlDbType.Binary, 20).Value = Convert.FromHexString(hex.PadRight(40, 'f'));
         using var reader = command.ExecuteReader();
@@ -107,7 +102,7 @@ public sealed class SqlGitStore : IGitStore
     public IEnumerable<Oid> AllIds()
     {
         using var connection = Open();
-        using var command = new SqlCommand("SELECT Sha FROM dbo.Objects", connection) { CommandTimeout = 0 };
+        using var command = new SqlCommand("SELECT Sha FROM dbo.vw_Objects", connection) { CommandTimeout = 0 };
         using var reader = command.ExecuteReader();
         while (reader.Read()) yield return Oid.FromBytes(reader.GetSqlBinary(0).Value);
     }
@@ -166,9 +161,13 @@ public sealed class SqlGitStore : IGitStore
 
     public void Save(IEnumerable<RawObject> objects, IReadOnlyCollection<RefChange> changes)
     {
+        // Commits are read before the files they explain, in whatever order everything arrived
+        using var items = new Quarantine();
+        foreach (var item in objects) items.Add(item);
+
         using var connection = Open();
         using var transaction = connection.BeginTransaction();
-        Insert(connection, transaction, objects);
+        if (items.Count > 0) LineWriter.Save(connection, transaction, items);
         if (changes.Count > 0)
         {
             using var command = new SqlCommand("dbo.usp_UpdateRefs", connection, transaction) { CommandType = CommandType.StoredProcedure };
@@ -251,81 +250,6 @@ public sealed class SqlGitStore : IGitStore
         public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
     }
 
-    private static void Insert(SqlConnection connection, SqlTransaction transaction, IEnumerable<RawObject> objects)
-    {
-        using var objectTable = new DataTable();
-        objectTable.Columns.Add("Sha", typeof(byte[]));
-        objectTable.Columns.Add("Type", typeof(byte));
-        objectTable.Columns.Add("Size", typeof(long));
-        objectTable.Columns.Add("Data", typeof(byte[]));
-        using var commitTable = new DataTable();
-        foreach (var name in new[] { "Sha", "Tree", "Parents" }) commitTable.Columns.Add(name, typeof(byte[]));
-        foreach (var name in new[] { "AuthorName", "AuthorEmail" }) commitTable.Columns.Add(name, typeof(string));
-        foreach (var name in new[] { "AuthoredAt", "CommittedAt" }) commitTable.Columns.Add(name, typeof(DateTimeOffset));
-        commitTable.Columns.Add("Message", typeof(string));
-
-        long pending = 0;
-        foreach (var item in objects)
-        {
-            var data = Compress(item.Data);
-            pending += data.Length;
-            objectTable.Rows.Add(item.Id.ToBytes(), (byte)item.Type, (long)item.Data.Length, data);
-            if (item.Type == GitType.Commit) AddCommit(commitTable, item);
-            if (objectTable.Rows.Count >= 2000 || pending > 32 << 20) Flush();
-        }
-        Flush();
-
-        void Flush()
-        {
-            Copy("dbo.Objects", objectTable);
-            Copy("dbo.Commits", commitTable);
-            pending = 0;
-        }
-
-        void Copy(string name, DataTable table)
-        {
-            if (table.Rows.Count == 0) return;
-            using var copy = new SqlBulkCopy(connection, SqlBulkCopyOptions.CheckConstraints, transaction) { DestinationTableName = name, BulkCopyTimeout = 0 };
-            foreach (DataColumn column in table.Columns) copy.ColumnMappings.Add(column.ColumnName, column.ColumnName);
-            copy.WriteToServer(table);
-            table.Clear();
-        }
-    }
-
-    private static void AddCommit(DataTable table, RawObject item)
-    {
-        var info = GitLinks.Commit(item.Data);
-        var text = Encoding.UTF8.GetString(item.Data);
-        var end = text.IndexOf("\n\n", StringComparison.Ordinal);
-        var headers = (end < 0 ? text : text[..end]).Split('\n');
-        var author = Person(headers.FirstOrDefault(h => h.StartsWith("author ", StringComparison.Ordinal))?[7..] ?? "");
-        var committer = Person(headers.FirstOrDefault(h => h.StartsWith("committer ", StringComparison.Ordinal))?[10..] ?? "");
-        table.Rows.Add(item.Id.ToBytes(), info.Tree.ToBytes(), info.Parents.SelectMany(p => p.ToBytes()).ToArray(),
-            author.Name, author.Email, author.When, committer.When, end < 0 ? "" : text[(end + 2)..]);
-    }
-
-    /// <summary>Reads "Name &lt;email&gt; seconds +0100", tolerating the odd commits found in old histories.</summary>
-    internal static (string Name, string Email, DateTimeOffset When) Person(string line)
-    {
-        var open = line.IndexOf('<');
-        var close = line.LastIndexOf('>');
-        if (open < 0 || close < open) return (Limit(line), "", DateTimeOffset.UnixEpoch);
-        var when = DateTimeOffset.UnixEpoch;
-        var parts = line[(close + 1)..].Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length > 0 && long.TryParse(parts[0], CultureInfo.InvariantCulture, out var seconds) && Math.Abs(seconds) < 100_000_000_000)
-        {
-            when = DateTimeOffset.FromUnixTimeSeconds(seconds);
-            if (parts.Length > 1 && int.TryParse(parts[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var zone))
-            {
-                var offset = new TimeSpan(zone / 100, zone % 100, 0);
-                if (offset.Duration() <= TimeSpan.FromHours(14)) when = when.ToOffset(offset);
-            }
-        }
-        return (Limit(line[..open].Trim()), Limit(line[(open + 1)..close]), when);
-
-        static string Limit(string text) => text.Length > 400 ? text[..400] : text;
-    }
-
     private static SqlDataRecord Record(RefChange change)
     {
         var record = new SqlDataRecord(
@@ -344,10 +268,10 @@ public sealed class SqlGitStore : IGitStore
         }
     }
 
-    private static SqlCommand Procedure(SqlConnection connection, string name, IEnumerable<Oid> ids)
+    private static SqlCommand Procedure(SqlConnection connection, SqlTransaction? transaction, string name, IEnumerable<Oid> ids)
     {
         var meta = new SqlMetaData("Sha", SqlDbType.Binary, 20);
-        var command = new SqlCommand(name, connection) { CommandType = CommandType.StoredProcedure, CommandTimeout = 300 };
+        var command = new SqlCommand(name, connection, transaction) { CommandType = CommandType.StoredProcedure, CommandTimeout = 300 };
         command.Parameters.Add(new SqlParameter("@Ids", SqlDbType.Structured)
         {
             TypeName = "dbo.ShaList",
@@ -361,19 +285,65 @@ public sealed class SqlGitStore : IGitStore
         return command;
     }
 
-    private RawObject Load(SqlDataReader reader)
+    private List<RawObject> Remember(List<RawObject> items)
     {
-        var id = Oid.FromBytes(reader.GetSqlBinary(0).Value);
-        var data = new byte[reader.GetInt64(2)];
-        using (var gzip = new GZipStream(new MemoryStream(reader.GetSqlBinary(3).Value), CompressionMode.Decompress)) gzip.ReadExactly(data);
-        var item = new RawObject(id, (GitType)reader.GetByte(1), data);
-        if (data.Length <= CacheableSize)
-            Cache.Set((this, id), item, new MemoryCacheEntryOptions { Size = data.Length + 200, SlidingExpiration = TimeSpan.FromMinutes(30) });
-        return item;
+        foreach (var item in items)
+            if (item.Data.Length <= CacheableSize)
+                Cache.Set((this, item.Id), item, new MemoryCacheEntryOptions { Size = item.Data.Length + 200, SlidingExpiration = TimeSpan.FromMinutes(30) });
+        return items;
+    }
+
+    /// <summary>Puts the objects back together from their rows, and checks that they are what their id says.</summary>
+    internal static List<RawObject> ReadObjects(SqlConnection connection, SqlTransaction? transaction, IEnumerable<Oid> ids)
+    {
+        var result = new List<RawObject>();
+        using var command = Procedure(connection, transaction, "dbo.usp_ReadObjects", ids);
+        using var reader = command.ExecuteReader();
+        Oid Id(int column) => Oid.FromBytes(reader.GetSqlBinary(column).Value);
+
+        while (reader.Read())
+        {
+            var data = new byte[reader.GetInt64(2)];
+            using (var gzip = new GZipStream(new MemoryStream(reader.GetSqlBinary(3).Value), CompressionMode.Decompress)) gzip.ReadExactly(data);
+            Add(Id(0), (GitType)reader.GetByte(1), data);
+        }
+
+        reader.NextResult();
+        while (reader.Read())
+            Add(Id(0), GitType.Commit, GitText.JoinCommit(new CommitRow(Id(1), [.. reader.GetSqlBinary(2).Value.Chunk(20).Select(p => Oid.FromBytes(p))],
+                reader.GetString(3), reader.GetString(4), reader.GetDateTimeOffset(5),
+                reader.GetString(6), reader.GetString(7), reader.GetDateTimeOffset(8), reader.GetString(9))));
+
+        reader.NextResult();
+        var trees = new Dictionary<int, (Oid Id, List<(string, string, Oid)> Items)>();
+        while (reader.Read()) trees[reader.GetInt32(0)] = (Id(1), []);
+        reader.NextResult();
+        while (reader.Read()) trees[reader.GetInt32(0)].Items.Add((reader.GetString(1), reader.GetString(2), Id(3)));
+        foreach (var (id, items) in trees.Values) Add(id, GitType.Tree, GitText.JoinTree(items));
+
+        reader.NextResult();
+        var blobs = new Dictionary<int, (Oid Id, MemoryStream Data)>();
+        while (reader.Read()) blobs[reader.GetInt32(0)] = (Id(1), new MemoryStream((int)reader.GetInt64(2)));
+        reader.NextResult();
+        // Line by line, but a character can be cut in two only between UTF-16 pairs, and the writer never does that
+        while (reader.Read())
+        {
+            var data = blobs[reader.GetInt32(0)].Data;
+            data.Write(Encoding.UTF8.GetBytes(reader.GetString(2)));
+            data.Write(reader.GetByte(1) switch { 0 => ""u8, 1 => "\n"u8, _ => "\r\n"u8 });
+        }
+        foreach (var (id, data) in blobs.Values) Add(id, GitType.Blob, data.ToArray());
+        return result;
+
+        void Add(Oid id, GitType type, byte[] data)
+        {
+            if (RawObject.Hash(type, data) != id) throw new InvalidDataException($"The rows of {type} {id} do not give it back");
+            result.Add(new RawObject(id, type, data));
+        }
     }
 
     /// <summary>Same format as the COMPRESS function of SQL Server, so DECOMPRESS can read it.</summary>
-    private static byte[] Compress(byte[] data)
+    internal static byte[] Compress(byte[] data)
     {
         // GZipStream writes nothing for empty content: this is an empty gzip file
         if (data.Length == 0) return [0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0];

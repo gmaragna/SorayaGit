@@ -10,12 +10,12 @@ public static class SqlRepositorySchema
 {
     public static void Ensure(SqlConnection connection)
     {
-        foreach (var script in Tables.Concat(Code)) Execute(connection, script);
+        // This version keeps lines only: a database made by the other one would look empty
+        using (var command = new SqlCommand("SELECT OBJECT_ID('dbo.Objects')", connection))
+            if (command.ExecuteScalar() is int)
+                throw new NotSupportedException($"'{connection.Database}' was created by a version that keeps whole objects: push it again to a new repository");
 
-        // Reading UTF-8 text needs SQL Server 2019 or later; everything else works without it
-        using var version = new SqlCommand("SELECT CAST(SERVERPROPERTY('ProductMajorVersion') AS int)", connection);
-        if (version.ExecuteScalar() is int major && major >= 15)
-            foreach (var script in TextFunctions) Execute(connection, script);
+        foreach (var script in Tables.Concat(Code)) Execute(connection, script);
     }
 
     private static void Execute(SqlConnection connection, string sql)
@@ -26,24 +26,89 @@ public static class SqlRepositorySchema
 
     private static readonly string[] Tables =
     [
-        // Rows arrive in order of Id, so the table never fragments; lookups go through the covering index on Sha.
+        // Every line of text, saved once by the first commit that has it
         """
-        IF OBJECT_ID('dbo.Objects') IS NULL
-        CREATE TABLE dbo.Objects
+        IF OBJECT_ID('dbo.Lines') IS NULL
+        CREATE TABLE dbo.Lines
         (
-            Id   bigint IDENTITY NOT NULL CONSTRAINT PK_Objects PRIMARY KEY CLUSTERED,
-            Sha  binary(20)      NOT NULL,
-            Type tinyint         NOT NULL, -- 1 commit, 2 tree, 3 blob, 4 tag
-            Size bigint          NOT NULL,
-            Data varbinary(max)  NOT NULL  -- GZIP: DECOMPRESS(Data)
+            Id        bigint         NOT NULL CONSTRAINT PK_Lines PRIMARY KEY CLUSTERED,
+            WrittenIn binary(20)     NULL,     -- commit
+            Ending    tinyint        NOT NULL, -- 0 none (end of file, or a piece of a very long line), 1 LF, 2 CR LF
+            Text      nvarchar(4000) COLLATE Latin1_General_100_CI_AS NOT NULL
+        ) WITH (DATA_COMPRESSION = PAGE)
+        """,
+        // A version of a file is made of runs of consecutive lines
+        """
+        IF OBJECT_ID('dbo.Blobs') IS NULL
+        CREATE TABLE dbo.Blobs
+        (
+            Id        int        NOT NULL CONSTRAINT PK_Blobs PRIMARY KEY CLUSTERED,
+            Sha       binary(20) NOT NULL,
+            Size      bigint     NOT NULL,
+            LineCount int        NOT NULL,
+            CONSTRAINT UX_Blobs_Sha UNIQUE NONCLUSTERED (Sha)
         )
         """,
         """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.Objects'), 'UX_Objects_Sha', 'IndexID') IS NULL
-        CREATE UNIQUE NONCLUSTERED INDEX UX_Objects_Sha ON dbo.Objects (Sha) INCLUDE (Type, Size)
-            WITH (IGNORE_DUP_KEY = ON, FILLFACTOR = 80)
+        IF OBJECT_ID('dbo.BlobLines') IS NULL
+        CREATE TABLE dbo.BlobLines
+        (
+            BlobId    int    NOT NULL,
+            Position  int    NOT NULL,
+            FirstLine bigint NOT NULL,
+            Lines     int    NOT NULL,
+            CONSTRAINT PK_BlobLines PRIMARY KEY CLUSTERED (BlobId, Position)
+        ) WITH (DATA_COMPRESSION = PAGE)
         """,
-        // Commits already split into columns: history is read from here, without unpacking the objects.
+        """
+        IF OBJECT_ID('dbo.Trees') IS NULL
+        CREATE TABLE dbo.Trees
+        (
+            Id   int        NOT NULL CONSTRAINT PK_Trees PRIMARY KEY CLUSTERED,
+            Sha  binary(20) NOT NULL,
+            Size bigint     NOT NULL,
+            CONSTRAINT UX_Trees_Sha UNIQUE NONCLUSTERED (Sha)
+        )
+        """,
+        """
+        IF OBJECT_ID('dbo.TreeItems') IS NULL
+        CREATE TABLE dbo.TreeItems
+        (
+            TreeId   int            NOT NULL,
+            Position int            NOT NULL,
+            Mode     varchar(6)     NOT NULL,
+            Name     nvarchar(1000) COLLATE Latin1_General_100_BIN2 NOT NULL,
+            Sha      binary(20)     NOT NULL,
+            CONSTRAINT PK_TreeItems PRIMARY KEY CLUSTERED (TreeId, Position)
+        ) WITH (DATA_COMPRESSION = PAGE)
+        """,
+        // What cannot be rebuilt from rows: images and the like, tags, signed commits
+        """
+        IF OBJECT_ID('dbo.Binaries') IS NULL
+        CREATE TABLE dbo.Binaries
+        (
+            Id   bigint IDENTITY NOT NULL CONSTRAINT PK_Binaries PRIMARY KEY CLUSTERED,
+            Sha  binary(20)      NOT NULL,
+            Type tinyint         NOT NULL, -- 1 commit, 2 tree, 3 blob, 4 tag
+            Size bigint          NOT NULL,
+            Data varbinary(max)  NOT NULL, -- GZIP: DECOMPRESS(Data)
+            INDEX UX_Binaries_Sha UNIQUE NONCLUSTERED (Sha) INCLUDE (Type, Size)
+        )
+        """,
+        // The files each commit changes, compared with its first parent
+        """
+        IF OBJECT_ID('dbo.Changes') IS NULL
+        CREATE TABLE dbo.Changes
+        (
+            Id        bigint IDENTITY NOT NULL CONSTRAINT PK_Changes PRIMARY KEY CLUSTERED,
+            CommitSha binary(20)      NOT NULL,
+            Path      nvarchar(4000)  COLLATE Latin1_General_100_BIN2 NOT NULL,
+            OldSha    binary(20)      NULL,
+            NewSha    binary(20)      NULL,
+            INDEX IX_Changes_CommitSha NONCLUSTERED (CommitSha)
+        ) WITH (DATA_COMPRESSION = PAGE)
+        """,
+        // Commits already split into columns: history is read from here.
         """
         IF OBJECT_ID('dbo.Commits') IS NULL
         CREATE TABLE dbo.Commits
@@ -55,13 +120,17 @@ public static class SqlRepositorySchema
             AuthorName  nvarchar(400)   NOT NULL,
             AuthorEmail nvarchar(400)   NOT NULL,
             AuthoredAt  datetimeoffset(0) NOT NULL,
+            CommitterName  nvarchar(400) NOT NULL,
+            CommitterEmail nvarchar(400) NOT NULL,
             CommittedAt datetimeoffset(0) NOT NULL,
-            Message     nvarchar(max)   NOT NULL
+            Message     nvarchar(max)   NOT NULL,
+            Size        bigint          NOT NULL,
+            IsExact     bit             NOT NULL  -- 0: there is more than these columns, the original is in Binaries
         ) WITH (DATA_COMPRESSION = PAGE)
         """,
         """
         IF INDEXPROPERTY(OBJECT_ID('dbo.Commits'), 'UX_Commits_Sha', 'IndexID') IS NULL
-        CREATE UNIQUE NONCLUSTERED INDEX UX_Commits_Sha ON dbo.Commits (Sha) INCLUDE (Tree) WITH (IGNORE_DUP_KEY = ON, FILLFACTOR = 80)
+        CREATE UNIQUE NONCLUSTERED INDEX UX_Commits_Sha ON dbo.Commits (Sha) INCLUDE (Tree, Size) WITH (IGNORE_DUP_KEY = ON, FILLFACTOR = 80)
         """,
         """
         IF INDEXPROPERTY(OBJECT_ID('dbo.Commits'), 'IX_Commits_CommittedAt', 'IndexID') IS NULL
@@ -94,57 +163,6 @@ public static class SqlRepositorySchema
             CreatedAt datetime2(0)   NOT NULL CONSTRAINT DF_LfsObjects_CreatedAt DEFAULT SYSUTCDATETIME(),
             Data      varbinary(max) NOT NULL
         )
-        """,
-        // The line index: every line of the main branch, from its first commit to the one that removed it
-        """
-        IF OBJECT_ID('dbo.CodeCommits') IS NULL
-        CREATE TABLE dbo.CodeCommits
-        (
-            Number int        NOT NULL CONSTRAINT PK_CodeCommits PRIMARY KEY CLUSTERED, -- 1, 2, 3... along the main branch
-            Sha    binary(20) NOT NULL CONSTRAINT UX_CodeCommits_Sha UNIQUE
-        )
-        """,
-        """
-        IF OBJECT_ID('dbo.CodeFiles') IS NULL
-        CREATE TABLE dbo.CodeFiles
-        (
-            Id   int           NOT NULL CONSTRAINT PK_CodeFiles PRIMARY KEY CLUSTERED,
-            Path nvarchar(800) COLLATE Latin1_General_100_BIN2 NOT NULL CONSTRAINT UX_CodeFiles_Path UNIQUE
-        )
-        """,
-        """
-        IF OBJECT_ID('dbo.CodeLines') IS NULL
-        CREATE TABLE dbo.CodeLines
-        (
-            FileId    int            NOT NULL CONSTRAINT FK_CodeLines_FileId REFERENCES dbo.CodeFiles,
-            Id        bigint         NOT NULL,
-            SortKey   bigint         NOT NULL, -- order of the lines, not the line number
-            BornIn    int            NOT NULL CONSTRAINT FK_CodeLines_BornIn REFERENCES dbo.CodeCommits,       -- the commit that added the line
-            DiedIn    int            NULL     CONSTRAINT FK_CodeLines_DiedIn REFERENCES dbo.CodeCommits, -- the commit that removed it; NULL: still there
-            WrittenIn binary(20)     NOT NULL, -- who really wrote it: differs from BornIn after merges and renames
-            Text      nvarchar(4000) COLLATE Latin1_General_100_CI_AS NOT NULL,
-            CONSTRAINT PK_CodeLines PRIMARY KEY CLUSTERED (FileId, Id)
-        ) WITH (DATA_COMPRESSION = PAGE)
-        """,
-        """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_Alive', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_Alive ON dbo.CodeLines (FileId, SortKey) INCLUDE (WrittenIn, BornIn) WHERE DiedIn IS NULL
-        """,
-        """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_WrittenIn', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_WrittenIn ON dbo.CodeLines (WrittenIn, BornIn) INCLUDE (DiedIn) WITH (DATA_COMPRESSION = PAGE)
-        """,
-        """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_BornIn', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_BornIn ON dbo.CodeLines (BornIn) WITH (DATA_COMPRESSION = PAGE)
-        """,
-        """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_DiedIn', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_DiedIn ON dbo.CodeLines (DiedIn) WHERE DiedIn IS NOT NULL WITH (DATA_COMPRESSION = PAGE)
-        """,
-        """
-        IF TYPE_ID('dbo.LineChanges') IS NULL
-        CREATE TYPE dbo.LineChanges AS TABLE (FileId int NOT NULL, Id bigint NOT NULL, SortKey bigint NOT NULL, DiedIn int NULL, PRIMARY KEY (FileId, Id))
         """,
         "IF TYPE_ID('dbo.ShaList') IS NULL CREATE TYPE dbo.ShaList AS TABLE (Sha binary(20) NOT NULL PRIMARY KEY)",
         """
@@ -191,19 +209,43 @@ public static class SqlRepositorySchema
         FROM dbo.Refs r LEFT JOIN dbo.Commits c ON c.Sha = r.Sha
         """,
         """
+        CREATE OR ALTER VIEW dbo.vw_Objects AS
+        SELECT Sha, CAST(1 AS tinyint) AS Type, Size FROM dbo.Commits
+        UNION ALL SELECT Sha, CAST(2 AS tinyint), Size FROM dbo.Trees
+        UNION ALL SELECT Sha, CAST(3 AS tinyint), Size FROM dbo.Blobs
+        UNION ALL SELECT Sha, Type, Size FROM dbo.Binaries WHERE Type <> 1 -- all the commits are in Commits
+        """,
+        """
         CREATE OR ALTER PROCEDURE dbo.usp_ReadObjects @Ids dbo.ShaList READONLY AS
         BEGIN
             SET NOCOUNT ON;
             SELECT o.Sha, o.Type, o.Size, o.Data
-            FROM @Ids i INNER LOOP JOIN dbo.Objects o ON o.Sha = i.Sha
-            OPTION (RECOMPILE);
+            FROM @Ids i INNER LOOP JOIN dbo.Binaries o ON o.Sha = i.Sha OPTION (RECOMPILE);
+
+            SELECT c.Sha, c.Tree, c.Parents, c.AuthorName, c.AuthorEmail, c.AuthoredAt, c.CommitterName, c.CommitterEmail, c.CommittedAt, c.Message
+            FROM @Ids i INNER LOOP JOIN dbo.Commits c ON c.Sha = i.Sha WHERE c.IsExact = 1 OPTION (RECOMPILE);
+
+            DECLARE @Found TABLE (Id int NOT NULL PRIMARY KEY, Sha binary(20) NOT NULL, Size bigint NOT NULL);
+            INSERT @Found SELECT t.Id, t.Sha, t.Size FROM @Ids i INNER LOOP JOIN dbo.Trees t ON t.Sha = i.Sha OPTION (RECOMPILE);
+            SELECT Id, Sha FROM @Found;
+            SELECT f.Id, e.Mode, e.Name, e.Sha
+            FROM @Found f INNER LOOP JOIN dbo.TreeItems e ON e.TreeId = f.Id
+            ORDER BY f.Id, e.Position OPTION (RECOMPILE);
+
+            DELETE @Found;
+            INSERT @Found SELECT b.Id, b.Sha, b.Size FROM @Ids i INNER LOOP JOIN dbo.Blobs b ON b.Sha = i.Sha OPTION (RECOMPILE);
+            SELECT Id, Sha, Size FROM @Found;
+            SELECT f.Id, l.Ending, l.Text
+            FROM @Found f INNER LOOP JOIN dbo.BlobLines p ON p.BlobId = f.Id
+            INNER LOOP JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
+            ORDER BY f.Id, p.Position, l.Id OPTION (RECOMPILE, MAXDOP 1);
         END
         """,
         """
         CREATE OR ALTER PROCEDURE dbo.usp_ExistingObjects @Ids dbo.ShaList READONLY AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT o.Sha FROM @Ids i JOIN dbo.Objects o ON o.Sha = i.Sha OPTION (RECOMPILE);
+            SELECT o.Sha FROM @Ids i JOIN dbo.vw_Objects o ON o.Sha = i.Sha OPTION (RECOMPILE);
         END
         """,
         """
@@ -253,66 +295,127 @@ public static class SqlRepositorySchema
         END
         """,
         """
-        -- Who wrote each line of the current version:  SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber
-        CREATE OR ALTER VIEW dbo.vw_Blame AS
-        SELECT f.Path, ROW_NUMBER() OVER (PARTITION BY l.FileId ORDER BY l.SortKey) AS LineNumber, l.Text,
-               c.AuthorName, c.AuthorEmail, c.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
-        FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId LEFT JOIN dbo.Commits c ON c.Sha = l.WrittenIn
-        WHERE l.DiedIn IS NULL
+        -- Lines of a version of a file
+        CREATE OR ALTER FUNCTION dbo.fn_Lines (@Sha binary(20)) RETURNS TABLE AS RETURN
+            SELECT ROW_NUMBER() OVER (ORDER BY p.Position, l.Id) AS LineNumber, l.Id, l.Text, l.Ending, l.WrittenIn
+            FROM dbo.Blobs b JOIN dbo.BlobLines p ON p.BlobId = b.Id
+            JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
+            WHERE b.Sha = @Sha
         """,
         """
-        -- Every line there has ever been, with the commit that added it and the one that removed it
-        CREATE OR ALTER VIEW dbo.vw_CodeLines AS
-        SELECT f.Path, l.Id, l.SortKey, l.Text, l.BornIn, l.DiedIn,
-               dbo.fn_Hex(a.Sha) AS CommitSha, dbo.fn_Hex(d.Sha) AS CancelCommitSha
-        FROM dbo.CodeLines l
-        JOIN dbo.CodeFiles f ON f.Id = l.FileId
-        JOIN dbo.CodeCommits a ON a.Number = l.BornIn
-        LEFT JOIN dbo.CodeCommits d ON d.Number = l.DiedIn
-        """,
-        """
-        -- Lines added (+) and removed (-) by a commit of the main branch:  EXEC usp_CommitLines 'main'
-        CREATE OR ALTER PROCEDURE dbo.usp_CommitLines @Ref nvarchar(400) AS
+        -- Content of a text file
+        CREATE OR ALTER FUNCTION dbo.fn_Text (@Sha binary(20)) RETURNS nvarchar(max) AS
         BEGIN
-            SET NOCOUNT ON;
-            DECLARE @Id int = (SELECT Number FROM dbo.CodeCommits WHERE Sha = dbo.fn_Resolve(@Ref));
-            SELECT f.Path, x.Change, x.Text
-            FROM (SELECT FileId, SortKey, '+' AS Change, Text FROM dbo.CodeLines WHERE BornIn = @Id
-                  UNION ALL
-                  SELECT FileId, SortKey, '-', Text FROM dbo.CodeLines WHERE DiedIn = @Id) x
-            JOIN dbo.CodeFiles f ON f.Id = x.FileId
-            ORDER BY f.Path, x.SortKey, x.Change DESC;
+            RETURN (SELECT STRING_AGG(CAST(Text AS nvarchar(max)) + CASE Ending WHEN 0 THEN N'' WHEN 1 THEN NCHAR(10) ELSE NCHAR(13) + NCHAR(10) END, N'')
+                           WITHIN GROUP (ORDER BY LineNumber) FROM dbo.fn_Lines(@Sha));
         END
         """,
         """
-        -- A file as it was at a commit of the main branch:  SELECT * FROM fn_FileAt('README.md', 'main') ORDER BY LineNumber
-        CREATE OR ALTER FUNCTION dbo.fn_FileAt (@Path nvarchar(800), @Ref nvarchar(400)) RETURNS TABLE AS RETURN
-            SELECT ROW_NUMBER() OVER (ORDER BY l.SortKey) AS LineNumber, l.Text, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
-            FROM dbo.CodeCommits n
-            JOIN dbo.CodeFiles f ON f.Path = @Path
-            JOIN dbo.CodeLines l ON l.FileId = f.Id AND l.BornIn <= n.Number AND (l.DiedIn IS NULL OR l.DiedIn > n.Number)
-            WHERE n.Sha = dbo.fn_Resolve(@Ref)
+        -- Entries of one folder
+        CREATE OR ALTER FUNCTION dbo.fn_Tree (@Sha binary(20)) RETURNS TABLE AS RETURN
+            SELECT i.Name, i.Mode, i.Sha FROM dbo.Trees t JOIN dbo.TreeItems i ON i.TreeId = t.Id WHERE t.Sha = @Sha
+        """,
+        """
+        -- All the files of a branch:  SELECT * FROM fn_Files('main')
+        CREATE OR ALTER FUNCTION dbo.fn_Files (@Ref nvarchar(400))
+        RETURNS @Files TABLE (Path nvarchar(4000) COLLATE Latin1_General_100_BIN2 NOT NULL, Size bigint NULL, Sha binary(20) NOT NULL) AS
+        BEGIN
+            DECLARE @Folders TABLE (Path nvarchar(4000) COLLATE Latin1_General_100_BIN2 NOT NULL, Sha binary(20) NOT NULL, Level int NOT NULL);
+            DECLARE @Level int = 0;
+            INSERT @Folders SELECT N'', Tree, 0 FROM dbo.Commits WHERE Sha = dbo.fn_Resolve(@Ref);
+            WHILE @@ROWCOUNT > 0
+            BEGIN
+                INSERT @Files SELECT f.Path + t.Name, o.Size, t.Sha
+                FROM @Folders f CROSS APPLY dbo.fn_Tree(f.Sha) t LEFT JOIN dbo.vw_Objects o ON o.Sha = t.Sha
+                WHERE f.Level = @Level AND t.Mode NOT IN ('40000', '040000', '160000');
+                SET @Level += 1;
+                INSERT @Folders SELECT f.Path + t.Name + N'/', t.Sha, @Level
+                FROM @Folders f CROSS APPLY dbo.fn_Tree(f.Sha) t WHERE f.Level = @Level - 1 AND t.Mode IN ('40000', '040000');
+            END;
+            RETURN;
+        END
+        """,
+        """
+        -- Files of a branch that contain a text:  EXEC usp_SearchCode 'TODO', 'main', '%.cs'
+        CREATE OR ALTER PROCEDURE dbo.usp_SearchCode @Text nvarchar(400), @Ref nvarchar(400) = N'HEAD', @Path nvarchar(400) = N'%' AS
+        BEGIN
+            SET NOCOUNT ON;
+            SELECT Path, Sha INTO #files FROM dbo.fn_Files(@Ref) WHERE Path LIKE @Path;
+            SELECT f.Path, b.Size, dbo.fn_Hex(f.Sha) AS Sha
+            FROM #files f JOIN dbo.Blobs b ON b.Sha = f.Sha
+            WHERE EXISTS (SELECT 1 FROM dbo.BlobLines p JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
+                          WHERE p.BlobId = b.Id AND CHARINDEX(@Text, l.Text) > 0)
+            ORDER BY f.Path;
+        END
+        """,
+        """
+        -- Who wrote each line of the current version:  SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber
+        CREATE OR ALTER VIEW dbo.vw_Blame AS
+        SELECT f.Path, l.LineNumber, l.Text, c.AuthorName, c.AuthorEmail, c.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
+        FROM dbo.fn_Files(N'HEAD') f CROSS APPLY dbo.fn_Lines(f.Sha) l LEFT JOIN dbo.Commits c ON c.Sha = l.WrittenIn
+        """,
+        """
+        -- A file as it was at any commit, of any branch:  SELECT * FROM fn_FileAt('README.md', 'main') ORDER BY LineNumber
+        CREATE OR ALTER FUNCTION dbo.fn_FileAt (@Path nvarchar(4000), @Ref nvarchar(400)) RETURNS TABLE AS RETURN
+            SELECT l.LineNumber, l.Text, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
+            FROM dbo.fn_Files(@Ref) f CROSS APPLY dbo.fn_Lines(f.Sha) l WHERE f.Path = @Path
+        """,
+        """
+        -- Lines added (+) and removed (-) by a commit, compared with its first parent:  EXEC usp_CommitLines 'main'
+        CREATE OR ALTER PROCEDURE dbo.usp_CommitLines @Ref nvarchar(400) AS
+        BEGIN
+            SET NOCOUNT ON;
+            SELECT Path, OldSha, NewSha INTO #changes FROM dbo.Changes WHERE CommitSha = dbo.fn_Resolve(@Ref);
+            SELECT c.Path, l.Id, l.LineNumber, l.Text INTO #old FROM #changes c CROSS APPLY dbo.fn_Lines(c.OldSha) l;
+            SELECT c.Path, l.Id, l.LineNumber, l.Text INTO #new FROM #changes c CROSS APPLY dbo.fn_Lines(c.NewSha) l;
+            SELECT x.Path, x.Change, x.Text
+            FROM (SELECT Path, LineNumber, '-' AS Change, 0 AS Side, Text FROM #old o WHERE NOT EXISTS (SELECT 1 FROM #new n WHERE n.Id = o.Id)
+                  UNION ALL
+                  SELECT Path, LineNumber, '+', 1, Text FROM #new n WHERE NOT EXISTS (SELECT 1 FROM #old o WHERE o.Id = n.Id)) x
+            ORDER BY x.Path, x.Side, x.LineNumber;
+        END
         """,
         """
         -- Lines that contain a text, now or, with @Deleted = 1, in the past:  EXEC usp_FindLines 'TODO', '%.cs', 1
         CREATE OR ALTER PROCEDURE dbo.usp_FindLines @Text nvarchar(400), @Path nvarchar(400) = N'%', @Deleted bit = 0, @Top int = 200 AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT TOP (@Top) f.Path,
-                   CASE WHEN l.DiedIn IS NULL THEN (SELECT COUNT(*) FROM dbo.CodeLines p WHERE p.FileId = l.FileId AND p.DiedIn IS NULL AND p.SortKey <= l.SortKey) END AS LineNumber,
-                   l.Text, w.AuthorName AS WrittenBy, w.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn,
-                   d.AuthorName AS DeletedBy, d.CommittedAt AS DeletedAt, dbo.fn_Hex(d.Sha) AS DeletedIn
-            FROM dbo.CodeLines l
-            JOIN dbo.CodeFiles f ON f.Id = l.FileId
-            LEFT JOIN dbo.Commits w ON w.Sha = l.WrittenIn
-            LEFT JOIN dbo.CodeCommits n ON n.Number = l.DiedIn
-            LEFT JOIN dbo.Commits d ON d.Sha = n.Sha
-            WHERE f.Path LIKE @Path AND CHARINDEX(@Text, l.Text) > 0
-              AND ((@Deleted = 0 AND l.DiedIn IS NULL)
-                -- A line that moved because its file was renamed was not deleted
-                OR (@Deleted = 1 AND l.DiedIn IS NOT NULL AND NOT EXISTS
-                    (SELECT 1 FROM dbo.CodeLines m WHERE m.WrittenIn = l.WrittenIn AND m.BornIn = l.DiedIn AND m.Text = l.Text)))
-            ORDER BY CASE WHEN @Deleted = 1 THEN d.CommittedAt END DESC, f.Path, l.SortKey
+            CREATE TABLE #hits (Id bigint NOT NULL PRIMARY KEY, WrittenIn binary(20) NULL);
+            CREATE TABLE #where (BlobId int NOT NULL, LineId bigint NOT NULL, PRIMARY KEY (LineId, BlobId));
+            INSERT #hits SELECT Id, WrittenIn FROM dbo.Lines WHERE CHARINDEX(@Text, Text) > 0;
+            SELECT f.Path, b.Id AS BlobId INTO #files FROM dbo.fn_Files(N'HEAD') f JOIN dbo.Blobs b ON b.Sha = f.Sha;
+
+            IF @Deleted = 0
+            BEGIN
+                SELECT TOP (@Top) f.Path,
+                       CAST((SELECT ISNULL(SUM(q.Lines), 0) FROM dbo.BlobLines q WHERE q.BlobId = p.BlobId AND q.Position < p.Position) + h.Id - p.FirstLine + 1 AS int) AS LineNumber,
+                       l.Text, w.AuthorName AS WrittenBy, w.CommittedAt AS WrittenAt, dbo.fn_Hex(h.WrittenIn) AS WrittenIn,
+                       CAST(NULL AS nvarchar(400)) AS DeletedBy, CAST(NULL AS datetimeoffset(0)) AS DeletedAt, CAST(NULL AS char(40)) AS DeletedIn
+                FROM #files f JOIN dbo.BlobLines p ON p.BlobId = f.BlobId
+                JOIN #hits h ON h.Id >= p.FirstLine AND h.Id < p.FirstLine + p.Lines
+                JOIN dbo.Lines l ON l.Id = h.Id LEFT JOIN dbo.Commits w ON w.Sha = h.WrittenIn
+                WHERE f.Path LIKE @Path ORDER BY f.Path, LineNumber;
+                RETURN;
+            END;
+
+            -- From the runs to the lines: the other way round SQL Server would read all the runs for every line
+            DELETE h FROM #files f INNER LOOP JOIN dbo.BlobLines p ON p.BlobId = f.BlobId INNER LOOP JOIN #hits h ON h.Id >= p.FirstLine AND h.Id < p.FirstLine + p.Lines;
+            INSERT #where SELECT p.BlobId, h.Id FROM dbo.BlobLines p INNER LOOP JOIN #hits h ON h.Id >= p.FirstLine AND h.Id < p.FirstLine + p.Lines;
+            WITH gone AS
+            (
+                -- The commit that removed the line, rather than the merge that brought the removal in
+                SELECT c.Path, h.LineId, d.AuthorName, d.CommittedAt, d.Sha,
+                       ROW_NUMBER() OVER (PARTITION BY h.LineId ORDER BY CASE WHEN DATALENGTH(d.Parents) > 20 THEN 1 ELSE 0 END, d.CommittedAt DESC) AS Choice
+                FROM dbo.Changes c JOIN dbo.Blobs b ON b.Sha = c.OldSha LEFT JOIN dbo.Blobs n ON n.Sha = c.NewSha
+                JOIN #where h ON h.BlobId = b.Id JOIN dbo.Commits d ON d.Sha = c.CommitSha
+                LEFT JOIN #where x ON x.LineId = h.LineId AND x.BlobId = n.Id
+                WHERE x.LineId IS NULL
+            )
+            SELECT TOP (@Top) g.Path, CAST(NULL AS int) AS LineNumber, l.Text, w.AuthorName AS WrittenBy, w.CommittedAt AS WrittenAt,
+                   dbo.fn_Hex(l.WrittenIn) AS WrittenIn, g.AuthorName AS DeletedBy, g.CommittedAt AS DeletedAt, dbo.fn_Hex(g.Sha) AS DeletedIn
+            FROM gone g JOIN dbo.Lines l ON l.Id = g.LineId LEFT JOIN dbo.Commits w ON w.Sha = l.WrittenIn
+            WHERE g.Choice = 1 AND g.Path LIKE @Path
+            ORDER BY g.CommittedAt DESC, g.Path, g.LineId
             OPTION (RECOMPILE);
         END
         """,
@@ -321,24 +424,34 @@ public static class SqlRepositorySchema
         CREATE OR ALTER PROCEDURE dbo.usp_CodeOwners @Path nvarchar(400) = N'%' AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT c.AuthorEmail, MAX(c.AuthorName) AS AuthorName, COUNT_BIG(*) AS Lines, COUNT(DISTINCT l.FileId) AS Files,
+            SELECT Path, Sha INTO #files FROM dbo.fn_Files(N'HEAD') WHERE Path LIKE @Path;
+            SELECT c.AuthorEmail, MAX(c.AuthorName) AS AuthorName, COUNT_BIG(*) AS Lines, COUNT(DISTINCT f.Path) AS Files,
                    CAST(100.0 * COUNT_BIG(*) / SUM(COUNT_BIG(*)) OVER () AS decimal(5, 2)) AS Percentage
-            FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId JOIN dbo.Commits c ON c.Sha = l.WrittenIn
-            WHERE l.DiedIn IS NULL AND f.Path LIKE @Path
+            FROM #files f JOIN dbo.Blobs b ON b.Sha = f.Sha JOIN dbo.BlobLines p ON p.BlobId = b.Id
+            JOIN dbo.Lines l ON l.Id >= p.FirstLine AND l.Id < p.FirstLine + p.Lines
+            JOIN dbo.Commits c ON c.Sha = l.WrittenIn
             GROUP BY c.AuthorEmail ORDER BY COUNT_BIG(*) DESC;
         END
         """,
         """
-        -- The files that get rewritten the most: Removed counts the lines deleted or replaced over time
+        -- The files that get rewritten the most: Removed counts the lines deleted or replaced over time, merges excluded
         CREATE OR ALTER PROCEDURE dbo.usp_HotSpots @Top int = 20, @Path nvarchar(400) = N'%' AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT TOP (@Top) f.Path, SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) AS Lines,
-                   SUM(CASE WHEN l.DiedIn IS NOT NULL THEN 1 ELSE 0 END) AS Removed, COUNT(DISTINCT l.BornIn) AS Changes
-            FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId
-            WHERE f.Path LIKE @Path
-            GROUP BY f.Path HAVING SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) > 0
-            ORDER BY Removed DESC, f.Path;
+            SELECT f.Path, b.LineCount INTO #files FROM dbo.fn_Files(N'HEAD') f JOIN dbo.Blobs b ON b.Sha = f.Sha WHERE f.Path LIKE @Path AND b.LineCount > 0;
+            SELECT TOP (@Top) f.Path, f.LineCount AS Lines, SUM(ISNULL(o.LineCount, 0) - ISNULL(k.Lines, 0)) AS Removed, COUNT(*) AS Changes
+            FROM #files f JOIN dbo.Changes c ON c.Path = f.Path
+            JOIN dbo.Commits m ON m.Sha = c.CommitSha AND DATALENGTH(m.Parents) <= 20
+            LEFT JOIN dbo.Blobs o ON o.Sha = c.OldSha LEFT JOIN dbo.Blobs n ON n.Sha = c.NewSha
+            OUTER APPLY
+            (
+                -- Lines in both versions: where their runs overlap
+                SELECT SUM(CASE WHEN p.FirstLine + p.Lines < q.FirstLine + q.Lines THEN p.FirstLine + p.Lines ELSE q.FirstLine + q.Lines END
+                         - CASE WHEN p.FirstLine > q.FirstLine THEN p.FirstLine ELSE q.FirstLine END) AS Lines
+                FROM dbo.BlobLines p JOIN dbo.BlobLines q ON q.BlobId = n.Id AND q.FirstLine < p.FirstLine + p.Lines AND p.FirstLine < q.FirstLine + q.Lines
+                WHERE p.BlobId = o.Id
+            ) k
+            GROUP BY f.Path, f.LineCount ORDER BY Removed DESC, f.Path;
         END
         """,
         """
@@ -354,8 +467,8 @@ public static class SqlRepositorySchema
         BEGIN
             SET NOCOUNT ON;
             SELECT CASE Type WHEN 1 THEN 'commit' WHEN 2 THEN 'tree' WHEN 3 THEN 'blob' ELSE 'tag' END AS Type,
-                   COUNT_BIG(*) AS Objects, SUM(Size) AS Bytes, SUM(DATALENGTH(Data)) AS StoredBytes, MAX(Size) AS Largest
-            FROM dbo.Objects o GROUP BY o.Type ORDER BY o.Type;
+                   COUNT_BIG(*) AS Objects, SUM(Size) AS Bytes, MAX(Size) AS Largest
+            FROM dbo.vw_Objects o GROUP BY o.Type ORDER BY o.Type;
         END
         """,
         """
@@ -372,71 +485,6 @@ public static class SqlRepositorySchema
             WHERE i.name IS NOT NULL AND s.alloc_unit_type_desc = 'IN_ROW_DATA' AND s.page_count > 100 AND s.avg_fragmentation_in_percent > 10;
             EXEC sys.sp_executesql @Sql;
             EXEC sys.sp_updatestats;
-        END
-        """
-    ];
-
-    private static readonly string[] TextFunctions =
-    [
-        """
-        -- Content of a file as text (UTF-8)
-        CREATE OR ALTER FUNCTION dbo.fn_Text (@Sha binary(20)) RETURNS nvarchar(max) AS
-        BEGIN
-            DECLARE @Text TABLE (Value varchar(max) COLLATE Latin1_General_100_CI_AS_SC_UTF8);
-            INSERT @Text SELECT DECOMPRESS(Data) FROM dbo.Objects WHERE Sha = @Sha;
-            RETURN (SELECT CAST(Value AS nvarchar(max)) FROM @Text);
-        END
-        """,
-        """
-        -- Entries of one folder
-        CREATE OR ALTER FUNCTION dbo.fn_Tree (@Sha binary(20))
-        RETURNS @Items TABLE (Name varchar(1000) COLLATE Latin1_General_100_BIN2_UTF8 NOT NULL, Mode varchar(6) NOT NULL, Sha binary(20) NOT NULL) AS
-        BEGIN
-            DECLARE @Data varbinary(max) = (SELECT DECOMPRESS(Data) FROM dbo.Objects WHERE Sha = @Sha AND Type = 2);
-            DECLARE @Position int = 1, @Length int = DATALENGTH(@Data), @Space int, @Zero int;
-            WHILE @Position < @Length
-            BEGIN
-                SET @Space = @Position + 5;
-                IF SUBSTRING(@Data, @Space, 1) <> 0x20 SET @Space += 1;
-                SET @Zero = @Space + 1;
-                WHILE SUBSTRING(@Data, @Zero, 1) <> 0x00 SET @Zero += 1;
-                INSERT @Items VALUES (SUBSTRING(@Data, @Space + 1, @Zero - @Space - 1),
-                    CAST(SUBSTRING(@Data, @Position, @Space - @Position) AS varchar(6)), SUBSTRING(@Data, @Zero + 1, 20));
-                SET @Position = @Zero + 21;
-            END;
-            RETURN;
-        END
-        """,
-        """
-        -- All the files of a branch:  SELECT * FROM fn_Files('main')
-        CREATE OR ALTER FUNCTION dbo.fn_Files (@Ref nvarchar(400))
-        RETURNS @Files TABLE (Path nvarchar(4000) COLLATE Latin1_General_100_BIN2 NOT NULL, Size bigint NULL, Sha binary(20) NOT NULL) AS
-        BEGIN
-            DECLARE @Folders TABLE (Path nvarchar(4000) COLLATE Latin1_General_100_BIN2 NOT NULL, Sha binary(20) NOT NULL, Level int NOT NULL);
-            DECLARE @Level int = 0;
-            INSERT @Folders SELECT N'', Tree, 0 FROM dbo.Commits WHERE Sha = dbo.fn_Resolve(@Ref);
-            WHILE @@ROWCOUNT > 0
-            BEGIN
-                INSERT @Files SELECT f.Path + CAST(t.Name AS nvarchar(1000)), o.Size, t.Sha
-                FROM @Folders f CROSS APPLY dbo.fn_Tree(f.Sha) t LEFT JOIN dbo.Objects o ON o.Sha = t.Sha
-                WHERE f.Level = @Level AND t.Mode NOT IN ('40000', '160000');
-                SET @Level += 1;
-                INSERT @Folders SELECT f.Path + CAST(t.Name AS nvarchar(1000)) + N'/', t.Sha, @Level
-                FROM @Folders f CROSS APPLY dbo.fn_Tree(f.Sha) t WHERE f.Level = @Level - 1 AND t.Mode = '40000';
-            END;
-            RETURN;
-        END
-        """,
-        """
-        -- Files of a branch that contain a text:  EXEC usp_SearchCode 'TODO', 'main', '%.cs'
-        CREATE OR ALTER PROCEDURE dbo.usp_SearchCode @Text nvarchar(400), @Ref nvarchar(400) = N'HEAD', @Path nvarchar(400) = N'%' AS
-        BEGIN
-            SET NOCOUNT ON;
-            SELECT f.Path, f.Size, dbo.fn_Hex(f.Sha) AS Sha
-            FROM dbo.fn_Files(@Ref) f
-            WHERE f.Path LIKE @Path AND f.Size < 1048576
-              AND CHARINDEX(@Text COLLATE Latin1_General_100_CI_AS, dbo.fn_Text(f.Sha) COLLATE Latin1_General_100_CI_AS) > 0
-            ORDER BY f.Path;
         END
         """
     ];

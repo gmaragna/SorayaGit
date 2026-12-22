@@ -900,7 +900,7 @@ The database is created if it does not exist, and missing tables, columns and in
 
 **Every repository is a database of its own**, for example `SorayaGit_MyRepo`: Git objects, branches, tags and LFS files are stored there and not in folders. Issues, pull requests and users stay in the main database. The SQL login must be allowed to create databases (`dbcreator` role). Back up all these databases with SQL Server; the built-in backup is disabled. To keep repositories in folders, set `Git__Storage=disk`.
 
-The content can be queried (`fn_Files`, `fn_Text` and `usp_SearchCode` need SQL Server 2019 or later):
+The content can be queried:
 
 ```sql
 SELECT Path, Size FROM fn_Files('main');            -- files of a branch
@@ -911,11 +911,10 @@ EXEC usp_Contributors;  EXEC usp_Statistics;
 EXEC usp_Maintenance;                               -- to be scheduled, e.g. weekly
 ```
 
-**Every line of code is a row** of the line index, with who wrote it and, if it is gone, who removed it. It follows the main branch and is updated in the background after each push (`Git__LineIndex=false` turns it off). Binary files and files over 1 MB are left out.
+**Experimental lines-only version**: Git objects are not saved. Every line of text is in `Lines` once, with the commit that wrote it; a version of a file is a list of runs of lines (`BlobLines`). Folders and commits are split into columns. When needed, objects are put back together byte by byte and checked against their SHA. Only what is not UTF-8 text, is over 16 MB or cannot be rebuilt (tags, signed commits) is kept whole in `Binaries`. Databases of the version with `Objects` cannot be opened: push again to a new repository.
 
 ```sql
-SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- every line: BornIn = commit that added it,
-                                                                        -- DiedIn = commit that removed it (NULL: still there)
+SELECT Text, dbo.fn_Hex(WrittenIn) FROM Lines WHERE Text LIKE '%TODO%';   -- every line ever written, on any branch
 EXEC usp_CommitLines 'main';                                            -- lines added and removed by a commit
 SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- who wrote each line
 EXEC usp_FindLines 'TODO', '%.cs';                                      -- search the current lines

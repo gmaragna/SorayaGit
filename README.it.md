@@ -862,7 +862,7 @@ Il database viene creato se non esiste, e a ogni avvio si aggiungono tabelle, co
 
 **Ogni repository è un database a sé**, per esempio `SorayaGit_MyRepo`: oggetti Git, branch, tag e file LFS stanno lì e non in cartelle. Issue, pull request e utenti restano nel database principale. L'utente SQL deve poter creare database (ruolo `dbcreator`). Tutti questi database si salvano con SQL Server; il backup integrato è disattivato. Per tenere i repository in cartelle, imposta `Git__Storage=disk`.
 
-Il contenuto si può interrogare (`fn_Files`, `fn_Text` e `usp_SearchCode` richiedono SQL Server 2019 o successivo):
+Il contenuto si può interrogare:
 
 ```sql
 SELECT Path, Size FROM fn_Files('main');            -- files of a branch
@@ -873,11 +873,10 @@ EXEC usp_Contributors;  EXEC usp_Statistics;
 EXEC usp_Maintenance;                               -- to be scheduled, e.g. weekly
 ```
 
-**Ogni riga di codice è una riga** dell'indice, con chi l'ha scritta e, se non c'è più, chi l'ha tolta. Segue il branch principale e si aggiorna in background dopo ogni push (`Git__LineIndex=false` lo spegne). Sono esclusi i file binari e quelli oltre 1 MB.
+**Versione sperimentale a sole righe**: gli oggetti Git non vengono salvati. Ogni riga di testo sta una volta sola in `Lines`, con il commit che l'ha scritta; una versione di un file è un elenco di intervalli di righe (`BlobLines`). Cartelle e commit sono divisi in colonne. Quando servono, gli oggetti si ricompongono byte per byte e si ricontrolla il loro SHA. Solo ciò che non è testo UTF-8, è oltre 16 MB o non si può ricomporre (tag, commit firmati) resta intero in `Binaries`. I database della versione con `Objects` non si aprono: va rifatta la push in un repository nuovo.
 
 ```sql
-SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- tutte le righe: BornIn = commit che l'ha aggiunta,
-                                                                        -- DiedIn = commit che l'ha tolta (NULL: c'è ancora)
+SELECT Text, dbo.fn_Hex(WrittenIn) FROM Lines WHERE Text LIKE '%TODO%';   -- tutte le righe mai scritte, di ogni ramo
 EXEC usp_CommitLines 'main';                                            -- righe aggiunte e tolte da un commit
 SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- chi ha scritto ogni riga
 EXEC usp_FindLines 'TODO', '%.cs';                                      -- cerca nelle righe attuali
