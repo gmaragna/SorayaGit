@@ -13,9 +13,11 @@ public sealed class CodeLine
     public required int FileId { get; init; }
     /// <summary>Gives the order of the lines that exist at the same time; it is not the line number.</summary>
     public required long SortKey { get; set; }
-    public required int BornIn { get; init; }
+    /// <summary>The commit that added the line.</summary>
+    public required int CorrelationId { get; init; }
     public required Oid WrittenIn { get; init; }
-    public int? DiedIn { get; set; }
+    /// <summary>The commit that removed the line; null while the line is there.</summary>
+    public int? CancelCorrelationId { get; set; }
     /// <summary>Null when the line is already saved.</summary>
     public string? Text { get; set; }
 }
@@ -244,7 +246,7 @@ public sealed class LineIndexer(IGitStore git, ILineStore lines)
         for (var i = 0; i < before.Length; i++)
         {
             if (kept.Contains(i)) continue;
-            state.Live[i].DiedIn = number;
+            state.Live[i].CancelCorrelationId = number;
             if (state.Live[i].Text == null) state.Changed.Add(state.Live[i]);
         }
 
@@ -270,7 +272,7 @@ public sealed class LineIndexer(IGitStore git, ILineStore lines)
                 var text = after[i];
                 var line = new CodeLine
                 {
-                    Id = ++_lastId, FileId = fileId, SortKey = from + step * j, BornIn = number,
+                    Id = ++_lastId, FileId = fileId, SortKey = from + step * j, CorrelationId = number,
                     WrittenIn = copied is { } c && c[i] >= 0 ? origin!.Value.Lines[c[i]].WrittenIn : writers?[i] ?? _commit,
                     Text = text.Length > MaxLineLength ? text[..MaxLineLength] : text
                 };

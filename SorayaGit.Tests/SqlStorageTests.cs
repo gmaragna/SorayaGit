@@ -250,6 +250,11 @@ public class SqlStorageTests(SqlStorageFixture fixture) : IClassFixture<SqlStora
         Assert.Equal([first, second, first, second], blame.Select(r => (string)r[2]!));
         Assert.Equal("Niccolò", blame[0][3]);
 
+        var rows = Query("SELECT Text, CommitSha, CancelCommitSha FROM vw_CodeLines WHERE Path = 'src/a.cs' ORDER BY Id");
+        Assert.Equal([("uno", first, null), ("due", first, second), ("tré", first, null), ("DUE nuovo", second, null), ("quattro", second, null)],
+            rows.Select(r => ((string)r[0]!, (string)r[1]!, r[2] as string)));
+        Assert.Equal(["+DUE nuovo", "-due", "+quattro"], Query($"EXEC usp_CommitLines '{second}'").Select(r => $"{r[1]}{r[2]}").Order(StringComparer.Ordinal).OrderBy(t => t.EndsWith("quattro")));
+
         var deleted = Query("EXEC usp_FindLines N'due', '%.cs', 1").Single();
         Assert.Equal(("due", first, second), ((string)deleted[2]!, (string)deleted[5]!, (string)deleted[8]!));
         Assert.Equal(2, Query("EXEC usp_FindLines N'due', '%.cs', 0").Single()[1]);

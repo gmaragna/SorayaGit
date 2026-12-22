@@ -52,7 +52,7 @@ timeout 120 git clone -q --bare ssh://admin@localhost:2222/vuoto.git "$RUNNER_TE
 echo "--- line index"
 DB=SorayaGitE2E_vuoto; N=$(git rev-list --count --first-parent HEAD)
 for i in $(seq 90); do [ "$(sql 'SELECT COUNT(*) FROM CodeCommits' | tr -d '[:space:]')" = "$N" ] && break; sleep 1; done
-echo "indexed after ${i}s: $(sql 'SELECT COUNT(*), SUM(CASE WHEN DiedIn IS NULL THEN 1 ELSE 0 END) FROM CodeLines') lines, $(sql "SELECT SUM(reserved_page_count)*8/1024 FROM sys.dm_db_partition_stats WHERE object_id = OBJECT_ID('CodeLines')") MB"
+echo "indexed after ${i}s: $(sql 'SELECT COUNT(*), SUM(CASE WHEN CancelCorrelationId IS NULL THEN 1 ELSE 0 END) FROM CodeLines') lines, $(sql "SELECT SUM(reserved_page_count)*8/1024 FROM sys.dm_db_partition_stats WHERE object_id = OBJECT_ID('CodeLines')") MB"
 for f in README.md SorayaGit/Program.cs; do
   [ "$(sql "SELECT COUNT(*) FROM vw_Blame WHERE Path = '$f'" | tr -d '[:space:]')" = "$(git show HEAD:$f | awk 'END{print NR}')" ] || fail "line index of $f"
 done
