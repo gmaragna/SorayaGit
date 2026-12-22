@@ -218,7 +218,7 @@ public sealed class SshSession : IDisposable
         _sessionId ??= (byte[])exchangeHash.Clone();
 
         // Sign the exchange hash with our host key
-        var signature = _hostKey.SignData(exchangeHash, HashAlgorithmName.SHA256);
+        var signature = _hostKey.SignData(exchangeHash, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence);
 
         // Build signature blob: string "ecdsa-sha2-nistp256" + string (DER signature)
         var sigBlob = BuildEcdsaSignatureBlob(signature);
