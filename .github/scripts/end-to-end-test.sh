@@ -5,12 +5,13 @@ SA=$(sed -E 's/.*Password=([^;]+).*/\1/' <<<"$TEST_SQLSERVER")
 C=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -1)
 sql(){ docker exec "$C" /opt/mssql-tools18/bin/sqlcmd -C -b -h -1 -W -S localhost -U sa -P "$SA" -d "${DB:-SorayaGitE2E}" -Q "SET NOCOUNT ON; SET QUOTED_IDENTIFIER ON; $1"; }
 fail(){ echo "::error title=End to end::$1"; F=1; }
+report(){ sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App log::/' <<<"$1"; }
 export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitE2E"
 export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080 RESET_ADMIN_PASSWORD=Ci-only-Passw0rd Ssh__DataDir="$RUNNER_TEMP/ssh"
 start(){
   dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot "$PWD/SorayaGit" >> app.log 2>&1 & PID=$!
   for i in $(seq 60); do curl -fs http://localhost:8080/health >/dev/null && return; sleep 1; done
-  fail "the app did not start"; tail -c 5000 app.log; exit 1
+  fail "the app did not start"; report "$(tail -c 5000 app.log)"; exit 1
 }
 stop(){ kill $PID; wait $PID; }
 start; stop
@@ -50,6 +51,6 @@ echo "--- SQL"; sql "EXEC usp_Statistics; SELECT TOP 3 Path, Size FROM fn_Files(
 stop
 echo "--- log"; grep -vE '^\s+(at|---)|^info:' app.log | head -c 6000
 if grep -qE '^Warning:|Unhandled exception|^fail:' app.log; then
-  grep -E -A6 '^Warning:|Unhandled exception|^fail:' app.log | head -c 5000 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g;s/^/::error title=App log::/'; F=1
+  report "$(grep -E -A6 '^Warning:|Unhandled exception|^fail:' app.log | head -c 5000)"; F=1
 fi
 exit ${F:-0}
