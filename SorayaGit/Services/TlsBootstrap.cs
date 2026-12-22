@@ -104,9 +104,9 @@ public static class TlsBootstrap
 
     private static TlsSettings? ReadFromSqlServer(string connectionString)
     {
+        using var conn = new SqlConnection(connectionString);
         try
         {
-            using var conn = new SqlConnection(connectionString);
             conn.Open();
 
             using var cmd = conn.CreateCommand();
@@ -121,7 +121,9 @@ public static class TlsBootstrap
         }
         catch (SqlException)
         {
-            // Database or table may not exist yet on first run
+            // Database or table may not exist yet on first run. The pool remembers a failed login for
+            // a few seconds, which would also stop the connections made right after creating them.
+            SqlConnection.ClearPool(conn);
             return null;
         }
     }
