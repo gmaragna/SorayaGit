@@ -1,0 +1,3775 @@
+@page "/repo/{RepoName}/ide"
+@page "/repo/{RepoName}/ide/{*FilePath}"
+@layout IdeLayout
+@rendermode InteractiveServer
+@using MyPersonalGit.Data
+@using MyPersonalGit.Services
+@using MyPersonalGit.Components.Shared
+@using static MyPersonalGit.Components.Shared.IdeTabBar
+@using static MyPersonalGit.Components.Shared.IdeSettingsPanel
+@inject IWebIdeService WebIdeService
+@inject IJSRuntime JS
+@inject IConfiguration Config
+@inject NavigationManager Navigation
+@inject CurrentUserService UserService
+@inject IAdminService AdminService
+@inject IAiCompletionService AiCompletionService
+@inject IAiChatService AiChatService
+@using Microsoft.Extensions.Localization
+@using MyPersonalGit.Resources
+@inject IStringLocalizer<SharedResource> L
+@implements IAsyncDisposable
+
+<div class="ide-container @(isZenMode ? "ide-zen-mode" : "")" @onkeydown="HandleGlobalKeyDown" tabindex="0" @ref="ideContainerRef">
+    @if (isZenMode)
+    {
+        <button class="ide-zen-exit" @onclick="ToggleZenMode" title="Exit Zen Mode (Esc)">
+            <i class="bi bi-fullscreen-exit"></i>
+        </button>
+    }
+    <div class="ide-sidebar" style="@(sidebarWidth > 0 ? $"width:{sidebarWidth}px;" : "")">
+        <div class="ide-sidebar-tabs">
+            <button class="ide-sidebar-tab @(sidebarMode == "files" ? "active" : "")" @onclick='() => ToggleSidebarMode("files")' title="@L["Ide_Explorer"]">
+                <i class="bi bi-files"></i>
+            </button>
+            <button class="ide-sidebar-tab @(sidebarMode == "search" ? "active" : "")" @onclick='() => ToggleSidebarMode("search")' title="@L["Ide_Search"]">
+                <i class="bi bi-search"></i>
+            </button>
+            <button class="ide-sidebar-tab @(sidebarMode == "sourcecontrol" ? "active" : "")" @onclick='() => ToggleSidebarMode("sourcecontrol")' title="@L["Ide_SourceControl"]">
+                <i class="bi bi-git"></i>
+            </button>
+            <button class="ide-sidebar-tab @(sidebarMode == "outline" ? "active" : "")" @onclick="OpenOutlinePanel" title="@L["Ide_Outline"]">
+                <i class="bi bi-list-nested"></i>
+            </button>
+            <button class="ide-sidebar-tab @(sidebarMode == "debug" ? "active" : "")" @onclick='() => ToggleSidebarMode("debug")' title="Debug">
+                <i class="bi bi-bug"></i>
+            </button>
+            @if (aiChatEnabled)
+            {
+                <button class="ide-sidebar-tab @(sidebarMode == "aichat" ? "active" : "")" @onclick='() => ToggleSidebarMode("aichat")' title="AI Assistant">
+                    <i class="bi bi-stars" style="@(sidebarMode == "aichat" ? "color:#c084fc;" : "")"></i>
+                </button>
+            }
+            <button class="ide-sidebar-tab @(sidebarMode == "branchdiff" ? "active" : "")" @onclick='() => ToggleSidebarMode("branchdiff")' title="Branch Diff">
+                <i class="bi bi-arrow-left-right"></i>
+            </button>
+            <button class="ide-sidebar-tab @(sidebarMode == "settings" ? "active" : "")" @onclick='() => ToggleSidebarMode("settings")' title="@L["Ide_Settings"]" style="margin-top: auto;">
+                <i class="bi bi-gear"></i>
+            </button>
+        </div>
+        <div class="ide-sidebar-content">
+            @if (sidebarMode == "files")
+            {
+                <IdeFileTree Nodes="treeNodes"
+                             ActiveFilePath="@activeTabPath"
+                             ModifiedFiles="modifiedFiles"
+                             CanEdit="UserService.IsLoggedIn"
+                             OnFileSelected="HandleFileSelected"
+                             OnNewFile="HandleNewFile"
+                             OnNewFolder="HandleNewFolder"
+                             OnDeletePath="HandleDeletePath"
+                             OnRenamePath="HandleRenamePath" />
+            }
+            else if (sidebarMode == "search")
+            {
+                <IdeSearchPanel RepoName="@RepoName"
+                                Branch="@currentBranch"
+                                OnResultSelected="HandleSearchResultSelected"
+                                OnReplace="HandleSearchReplace" />
+            }
+            else if (sidebarMode == "sourcecontrol")
+            {
+                <div class="ide-source-control">
+                    <div class="ide-sc-header px-3 py-2">
+                        <span class="small fw-semibold">@L["Ide_SourceControl"]</span>
+                        @if (modifiedFiles.Count > 0)
+                        {
+                            <span class="badge bg-primary rounded-pill ms-2">@modifiedFiles.Count</span>
+                        }
+                    </div>
+                    @if (modifiedFiles.Count == 0)
+                    {
+                        <div class="text-muted small px-3 py-2">
+                            <i class="bi bi-check-circle me-1"></i>@L["Ide_NoChanges"]
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ide-sc-files">
+                            @foreach (var filePath in modifiedFiles)
+                            {
+                                var fileName = System.IO.Path.GetFileName(filePath);
+                                <div class="ide-sc-file" @onclick="() => OpenDiffView(filePath)" title="@L["Ide_ClickViewDiff"]">
+                                    <i class="bi bi-file-earmark-diff me-2 text-warning"></i>
+                                    <span class="ide-sc-filename">@fileName</span>
+                                    <span class="ide-sc-filepath text-muted ms-2">@filePath</span>
+                                </div>
+                            }
+                        </div>
+                        @if (UserService.IsLoggedIn && modifiedFiles.Count > 0)
+                        {
+                            <div class="px-3 py-2 border-top" style="border-color: #3c3c3c !important;">
+                                <div class="input-group input-group-sm">
+                                    <input type="text" class="form-control" style="background:#3c3c3c;border-color:#555;color:#ccc;"
+                                           @bind="stashMessage" placeholder="@L["Ide_StashMessage"]" />
+                                    <button class="btn btn-outline-secondary btn-sm" @onclick="StashChanges" title="@L["Ide_StashChanges"]">
+                                        <i class="bi bi-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <!-- Stashes -->
+                    <div class="ide-sc-header px-3 py-2" style="border-top: 1px solid #3c3c3c;">
+                        <span class="small fw-semibold">@L["Ide_Stash"]</span>
+                        <button class="btn btn-sm btn-link text-muted p-0 ms-auto" @onclick="LoadStashes" title="@L["Ide_Refresh"]">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                    </div>
+                    @if (isLoadingStashes)
+                    {
+                        <div class="text-center py-2"><span class="spinner-border spinner-border-sm text-muted"></span></div>
+                    }
+                    else if (stashes.Count == 0)
+                    {
+                        <div class="text-muted small px-3 py-1"><i class="bi bi-archive me-1"></i>@L["Ide_NoStashes"]</div>
+                    }
+                    else
+                    {
+                        <div class="ide-sc-files">
+                            @foreach (var stash in stashes)
+                            {
+                                <div class="ide-sc-file">
+                                    <i class="bi bi-archive me-2 text-info"></i>
+                                    <span class="ide-sc-filename" style="font-size:0.75rem;">@stash.Message</span>
+                                    <span class="ms-auto d-flex gap-1">
+                                        <button class="btn btn-link btn-sm text-muted p-0" @onclick="() => ApplyStash(stash.Index)" title="@L["Ide_ApplyStash"]">
+                                            <i class="bi bi-box-arrow-down" style="font-size:0.7rem;"></i>
+                                        </button>
+                                        <button class="btn btn-link btn-sm text-muted p-0" @onclick="() => DropStash(stash.Index)" title="@L["Ide_DropStash"]">
+                                            <i class="bi bi-trash" style="font-size:0.7rem;"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        <div class="px-3 py-1">
+                            <button class="btn btn-outline-info btn-sm w-100" @onclick="PopStash">
+                                <i class="bi bi-box-arrow-up me-1"></i>@L["Ide_PopStash"]
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+            else if (sidebarMode == "outline")
+            {
+                <div class="ide-source-control">
+                    <div class="ide-sc-header px-3 py-2">
+                        <span class="small fw-semibold">@L["Ide_Outline"]</span>
+                        @if (activeTabPath != null)
+                        {
+                            <button class="btn btn-sm btn-link text-muted p-0 ms-auto" @onclick="RefreshOutline" title="@L["Ide_Refresh"]">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        }
+                    </div>
+                    @if (activeTabPath == null)
+                    {
+                        <div class="text-muted small px-3 py-2">
+                            <i class="bi bi-info-circle me-1"></i>@L["Ide_OpenFileOutline"]
+                        </div>
+                    }
+                    else if (isLoadingOutline)
+                    {
+                        <div class="text-center py-3">
+                            <span class="spinner-border spinner-border-sm text-muted"></span>
+                        </div>
+                    }
+                    else if (outlineSymbols.Count == 0)
+                    {
+                        <div class="text-muted small px-3 py-2">
+                            <i class="bi bi-info-circle me-1"></i>@L["Ide_NoSymbolsFound"]
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ide-sc-files">
+                            @foreach (var symbol in outlineSymbols)
+                            {
+                                <div class="ide-sc-file" @onclick="() => GoToSymbol(symbol)" title="@symbol.Name — Line @symbol.Line">
+                                    <i class="bi @GetSymbolIcon(symbol.Kind) me-2" style="color: @GetSymbolColor(symbol.Kind);"></i>
+                                    <span class="ide-sc-filename">@symbol.Name</span>
+                                    <span class="ide-sc-filepath text-muted ms-2">Ln @symbol.Line</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else if (sidebarMode == "debug")
+            {
+                <div class="p-2">
+                    <div class="small fw-semibold mb-2"><i class="bi bi-bug me-1"></i>Debug</div>
+                    <div class="mb-2">
+                        <select class="form-select form-select-sm" style="font-size:0.78rem;background:#3c3c3c;border-color:#555;color:#ccc;" @bind="selectedDebugLanguage">
+                            <option value="">Auto-detect</option>
+                            <option value="python">Python (debugpy)</option>
+                            <option value="csharp">C# (netcoredbg)</option>
+                            <option value="javascript">JavaScript (js-debug)</option>
+                            <option value="typescript">TypeScript (js-debug)</option>
+                            <option value="go">Go (Delve)</option>
+                            <option value="rust">Rust (lldb-dap)</option>
+                            <option value="java">Java (JDWP)</option>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-1 mb-2">
+                        @if (!isDebugging)
+                        {
+                            <button class="btn btn-sm btn-success flex-fill" @onclick="StartDebugSession" disabled="@(activeTabPath == null)">
+                                <i class="bi bi-play-fill me-1"></i>Start
+                            </button>
+                        }
+                        else
+                        {
+                            @if (isDebugPaused)
+                            {
+                                <button class="btn btn-sm btn-primary" @onclick="DebugContinue" title="Continue (F5)"><i class="bi bi-play-fill"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="DebugStepOver" title="Step Over (F10)"><i class="bi bi-skip-forward"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="DebugStepIn" title="Step In (F11)"><i class="bi bi-box-arrow-in-down"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="DebugStepOut" title="Step Out"><i class="bi bi-box-arrow-up"></i></button>
+                            }
+                            <button class="btn btn-sm btn-danger ms-auto" @onclick="StopDebugSession"><i class="bi bi-stop-fill"></i></button>
+                        }
+                    </div>
+                    @if (isDebugging && debugCallStack.Count > 0)
+                    {
+                        <div class="small fw-semibold mb-1">Call Stack</div>
+                        <div class="mb-2" style="max-height: 200px; overflow-y: auto;">
+                            @foreach (var frame in debugCallStack)
+                            {
+                                <div class="ide-problems-item" style="padding: 2px 4px;" @onclick="() => NavigateToDebugFrame(frame)">
+                                    <span class="text-truncate">@frame.Name</span>
+                                    <span class="text-muted small ms-auto">:@frame.Line</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (isDebugging && debugVariables.Count > 0)
+                    {
+                        <div class="small fw-semibold mb-1">Variables</div>
+                        <div style="max-height: 300px; overflow-y: auto;">
+                            @foreach (var v in debugVariables)
+                            {
+                                <div style="font-size: 0.75rem; padding: 1px 4px; display: flex; gap: 4px;">
+                                    <span style="color: #4fc1ff;">@v.Name</span>
+                                    <span class="text-muted">=</span>
+                                    <span class="text-truncate" style="color: #ce9178;">@v.Value</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (debugOutput.Count > 0)
+                    {
+                        <div class="small fw-semibold mb-1 mt-2">Output</div>
+                        <div style="max-height: 200px; overflow-y: auto; font-size: 0.72rem; font-family: monospace; background: #1e1e1e; padding: 4px; border-radius: 3px;">
+                            @foreach (var o in debugOutput)
+                            {
+                                <div style="color: @(o.Category == "stderr" ? "#f85149" : "#ccc"); white-space: pre-wrap;">@o.Text</div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else if (sidebarMode == "branchdiff")
+            {
+                <div class="p-2">
+                    <div class="small fw-semibold mb-2">Branch Diff</div>
+                    <label class="form-label small mb-1">Base</label>
+                    <select class="form-select form-select-sm mb-2" style="font-size:0.78rem;" @bind="branchDiffBase">
+                        @foreach (var b in branches)
+                        {
+                            <option value="@b">@b</option>
+                        }
+                    </select>
+                    <label class="form-label small mb-1">Compare</label>
+                    <select class="form-select form-select-sm mb-2" style="font-size:0.78rem;" @bind="branchDiffCompare">
+                        @foreach (var b in branches)
+                        {
+                            <option value="@b">@b</option>
+                        }
+                    </select>
+                    <button class="btn btn-sm btn-primary w-100 mb-2" @onclick="LoadBranchDiff"
+                            disabled="@(branchDiffBase == branchDiffCompare || isLoadingBranchDiff)">
+                        <i class="bi bi-arrow-left-right me-1"></i>Compare
+                    </button>
+                    @if (isLoadingBranchDiff)
+                    {
+                        <div class="text-center py-2"><span class="spinner-border spinner-border-sm text-muted"></span></div>
+                    }
+                    @if (branchDiffFiles.Count > 0)
+                    {
+                        <div class="small text-muted mb-1">@branchDiffFiles.Count file(s) changed</div>
+                        <div style="overflow-y:auto; max-height: calc(100vh - 300px);">
+                            @foreach (var f in branchDiffFiles)
+                            {
+                                <div class="ide-sc-file @(f.Path == branchDiffSelectedFile ? "active" : "")" style="cursor:pointer; padding: 3px 6px; font-size: 0.78rem;"
+                                     @onclick="() => ViewBranchDiffFile(f.Path, f.Status)">
+                                    <span class="me-1 fw-bold" style="color: @(f.Status == "Added" ? "#2ea043" : f.Status == "Deleted" ? "#f85149" : f.Status == "Renamed" ? "#d29922" : "#0078d4")">
+                                        @(f.Status == "Added" ? "A" : f.Status == "Deleted" ? "D" : f.Status == "Renamed" ? "R" : "M")
+                                    </span>
+                                    <span class="text-truncate">@f.Path</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (showBranchDiff)
+                    {
+                        <button class="btn btn-sm btn-outline-secondary w-100 mt-2" @onclick="CloseBranchDiffEditor">
+                            <i class="bi bi-x me-1"></i>Close Diff
+                        </button>
+                    }
+                </div>
+            }
+            else if (sidebarMode == "aichat" && aiChatEnabled)
+            {
+                <IdeAiChatPanel SelectedCode="@aiSelectedCode" @ref="aiChatPanelRef"
+                                Language="@GetLanguageDisplayName(activeTabPath)"
+                                FileName="@(activeTabPath != null ? System.IO.Path.GetFileName(activeTabPath) : null)"
+                                FileContent="@GetCurrentFileContent()"
+                                OnApplyCode="HandleAiApplyCode"
+                                OnInsertNewFile="HandleAiInsertNewFile" />
+            }
+            else if (sidebarMode == "settings")
+            {
+                <IdeSettingsPanel EditorId="@editorId"
+                                  SplitEditorId="@splitEditorId"
+                                  OnSettingsChanged="HandleSettingsChanged" />
+            }
+        </div>
+    </div>
+    <div class="ide-resize-handle ide-resize-sidebar" style="left: @(sidebarWidth > 0 ? sidebarWidth : 280)px;" @onmousedown="StartSidebarResize"></div>
+
+    <div class="ide-tabs">
+        <div class="ide-tabs-row">
+            <IdeTabBar Tabs="openTabs"
+                       ActiveTabPath="@activeTabPath"
+                       OnTabSelected="HandleTabSelected"
+                       OnTabClosed="HandleTabClosed"
+                       OnTabReordered="HandleTabReordered"
+                       OnTabPinToggled="HandleTabPinToggled" />
+            @if (openTabs.Count > 0)
+            {
+                @if (activeTabPath != null && IsMarkdownFile(activeTabPath))
+                {
+                    <button class="ide-action-btn @(showMarkdownPreview ? "active" : "")" @onclick="ToggleMarkdownPreview" title="@L["Ide_TogglePreview"]">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                }
+                <button class="ide-action-btn @(isBlameActive ? "active" : "")" @onclick="ToggleBlame" title="@(isBlameActive ? L["Ide_HideGitBlame"] : L["Ide_ShowGitBlame"])">
+                    <i class="bi bi-person-lines-fill"></i>
+                </button>
+                <button class="ide-action-btn" @onclick="ShowFileHistory" title="@L["Ide_FileHistory"]">
+                    <i class="bi bi-clock-history"></i>
+                </button>
+                <button class="ide-action-btn" @onclick="HandleToggleMinimap" title="@L["Ide_ToggleMinimap"]">
+                    <i class="bi bi-map"></i>
+                </button>
+                <button class="ide-split-btn" @onclick="ToggleSplitEditor" title="@(isSplit ? L["Ide_CloseSplit"] : L["Ide_SplitEditor"])">
+                    <i class="bi @(isSplit ? "bi-layout-sidebar-reverse" : "bi-layout-split")"></i>
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (activeTabPath != null && !showDiffView)
+    {
+        <div class="ide-breadcrumbs">
+            <span class="ide-breadcrumb" @onclick='() => sidebarMode = "files"'>@RepoName</span>
+            @foreach (var segment in GetBreadcrumbSegments(activeTabPath))
+            {
+                <i class="bi bi-chevron-right ide-breadcrumb-sep"></i>
+                <span class="ide-breadcrumb-wrapper">
+                    <span class="ide-breadcrumb @(segment.IsLast ? "active" : "")"
+                          @onclick="() => { if (!segment.IsLast) ShowBreadcrumbSiblings(segment.Path, false); else ShowBreadcrumbSiblings(GetParentBreadcrumbPath(segment.Path), true); }">@segment.Name</span>
+                    @if (breadcrumbDropdownPath != null && ((breadcrumbDropdownPath == segment.Path && !breadcrumbDropdownIsLast) || (segment.IsLast && breadcrumbDropdownIsLast && breadcrumbDropdownPath == GetParentBreadcrumbPath(segment.Path))))
+                    {
+                        <div class="ide-breadcrumb-dropdown">
+                            @if (breadcrumbSiblings != null)
+                            {
+                                @foreach (var sibling in breadcrumbSiblings.Take(20))
+                                {
+                                    var sibIsFolder = sibling.Type == "tree";
+                                    <div class="ide-breadcrumb-item @(sibling.Path == activeTabPath ? "active" : "")"
+                                         @onclick="() => BreadcrumbSiblingClicked(sibling)">
+                                        <i class="bi @(sibIsFolder ? "bi-folder text-warning" : "bi-file-earmark text-muted") me-2" style="font-size:0.75rem;"></i>
+                                        <span>@sibling.Name</span>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+                </span>
+            }
+            @if (breadcrumbDropdownPath != null)
+            {
+                <div class="ide-breadcrumb-backdrop" @onclick="() => breadcrumbDropdownPath = null"></div>
+            }
+        </div>
+    }
+
+    <div class="ide-editor">
+        @if (isLoading)
+        {
+            <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                <span class="spinner-border spinner-border-sm me-2"></span>@L["Ide_Loading"]
+            </div>
+        }
+        else if (openTabs.Count == 0 && !showDiffView)
+        {
+            <div class="ide-welcome d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                <i class="bi bi-braces display-3 mb-3 opacity-25"></i>
+                <h5 class="fw-light opacity-50">@L["Ide_WebIde"]</h5>
+                <p class="small opacity-50">@L["Ide_WelcomeMessage"] <kbd>Ctrl+P</kbd> @L["Ide_ToGetStarted"]</p>
+                <div class="mt-3 small opacity-50">
+                    <p class="mb-1"><kbd>Ctrl+Shift+P</kbd> @L["Ide_Commands"] &middot; <kbd>Ctrl+P</kbd> @L["Ide_QuickOpen"] &middot; <kbd>Ctrl+`</kbd> @L["Ide_Terminal"] &middot; <kbd>?</kbd> @L["Ide_Shortcuts"]</p>
+                </div>
+            </div>
+        }
+
+        @* Diff views — rendered on top, hidden when not active *@
+        @if (showDiffView)
+        {
+            <div class="ide-diff-header px-3 py-1">
+                <i class="bi bi-file-earmark-diff me-2"></i>
+                <span class="small">@L["Ide_Diff"]: @diffFilePath</span>
+                <button class="btn btn-sm btn-link text-muted ms-auto p-0" @onclick="CloseDiffView">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div id="diff-editor-container" style="width: 100%; flex: 1;"></div>
+        }
+        @if (showBranchDiff)
+        {
+            <div class="ide-diff-header px-3 py-1">
+                <i class="bi bi-arrow-left-right me-2"></i>
+                <span class="small">@branchDiffBase ... @branchDiffCompare : @branchDiffSelectedFile</span>
+                <button class="btn btn-sm btn-link text-muted ms-auto p-0" @onclick="CloseBranchDiffEditor">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div id="branch-diff-editor-container" style="width: 100%; flex: 1;"></div>
+        }
+
+        @* Image preview *@
+        @if (!showDiffView && !showBranchDiff && activeTabPath != null && IsImageFile(activeTabPath))
+        {
+            <div class="ide-preview ide-image-preview">
+                <img src="/api/v1/ide/@RepoName/raw/@activeTabPath?branch=@Uri.EscapeDataString(currentBranch)" alt="@System.IO.Path.GetFileName(activeTabPath)" />
+            </div>
+        }
+
+        @* Markdown preview *@
+        @if (!showDiffView && !showBranchDiff && activeTabPath != null && IsMarkdownFile(activeTabPath) && showMarkdownPreview)
+        {
+            <div class="ide-preview ide-markdown-preview">
+                <div class="ide-markdown-toolbar">
+                    <button class="ide-action-btn active" title="@L["Ide_Preview"]">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <button class="ide-action-btn" @onclick="ExitMarkdownPreview" title="@L["Ide_Edit"]">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                </div>
+                <div class="ide-markdown-body" id="markdown-preview-container">
+                    @((MarkupString)renderedMarkdown)
+                </div>
+            </div>
+        }
+        @if (!showDiffView && !showBranchDiff && activeTabPath != null && IsMarkdownFile(activeTabPath) && !showMarkdownPreview)
+        {
+            <div class="ide-markdown-toolbar" style="position: absolute; top: 4px; right: 20px; z-index: 5;">
+                <button class="ide-action-btn" @onclick="ToggleMarkdownPreview" title="@L["Ide_Preview"]">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+        }
+
+        @* Monaco editor — always in the DOM, hidden when diff/preview is active *@
+        <div class="ide-editor-panes @(isSplit ? "split" : "")" style="@(showDiffView || showBranchDiff || openTabs.Count == 0 || showMarkdownPreview || (activeTabPath != null && IsImageFile(activeTabPath)) ? "display: none;" : "")">
+            <div id="monaco-container" class="ide-pane" @onclick="() => SetActivePane(1)"></div>
+            @if (isSplit)
+            {
+                <div class="ide-pane-divider"></div>
+                <div id="monaco-container-split" class="ide-pane" @onclick="() => SetActivePane(2)"></div>
+            }
+        </div>
+    </div>
+
+    <div class="ide-bottom-panel @(showHistory ? "expanded" : "")" style="@(bottomPanelHeight > 0 ? $"max-height:{bottomPanelHeight}px;height:{bottomPanelHeight}px;" : "")">
+        <div class="ide-resize-bottom" @onmousedown="StartBottomResize"></div>
+        <div class="ide-bottom-tabs">
+            <button class="ide-bottom-tab @(bottomPanelMode == "commits" ? "active" : "")" @onclick='() => bottomPanelMode = "commits"'>
+                <i class="bi bi-git me-1"></i>@L["Ide_Commits"]
+            </button>
+            <button class="ide-bottom-tab @(bottomPanelMode == "graph" ? "active" : "")" @onclick="LoadCommitGraph">
+                <i class="bi bi-diagram-3 me-1"></i>@L["Ide_Graph"]
+            </button>
+            <button class="ide-bottom-tab @(bottomPanelMode == "problems" ? "active" : "")" @onclick='() => bottomPanelMode = "problems"'>
+                <i class="bi bi-exclamation-triangle me-1"></i>Problems
+                @if (errorCount > 0)
+                {
+                    <span class="ide-problems-badge ide-badge-error">@errorCount</span>
+                }
+                @if (warningCount > 0)
+                {
+                    <span class="ide-problems-badge ide-badge-warning">@warningCount</span>
+                }
+            </button>
+            <button class="ide-bottom-tab @(bottomPanelMode == "tasks" ? "active" : "")" @onclick='() => bottomPanelMode = "tasks"'>
+                <i class="bi bi-play-circle me-1"></i>Tasks
+            </button>
+            <button class="ide-bottom-tab @(bottomPanelMode == "terminal" ? "active" : "")" @onclick="ToggleTerminal">
+                <i class="bi bi-terminal me-1"></i>@L["Ide_Terminal"]
+            </button>
+            @if (bottomPanelMode == "terminal")
+            {
+                @foreach (var term in terminalTabs)
+                {
+                    <button class="ide-bottom-tab ide-term-tab @(term.Id == activeTerminalId ? "active" : "")"
+                            @onclick="() => SwitchTerminal(term.Id)">
+                        @term.Name
+                        @if (terminalTabs.Count > 1)
+                        {
+                            <span class="ide-term-close" @onclick="() => CloseTerminal(term.Id)" @onclick:stopPropagation="true">
+                                <i class="bi bi-x"></i>
+                            </span>
+                        }
+                    </button>
+                }
+                <button class="ide-bottom-tab ide-term-add" @onclick="AddTerminal" title="@L["Ide_NewTerminal"]">
+                    <i class="bi bi-plus"></i>
+                </button>
+            }
+            @if (showHistory)
+            {
+                <button class="ide-bottom-tab @(bottomPanelMode == "history" ? "active" : "")" @onclick='() => bottomPanelMode = "history"'>
+                    <i class="bi bi-clock-history me-1"></i>@L["Ide_History"]
+                    <button class="btn btn-sm btn-link text-muted p-0 ms-1" @onclick="CloseHistory" @onclick:stopPropagation="true">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </button>
+            }
+        </div>
+        @if (bottomPanelMode == "commits")
+        {
+            <IdeCommitPanel Changes="pendingChanges"
+                            OnCommit="HandleCommit"
+                            IsCommitting="isCommitting" />
+        }
+        else if (bottomPanelMode == "graph")
+        {
+            <div class="ide-graph-panel" style="flex: 1; overflow: auto;">
+                @if (isLoadingGraph)
+                {
+                    <div class="text-center py-3"><span class="spinner-border spinner-border-sm text-muted"></span></div>
+                }
+                else if (commitGraph.Count == 0)
+                {
+                    <div class="text-muted small px-3 py-2">@L["Ide_NoCommits"]</div>
+                }
+                else
+                {
+                    <table class="ide-graph-table">
+                        @foreach (var entry in commitGraph)
+                        {
+                            <tr class="ide-graph-row">
+                                <td class="ide-graph-line" style="width: @((maxGraphColumn + 1) * 16 + 8)px;">
+                                    <svg height="24" width="@((maxGraphColumn + 1) * 16 + 8)">
+                                        <circle cx="@(entry.Column * 16 + 8)" cy="12" r="4" fill="@GetGraphColor(entry.Column)" />
+                                        @foreach (var parentSha in entry.ParentShas)
+                                        {
+                                            var parentEntry = commitGraph.FirstOrDefault(e => e.Sha == parentSha);
+                                            if (parentEntry != null)
+                                            {
+                                                var px = parentEntry.Column * 16 + 8;
+                                                var cx = entry.Column * 16 + 8;
+                                                <line x1="@cx" y1="12" x2="@px" y2="24" stroke="@GetGraphColor(Math.Min(entry.Column, parentEntry.Column))" stroke-width="1.5" />
+                                            }
+                                        }
+                                    </svg>
+                                </td>
+                                <td class="ide-graph-sha"><code>@entry.ShortSha</code></td>
+                                <td class="ide-graph-msg">
+                                    @entry.Message
+                                    @foreach (var b in entry.Branches)
+                                    {
+                                        <span class="ide-graph-branch">@b</span>
+                                    }
+                                </td>
+                                <td class="ide-graph-author">@entry.Author</td>
+                                <td class="ide-graph-date">@entry.Date.LocalDateTime.ToString("MMM dd")</td>
+                            </tr>
+                        }
+                    </table>
+                }
+            </div>
+        }
+        else if (bottomPanelMode == "problems")
+        {
+            <div class="ide-problems-panel">
+                @if (allDiagnostics.Count == 0)
+                {
+                    <div class="text-muted small px-3 py-2">No problems detected.</div>
+                }
+                else
+                {
+                    @foreach (var group in allDiagnostics.GroupBy(d => d.FilePath))
+                    {
+                        <div class="ide-problems-file">
+                            <div class="ide-problems-file-header">
+                                <i class="bi bi-file-earmark-code me-1"></i>
+                                <span>@System.IO.Path.GetFileName(group.Key)</span>
+                                <span class="text-muted ms-1 small">@group.Key</span>
+                                <span class="ide-problems-count ms-auto">@group.Count()</span>
+                            </div>
+                            @foreach (var diag in group.OrderBy(d => d.StartLineNumber))
+                            {
+                                <div class="ide-problems-item" @onclick="() => NavigateToDiagnostic(diag)">
+                                    <i class="bi @(diag.Severity == 8 ? "bi-x-circle-fill text-danger" : diag.Severity == 4 ? "bi-exclamation-triangle-fill text-warning" : "bi-info-circle-fill text-info") me-1"></i>
+                                    <span class="ide-problems-msg">@diag.Message</span>
+                                    <span class="text-muted small ms-auto">[@diag.StartLineNumber, @diag.StartColumn]</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        }
+        else if (bottomPanelMode == "tasks")
+        {
+            <div class="ide-taskrunner">
+                <div class="ide-taskrunner-toolbar">
+                    <select @bind="selectedTask" class="ide-taskrunner-select">
+                        @foreach (var task in availableTasks)
+                        {
+                            <option value="@task.Command">@task.Label</option>
+                        }
+                    </select>
+                    <input @bind="customTaskCommand" class="ide-taskrunner-select" style="flex:1;" placeholder="or type a command..." />
+                    <button class="ide-taskrunner-run" @onclick="RunTask" disabled="@isTaskRunning">
+                        <i class="bi bi-play-fill"></i> Run
+                    </button>
+                    @if (isTaskRunning)
+                    {
+                        <button class="ide-taskrunner-stop" @onclick="StopTask">
+                            <i class="bi bi-stop-fill"></i> Stop
+                        </button>
+                    }
+                    <button class="ide-taskrunner-clear" @onclick="ClearTaskOutput">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+                <div class="ide-taskrunner-output">
+                    @foreach (var line in taskOutputLines)
+                    {
+                        <div class="ide-taskrunner-line @(line.IsError ? "ide-taskrunner-stderr" : "")">
+                            @if (line.FilePath != null)
+                            {
+                                <span class="ide-taskrunner-link" @onclick="() => NavigateToTaskError(line)">@line.Text</span>
+                            }
+                            else
+                            {
+                                @line.Text
+                            }
+                        </div>
+                    }
+                    @if (taskExitCode.HasValue)
+                    {
+                        <div class="ide-taskrunner-line" style="color: @(taskExitCode == 0 ? "#2ea043" : "#f85149"); font-weight: 600; margin-top: 4px;">
+                            Process exited with code @taskExitCode
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else if (bottomPanelMode == "terminal")
+        {
+            <div class="ide-terminal-wrapper">
+                @foreach (var term in terminalTabs)
+                {
+                    <div style="@(term.Id == activeTerminalId ? "" : "display:none;") width:100%; height:100%;">
+                        <IdeTerminal RepoName="@RepoName" IsVisible="@(bottomPanelMode == "terminal" && term.Id == activeTerminalId)" />
+                    </div>
+                }
+            </div>
+        }
+        else if (bottomPanelMode == "history" && showHistory)
+        {
+            <div class="ide-history-panel">
+                <div class="ide-history-header px-3 py-1">
+                    <i class="bi bi-clock-history me-1"></i>
+                    <span class="small fw-semibold">History: @(activeTabPath != null ? System.IO.Path.GetFileName(activeTabPath) : "")</span>
+                </div>
+                @if (isLoadingHistory)
+                {
+                    <div class="text-center py-3">
+                        <span class="spinner-border spinner-border-sm text-muted"></span>
+                    </div>
+                }
+                else if (fileHistory.Count == 0)
+                {
+                    <div class="text-muted small px-3 py-2">@L["Ide_NoHistoryFound"]</div>
+                }
+                else
+                {
+                    <div class="ide-history-list">
+                        @foreach (var entry in fileHistory)
+                        {
+                            <div class="ide-history-entry px-3 py-2">
+                                <div class="d-flex align-items-center">
+                                    <code class="text-info me-2">@entry.ShortSha</code>
+                                    <span class="small fw-semibold text-truncate">@entry.Message</span>
+                                </div>
+                                <div class="small text-muted mt-1">
+                                    <i class="bi bi-person me-1"></i>@entry.Author
+                                    <span class="ms-2"><i class="bi bi-calendar me-1"></i>@entry.Date.LocalDateTime.ToString("yyyy-MM-dd HH:mm")</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="ide-status-bar">
+        <div class="ide-status-left">
+            <span class="ide-status-item" title="@L["Ide_Branch"]">
+                <i class="bi bi-git me-1"></i>@currentBranch
+            </span>
+            @if (modifiedFiles.Count > 0)
+            {
+                <span class="ide-status-item text-warning" title="@L["Ide_UnsavedChanges"]">
+                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>@modifiedFiles.Count @L["Ide_Change"]
+                </span>
+            }
+            @if (errorCount > 0 || warningCount > 0)
+            {
+                <button class="ide-status-item ide-status-btn" @onclick='() => bottomPanelMode = "problems"' title="Problems">
+                    @if (errorCount > 0)
+                    {
+                        <i class="bi bi-x-circle-fill me-1" style="color:#f85149;font-size:0.6rem;"></i><span>@errorCount</span>
+                    }
+                    @if (warningCount > 0)
+                    {
+                        <i class="bi bi-exclamation-triangle-fill ms-1 me-1" style="color:#d29922;font-size:0.6rem;"></i><span>@warningCount</span>
+                    }
+                </button>
+            }
+        </div>
+        <div class="ide-status-right">
+            @if (activeTabPath != null)
+            {
+                <span class="ide-status-item" title="@L["Ide_CursorPosition"]">
+                    Ln @cursorLine, Col @cursorColumn
+                </span>
+                @if (selectionLength > 0)
+                {
+                    <span class="ide-status-item" title="@L["Ide_Selection"]">
+                        (@selectionLength @L["Ide_Selected"])
+                    </span>
+                }
+                <button class="ide-status-item ide-status-btn" @onclick="HandleToggleWordWrap" title="@L["Ide_ToggleWordWrap"]">
+                    <i class="bi bi-text-wrap me-1"></i>@(currentWordWrap == "on" ? L["Ide_WrapOn"] : L["Ide_WrapOff"])
+                </button>
+                <span class="ide-status-item" title="@L["Ide_Language"]">
+                    @GetLanguageDisplayName(activeTabPath)
+                </span>
+                <span class="ide-status-item" title="@L["Ide_Encoding"]">
+                    UTF-8
+                </span>
+            }
+            @{ var lspLang = GetLspLanguage(activeTabPath); }
+            @if (lspLang != null)
+            {
+                var status = lspStatus.GetValueOrDefault(lspLang, "inactive");
+                var color = status == "running" ? "#3c3" : status == "error" ? "#c33" : "#888";
+                <span class="ide-status-item" title="LSP: @lspLang (@status)">
+                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem; color: @color;"></i>LSP
+                </span>
+            }
+            @if (aiCompletionEnabled)
+            {
+                <span class="ide-status-item" title="AI Code Completion">
+                    <i class="bi bi-stars me-1" style="color:#c084fc;"></i>AI
+                </span>
+            }
+            @if (collabEnabled)
+            {
+                <button class="ide-status-item ide-status-btn" @onclick="ToggleCollaboration" title="@(collabActive ? "Leave collaboration" : "Start collaboration")">
+                    <i class="bi bi-people-fill me-1" style="color: @(collabActive ? "#2ea043" : "#888");"></i>
+                    @if (collabActive)
+                    {
+                        <span>@(collabParticipantCount + 1)</span>
+                    }
+                    else
+                    {
+                        <span>Collab</span>
+                    }
+                </button>
+            }
+            <button class="ide-status-item ide-status-btn" @onclick="ToggleZenMode" title="@L["Ide_ZenMode"]">
+                <i class="bi bi-arrows-fullscreen"></i>
+            </button>
+            <button class="ide-status-item ide-status-btn" @onclick="() => { showShortcutHelp = true; StateHasChanged(); }" title="@L["Ide_KeyboardShortcuts"]">
+                <i class="bi bi-keyboard me-1"></i>@L["Ide_Shortcuts"]
+            </button>
+        </div>
+    </div>
+</div>
+
+@if (showQuickOpen)
+{
+    <IdeQuickOpen TreeNodes="treeNodes"
+                  RecentFiles="recentFiles"
+                  OnFileSelected="HandleFileSelected"
+                  OnClose="() => { showQuickOpen = false; StateHasChanged(); }" />
+}
+
+@if (showCommandPalette)
+{
+    <IdeCommandPalette HasActiveFile="@(activeTabPath != null)"
+                       IsBlameActive="@isBlameActive"
+                       OnCommand="HandleCommand"
+                       OnClose="() => { showCommandPalette = false; StateHasChanged(); }" />
+}
+
+@if (showShortcutHelp)
+{
+    <IdeShortcutHelp OnClose="() => { showShortcutHelp = false; StateHasChanged(); }" />
+}
+
+@* Toast notifications *@
+@if (toasts.Count > 0)
+{
+    <div class="ide-toast-container">
+        @foreach (var toast in toasts)
+        {
+            <div class="ide-toast ide-toast-@toast.Type">
+                <i class="bi @GetToastIcon(toast.Type) me-2"></i>
+                <span>@toast.Message</span>
+                <button class="ide-toast-close" @onclick="() => DismissToast(toast.Id)">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string RepoName { get; set; } = "";
+    [Parameter] public string? FilePath { get; set; }
+
+    private List<TreeNode>? treeNodes;
+    private List<OpenTab> openTabs = new();
+    private Stack<string> closedTabHistory = new();
+    private string? activeTabPath;
+    private string currentBranch = "main";
+    private List<string> branches = new();
+    private HashSet<string> modifiedFiles = new();
+    private Dictionary<string, string> fileContents = new();
+    private bool isLoading = true;
+    private bool isCommitting;
+    private string sidebarMode = "files";
+    private string previousSidebarMode = "files";
+    private string? editorId;
+    private List<FileChange> pendingChanges = new();
+    private DotNetObjectReference<WebIde>? dotNetRef;
+
+    // Split editor state
+    private bool isSplit;
+    private string? splitEditorId;
+    private int activePane = 1;
+    private string? splitActiveTabPath;
+
+    // Bottom panel state
+    private string bottomPanelMode = "commits";
+
+    // Terminal tabs
+    private record TerminalTab(string Id, string Name);
+    private List<TerminalTab> terminalTabs = new() { new("term-1", "bash") };
+    private string activeTerminalId = "term-1";
+    private int terminalCounter = 1;
+
+    // Quick open state
+    private bool showQuickOpen;
+
+    // Command palette state
+    private bool showCommandPalette;
+
+    // Shortcut help state
+    private bool showShortcutHelp;
+
+    // Status bar cursor state
+    private int cursorLine = 1;
+    private int cursorColumn = 1;
+    private int selectionLength;
+
+    // Diff view state
+    private bool showDiffView;
+    private string? diffFilePath;
+    private string? diffEditorId;
+
+    // Branch diff state
+    private bool showBranchDiff;
+    private string? branchDiffBase;
+    private string? branchDiffCompare;
+    private List<BranchDiffFile> branchDiffFiles = new();
+    private string? branchDiffSelectedFile;
+    private string? branchDiffEditorId;
+    private bool isLoadingBranchDiff;
+
+    // Preview state
+    private bool showMarkdownPreview;
+    private string renderedMarkdown = "";
+
+    // LSP state
+    private Dictionary<string, string> lspStatus = new(); // language -> "running"|"error"|"disconnected"
+
+    // Problems panel state
+    private List<DiagnosticItem> allDiagnostics = new();
+    private int errorCount;
+    private int warningCount;
+    private record DiagnosticItem(string FilePath, int StartLineNumber, int StartColumn, int EndLineNumber, int EndColumn, string Message, int Severity, string Source, string Code);
+
+    // Task runner state
+    private record TaskDef(string Label, string Command);
+    private record TaskOutputLine(string Text, bool IsError, string? FilePath, int Line, int Column);
+    private List<TaskDef> availableTasks = new()
+    {
+        new("dotnet build", "dotnet build"),
+        new("dotnet test", "dotnet test"),
+        new("npm install", "npm install"),
+        new("npm run build", "npm run build"),
+        new("npm test", "npm test"),
+        new("go build ./...", "go build ./..."),
+        new("go test ./...", "go test ./..."),
+        new("make", "make"),
+        new("python -m pytest", "python -m pytest"),
+    };
+    private string selectedTask = "dotnet build";
+    private string customTaskCommand = "";
+    private bool isTaskRunning;
+    private List<TaskOutputLine> taskOutputLines = new();
+    private int? taskExitCode;
+
+    // Debugger state
+    private bool isDebugging;
+    private bool isDebugPaused;
+    private record DebugStackFrame(int Id, string Name, string Source, int Line);
+    private record DebugVariable(string Name, string Value, string Type);
+    private record DebugOutputLine(string Text, string Category);
+    private List<DebugStackFrame> debugCallStack = new();
+    private List<DebugVariable> debugVariables = new();
+    private List<DebugOutputLine> debugOutput = new();
+
+    // AI completion state
+    private bool aiCompletionEnabled;
+
+    // AI chat state
+    private bool aiChatEnabled;
+    private string? aiSelectedCode;
+    private IdeAiChatPanel? aiChatPanelRef;
+
+    // Collaboration state
+    private bool collabEnabled;
+    private bool collabActive;
+    private int collabParticipantCount;
+
+    // Debug language selector
+    private string selectedDebugLanguage = "";
+
+    // Blame state
+    private bool isBlameActive;
+
+    // File history state
+    private bool showHistory;
+    private bool isLoadingHistory;
+    private List<FileHistoryEntry> fileHistory = new();
+
+    // Settings
+    private EditorSettings? currentSettings;
+
+    // Word wrap state
+    private string currentWordWrap = "off";
+
+    // Outline state
+    private bool isLoadingOutline;
+    private List<DocumentSymbol> outlineSymbols = new();
+
+    // Toast notification state
+    private List<ToastMessage> toasts = new();
+    private int toastCounter;
+
+    // Git graph state
+    private List<CommitGraphEntry> commitGraph = new();
+    private bool isLoadingGraph;
+    private int maxGraphColumn;
+
+    // Zen mode state
+    private bool isZenMode;
+
+    // Auto-save state
+    private System.Threading.Timer? autoSaveTimer;
+    private bool autoSaveEnabled;
+    private int autoSaveDelay = 1000;
+
+    // Workspace state persistence
+    private bool workspaceRestored;
+
+    // Panel resize state
+    private int sidebarWidth;
+    private int bottomPanelHeight;
+
+    // Element reference for keyboard events
+    private ElementReference ideContainerRef;
+
+    // Helper types
+    private record DocumentSymbol(string Name, string Kind, int Line, int Column);
+    private record ToastMessage(int Id, string Message, string Type);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var uri = new Uri(Navigation.Uri);
+            var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+            var branchParam = query["branch"];
+            if (!string.IsNullOrEmpty(branchParam))
+                currentBranch = branchParam;
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+
+            var systemSettings = await AdminService.GetSystemSettingsAsync();
+            var projectRoot = !string.IsNullOrEmpty(systemSettings.ProjectRoot)
+                ? systemSettings.ProjectRoot
+                : Config["Git:ProjectRoot"] ?? Config["Git:ReposPath"] ?? "/repos";
+            branches = await Task.Run(() =>
+            {
+                var repoPath = System.IO.Path.Combine(projectRoot, RepoName);
+                if (!LibGit2Sharp.Repository.IsValid(repoPath))
+                {
+                    repoPath = repoPath + ".git";
+                    if (!LibGit2Sharp.Repository.IsValid(repoPath))
+                    {
+                        repoPath = System.IO.Path.Combine(projectRoot, RepoName, RepoName + ".git");
+                    }
+                }
+                try
+                {
+                    using var repo = new LibGit2Sharp.Repository(repoPath);
+                    return repo.Branches
+                        .Where(b => !b.IsRemote)
+                        .Select(b => b.FriendlyName)
+                        .OrderBy(b => b)
+                        .ToList();
+                }
+                catch
+                {
+                    return new List<string> { "main" };
+                }
+            });
+
+            if (!branches.Contains(currentBranch) && branches.Count > 0)
+                currentBranch = branches[0];
+
+            // Initialize branch diff dropdowns so they're not null when the user clicks Compare
+            if (branches.Count > 0)
+            {
+                branchDiffBase = currentBranch;
+                branchDiffCompare = branches.FirstOrDefault(b => b != currentBranch) ?? currentBranch;
+            }
+
+            // Set feature flags before first render so sidebar/status bar items appear immediately
+            if (systemSettings.AiCompletionEnabled && !string.IsNullOrEmpty(systemSettings.AiCompletionEndpoint))
+                aiCompletionEnabled = true;
+            if (systemSettings.AiChatEnabled && systemSettings.AiCompletionEnabled)
+                aiChatEnabled = true;
+            if (systemSettings.CollaborationEnabled)
+                collabEnabled = true;
+        }
+        catch
+        {
+            treeNodes = new();
+            branches = new List<string> { "main" };
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                dotNetRef = DotNetObjectReference.Create(this);
+
+                await JS.InvokeVoidAsync("monacoInterop.init");
+                await LoadSavedSettings();
+
+                var theme = await JS.InvokeAsync<string>("themeHelper.get");
+                var monacoTheme = theme == "dark" ? "vs-dark" : "vs";
+
+                var editorOptions = new Dictionary<string, object>
+                {
+                    { "theme", monacoTheme },
+                    { "fontSize", currentSettings?.FontSize ?? 14 },
+                    { "minimap", currentSettings?.MinimapEnabled ?? true }
+                };
+
+                editorId = await JS.InvokeAsync<string>("monacoInterop.createEditor", "monaco-container", editorOptions);
+
+                if (currentSettings != null)
+                {
+                    await ApplySettingsToEditor(editorId);
+                }
+
+                await JS.InvokeVoidAsync("monacoInterop.onDidChangeContent", editorId, dotNetRef, "OnEditorContentChanged");
+                await JS.InvokeVoidAsync("monacoInterop.onDidChangeCursorPosition", editorId, dotNetRef, "OnCursorPositionChanged");
+                await JS.InvokeVoidAsync("monacoInterop.enableColorDecorations", editorId);
+                await JS.InvokeVoidAsync("monacoInterop.enableMinimapHighlights", editorId);
+                await JS.InvokeVoidAsync("monacoInterop.registerDefinitionProvider", editorId, dotNetRef);
+
+                // Initialize keyboard shortcut interceptor, debugger gutter, LSP client, snippets, and AI completion
+                await JS.InvokeVoidAsync("ideKeys.init", dotNetRef);
+                await JS.InvokeVoidAsync("ideDebugger.enableBreakpointGutter", editorId, dotNetRef);
+                await JS.InvokeVoidAsync("ideLsp.init", dotNetRef);
+                await JS.InvokeVoidAsync("ideSnippets.load");
+
+                try
+                {
+                    var sysSettings = await AdminService.GetSystemSettingsAsync();
+
+                    // AI inline completion (existing feature)
+                    if (sysSettings.AiCompletionEnabled && !string.IsNullOrEmpty(sysSettings.AiCompletionEndpoint))
+                    {
+                        aiCompletionEnabled = true;
+                        try
+                        {
+                            await JS.InvokeVoidAsync("ideAiComplete.init", dotNetRef);
+                            await JS.InvokeVoidAsync("ideAiComplete.enable");
+                        }
+                        catch (Exception ex) { Console.WriteLine($"[AI Complete] Init error: {ex.Message}"); }
+                    }
+
+                    // AI Chat & context menu actions
+                    if (sysSettings.AiChatEnabled && sysSettings.AiCompletionEnabled)
+                    {
+                        try
+                        {
+                            await JS.InvokeVoidAsync("ideAiChat.init", dotNetRef);
+                            await JS.InvokeVoidAsync("ideAiChat.registerContextMenuActionsById", editorId);
+                        }
+                        catch (Exception ex) { Console.WriteLine($"[AI Chat] Init error: {ex.Message}"); }
+                    }
+
+                    StateHasChanged();
+                }
+                catch (Exception ex) { Console.WriteLine($"[IDE] Settings init error: {ex.Message}"); }
+
+                // Set up drag-and-drop file upload on the file tree
+                await JS.InvokeVoidAsync("ideUpload.setupDropZone", "ide-file-tree-root", dotNetRef, "OnFilesDropped");
+
+                // Restore workspace state (open tabs, sidebar, etc.)
+                if (!string.IsNullOrEmpty(FilePath))
+                {
+                    await HandleFileSelected(FilePath);
+                }
+                else if (!workspaceRestored)
+                {
+                    await RestoreWorkspaceState();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Monaco init error: {ex.Message}");
+            }
+        }
+    }
+
+    private async Task LoadSavedSettings()
+    {
+        try
+        {
+            var saved = await JS.InvokeAsync<string?>("localStorage.getItem", "ide-settings");
+            if (!string.IsNullOrEmpty(saved))
+            {
+                currentSettings = System.Text.Json.JsonSerializer.Deserialize<EditorSettings>(saved);
+                if (currentSettings != null)
+                {
+                    autoSaveEnabled = currentSettings.AutoSaveEnabled;
+                    autoSaveDelay = currentSettings.AutoSaveDelay;
+                }
+            }
+        }
+        catch { }
+    }
+
+    private async Task AutoSaveFile(string filePath)
+    {
+        if (!UserService.IsLoggedIn || editorId == null) return;
+
+        try
+        {
+            var content = await JS.InvokeAsync<string>("monacoInterop.getFileContent", editorId, filePath);
+            if (content == null) return;
+
+            fileContents[filePath] = content;
+
+            await WebIdeService.CommitMultipleFilesAsync(
+                RepoName,
+                currentBranch,
+                UserService.Username,
+                $"{UserService.Username}@personalgit.local",
+                $"Auto-save: {System.IO.Path.GetFileName(filePath)}",
+                new List<FileChange> { new FileChange(filePath, content, "modify") }
+            );
+
+            modifiedFiles.Remove(filePath);
+            var tab = openTabs.FirstOrDefault(t => t.FilePath == filePath);
+            if (tab != null)
+            {
+                tab.IsDirty = false;
+                tab.OriginalContent = content;
+            }
+
+            // Update original content in Monaco so dirty tracking is correct
+            await JS.InvokeVoidAsync("monacoInterop.updateOriginalContent", editorId, filePath, content);
+
+            // Notify LSP about save
+            await LspDidSave(filePath, content);
+
+            UpdatePendingChanges();
+            ShowToast($"Auto-saved {System.IO.Path.GetFileName(filePath)}", "info");
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Auto-save failed: {ex.Message}");
+        }
+    }
+
+    private async Task SaveWorkspaceState()
+    {
+        try
+        {
+            var state = new
+            {
+                openFiles = openTabs.Select(t => new { t.FilePath, t.IsPinned }).ToList(),
+                activeFile = activeTabPath,
+                sidebarMode = sidebarMode,
+                bottomPanel = bottomPanelMode,
+                branch = currentBranch
+            };
+            var json = System.Text.Json.JsonSerializer.Serialize(state);
+            await JS.InvokeVoidAsync("localStorage.setItem", $"ide-workspace-{RepoName}", json);
+        }
+        catch { }
+    }
+
+    private async Task RestoreWorkspaceState()
+    {
+        try
+        {
+            var json = await JS.InvokeAsync<string?>("localStorage.getItem", $"ide-workspace-{RepoName}");
+            if (string.IsNullOrEmpty(json)) return;
+
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            // Only restore if same branch
+            if (root.TryGetProperty("branch", out var branchEl) && branchEl.GetString() != currentBranch)
+                return;
+
+            if (root.TryGetProperty("sidebarMode", out var sidebarEl))
+                sidebarMode = sidebarEl.GetString() ?? "files";
+
+            if (root.TryGetProperty("bottomPanel", out var bottomEl))
+                bottomPanelMode = bottomEl.GetString() ?? "commits";
+
+            if (root.TryGetProperty("openFiles", out var filesEl))
+            {
+                var activeFile = root.TryGetProperty("activeFile", out var activeEl) ? activeEl.GetString() : null;
+
+                foreach (var fileEl in filesEl.EnumerateArray())
+                {
+                    // Support both PascalCase and camelCase (anonymous type serializes as PascalCase)
+                    string? filePath = null;
+                    if (fileEl.TryGetProperty("FilePath", out var fpEl))
+                        filePath = fpEl.GetString();
+                    else if (fileEl.TryGetProperty("filePath", out var fpEl2))
+                        filePath = fpEl2.GetString();
+                    if (string.IsNullOrEmpty(filePath)) continue;
+
+                    var isPinned = (fileEl.TryGetProperty("IsPinned", out var pinnedEl) || fileEl.TryGetProperty("isPinned", out pinnedEl)) && pinnedEl.GetBoolean();
+
+                    try
+                    {
+                        if (IsImageFile(filePath))
+                        {
+                            openTabs.Add(new OpenTab
+                            {
+                                FilePath = filePath,
+                                FileName = System.IO.Path.GetFileName(filePath),
+                                IsDirty = false,
+                                OriginalContent = "",
+                                IsPinned = isPinned
+                            });
+                        }
+                        else
+                        {
+                            var fileContent = await WebIdeService.GetFileContentAsync(RepoName, currentBranch, filePath);
+                            fileContents[filePath] = fileContent.Content;
+                            openTabs.Add(new OpenTab
+                            {
+                                FilePath = filePath,
+                                FileName = System.IO.Path.GetFileName(filePath),
+                                IsDirty = false,
+                                OriginalContent = fileContent.Content,
+                                IsPinned = isPinned
+                            });
+
+                            if (editorId != null)
+                            {
+                                await JS.InvokeVoidAsync("monacoInterop.openFile", editorId, filePath, fileContent.Content, !UserService.IsLoggedIn);
+                            }
+                        }
+                    }
+                    catch { /* file may have been deleted */ }
+                }
+
+                // Switch to the previously active tab
+                if (activeFile != null && openTabs.Any(t => t.FilePath == activeFile))
+                {
+                    await SwitchToTab(activeFile);
+                }
+                else if (openTabs.Count > 0)
+                {
+                    await SwitchToTab(openTabs[0].FilePath);
+                }
+            }
+
+            workspaceRestored = true;
+            StateHasChanged();
+        }
+        catch { }
+    }
+
+    private async Task ApplySettingsToEditor(string targetEditorId)
+    {
+        if (currentSettings == null) return;
+        try
+        {
+            var options = new
+            {
+                fontFamily = currentSettings.FontFamily,
+                fontSize = currentSettings.FontSize,
+                tabSize = currentSettings.TabSize,
+                wordWrap = currentSettings.WordWrap,
+                minimap = new { enabled = currentSettings.MinimapEnabled },
+                lineNumbers = currentSettings.LineNumbers ? "on" : "off",
+                renderWhitespace = currentSettings.RenderWhitespace,
+                folding = currentSettings.FoldingEnabled,
+                stickyScroll = new { enabled = currentSettings.StickyScrollEnabled },
+                guides = new { bracketPairs = currentSettings.BracketGuides, indentation = currentSettings.BracketGuides, highlightActiveBracketPair = currentSettings.BracketGuides, highlightActiveIndentation = currentSettings.BracketGuides },
+                fontLigatures = currentSettings.FontLigatures,
+                formatOnPaste = currentSettings.FormatOnPaste
+            };
+            await JS.InvokeVoidAsync("monacoInterop.updateEditorOptions", targetEditorId, options);
+            currentWordWrap = currentSettings.WordWrap;
+        }
+        catch { }
+    }
+
+    private async Task HandleFileSelected(string path)
+    {
+        if (showDiffView)
+        {
+            await CloseDiffView();
+        }
+        if (showBranchDiff)
+        {
+            await CloseBranchDiffEditor();
+        }
+
+        // Reset markdown preview when switching files
+        showMarkdownPreview = false;
+
+        var existingTab = openTabs.FirstOrDefault(t => t.FilePath == path);
+        if (existingTab != null)
+        {
+            await SwitchToTab(path);
+            return;
+        }
+
+        try
+        {
+            // Image files don't need content loaded into Monaco
+            if (IsImageFile(path))
+            {
+                var tab = new OpenTab
+                {
+                    FilePath = path,
+                    FileName = System.IO.Path.GetFileName(path),
+                    IsDirty = false,
+                    OriginalContent = ""
+                };
+                openTabs.Add(tab);
+                activeTabPath = path;
+                TrackRecentFile(path);
+                QueueWorkspaceSave();
+                StateHasChanged();
+                return;
+            }
+
+            var fileContent = await WebIdeService.GetFileContentAsync(RepoName, currentBranch, path);
+            fileContents[path] = fileContent.Content;
+
+            var openTab = new OpenTab
+            {
+                FilePath = path,
+                FileName = System.IO.Path.GetFileName(path),
+                IsDirty = false,
+                OriginalContent = fileContent.Content
+            };
+            openTabs.Add(openTab);
+
+            activeTabPath = path;
+            StateHasChanged();
+            await Task.Delay(50);
+
+            if (editorId != null)
+            {
+                await JS.InvokeVoidAsync("monacoInterop.layout", editorId);
+                var isReadOnly = !UserService.IsLoggedIn;
+                await JS.InvokeVoidAsync("monacoInterop.openFile", editorId, path, fileContent.Content, isReadOnly);
+                await JS.InvokeVoidAsync("monacoInterop.layout", editorId);
+
+                // Re-apply blame if active
+                if (isBlameActive)
+                {
+                    await LoadBlameForCurrentFile();
+                }
+
+                // Detect merge conflicts
+                await DetectConflicts();
+
+                // Notify LSP about opened document
+                await LspDidOpen(path, fileContent.Content);
+            }
+
+            TrackRecentFile(path);
+            QueueWorkspaceSave();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Failed to open file: {ex.Message}");
+        }
+    }
+
+    private async Task HandleTabSelected(string path)
+    {
+        if (showBranchDiff) await CloseBranchDiffEditor();
+        if (showDiffView) await CloseDiffView();
+        await SwitchToTab(path);
+    }
+
+    private void HandleTabPinToggled(string filePath)
+    {
+        QueueWorkspaceSave();
+        StateHasChanged();
+    }
+
+    private void HandleTabReordered((int from, int to) args)
+    {
+        if (args.from < 0 || args.from >= openTabs.Count || args.to < 0 || args.to >= openTabs.Count) return;
+        var tab = openTabs[args.from];
+        openTabs.RemoveAt(args.from);
+        openTabs.Insert(args.to, tab);
+        QueueWorkspaceSave();
+        StateHasChanged();
+    }
+
+    private async Task SwitchToTab(string path)
+    {
+        var targetEditorId = activePane == 2 && isSplit ? splitEditorId : editorId;
+
+        if (targetEditorId != null && fileContents.ContainsKey(path))
+        {
+            await JS.InvokeVoidAsync("monacoInterop.openFile", targetEditorId, path, fileContents[path], !UserService.IsLoggedIn);
+        }
+
+        if (activePane == 2 && isSplit)
+            splitActiveTabPath = path;
+        else
+            activeTabPath = path;
+
+        // Notify LSP about opened document
+        if (fileContents.TryGetValue(path, out var content))
+            await LspDidOpen(path, content);
+
+        // Re-apply blame if active
+        if (isBlameActive && editorId != null)
+        {
+            await LoadBlameForCurrentFile();
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task HandleTabClosed(string path)
+    {
+        if (editorId != null && modifiedFiles.Contains(path))
+        {
+            try
+            {
+                var content = await JS.InvokeAsync<string>("monacoInterop.getFileContent", editorId, path);
+                fileContents[path] = content;
+            }
+            catch { }
+        }
+
+        if (editorId != null)
+        {
+            try
+            {
+                // Notify LSP about closed document
+                await LspDidClose(path);
+                await JS.InvokeVoidAsync("monacoInterop.closeFile", editorId, path);
+            }
+            catch { }
+        }
+
+        // Track closed tab for undo (Ctrl+Shift+T)
+        closedTabHistory.Push(path);
+        if (closedTabHistory.Count > 20) { var temp = new Stack<string>(closedTabHistory.Take(20).Reverse()); closedTabHistory = temp; }
+
+        var tabIndex = openTabs.FindIndex(t => t.FilePath == path);
+        openTabs.RemoveAll(t => t.FilePath == path);
+        modifiedFiles.Remove(path);
+        fileContents.Remove(path);
+
+        if (activeTabPath == path)
+        {
+            if (openTabs.Count > 0)
+            {
+                var newIndex = Math.Min(tabIndex, openTabs.Count - 1);
+                await SwitchToTab(openTabs[newIndex].FilePath);
+            }
+            else
+            {
+                activeTabPath = null;
+                if (isBlameActive)
+                {
+                    isBlameActive = false;
+                }
+            }
+        }
+
+        UpdatePendingChanges();
+        QueueWorkspaceSave();
+        StateHasChanged();
+    }
+
+    private async Task HandleCommit((string message, List<FileChange> changes) args)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        isCommitting = true;
+        StateHasChanged();
+
+        try
+        {
+            var commitChanges = new List<FileChange>();
+            foreach (var change in args.changes)
+            {
+                string? content = null;
+                if (change.Action != "delete" && editorId != null)
+                {
+                    try
+                    {
+                        content = await JS.InvokeAsync<string>("monacoInterop.getFileContent", editorId, change.Path);
+                    }
+                    catch
+                    {
+                        content = fileContents.GetValueOrDefault(change.Path);
+                    }
+                }
+                commitChanges.Add(new FileChange(change.Path, content ?? change.Content, change.Action, change.OldPath));
+            }
+
+            await WebIdeService.CommitMultipleFilesAsync(
+                RepoName,
+                currentBranch,
+                UserService.Username,
+                $"{UserService.Username}@personalgit.local",
+                args.message,
+                commitChanges
+            );
+
+            foreach (var change in commitChanges)
+            {
+                modifiedFiles.Remove(change.Path);
+                var tab = openTabs.FirstOrDefault(t => t.FilePath == change.Path);
+                if (tab != null)
+                {
+                    tab.IsDirty = false;
+                    tab.OriginalContent = fileContents.GetValueOrDefault(change.Path, "");
+                }
+            }
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            UpdatePendingChanges();
+            ShowToast(L["Ide_CommitSuccessful"], "success");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Commit failed: {ex.Message}");
+            ShowToast($"Commit failed: {ex.Message}", "error");
+        }
+        finally
+        {
+            isCommitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task HandleNewFile(string folderPath)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        try
+        {
+            var fileName = await JS.InvokeAsync<string>("prompt", "Enter file name:");
+            if (string.IsNullOrWhiteSpace(fileName)) return;
+
+            var newPath = string.IsNullOrEmpty(folderPath) ? fileName : $"{folderPath}/{fileName}";
+
+            await WebIdeService.CreateFileAsync(
+                RepoName, currentBranch, newPath, "",
+                UserService.Username, $"{UserService.Username}@personalgit.local"
+            );
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            StateHasChanged();
+            await HandleFileSelected(newPath);
+            ShowToast($"Created {fileName}", "success");
+        }
+        catch (Exception ex)
+        {
+            ShowToast($"Failed to create file: {ex.Message}", "error");
+        }
+    }
+
+    private async Task HandleNewFolder(string folderPath)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        try
+        {
+            var folderName = await JS.InvokeAsync<string>("prompt", "Enter folder name:");
+            if (string.IsNullOrWhiteSpace(folderName)) return;
+
+            var newPath = string.IsNullOrEmpty(folderPath) ? folderName : $"{folderPath}/{folderName}";
+            var keepPath = $"{newPath}/.gitkeep";
+
+            await WebIdeService.CreateFileAsync(
+                RepoName, currentBranch, keepPath, "",
+                UserService.Username, $"{UserService.Username}@personalgit.local"
+            );
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            StateHasChanged();
+        }
+        catch { }
+    }
+
+    private async Task HandleDeletePath(string path)
+    {
+        if (!UserService.IsLoggedIn)
+        {
+            Console.WriteLine("Delete failed: not logged in");
+            return;
+        }
+
+        try
+        {
+            var confirmed = await JS.InvokeAsync<bool>("confirm", $"Are you sure you want to delete '{path}'?");
+            if (!confirmed) return;
+
+            await WebIdeService.DeletePathAsync(
+                RepoName, currentBranch, path,
+                UserService.Username, $"{UserService.Username}@personalgit.local"
+            );
+
+            var tab = openTabs.FirstOrDefault(t => t.FilePath == path);
+            if (tab != null)
+            {
+                await HandleTabClosed(path);
+            }
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            StateHasChanged();
+            ShowToast($"Deleted '{System.IO.Path.GetFileName(path)}'", "success");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Delete failed: {ex.Message}");
+            ShowToast($"Failed to delete '{path}': {ex.Message}", "error");
+        }
+    }
+
+    private async Task HandleRenamePath((string oldPath, string newPath) args)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        try
+        {
+            var newName = await JS.InvokeAsync<string>("prompt", "Enter new name:", System.IO.Path.GetFileName(args.oldPath));
+            if (string.IsNullOrWhiteSpace(newName)) return;
+
+            var directory = System.IO.Path.GetDirectoryName(args.oldPath)?.Replace("\\", "/");
+            var newFullPath = string.IsNullOrEmpty(directory) ? newName : $"{directory}/{newName}";
+
+            await WebIdeService.RenamePathAsync(
+                RepoName, currentBranch, args.oldPath, newFullPath,
+                UserService.Username, $"{UserService.Username}@personalgit.local"
+            );
+
+            var tab = openTabs.FirstOrDefault(t => t.FilePath == args.oldPath);
+            if (tab != null)
+            {
+                tab.FilePath = newFullPath;
+                tab.FileName = System.IO.Path.GetFileName(newFullPath);
+                if (activeTabPath == args.oldPath)
+                    activeTabPath = newFullPath;
+
+                if (fileContents.TryGetValue(args.oldPath, out var content))
+                {
+                    fileContents.Remove(args.oldPath);
+                    fileContents[newFullPath] = content;
+                }
+
+                if (modifiedFiles.Remove(args.oldPath))
+                    modifiedFiles.Add(newFullPath);
+            }
+
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            StateHasChanged();
+        }
+        catch { }
+    }
+
+    private async Task HandleSearchResultSelected((string filePath, int lineNumber) args)
+    {
+        await HandleFileSelected(args.filePath);
+
+        if (editorId != null)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("monacoInterop.revealLine", editorId, args.lineNumber);
+            }
+            catch { }
+        }
+
+        sidebarMode = "files";
+        StateHasChanged();
+    }
+
+    private async Task HandleSearchReplace((string search, string replace, string? filePath) args)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        var filesToReplace = new List<string>();
+        if (args.filePath != null)
+        {
+            filesToReplace.Add(args.filePath);
+        }
+        else
+        {
+            // Collect all unique file paths from current search results (we need to load them)
+            // The search panel will have triggered a search, so we need to get the affected files
+            // Do a search to find all affected files
+            var results = await WebIdeService.SearchFilesAsync(RepoName, currentBranch, args.search);
+            filesToReplace = results.Select(r => r.FilePath).Distinct().ToList();
+        }
+
+        foreach (var file in filesToReplace)
+        {
+            // Ensure file is loaded
+            if (!fileContents.ContainsKey(file))
+            {
+                try
+                {
+                    var fc = await WebIdeService.GetFileContentAsync(RepoName, currentBranch, file);
+                    fileContents[file] = fc.Content;
+
+                    // Add to open tabs if not already
+                    if (!openTabs.Any(t => t.FilePath == file))
+                    {
+                        openTabs.Add(new OpenTab
+                        {
+                            FilePath = file,
+                            FileName = System.IO.Path.GetFileName(file),
+                            IsDirty = false,
+                            OriginalContent = fc.Content
+                        });
+                    }
+                }
+                catch { continue; }
+            }
+
+            // Do the replacement
+            var content = fileContents[file];
+            var newContent = content.Replace(args.search, args.replace, StringComparison.OrdinalIgnoreCase);
+            if (content != newContent)
+            {
+                fileContents[file] = newContent;
+                modifiedFiles.Add(file);
+
+                var tab = openTabs.FirstOrDefault(t => t.FilePath == file);
+                if (tab != null) tab.IsDirty = true;
+
+                // Update Monaco model if it exists
+                try
+                {
+                    await JS.InvokeAsync<int>("monacoInterop.replaceInModel", file, args.search, args.replace);
+                }
+                catch { }
+            }
+        }
+
+        UpdatePendingChanges();
+        StateHasChanged();
+    }
+
+    private async Task HandleBranchChanged(string newBranch)
+    {
+        currentBranch = newBranch;
+
+        if (editorId != null)
+        {
+            foreach (var tab in openTabs.ToList())
+            {
+                try { await JS.InvokeVoidAsync("monacoInterop.closeFile", editorId, tab.FilePath); }
+                catch { }
+            }
+        }
+
+        openTabs.Clear();
+        activeTabPath = null;
+        modifiedFiles.Clear();
+        fileContents.Clear();
+        pendingChanges.Clear();
+        isBlameActive = false;
+
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+        }
+        catch
+        {
+            treeNodes = new();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public Task OnCursorPositionChanged(int line, int column, int selection)
+    {
+        cursorLine = line;
+        cursorColumn = column;
+        selectionLength = selection;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnFilesDropped(string fileName, string base64Content)
+    {
+        if (!UserService.IsLoggedIn) return;
+
+        try
+        {
+            var content = Convert.FromBase64String(base64Content);
+            var contentStr = System.Text.Encoding.UTF8.GetString(content);
+
+            // Check if it's a binary file (image, etc.)
+            var ext = System.IO.Path.GetExtension(fileName).ToLowerInvariant();
+            var isBinary = ext is ".png" or ".jpg" or ".jpeg" or ".gif" or ".webp" or ".ico" or ".bmp"
+                or ".zip" or ".tar" or ".gz" or ".pdf" or ".woff" or ".woff2" or ".ttf" or ".eot";
+
+            if (isBinary)
+            {
+                // For binary files, we need to commit them directly via the service
+                // Store as base64 in a special commit
+                await WebIdeService.CreateBinaryFileAsync(
+                    RepoName, currentBranch, fileName, content,
+                    UserService.Username, $"{UserService.Username}@personalgit.local"
+                );
+            }
+            else
+            {
+                await WebIdeService.CreateFileAsync(
+                    RepoName, currentBranch, fileName, contentStr,
+                    UserService.Username, $"{UserService.Username}@personalgit.local"
+                );
+            }
+
+            // Refresh tree and open the file
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            await InvokeAsync(StateHasChanged);
+            await HandleFileSelected(fileName);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"File upload error: {ex.Message}");
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnEditorContentChanged(string filePath)
+    {
+        var tab = openTabs.FirstOrDefault(t => t.FilePath == filePath);
+        if (tab == null) return;
+
+        if (editorId != null)
+        {
+            try
+            {
+                var content = await JS.InvokeAsync<string>("monacoInterop.getFileContent", editorId, filePath);
+                fileContents[filePath] = content;
+
+                var isDirty = content != tab.OriginalContent;
+                tab.IsDirty = isDirty;
+
+                if (isDirty)
+                    modifiedFiles.Add(filePath);
+                else
+                    modifiedFiles.Remove(filePath);
+
+                // Notify LSP about content change
+                await LspDidChange(filePath, content);
+
+                // Auto-save: reset timer on each change
+                if (autoSaveEnabled && isDirty)
+                {
+                    autoSaveTimer?.Dispose();
+                    autoSaveTimer = new System.Threading.Timer(async _ =>
+                    {
+                        await InvokeAsync(async () =>
+                        {
+                            await AutoSaveFile(filePath);
+                        });
+                    }, null, autoSaveDelay, System.Threading.Timeout.Infinite);
+                }
+
+                UpdatePendingChanges();
+                await InvokeAsync(StateHasChanged);
+            }
+            catch { }
+        }
+    }
+
+    private void QueueWorkspaceSave()
+    {
+        _ = SaveWorkspaceState();
+    }
+
+    private void UpdatePendingChanges()
+    {
+        pendingChanges = modifiedFiles
+            .Select(path =>
+            {
+                var tab = openTabs.FirstOrDefault(t => t.FilePath == path);
+                var content = fileContents.GetValueOrDefault(path, "");
+                var action = string.IsNullOrEmpty(tab?.OriginalContent) ? "add" : "modify";
+                return new FileChange(path, content, action);
+            })
+            .ToList();
+
+        // Update browser beforeunload warning
+        _ = UpdateUnsavedWarning();
+    }
+
+    private async Task UpdateUnsavedWarning()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("ideUnsaved.setHasChanges", modifiedFiles.Count > 0);
+        }
+        catch { }
+    }
+
+    // ---- Git Graph ----
+
+    private async Task LoadCommitGraph()
+    {
+        bottomPanelMode = "graph";
+        if (commitGraph.Count > 0) return; // already loaded
+
+        isLoadingGraph = true;
+        StateHasChanged();
+
+        try
+        {
+            commitGraph = await WebIdeService.GetCommitGraphAsync(RepoName, currentBranch);
+            maxGraphColumn = commitGraph.Count > 0 ? commitGraph.Max(e => e.Column) : 0;
+        }
+        catch { commitGraph = new(); }
+        finally
+        {
+            isLoadingGraph = false;
+            StateHasChanged();
+        }
+    }
+
+    private static string GetGraphColor(int column)
+    {
+        var colors = new[] { "#4fc1ff", "#2ea043", "#e2b93d", "#f85149", "#a371f7", "#ff7b72", "#79c0ff", "#d2a8ff" };
+        return colors[column % colors.Length];
+    }
+
+    // ---- Panel Resize ----
+
+    private async Task StartSidebarResize(MouseEventArgs e)
+    {
+        await JS.InvokeVoidAsync("ideResize.startSidebarResize", dotNetRef, e.ClientX);
+    }
+
+    private async Task StartBottomResize(MouseEventArgs e)
+    {
+        await JS.InvokeVoidAsync("ideResize.startBottomResize", dotNetRef, e.ClientY);
+    }
+
+    [JSInvokable]
+    public Task OnSidebarResized(int width)
+    {
+        sidebarWidth = Math.Clamp(width, 150, 600);
+        return InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public Task OnBottomPanelResized(int height)
+    {
+        bottomPanelHeight = Math.Clamp(height, 80, 500);
+        return InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnResizeEnd()
+    {
+        // Re-layout editors after resize
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+        if (splitEditorId != null)
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", splitEditorId); } catch { }
+    }
+
+    // ---- Go to Definition ----
+
+    [JSInvokable]
+    public async Task OnGoToDefinition(string symbol)
+    {
+        // Search repo for symbol definition when not found in loaded models
+        try
+        {
+            var results = await WebIdeService.SearchFilesAsync(RepoName, currentBranch, symbol);
+            var definitionPatterns = new[] { "class ", "interface ", "struct ", "enum ", "record ", "function ", "def ", "fn ", "func " };
+            var match = results.FirstOrDefault(r =>
+                definitionPatterns.Any(p => r.LineContent.Contains(p + symbol)));
+
+            if (match != null)
+            {
+                await HandleFileSelected(match.FilePath);
+                if (editorId != null)
+                {
+                    await Task.Delay(100);
+                    await JS.InvokeVoidAsync("monacoInterop.revealLine", editorId, match.LineNumber);
+                }
+                ShowToast($"{L["Ide_DefinitionFoundIn"]} {System.IO.Path.GetFileName(match.FilePath)}:{match.LineNumber}", "info");
+            }
+            else
+            {
+                ShowToast(L["Ide_NoDefinitionFound"], "warning");
+            }
+        }
+        catch { }
+    }
+
+    // ---- Git Stash ----
+
+    private List<StashEntry> stashes = new();
+    private bool isLoadingStashes;
+    private string stashMessage = "";
+
+    private async Task LoadStashes()
+    {
+        isLoadingStashes = true;
+        StateHasChanged();
+        try
+        {
+            stashes = await WebIdeService.GetStashesAsync(RepoName);
+        }
+        catch { stashes = new(); }
+        finally
+        {
+            isLoadingStashes = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task StashChanges()
+    {
+        if (!UserService.IsLoggedIn) return;
+        try
+        {
+            await WebIdeService.StashAsync(RepoName, UserService.Username,
+                $"{UserService.Username}@personalgit.local", string.IsNullOrWhiteSpace(stashMessage) ? null : stashMessage);
+            stashMessage = "";
+            modifiedFiles.Clear();
+            UpdatePendingChanges();
+            ShowToast(L["Ide_StashCreated"], "success");
+            await LoadStashes();
+        }
+        catch (Exception ex) { ShowToast(ex.Message, "error"); }
+    }
+
+    private async Task PopStash()
+    {
+        try
+        {
+            await WebIdeService.StashPopAsync(RepoName);
+            ShowToast(L["Ide_StashPopped"], "success");
+            await LoadStashes();
+            treeNodes = await WebIdeService.GetFullTreeAsync(RepoName, currentBranch);
+            StateHasChanged();
+        }
+        catch (Exception ex) { ShowToast(ex.Message, "error"); }
+    }
+
+    private async Task ApplyStash(int index)
+    {
+        try
+        {
+            await WebIdeService.StashApplyAsync(RepoName, index);
+            ShowToast(L["Ide_StashApplied"], "success");
+        }
+        catch (Exception ex) { ShowToast(ex.Message, "error"); }
+    }
+
+    private async Task DropStash(int index)
+    {
+        try
+        {
+            await WebIdeService.StashDropAsync(RepoName, index);
+            ShowToast(L["Ide_StashDropped"], "success");
+            await LoadStashes();
+        }
+        catch (Exception ex) { ShowToast(ex.Message, "error"); }
+    }
+
+    // ---- Recent Files ----
+
+    private List<string> recentFiles = new();
+    private const int MaxRecentFiles = 10;
+
+    private void TrackRecentFile(string filePath)
+    {
+        recentFiles.Remove(filePath);
+        recentFiles.Insert(0, filePath);
+        if (recentFiles.Count > MaxRecentFiles)
+            recentFiles.RemoveRange(MaxRecentFiles, recentFiles.Count - MaxRecentFiles);
+    }
+
+    // ---- Breadcrumb Siblings ----
+
+    private List<TreeNode>? breadcrumbSiblings;
+    private string? breadcrumbDropdownPath;
+    private bool breadcrumbDropdownIsLast;
+
+    private void ShowBreadcrumbSiblings(string folderPath, bool isLast)
+    {
+        if (breadcrumbDropdownPath == folderPath && breadcrumbDropdownIsLast == isLast)
+        {
+            breadcrumbDropdownPath = null;
+            breadcrumbSiblings = null;
+            return;
+        }
+
+        breadcrumbDropdownPath = folderPath;
+        breadcrumbDropdownIsLast = isLast;
+        breadcrumbSiblings = FindSiblingsAtPath(treeNodes, folderPath);
+        StateHasChanged();
+    }
+
+    private List<TreeNode>? FindSiblingsAtPath(List<TreeNode>? nodes, string path)
+    {
+        if (nodes == null) return null;
+
+        // Root level
+        if (string.IsNullOrEmpty(path)) return nodes;
+
+        foreach (var node in nodes)
+        {
+            if (node.Type == "tree" && node.Path == path)
+                return node.Children;
+
+            if (node.Type == "tree" && node.Children != null && path.StartsWith(node.Path + "/"))
+            {
+                var result = FindSiblingsAtPath(node.Children, path);
+                if (result != null) return result;
+            }
+        }
+
+        // Return parent level siblings
+        var parentPath = path.Contains('/') ? path[..path.LastIndexOf('/')] : "";
+        return FindSiblingsAtPath(nodes, parentPath);
+    }
+
+    private async Task BreadcrumbSiblingClicked(TreeNode sibling)
+    {
+        breadcrumbDropdownPath = null;
+        if (sibling.Type != "tree")
+            await HandleFileSelected(sibling.Path);
+    }
+
+    // ---- Merge Conflict Detection ----
+
+    private async Task DetectConflicts()
+    {
+        if (editorId == null || dotNetRef == null) return;
+        try
+        {
+            var count = await JS.InvokeAsync<int>("monacoInterop.detectConflicts", editorId, dotNetRef);
+            if (count > 0)
+            {
+                ShowToast($"{count} merge conflict{(count > 1 ? "s" : "")} detected", "warning");
+            }
+        }
+        catch { }
+    }
+
+    [JSInvokable]
+    public async Task OnConflictResolved()
+    {
+        // A conflict was resolved — refresh the content tracking
+        if (editorId != null && activeTabPath != null)
+        {
+            try
+            {
+                var content = await JS.InvokeAsync<string>("monacoInterop.getFileContent", editorId, activeTabPath);
+                if (content != null)
+                {
+                    fileContents[activeTabPath] = content;
+                    var tab = openTabs.FirstOrDefault(t => t.FilePath == activeTabPath);
+                    if (tab != null)
+                    {
+                        tab.IsDirty = content != tab.OriginalContent;
+                        if (tab.IsDirty) modifiedFiles.Add(activeTabPath);
+                    }
+                    UpdatePendingChanges();
+                    await InvokeAsync(StateHasChanged);
+                }
+            }
+            catch { }
+        }
+    }
+
+    // ---- Command Palette ----
+
+    private async Task HandleCommand(string commandId)
+    {
+        switch (commandId)
+        {
+            case "quickOpen":
+                showQuickOpen = true;
+                break;
+            case "search":
+                sidebarMode = "search";
+                break;
+            case "toggleTerminal":
+                ToggleTerminal();
+                break;
+            case "splitEditor":
+                await ToggleSplitEditor();
+                break;
+            case "toggleTheme":
+                await JS.InvokeVoidAsync("themeHelper.toggle");
+                break;
+            case "toggleBlame":
+                await ToggleBlame();
+                break;
+            case "fileHistory":
+                await ShowFileHistory();
+                break;
+            case "findReplace":
+                if (editorId != null)
+                    await JS.InvokeVoidAsync("monacoInterop.triggerFindReplace", editorId);
+                break;
+            case "goToLine":
+                if (editorId != null)
+                    await JS.InvokeVoidAsync("monacoInterop.triggerGoToLine", editorId);
+                break;
+            case "toggleMinimap":
+                if (editorId != null)
+                    await JS.InvokeAsync<bool>("monacoInterop.toggleMinimap", editorId);
+                break;
+            case "closeTab":
+                if (activeTabPath != null)
+                    await HandleTabClosed(activeTabPath);
+                break;
+            case "closeAllTabs":
+                foreach (var tab in openTabs.ToList())
+                    await HandleTabClosed(tab.FilePath);
+                break;
+            case "sourceControl":
+                sidebarMode = "sourcecontrol";
+                break;
+            case "settings":
+                sidebarMode = "settings";
+                break;
+            case "explorer":
+                sidebarMode = "files";
+                break;
+            case "outline":
+                await OpenOutlinePanel();
+                break;
+            case "zenMode":
+                await ToggleZenMode();
+                break;
+            case "toggleWordWrap":
+                await HandleToggleWordWrap();
+                break;
+            case "foldAll":
+                if (editorId != null)
+                    await JS.InvokeVoidAsync("monacoInterop.foldAll", editorId);
+                break;
+            case "unfoldAll":
+                if (editorId != null)
+                    await JS.InvokeVoidAsync("monacoInterop.unfoldAll", editorId);
+                break;
+            case "showShortcuts":
+                showShortcutHelp = true;
+                break;
+            case "toggleAutoSave":
+                autoSaveEnabled = !autoSaveEnabled;
+                if (currentSettings != null)
+                {
+                    currentSettings.AutoSaveEnabled = autoSaveEnabled;
+                    try
+                    {
+                        var json = System.Text.Json.JsonSerializer.Serialize(currentSettings);
+                        await JS.InvokeVoidAsync("localStorage.setItem", "ide-settings", json);
+                    }
+                    catch { }
+                }
+                ShowToast(autoSaveEnabled ? "Auto-save enabled" : "Auto-save disabled", "info");
+                break;
+            case "goToDefinition":
+                if (editorId != null)
+                    await JS.InvokeVoidAsync("eval", $"var e = monacoInterop._editors ? Object.values(monacoInterop._editors)[0] : null; if(e) e.trigger('keyboard', 'editor.action.revealDefinition');");
+                break;
+            case "stashChanges":
+                await StashChanges();
+                break;
+            case "popStash":
+                await PopStash();
+                break;
+        }
+        StateHasChanged();
+    }
+
+    // ---- Blame ----
+
+    private async Task ToggleBlame()
+    {
+        if (isBlameActive)
+        {
+            isBlameActive = false;
+            if (editorId != null)
+            {
+                try { await JS.InvokeVoidAsync("monacoInterop.clearBlameDecorations", editorId); }
+                catch { }
+            }
+        }
+        else
+        {
+            isBlameActive = true;
+            await LoadBlameForCurrentFile();
+        }
+        StateHasChanged();
+    }
+
+    private async Task LoadBlameForCurrentFile()
+    {
+        if (activeTabPath == null || editorId == null) return;
+
+        try
+        {
+            var blameData = await WebIdeService.GetFileBlameAsync(RepoName, currentBranch, activeTabPath);
+            var jsBlameData = blameData.Select(h => new
+            {
+                startLine = h.StartLine,
+                endLine = h.EndLine,
+                commitSha = h.CommitSha,
+                author = h.Author,
+                date = h.Date.ToString("o"),
+                message = h.Message
+            }).ToArray();
+
+            await JS.InvokeVoidAsync("monacoInterop.setBlameDecorations", editorId, jsBlameData);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Failed to load blame: {ex.Message}");
+        }
+    }
+
+    // ---- File History ----
+
+    private async Task ShowFileHistory()
+    {
+        if (activeTabPath == null) return;
+
+        showHistory = true;
+        bottomPanelMode = "history";
+        isLoadingHistory = true;
+        StateHasChanged();
+
+        try
+        {
+            fileHistory = await WebIdeService.GetFileHistoryAsync(RepoName, currentBranch, activeTabPath);
+        }
+        catch
+        {
+            fileHistory = new();
+        }
+        finally
+        {
+            isLoadingHistory = false;
+            StateHasChanged();
+        }
+    }
+
+    private void CloseHistory()
+    {
+        showHistory = false;
+        bottomPanelMode = "commits";
+        fileHistory.Clear();
+    }
+
+    // ---- Split Editor ----
+
+    private async Task ToggleSplitEditor()
+    {
+        if (isSplit)
+        {
+            await CloseSplitEditor();
+        }
+        else
+        {
+            await OpenSplitEditor();
+        }
+    }
+
+    private async Task OpenSplitEditor()
+    {
+        if (isSplit || editorId == null) return;
+
+        isSplit = true;
+        StateHasChanged();
+        await Task.Delay(50);
+
+        try
+        {
+            var editorOptions = new Dictionary<string, object>
+            {
+                { "fontSize", currentSettings?.FontSize ?? 14 },
+                { "minimap", currentSettings?.MinimapEnabled ?? true }
+            };
+
+            splitEditorId = await JS.InvokeAsync<string>("monacoInterop.createSplitEditor",
+                "monaco-container", editorId, editorOptions);
+
+            if (currentSettings != null && splitEditorId != null)
+            {
+                await ApplySettingsToEditor(splitEditorId);
+            }
+
+            if (splitEditorId != null && dotNetRef != null)
+            {
+                await JS.InvokeVoidAsync("monacoInterop.onDidChangeContent", splitEditorId, dotNetRef, "OnEditorContentChanged");
+            }
+
+            if (activeTabPath != null && fileContents.ContainsKey(activeTabPath))
+            {
+                splitActiveTabPath = activeTabPath;
+                await JS.InvokeVoidAsync("monacoInterop.openFile", splitEditorId, activeTabPath, fileContents[activeTabPath], !UserService.IsLoggedIn);
+            }
+
+            await JS.InvokeVoidAsync("monacoInterop.layout", editorId);
+            await JS.InvokeVoidAsync("monacoInterop.layout", splitEditorId);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Split editor error: {ex.Message}");
+            isSplit = false;
+            splitEditorId = null;
+        }
+    }
+
+    private async Task CloseSplitEditor()
+    {
+        if (!isSplit || splitEditorId == null) return;
+
+        try
+        {
+            await JS.InvokeVoidAsync("monacoInterop.closeSplitEditor", splitEditorId, "monaco-container");
+        }
+        catch { }
+
+        splitEditorId = null;
+        splitActiveTabPath = null;
+        isSplit = false;
+        activePane = 1;
+        StateHasChanged();
+
+        if (editorId != null)
+        {
+            await Task.Delay(50);
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); }
+            catch { }
+        }
+    }
+
+    private void SetActivePane(int pane)
+    {
+        activePane = pane;
+    }
+
+    // ---- Diff View ----
+
+    private async Task OpenDiffView(string filePath)
+    {
+        await CloseDiffView();
+
+        diffFilePath = filePath;
+        showDiffView = true;
+        StateHasChanged();
+        await Task.Delay(50);
+
+        try
+        {
+            var originalContent = "";
+            var tab = openTabs.FirstOrDefault(t => t.FilePath == filePath);
+            if (tab != null)
+            {
+                originalContent = tab.OriginalContent ?? "";
+            }
+            else
+            {
+                try
+                {
+                    var fileData = await WebIdeService.GetFileContentAsync(RepoName, currentBranch, filePath);
+                    originalContent = fileData.Content;
+                }
+                catch { }
+            }
+
+            var modifiedContent = fileContents.GetValueOrDefault(filePath, originalContent);
+
+            diffEditorId = await JS.InvokeAsync<string>("monacoInterop.createDiffEditor",
+                "diff-editor-container", originalContent, modifiedContent, filePath);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Diff editor error: {ex.Message}");
+            showDiffView = false;
+        }
+    }
+
+    private async Task CloseDiffView()
+    {
+        if (diffEditorId != null)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("monacoInterop.disposeDiffEditor", diffEditorId);
+            }
+            catch { }
+            diffEditorId = null;
+        }
+        showDiffView = false;
+        diffFilePath = null;
+        StateHasChanged();
+        // Re-layout Monaco editor after it becomes visible again
+        await Task.Delay(50);
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+    }
+
+    // ---- Terminal ----
+
+    private void ToggleTerminal()
+    {
+        bottomPanelMode = bottomPanelMode == "terminal" ? "commits" : "terminal";
+    }
+
+    private void AddTerminal()
+    {
+        terminalCounter++;
+        var id = $"term-{terminalCounter}";
+        terminalTabs.Add(new TerminalTab(id, $"bash ({terminalCounter})"));
+        activeTerminalId = id;
+        StateHasChanged();
+    }
+
+    private void SwitchTerminal(string id)
+    {
+        activeTerminalId = id;
+    }
+
+    private async Task CloseTerminal(string id)
+    {
+        var idx = terminalTabs.FindIndex(t => t.Id == id);
+
+        // Dispose the terminal being closed
+        try { await JS.InvokeVoidAsync("ideTerminal.dispose", $"ide-terminal-{id}"); } catch { }
+
+        terminalTabs.RemoveAll(t => t.Id == id);
+        if (activeTerminalId == id && terminalTabs.Count > 0)
+        {
+            activeTerminalId = terminalTabs[Math.Min(idx, terminalTabs.Count - 1)].Id;
+        }
+        if (terminalTabs.Count == 0)
+        {
+            terminalCounter++;
+            var newId = $"term-{terminalCounter}";
+            terminalTabs.Add(new TerminalTab(newId, "bash"));
+            activeTerminalId = newId;
+        }
+        StateHasChanged();
+
+        // Re-fit the active terminal after DOM settles
+        await Task.Delay(100);
+        try { await JS.InvokeVoidAsync("ideTerminal.fitAll"); } catch { }
+    }
+
+    // ---- Quick Open & Key Handling ----
+
+    [JSInvokable]
+    public async Task OnIdeKeyDown(string action)
+    {
+        switch (action)
+        {
+            case "commandPalette":
+                showCommandPalette = !showCommandPalette;
+                break;
+            case "quickOpen":
+                showQuickOpen = !showQuickOpen;
+                break;
+            case "search":
+                sidebarMode = "search";
+                break;
+            case "terminal":
+                ToggleTerminal();
+                break;
+            case "problems":
+                bottomPanelMode = "problems";
+                break;
+            case "reopenTab":
+                await ReopenClosedTab();
+                break;
+            case "escape":
+                if (showCommandPalette) showCommandPalette = false;
+                else if (showQuickOpen) showQuickOpen = false;
+                else if (showShortcutHelp) showShortcutHelp = false;
+                else if (isZenMode)
+                {
+                    isZenMode = false;
+                    await Task.Delay(50);
+                    if (editorId != null)
+                        try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+                }
+                break;
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void HandleGlobalKeyDown(KeyboardEventArgs e)
+    {
+        // ?: Show shortcut help (only when not typing in editor)
+        if (e.Key == "?" && !e.CtrlKey && !e.AltKey && openTabs.Count == 0)
+        {
+            showShortcutHelp = !showShortcutHelp;
+            StateHasChanged();
+        }
+    }
+
+    // ---- Minimap ----
+
+    private async Task HandleToggleMinimap()
+    {
+        if (editorId != null)
+        {
+            try { await JS.InvokeAsync<bool>("monacoInterop.toggleMinimap", editorId); }
+            catch { }
+        }
+    }
+
+    // ---- Preview Helpers ----
+
+    private static bool IsImageFile(string path)
+    {
+        var ext = System.IO.Path.GetExtension(path).ToLowerInvariant();
+        return ext is ".png" or ".jpg" or ".jpeg" or ".gif" or ".webp" or ".svg" or ".ico" or ".bmp";
+    }
+
+    private static bool IsMarkdownFile(string path)
+    {
+        var ext = System.IO.Path.GetExtension(path).ToLowerInvariant();
+        return ext is ".md" or ".markdown" or ".mdx";
+    }
+
+    private async Task ToggleMarkdownPreview()
+    {
+        showMarkdownPreview = !showMarkdownPreview;
+        if (showMarkdownPreview && activeTabPath != null)
+        {
+            await RenderMarkdown();
+        }
+        else
+        {
+            // Re-layout Monaco after returning from preview
+            StateHasChanged();
+            await Task.Delay(50);
+            if (editorId != null)
+                try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+        }
+        StateHasChanged();
+    }
+
+    private async Task ExitMarkdownPreview()
+    {
+        showMarkdownPreview = false;
+        StateHasChanged();
+        await Task.Delay(50);
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+    }
+
+    private async Task RenderMarkdown()
+    {
+        if (activeTabPath == null) return;
+        var content = fileContents.GetValueOrDefault(activeTabPath, "");
+        try
+        {
+            renderedMarkdown = await JS.InvokeAsync<string>("idePreview.renderMarkdown", content);
+        }
+        catch
+        {
+            // Simple fallback - wrap in <pre> if JS rendering fails
+            renderedMarkdown = $"<pre>{System.Net.WebUtility.HtmlEncode(content)}</pre>";
+        }
+    }
+
+    // ---- Breadcrumbs ----
+
+    private record BreadcrumbSegment(string Name, string Path, bool IsLast);
+
+    private List<BreadcrumbSegment> GetBreadcrumbSegments(string filePath)
+    {
+        var parts = filePath.Replace("\\", "/").Split('/');
+        var segments = new List<BreadcrumbSegment>();
+        for (int i = 0; i < parts.Length; i++)
+        {
+            var path = string.Join("/", parts.Take(i + 1));
+            segments.Add(new BreadcrumbSegment(parts[i], path, i == parts.Length - 1));
+        }
+        return segments;
+    }
+
+    private void HandleBreadcrumbClick(string folderPath)
+    {
+        // Expand folder in file tree
+        sidebarMode = "files";
+        StateHasChanged();
+    }
+
+    private static string GetParentBreadcrumbPath(string path)
+    {
+        var lastSlash = path.LastIndexOf('/');
+        return lastSlash > 0 ? path[..lastSlash] : "";
+    }
+
+    // ---- Language Display ----
+
+    private static string GetLanguageDisplayName(string? path)
+    {
+        var ext = System.IO.Path.GetExtension(path ?? "").ToLowerInvariant();
+        return ext switch
+        {
+            ".cs" => "C#",
+            ".js" => "JavaScript",
+            ".jsx" => "JavaScript (JSX)",
+            ".ts" => "TypeScript",
+            ".tsx" => "TypeScript (TSX)",
+            ".py" => "Python",
+            ".rb" => "Ruby",
+            ".go" => "Go",
+            ".rs" => "Rust",
+            ".java" => "Java",
+            ".kt" => "Kotlin",
+            ".swift" => "Swift",
+            ".c" => "C",
+            ".cpp" or ".cc" or ".cxx" => "C++",
+            ".h" or ".hpp" => "C/C++ Header",
+            ".html" or ".htm" => "HTML",
+            ".css" => "CSS",
+            ".scss" => "SCSS",
+            ".less" => "Less",
+            ".json" => "JSON",
+            ".xml" or ".csproj" or ".svg" => "XML",
+            ".yaml" or ".yml" => "YAML",
+            ".md" => "Markdown",
+            ".sql" => "SQL",
+            ".sh" or ".bash" => "Shell",
+            ".ps1" => "PowerShell",
+            ".dockerfile" => "Dockerfile",
+            ".razor" or ".cshtml" => "Razor",
+            ".php" => "PHP",
+            ".lua" => "Lua",
+            ".r" => "R",
+            ".toml" => "TOML",
+            ".ini" or ".cfg" => "INI",
+            _ => ext.TrimStart('.').ToUpperInvariant()
+        };
+    }
+
+    // ---- Word Wrap Toggle ----
+
+    private async Task HandleToggleWordWrap()
+    {
+        if (editorId != null)
+        {
+            try
+            {
+                currentWordWrap = await JS.InvokeAsync<string>("monacoInterop.toggleWordWrap", editorId);
+                StateHasChanged();
+            }
+            catch { }
+        }
+    }
+
+    // ---- Outline / Symbols ----
+
+    private async Task OpenOutlinePanel()
+    {
+        sidebarMode = "outline";
+        await RefreshOutline();
+    }
+
+    private async Task RefreshOutline()
+    {
+        if (activeTabPath == null || editorId == null)
+        {
+            outlineSymbols = new();
+            StateHasChanged();
+            return;
+        }
+
+        isLoadingOutline = true;
+        StateHasChanged();
+
+        try
+        {
+            var symbols = await JS.InvokeAsync<List<DocumentSymbol>>("monacoInterop.getDocumentSymbols", editorId);
+            outlineSymbols = symbols ?? new();
+        }
+        catch
+        {
+            outlineSymbols = new();
+        }
+        finally
+        {
+            isLoadingOutline = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task GoToSymbol(DocumentSymbol symbol)
+    {
+        if (editorId != null)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("monacoInterop.goToPosition", editorId, symbol.Line, symbol.Column);
+            }
+            catch { }
+        }
+    }
+
+    private static string GetSymbolIcon(string kind) => kind switch
+    {
+        "class" => "bi-diagram-3",
+        "method" => "bi-box",
+        "property" => "bi-wrench",
+        _ => "bi-code-slash"
+    };
+
+    private static string GetSymbolColor(string kind) => kind switch
+    {
+        "class" => "#e2c08d",
+        "method" => "#dcdcaa",
+        "property" => "#9cdcfe",
+        _ => "#cccccc"
+    };
+
+    // ---- Toast Notifications ----
+
+    private void ShowToast(string message, string type = "info")
+    {
+        var id = ++toastCounter;
+        toasts.Add(new ToastMessage(id, message, type));
+        StateHasChanged();
+
+        // Auto-dismiss after 4 seconds
+        _ = Task.Delay(4000).ContinueWith(_ =>
+        {
+            InvokeAsync(() =>
+            {
+                toasts.RemoveAll(t => t.Id == id);
+                StateHasChanged();
+            });
+        });
+    }
+
+    private void DismissToast(int id)
+    {
+        toasts.RemoveAll(t => t.Id == id);
+        StateHasChanged();
+    }
+
+    private static string GetToastIcon(string type) => type switch
+    {
+        "success" => "bi-check-circle-fill",
+        "error" => "bi-exclamation-triangle-fill",
+        "warning" => "bi-exclamation-circle-fill",
+        _ => "bi-info-circle-fill"
+    };
+
+    // ---- Zen Mode ----
+
+    private async Task ToggleZenMode()
+    {
+        isZenMode = !isZenMode;
+        StateHasChanged();
+
+        if (editorId != null)
+        {
+            await Task.Delay(50);
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); }
+            catch { }
+        }
+    }
+
+    // ---- Settings ----
+
+    private void HandleSettingsChanged(EditorSettings settings)
+    {
+        currentSettings = settings;
+        autoSaveEnabled = settings.AutoSaveEnabled;
+        autoSaveDelay = settings.AutoSaveDelay;
+    }
+
+    // ---- Debugger ----
+
+    private async Task StartDebugSession()
+    {
+        Console.WriteLine($"[Debug] StartDebugSession called. activeTabPath={activeTabPath}, selectedDebugLanguage={selectedDebugLanguage}");
+
+        if (activeTabPath == null)
+        {
+            ShowToast("Open a file first to start debugging", "warning");
+            return;
+        }
+
+        try
+        {
+            // Auto-detect language if not manually selected
+            var debugLang = selectedDebugLanguage;
+            if (string.IsNullOrEmpty(debugLang))
+            {
+                debugLang = DapSessionManager.GetDebugLanguageForFile(activeTabPath);
+                Console.WriteLine($"[Debug] Auto-detected language: '{debugLang}' for file: {activeTabPath}");
+                if (string.IsNullOrEmpty(debugLang))
+                {
+                    ShowToast($"Cannot auto-detect debug language for '{System.IO.Path.GetExtension(activeTabPath)}' files. Select a language from the dropdown.", "warning");
+                    return;
+                }
+            }
+
+            var baseUri = new Uri(Navigation.BaseUri);
+            var wsScheme = baseUri.Scheme == "https" ? "wss" : "ws";
+            var sessionId = UserService.SessionId;
+            Console.WriteLine($"[Debug] SessionId from UserService: '{sessionId}'");
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                try { sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId"); }
+                catch (Exception ex) { Console.WriteLine($"[Debug] localStorage sessionId error: {ex.Message}"); }
+                Console.WriteLine($"[Debug] SessionId from localStorage: '{sessionId}'");
+            }
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                ShowToast("No session ID found — please sign in again", "error");
+                return;
+            }
+
+            ShowToast($"Connecting {debugLang} debug adapter...", "info");
+            StateHasChanged();
+
+            var wsUrl = $"{wsScheme}://{baseUri.Host}:{baseUri.Port}/ws/dap/{RepoName}?language={debugLang}&branch={currentBranch}&session={Uri.EscapeDataString(sessionId)}";
+            Console.WriteLine($"[Debug] Connecting to: {wsUrl}");
+            var connected = await JS.InvokeAsync<bool>("ideDebugger.connect", wsUrl, dotNetRef);
+            Console.WriteLine($"[Debug] Connect result: {connected}");
+            if (!connected) { ShowToast($"Failed to start {debugLang} debugger. The adapter may have crashed — check container logs.", "error"); return; }
+
+            await JS.InvokeVoidAsync("ideDebugger.launch", activeTabPath, debugLang);
+            isDebugging = true;
+            isDebugPaused = false;
+            debugOutput.Clear();
+            debugCallStack.Clear();
+            debugVariables.Clear();
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            ShowToast($"Debug error: {ex.Message}", "error");
+        }
+    }
+
+    private async Task StopDebugSession()
+    {
+        try { await JS.InvokeVoidAsync("ideDebugger.disconnect"); } catch { }
+        isDebugging = false;
+        isDebugPaused = false;
+        debugCallStack.Clear();
+        debugVariables.Clear();
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("ideDebugger.clearHighlight", editorId); } catch { }
+        StateHasChanged();
+    }
+
+    private async Task DebugContinue() { try { await JS.InvokeVoidAsync("ideDebugger.continue"); isDebugPaused = false; StateHasChanged(); } catch { } }
+    private async Task DebugStepOver() { try { await JS.InvokeVoidAsync("ideDebugger.stepOver"); } catch { } }
+    private async Task DebugStepIn() { try { await JS.InvokeVoidAsync("ideDebugger.stepIn"); } catch { } }
+    private async Task DebugStepOut() { try { await JS.InvokeVoidAsync("ideDebugger.stepOut"); } catch { } }
+
+    [JSInvokable]
+    public void OnBreakpointsChanged(string filePath, int[] lines)
+    {
+        // Breakpoints are managed in JS; this callback is for future persistence
+    }
+
+    [JSInvokable]
+    public async Task OnDebugStopped(string reason, string framesJson)
+    {
+        isDebugPaused = true;
+        try
+        {
+            debugCallStack = System.Text.Json.JsonSerializer.Deserialize<List<DebugStackFrame>>(framesJson,
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+
+            // Highlight the top frame's line
+            if (debugCallStack.Count > 0 && editorId != null)
+            {
+                var topFrame = debugCallStack[0];
+                // Navigate to the file if needed (strip worktree prefix)
+                var relativePath = topFrame.Source;
+                if (relativePath.Contains("/lsp-workdir/") || relativePath.Contains("/dap-workdir/"))
+                {
+                    var parts = relativePath.Split(new[] { "/lsp-workdir/", "/dap-workdir/" }, StringSplitOptions.None);
+                    if (parts.Length > 1)
+                    {
+                        var afterGuid = parts[1];
+                        var slashIdx = afterGuid.IndexOf('/');
+                        if (slashIdx >= 0) relativePath = afterGuid[(slashIdx + 1)..];
+                    }
+                }
+
+                if (relativePath != activeTabPath)
+                    await HandleFileSelected(relativePath);
+
+                await JS.InvokeVoidAsync("ideDebugger.highlightLine", editorId, topFrame.Line);
+            }
+        }
+        catch { }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnDebugVariables(string varsJson)
+    {
+        try
+        {
+            debugVariables = System.Text.Json.JsonSerializer.Deserialize<List<DebugVariable>>(varsJson,
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+        }
+        catch { }
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnDebugOutput(string text, string category)
+    {
+        debugOutput.Add(new DebugOutputLine(text.TrimEnd('\n', '\r'), category));
+        if (debugOutput.Count > 500) debugOutput.RemoveRange(0, debugOutput.Count - 500);
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnDebugTerminated()
+    {
+        isDebugging = false;
+        isDebugPaused = false;
+        debugCallStack.Clear();
+        debugVariables.Clear();
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("ideDebugger.clearHighlight", editorId); } catch { }
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task NavigateToDebugFrame(DebugStackFrame frame)
+    {
+        if (editorId != null)
+            await JS.InvokeVoidAsync("ideDebugger.highlightLine", editorId, frame.Line);
+    }
+
+    // ---- Sidebar toggle ----
+
+    private async void ToggleSidebarMode(string mode)
+    {
+        if (sidebarMode == mode)
+        {
+            // Clicking the active tab — go back to previous mode
+            sidebarMode = previousSidebarMode != mode ? previousSidebarMode : "files";
+        }
+        else
+        {
+            previousSidebarMode = sidebarMode;
+            sidebarMode = mode;
+        }
+
+        // Sync editor selection when switching to AI chat
+        if (sidebarMode == "aichat" && editorId != null)
+        {
+            try
+            {
+                var selected = await JS.InvokeAsync<string?>("ideAiChat.getSelectedText", editorId);
+                if (!string.IsNullOrEmpty(selected))
+                    aiSelectedCode = selected;
+            }
+            catch { }
+            StateHasChanged();
+        }
+    }
+
+    // ---- Undo close tab ----
+
+    private async Task ReopenClosedTab()
+    {
+        while (closedTabHistory.Count > 0)
+        {
+            var path = closedTabHistory.Pop();
+            // Skip if already open
+            if (openTabs.Any(t => t.FilePath == path)) continue;
+            await HandleFileSelected(path);
+            return;
+        }
+    }
+
+    // ---- AI completion ----
+
+    [JSInvokable]
+    public async Task<string?> GetAiCompletion(string filePath, string prefix, string suffix, string language)
+    {
+        try
+        {
+            return await AiCompletionService.GetCompletionAsync(filePath, prefix, suffix, language);
+        }
+        catch { return null; }
+    }
+
+    // ---- Branch diff ----
+
+    private async Task LoadBranchDiff()
+    {
+        if (branchDiffBase == null || branchDiffCompare == null) return;
+        isLoadingBranchDiff = true;
+        StateHasChanged();
+        try
+        {
+            branchDiffFiles = await WebIdeService.GetBranchDiffAsync(RepoName, branchDiffBase, branchDiffCompare);
+            if (branchDiffFiles.Count == 0)
+                ShowToast("No differences found between branches", "info");
+        }
+        catch (Exception ex)
+        {
+            branchDiffFiles = new();
+            ShowToast($"Branch diff failed: {ex.Message}", "error");
+        }
+        finally { isLoadingBranchDiff = false; StateHasChanged(); }
+    }
+
+    private async Task ViewBranchDiffFile(string path, string status)
+    {
+        await CloseBranchDiffEditor();
+        branchDiffSelectedFile = path;
+        showBranchDiff = true;
+        StateHasChanged();
+        await Task.Delay(50);
+
+        var baseContent = "";
+        var compareContent = "";
+        try
+        {
+            if (status != "Added")
+                baseContent = (await WebIdeService.GetFileContentAsync(RepoName, branchDiffBase!, path)).Content;
+            if (status != "Deleted")
+                compareContent = (await WebIdeService.GetFileContentAsync(RepoName, branchDiffCompare!, path)).Content;
+        }
+        catch { }
+
+        branchDiffEditorId = await JS.InvokeAsync<string>("monacoInterop.createDiffEditor",
+            "branch-diff-editor-container", baseContent, compareContent, path);
+    }
+
+    private async Task CloseBranchDiffEditor()
+    {
+        if (branchDiffEditorId != null)
+        {
+            try { await JS.InvokeVoidAsync("monacoInterop.disposeDiffEditor", branchDiffEditorId); } catch { }
+            branchDiffEditorId = null;
+        }
+        showBranchDiff = false;
+        branchDiffSelectedFile = null;
+        StateHasChanged();
+        // Re-layout Monaco editor after it becomes visible again
+        await Task.Delay(50);
+        if (editorId != null)
+            try { await JS.InvokeVoidAsync("monacoInterop.layout", editorId); } catch { }
+    }
+
+    // ---- Problems panel ----
+
+    [JSInvokable]
+    public async Task OnDiagnosticsChanged()
+    {
+        try
+        {
+            allDiagnostics = await JS.InvokeAsync<List<DiagnosticItem>>("monacoInterop.getAllDiagnostics");
+            errorCount = allDiagnostics.Count(d => d.Severity == 8);
+            warningCount = allDiagnostics.Count(d => d.Severity == 4);
+            await InvokeAsync(StateHasChanged);
+        }
+        catch { }
+    }
+
+    private async Task NavigateToDiagnostic(DiagnosticItem diag)
+    {
+        await HandleFileSelected(diag.FilePath);
+        if (editorId != null)
+            await JS.InvokeVoidAsync("monacoInterop.revealLine", editorId, diag.StartLineNumber);
+    }
+
+    // ---- Task runner ----
+
+    private async Task RunTask()
+    {
+        var command = !string.IsNullOrWhiteSpace(customTaskCommand) ? customTaskCommand : selectedTask;
+        if (string.IsNullOrWhiteSpace(command)) return;
+
+        isTaskRunning = true;
+        taskExitCode = null;
+        taskOutputLines.Clear();
+        taskOutputLines.Add(new TaskOutputLine($"> {command}", false, null, 0, 0));
+        StateHasChanged();
+
+        try
+        {
+            var baseUri = new Uri(Navigation.BaseUri);
+            var wsScheme = baseUri.Scheme == "https" ? "wss" : "ws";
+            var sessionId = UserService.SessionId;
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                try { sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId"); }
+                catch { }
+            }
+            if (string.IsNullOrEmpty(sessionId)) return;
+
+            var wsUrl = $"{wsScheme}://{baseUri.Host}:{baseUri.Port}/ws/taskrunner/{RepoName}?session={Uri.EscapeDataString(sessionId)}";
+            await JS.InvokeVoidAsync("ideTaskRunner.connect", wsUrl, dotNetRef);
+            await JS.InvokeVoidAsync("ideTaskRunner.run", command);
+        }
+        catch (Exception ex)
+        {
+            taskOutputLines.Add(new TaskOutputLine($"Error: {ex.Message}", true, null, 0, 0));
+            isTaskRunning = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task StopTask()
+    {
+        try { await JS.InvokeVoidAsync("ideTaskRunner.cancel"); }
+        catch { }
+    }
+
+    private void ClearTaskOutput()
+    {
+        taskOutputLines.Clear();
+        taskExitCode = null;
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void OnTaskOutput(string type, string data, int code)
+    {
+        if (type == "exit")
+        {
+            taskExitCode = code;
+            isTaskRunning = false;
+        }
+        else if (type == "stdout" || type == "stderr")
+        {
+            var lines = data.Split('\n', StringSplitOptions.None);
+            foreach (var line in lines)
+            {
+                if (string.IsNullOrEmpty(line)) continue;
+                var parsed = ParseErrorLocation(line);
+                taskOutputLines.Add(new TaskOutputLine(line, type == "stderr", parsed.file, parsed.line, parsed.col));
+            }
+        }
+        InvokeAsync(StateHasChanged);
+    }
+
+    private (string? file, int line, int col) ParseErrorLocation(string text)
+    {
+        // MSBuild style: path(line,col)
+        var msbuild = System.Text.RegularExpressions.Regex.Match(text, @"(\S+)\((\d+),(\d+)\)");
+        if (msbuild.Success)
+            return (msbuild.Groups[1].Value, int.Parse(msbuild.Groups[2].Value), int.Parse(msbuild.Groups[3].Value));
+
+        // GCC/Go/TS style: path:line:col
+        var gcc = System.Text.RegularExpressions.Regex.Match(text, @"(\S+):(\d+):(\d+)");
+        if (gcc.Success)
+            return (gcc.Groups[1].Value, int.Parse(gcc.Groups[2].Value), int.Parse(gcc.Groups[3].Value));
+
+        return (null, 0, 0);
+    }
+
+    private async Task NavigateToTaskError(TaskOutputLine line)
+    {
+        if (line.FilePath == null) return;
+        await HandleFileSelected(line.FilePath);
+        if (editorId != null)
+            await JS.InvokeVoidAsync("monacoInterop.revealLine", editorId, line.Line);
+    }
+
+    // ---- LSP helpers ----
+
+    private static readonly Dictionary<string, string> LspLanguageMap = new()
+    {
+        ["csharp"] = "csharp",
+        ["javascript"] = "typescript",
+        ["typescript"] = "typescript",
+        ["python"] = "python",
+        ["go"] = "go",
+        ["rust"] = "rust",
+        ["html"] = "html",
+        ["css"] = "css",
+        ["scss"] = "css",
+        ["less"] = "css",
+        ["json"] = "json",
+        ["yaml"] = "yaml",
+        ["shell"] = "bash",
+        ["dockerfile"] = "dockerfile",
+        ["markdown"] = "markdown"
+    };
+
+    private string? GetLspLanguage(string? filePath)
+    {
+        if (string.IsNullOrEmpty(filePath)) return null;
+        var ext = System.IO.Path.GetExtension(filePath)?.ToLowerInvariant();
+        var fileName = System.IO.Path.GetFileName(filePath)?.ToLowerInvariant();
+        var monacoLang = ext switch
+        {
+            ".cs" => "csharp",
+            ".js" or ".jsx" => "javascript",
+            ".ts" or ".tsx" => "typescript",
+            ".py" => "python",
+            ".go" => "go",
+            ".rs" => "rust",
+            ".html" or ".htm" => "html",
+            ".css" => "css",
+            ".scss" => "scss",
+            ".less" => "less",
+            ".json" => "json",
+            ".yml" or ".yaml" => "yaml",
+            ".sh" or ".bash" => "shell",
+            ".md" => "markdown",
+            _ => fileName == "dockerfile" ? "dockerfile" : null
+        };
+        if (monacoLang == null) return null;
+        return LspLanguageMap.GetValueOrDefault(monacoLang);
+    }
+
+    private string GetMonacoLanguageId(string filePath)
+    {
+        var ext = System.IO.Path.GetExtension(filePath)?.ToLowerInvariant();
+        var fileName = System.IO.Path.GetFileName(filePath)?.ToLowerInvariant();
+        return ext switch
+        {
+            ".cs" => "csharp",
+            ".js" or ".jsx" => "javascript",
+            ".ts" or ".tsx" => "typescript",
+            ".py" => "python",
+            ".go" => "go",
+            ".rs" => "rust",
+            ".html" or ".htm" => "html",
+            ".css" => "css",
+            ".scss" => "scss",
+            ".less" => "less",
+            ".json" => "json",
+            ".yml" or ".yaml" => "yaml",
+            ".sh" or ".bash" => "shell",
+            ".md" => "markdown",
+            _ => fileName == "dockerfile" ? "dockerfile" : "plaintext"
+        };
+    }
+
+    private async Task LspEnsureConnected(string lspLanguage)
+    {
+        if (lspStatus.GetValueOrDefault(lspLanguage) == "running") return;
+
+        try
+        {
+            var baseUri = new Uri(Navigation.BaseUri);
+            var wsScheme = baseUri.Scheme == "https" ? "wss" : "ws";
+
+            var sessionId = UserService.SessionId;
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                try { sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId"); }
+                catch { }
+            }
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                Console.WriteLine("[LSP] No session ID available");
+                return;
+            }
+
+            var wsUrl = $"{wsScheme}://{baseUri.Host}:{baseUri.Port}/ws/lsp/{RepoName}/{lspLanguage}?session={Uri.EscapeDataString(sessionId)}&branch={currentBranch}";
+            Console.WriteLine($"[LSP] Connecting to {wsUrl}");
+
+            var connected = await JS.InvokeAsync<bool>("ideLsp.connect", lspLanguage, wsUrl);
+            Console.WriteLine($"[LSP] Connect result for {lspLanguage}: {connected}");
+            if (connected)
+            {
+                lspStatus[lspLanguage] = "running";
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[LSP] Failed to connect {lspLanguage}: {ex.Message}\n{ex.StackTrace}");
+        }
+    }
+
+    private async Task LspDidOpen(string filePath, string content)
+    {
+        var lspLang = GetLspLanguage(filePath);
+        if (lspLang == null) return;
+
+        await LspEnsureConnected(lspLang);
+        var langId = GetMonacoLanguageId(filePath);
+        try { await JS.InvokeVoidAsync("ideLsp.didOpen", filePath, langId, content); }
+        catch { }
+    }
+
+    private async Task LspDidChange(string filePath, string content)
+    {
+        var lspLang = GetLspLanguage(filePath);
+        if (lspLang == null) return;
+
+        var langId = GetMonacoLanguageId(filePath);
+        try { await JS.InvokeVoidAsync("ideLsp.didChange", filePath, langId, content); }
+        catch { }
+    }
+
+    private async Task LspDidClose(string filePath)
+    {
+        var lspLang = GetLspLanguage(filePath);
+        if (lspLang == null) return;
+
+        var langId = GetMonacoLanguageId(filePath);
+        try { await JS.InvokeVoidAsync("ideLsp.didClose", filePath, langId); }
+        catch { }
+    }
+
+    private async Task LspDidSave(string filePath, string content)
+    {
+        var lspLang = GetLspLanguage(filePath);
+        if (lspLang == null) return;
+
+        var langId = GetMonacoLanguageId(filePath);
+        try { await JS.InvokeVoidAsync("ideLsp.didSave", filePath, langId, content); }
+        catch { }
+    }
+
+    [JSInvokable]
+    public void OnLspStatusChanged(string language, string status)
+    {
+        lspStatus[language] = status;
+        InvokeAsync(StateHasChanged);
+    }
+
+    // ---- AI Chat & Context Actions ----
+
+    private string? GetCurrentFileContent()
+    {
+        if (activeTabPath != null && fileContents.TryGetValue(activeTabPath, out var content))
+            return content;
+        return null;
+    }
+
+    [JSInvokable]
+    public async Task OnAiContextAction(string action, string selectedCode, string? diagnostics = null)
+    {
+        aiSelectedCode = selectedCode;
+        sidebarMode = "aichat";
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public async Task OnAiInlineExplain(string selectedCode, int line, int column)
+    {
+        try
+        {
+            var lang = GetLanguageDisplayName(activeTabPath) ?? "code";
+            var explanation = await AiChatService.ExplainCodeAsync(selectedCode, lang, activeTabPath != null ? System.IO.Path.GetFileName(activeTabPath) : null);
+            if (!string.IsNullOrEmpty(explanation) && editorId != null)
+            {
+                await JS.InvokeVoidAsync("ideAiChat.showInlineExplanation", editorId, line, column, explanation);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowToast($"Inline explain error: {ex.Message}", "error");
+        }
+    }
+
+    private async Task HandleAiApplyCode(string code)
+    {
+        if (editorId != null)
+        {
+            try { await JS.InvokeVoidAsync("ideAiChat.replaceSelection", editorId, code); }
+            catch { }
+        }
+    }
+
+    private async Task HandleAiInsertNewFile(string code)
+    {
+        // Create a new untitled file with the AI-generated code
+        var ext = GuessExtensionFromLanguage(GetLanguageDisplayName(activeTabPath));
+        var newPath = $"untitled{ext}";
+        var counter = 1;
+        while (openTabs.Any(t => t.FilePath == newPath))
+        {
+            newPath = $"untitled{counter}{ext}";
+            counter++;
+        }
+
+        fileContents[newPath] = code;
+        var newTab = new OpenTab { FilePath = newPath, FileName = System.IO.Path.GetFileName(newPath), IsDirty = true };
+        openTabs.Add(newTab);
+        activeTabPath = newPath;
+        modifiedFiles.Add(newPath);
+
+        if (editorId != null)
+            await JS.InvokeVoidAsync("monacoInterop.openFile", editorId, newPath, code, false);
+
+        StateHasChanged();
+    }
+
+    private static string GuessExtensionFromLanguage(string? lang)
+    {
+        return (lang?.ToLowerInvariant()) switch
+        {
+            "csharp" or "c#" => ".cs",
+            "javascript" => ".js",
+            "typescript" => ".ts",
+            "python" => ".py",
+            "go" => ".go",
+            "rust" => ".rs",
+            "java" => ".java",
+            "html" => ".html",
+            "css" => ".css",
+            "json" => ".json",
+            "yaml" => ".yml",
+            "ruby" => ".rb",
+            "php" => ".php",
+            _ => ".txt"
+        };
+    }
+
+    // ---- Collaboration ----
+
+    private async Task ToggleCollaboration()
+    {
+        if (collabActive)
+        {
+            // Leave collaboration
+            if (activeTabPath != null)
+                try { await JS.InvokeVoidAsync("ideCollaboration.leaveSession", RepoName, activeTabPath); } catch { }
+            try { await JS.InvokeVoidAsync("ideCollaboration.disconnect"); } catch { }
+            collabActive = false;
+            collabParticipantCount = 0;
+            ShowToast("Left collaboration session", "info");
+        }
+        else
+        {
+            // Join collaboration
+            try
+            {
+                await JS.InvokeVoidAsync("ideCollaboration.init", dotNetRef, null);
+                if (activeTabPath != null)
+                {
+                    var username = UserService.Username ?? "anonymous";
+                    var colors = new[] { "#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff", "#5f27cd" };
+                    var color = colors[Math.Abs(username.GetHashCode()) % colors.Length];
+                    await JS.InvokeVoidAsync("ideCollaboration.joinSession", RepoName, activeTabPath, username, color);
+
+                    // Attach to the current editor by ID
+                    await JS.InvokeVoidAsync("ideCollaboration.attachEditorById", editorId);
+                }
+                collabActive = true;
+                ShowToast("Joined collaboration session — share this URL for others to join", "success");
+            }
+            catch (Exception ex)
+            {
+                ShowToast($"Collaboration error: {ex.Message}", "error");
+            }
+        }
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void OnCollabUserJoined(string username, string color)
+    {
+        collabParticipantCount++;
+        ShowToast($"{username} joined the session", "info");
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnCollabUserLeft(string connectionId)
+    {
+        collabParticipantCount = Math.Max(0, collabParticipantCount - 1);
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnCollabSessionJoined(int participantCount)
+    {
+        collabParticipantCount = participantCount;
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnCollabReconnected()
+    {
+        ShowToast("Reconnected to collaboration session", "info");
+        InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnCollabDisconnected()
+    {
+        collabActive = false;
+        collabParticipantCount = 0;
+        InvokeAsync(StateHasChanged);
+    }
+
+    // ---- Dispose ----
+
+    public async ValueTask DisposeAsync()
+    {
+        autoSaveTimer?.Dispose();
+
+        // Disconnect collaboration
+        if (collabActive)
+        {
+            try { await JS.InvokeVoidAsync("ideCollaboration.disconnect"); }
+            catch { }
+        }
+
+        // Dispose AI chat
+        try { await JS.InvokeVoidAsync("ideAiChat.dispose"); }
+        catch { }
+
+        // Disconnect all LSP servers
+        try { await JS.InvokeVoidAsync("ideLsp.disconnectAll"); }
+        catch { }
+
+        if (branchDiffEditorId != null)
+        {
+            try { await JS.InvokeVoidAsync("monacoInterop.disposeDiffEditor", branchDiffEditorId); }
+            catch { }
+        }
+
+        if (diffEditorId != null)
+        {
+            try { await JS.InvokeVoidAsync("monacoInterop.disposeDiffEditor", diffEditorId); }
+            catch { }
+        }
+
+        if (splitEditorId != null)
+        {
+            try { await JS.InvokeVoidAsync("monacoInterop.closeSplitEditor", splitEditorId, "monaco-container"); }
+            catch { }
+        }
+
+        if (editorId != null)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("monacoInterop.dispose", editorId);
+            }
+            catch { }
+        }
+        dotNetRef?.Dispose();
+    }
+}

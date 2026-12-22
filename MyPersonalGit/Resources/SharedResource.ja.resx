@@ -1,0 +1,4978 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <!-- Navigation -->
+  <data name="Nav_Issues" xml:space="preserve">
+    <value>イシュー</value>
+  </data>
+  <data name="Nav_Packages" xml:space="preserve">
+    <value>パッケージ</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Nav_PullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>登録</value>
+  </data>
+  <data name="Nav_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Nav_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Nav_SignOut" xml:space="preserve">
+    <value>サインアウト</value>
+  </data>
+  <data name="Nav_Snippets" xml:space="preserve">
+    <value>スニペット</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Nav_Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <!-- Common -->
+  <data name="Common_Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>オープン</value>
+  </data>
+  <data name="Common_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Common_Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <!-- Search -->
+  <data name="Search_Button" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Search_Heading" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Search_InitialHeading" xml:space="preserve">
+    <value>すべてのリポジトリを横断検索</value>
+  </data>
+  <data name="Search_InitialSubheading" xml:space="preserve">
+    <value>リポジトリ、コード、イシュー、Pull requestを検索</value>
+  </data>
+  <data name="Search_InputPlaceholder" xml:space="preserve">
+    <value>リポジトリ、コード、イシュー、Pull requestを検索...</value>
+  </data>
+  <data name="Search_NoCode" xml:space="preserve">
+    <value>検索に一致するコードが見つかりませんでした。</value>
+  </data>
+  <data name="Search_NoIssues" xml:space="preserve">
+    <value>検索に一致するイシューが見つかりませんでした。</value>
+  </data>
+  <data name="Search_NoPullRequests" xml:space="preserve">
+    <value>検索に一致するPull requestが見つかりませんでした。</value>
+  </data>
+  <data name="Search_NoRepositories" xml:space="preserve">
+    <value>検索に一致するリポジトリが見つかりませんでした。</value>
+  </data>
+  <data name="Search_PageTitle" xml:space="preserve">
+    <value>検索 · Personal Git</value>
+  </data>
+  <data name="Search_Placeholder" xml:space="preserve">
+    <value>検索またはページに移動...</value>
+  </data>
+  <data name="Search_Searching" xml:space="preserve">
+    <value>すべてのリポジトリを検索中...</value>
+  </data>
+  <data name="Search_TabCode" xml:space="preserve">
+    <value>コード</value>
+  </data>
+  <data name="Search_TabIssues" xml:space="preserve">
+    <value>イシュー</value>
+  </data>
+  <data name="Search_TabPullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Search_TabRepositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <!-- Footer -->
+  <data name="Footer_Contact" xml:space="preserve">
+    <value>お問い合わせ</value>
+  </data>
+  <data name="Footer_Docs" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Footer_Documentation" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Footer_Page" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Footer_PageNotFound" xml:space="preserve">
+    <value>ページが見つかりません</value>
+  </data>
+  <data name="Footer_Privacy" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="Footer_PrivacyPolicy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="Footer_Terms" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="Footer_TermsOfService" xml:space="preserve">
+    <value>サービス利用規約</value>
+  </data>
+  <!-- Home -->
+  <data name="Home_Archived" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="Home_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Home_CreateNewRepo" xml:space="preserve">
+    <value>新しいリポジトリを作成</value>
+  </data>
+  <data name="Home_CreateRepository" xml:space="preserve">
+    <value>リポジトリを作成</value>
+  </data>
+  <data name="Home_Creating" xml:space="preserve">
+    <value>作成中...</value>
+  </data>
+  <data name="Home_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Home_FindRepoPlaceholder" xml:space="preserve">
+    <value>リポジトリを検索...</value>
+  </data>
+  <data name="Home_Import" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Home_InitializeWithFiles" xml:space="preserve">
+    <value>ファイルで初期化</value>
+  </data>
+  <data name="Home_NewRepo" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="Home_NoMatchingResults" xml:space="preserve">
+    <value>一致する結果はありません</value>
+  </data>
+  <data name="Home_NoReposYet" xml:space="preserve">
+    <value>リポジトリはまだありません</value>
+  </data>
+  <data name="Home_NoRepositoriesFound" xml:space="preserve">
+    <value>リポジトリが見つかりません</value>
+  </data>
+  <data name="Home_NoTemplate" xml:space="preserve">
+    <value>テンプレートなし</value>
+  </data>
+  <data name="Home_Optional" xml:space="preserve">
+    <value>（任意）</value>
+  </data>
+  <data name="Home_PageTitle" xml:space="preserve">
+    <value>リポジトリ · Personal Git</value>
+  </data>
+  <data name="Home_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Home_PrivateDescription" xml:space="preserve">
+    <value>自分（とコラボレーター）のみがこのリポジトリを閲覧できます。</value>
+  </data>
+  <data name="Home_Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Home_PublicDescription" xml:space="preserve">
+    <value>誰でもこのリポジトリを閲覧できます。</value>
+  </data>
+  <data name="Home_RecentActivity" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Home_RecentRepositories" xml:space="preserve">
+    <value>最近のリポジトリ</value>
+  </data>
+  <data name="Home_RepoName" xml:space="preserve">
+    <value>リポジトリ名</value>
+  </data>
+  <data name="Home_RepoTemplate" xml:space="preserve">
+    <value>リポジトリテンプレート</value>
+  </data>
+  <data name="Home_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Home_SearchRepos" xml:space="preserve">
+    <value>リポジトリを検索...</value>
+  </data>
+  <data name="Home_NoRepos" xml:space="preserve">
+    <value>リポジトリが見つかりません</value>
+  </data>
+  <data name="Home_CreateFirst" xml:space="preserve">
+    <value>最初のリポジトリを作成して始めましょう。</value>
+  </data>
+  <data name="Home_StorageLocation" xml:space="preserve">
+    <value>保存場所</value>
+  </data>
+  <data name="Home_StorageLocationHint" xml:space="preserve">
+    <value>ベアリポジトリが作成されるフルパス。</value>
+  </data>
+  <data name="Home_Template" xml:space="preserve">
+    <value>テンプレート</value>
+  </data>
+  <data name="Home_UploadFolder" xml:space="preserve">
+    <value>フォルダをアップロード</value>
+  </data>
+  <data name="Home_UploadZip" xml:space="preserve">
+    <value>Zipをアップロード</value>
+  </data>
+  <data name="Home_UseThisTemplate" xml:space="preserve">
+    <value>このテンプレートを使用</value>
+  </data>
+  <!-- Login -->
+  <data name="Login_CreateAccount" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Login_EnterCode" xml:space="preserve">
+    <value>認証アプリの6桁のコードを入力してください</value>
+  </data>
+  <data name="Login_OrSignInWith" xml:space="preserve">
+    <value>または次の方法でサインイン</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Login_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>MyPersonalGitにサインイン</value>
+  </data>
+  <data name="Login_TwoFactor" xml:space="preserve">
+    <value>二要素認証</value>
+  </data>
+  <data name="Login_UseRecoveryCode" xml:space="preserve">
+    <value>リカバリーコードを使用</value>
+  </data>
+  <data name="Login_Username" xml:space="preserve">
+    <value>ユーザー名またはメールアドレス</value>
+  </data>
+  <data name="Login_Verify" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <!-- Register -->
+  <data name="Register_AlreadyHaveAccount" xml:space="preserve">
+    <value>すでにアカウントをお持ちですか？</value>
+  </data>
+  <data name="Register_ConfirmPassword" xml:space="preserve">
+    <value>パスワードの確認</value>
+  </data>
+  <data name="Register_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>パスワードを再入力</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>アカウント作成</value>
+  </data>
+  <data name="Register_CreateAccountButton" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Register_CreatingAccount" xml:space="preserve">
+    <value>アカウントを作成中...</value>
+  </data>
+  <data name="Register_Email" xml:space="preserve">
+    <value>メールアドレス</value>
+  </data>
+  <data name="Register_EmailPlaceholder" xml:space="preserve">
+    <value>メールアドレスを入力</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>氏名（任意）</value>
+  </data>
+  <data name="Register_FullNamePlaceholder" xml:space="preserve">
+    <value>氏名を入力</value>
+  </data>
+  <data name="Register_PageTitle" xml:space="preserve">
+    <value>登録 - MyPersonalGit</value>
+  </data>
+  <data name="Register_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Register_PasswordPlaceholder" xml:space="preserve">
+    <value>パスワードを作成</value>
+  </data>
+  <data name="Register_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Register_Subtitle" xml:space="preserve">
+    <value>MyPersonalGitに参加しましょう</value>
+  </data>
+  <data name="Register_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Register_UsernamePlaceholder" xml:space="preserve">
+    <value>ユーザー名を選択</value>
+  </data>
+  <!-- Explore -->
+  <data name="Explore_Archived" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="Explore_ClearFilter" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="Explore_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Explore_Heading" xml:space="preserve">
+    <value>リポジトリを探索</value>
+  </data>
+  <data name="Explore_NoResults" xml:space="preserve">
+    <value>条件に一致するリポジトリが見つかりませんでした。</value>
+  </data>
+  <data name="Explore_PageTitle" xml:space="preserve">
+    <value>探索 · Personal Git</value>
+  </data>
+  <data name="Explore_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Explore_SearchPlaceholder" xml:space="preserve">
+    <value>リポジトリを検索...</value>
+  </data>
+  <data name="Explore_SortMostForks" xml:space="preserve">
+    <value>Fork数順</value>
+  </data>
+  <data name="Explore_SortMostStars" xml:space="preserve">
+    <value>スター数順</value>
+  </data>
+  <data name="Explore_SortName" xml:space="preserve">
+    <value>名前順</value>
+  </data>
+  <data name="Explore_SortRecentlyUpdated" xml:space="preserve">
+    <value>最近更新</value>
+  </data>
+  <data name="Explore_Topics" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <!-- Repository -->
+  <data name="Repo_About" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Repo_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Repo_ActiveBranches" xml:space="preserve">
+    <value>アクティブなブランチ</value>
+  </data>
+  <data name="Repo_AddFile" xml:space="preserve">
+    <value>ファイルを追加</value>
+  </data>
+  <data name="Repo_AddFiles" xml:space="preserve">
+    <value>ファイルを追加</value>
+  </data>
+  <data name="Repo_BackToDashboard" xml:space="preserve">
+    <value>ダッシュボードに戻る</value>
+  </data>
+  <data name="Repo_Blame" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repo_Branches" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Repo_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Repo_Clone" xml:space="preserve">
+    <value>クローン</value>
+  </data>
+  <data name="Repo_Code" xml:space="preserve">
+    <value>コード</value>
+  </data>
+  <data name="Repo_CommitGraph" xml:space="preserve">
+    <value>コミットグラフ</value>
+  </data>
+  <data name="Repo_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Repo_ConfirmDeleteFile" xml:space="preserve">
+    <value>このファイルを削除してもよろしいですか？</value>
+  </data>
+  <data name="Repo_ConfirmDeleteRepo" xml:space="preserve">
+    <value>このリポジトリを削除してもよろしいですか？</value>
+  </data>
+  <data name="Repo_ContainerImages" xml:space="preserve">
+    <value>コンテナイメージ</value>
+  </data>
+  <data name="Repo_ContainerImagesDescription" xml:space="preserve">
+    <value>このリポジトリのコンテナイメージ</value>
+  </data>
+  <data name="Repo_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Repo_CreateBranch" xml:space="preserve">
+    <value>ブランチを作成</value>
+  </data>
+  <data name="Repo_CreateNewRelease" xml:space="preserve">
+    <value>新しいリリースを作成</value>
+  </data>
+  <data name="Repo_CreateTag" xml:space="preserve">
+    <value>タグを作成</value>
+  </data>
+  <data name="Repo_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Repo_DeleteFile" xml:space="preserve">
+    <value>ファイルを削除</value>
+  </data>
+  <data name="Repo_DeleteRepository" xml:space="preserve">
+    <value>リポジトリを削除</value>
+  </data>
+  <data name="Repo_DescribeRelease" xml:space="preserve">
+    <value>このリリースの説明</value>
+  </data>
+  <data name="Repo_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Repo_Discussions" xml:space="preserve">
+    <value>ディスカッション</value>
+  </data>
+  <data name="Repo_Download" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Repo_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Repo_GoToFile" xml:space="preserve">
+    <value>ファイルに移動</value>
+  </data>
+  <data name="Repo_Graph" xml:space="preserve">
+    <value>グラフ</value>
+  </data>
+  <data name="Repo_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Repo_Insights" xml:space="preserve">
+    <value>インサイト</value>
+  </data>
+  <data name="Repo_Issues" xml:space="preserve">
+    <value>イシュー</value>
+  </data>
+  <data name="Repo_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Repo_NewBranch" xml:space="preserve">
+    <value>新しいブランチ</value>
+  </data>
+  <data name="Repo_NewRelease" xml:space="preserve">
+    <value>新しいリリース</value>
+  </data>
+  <data name="Repo_NewTag" xml:space="preserve">
+    <value>新しいタグ</value>
+  </data>
+  <data name="Repo_NoBranches" xml:space="preserve">
+    <value>ブランチなし</value>
+  </data>
+  <data name="Repo_NoCommits" xml:space="preserve">
+    <value>コミットなし</value>
+  </data>
+  <data name="Repo_NoContainerImages" xml:space="preserve">
+    <value>コンテナイメージなし</value>
+  </data>
+  <data name="Repo_NoReleases" xml:space="preserve">
+    <value>リリースなし</value>
+  </data>
+  <data name="Repo_NoReleasesDescription" xml:space="preserve">
+    <value>まだリリースは公開されていません。</value>
+  </data>
+  <data name="Repo_NoTags" xml:space="preserve">
+    <value>タグなし</value>
+  </data>
+  <data name="Repo_NotFound" xml:space="preserve">
+    <value>リポジトリが見つかりません</value>
+  </data>
+  <data name="Repo_Packages" xml:space="preserve">
+    <value>パッケージ</value>
+  </data>
+  <data name="Repo_Projects" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="Repo_PublishRelease" xml:space="preserve">
+    <value>リリースを公開</value>
+  </data>
+  <data name="Repo_PullRequests" xml:space="preserve">
+    <value>Pull Request</value>
+  </data>
+  <data name="Repo_QuickSetup" xml:space="preserve">
+    <value>クイックセットアップ</value>
+  </data>
+  <data name="Repo_ReleaseTags" xml:space="preserve">
+    <value>リリースタグ</value>
+  </data>
+  <data name="Repo_ReleaseTitle" xml:space="preserve">
+    <value>リリースタイトル</value>
+  </data>
+  <data name="Repo_Releases" xml:space="preserve">
+    <value>リリース</value>
+  </data>
+  <data name="Repo_Security" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Repo_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Repo_SettingsDescription" xml:space="preserve">
+    <value>リポジトリ設定を管理</value>
+  </data>
+  <data name="Repo_SwitchBranches" xml:space="preserve">
+    <value>ブランチを切り替え</value>
+  </data>
+  <data name="Repo_Tags" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Repo_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Repo_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Repo_Website" xml:space="preserve">
+    <value>ウェブサイト</value>
+  </data>
+  <data name="Repo_Visibility" xml:space="preserve">
+    <value>公開設定</value>
+  </data>
+  <data name="Repo_PublicDesc" xml:space="preserve">
+    <value>パブリック — 誰でもこのリポジトリを閲覧できます</value>
+  </data>
+  <data name="Repo_PrivateDesc" xml:space="preserve">
+    <value>プライベート — あなただけがこのリポジトリを閲覧できます</value>
+  </data>
+  <data name="Repo_Topics" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <data name="Repo_AddTopic" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Repo_AddTopicPlaceholder" xml:space="preserve">
+    <value>トピックを追加...</value>
+  </data>
+  <data name="Repo_TopicsHelp" xml:space="preserve">
+    <value>トピックを設定すると、ユーザーがリポジトリを見つけやすくなります。</value>
+  </data>
+  <data name="Repo_TemplateRepo" xml:space="preserve">
+    <value>テンプレートリポジトリ</value>
+  </data>
+  <data name="Repo_TemplateRepoDesc" xml:space="preserve">
+    <value>このリポジトリをテンプレートとして使用できるようにする</value>
+  </data>
+  <data name="Repo_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Repo_DescriptionPlaceholder" xml:space="preserve">
+    <value>リポジトリの簡単な説明</value>
+  </data>
+  <data name="Repo_DefaultBranch" xml:space="preserve">
+    <value>デフォルトブランチ</value>
+  </data>
+  <data name="Repo_DefaultBranchHelp" xml:space="preserve">
+    <value>デフォルトブランチは、pull requestやコード表示の「ベース」ブランチとみなされます。</value>
+  </data>
+  <data name="Repo_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Repo_TransferRepo" xml:space="preserve">
+    <value>リポジトリの移譲</value>
+  </data>
+  <data name="Repo_TransferDesc" xml:space="preserve">
+    <value>このリポジトリを別のユーザーまたは組織に移譲します。</value>
+  </data>
+  <data name="Repo_TransferPlaceholder" xml:space="preserve">
+    <value>新しいオーナーのユーザー名</value>
+  </data>
+  <data name="Repo_Transfer" xml:space="preserve">
+    <value>移譲</value>
+  </data>
+  <!-- Issues -->
+  <data name="Issues_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Issues_AddAssignee" xml:space="preserve">
+    <value>担当者を追加</value>
+  </data>
+  <data name="Issues_AddComment" xml:space="preserve">
+    <value>コメントを追加</value>
+  </data>
+  <data name="Issues_AddDependency" xml:space="preserve">
+    <value>依存関係を追加</value>
+  </data>
+  <data name="Issues_AllMilestones" xml:space="preserve">
+    <value>すべてのマイルストーン</value>
+  </data>
+  <data name="Issues_Assignees" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="Issues_BlockedBy" xml:space="preserve">
+    <value>ブロック元</value>
+  </data>
+  <data name="Issues_Blocks" xml:space="preserve">
+    <value>ブロック中</value>
+  </data>
+  <data name="Issues_BlocksOther" xml:space="preserve">
+    <value>他のイシューをブロック中</value>
+  </data>
+  <data name="Issues_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Issues_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Issues_CloseIssue" xml:space="preserve">
+    <value>イシューを閉じる</value>
+  </data>
+  <data name="Issues_Closed" xml:space="preserve">
+    <value>クローズ済み</value>
+  </data>
+  <data name="Issues_Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="Issues_ConvertToIssue" xml:space="preserve">
+    <value>イシューに変換</value>
+  </data>
+  <data name="Issues_CreateAsDraft" xml:space="preserve">
+    <value>下書きとして作成</value>
+  </data>
+  <data name="Issues_CreateDraft" xml:space="preserve">
+    <value>下書きを作成</value>
+  </data>
+  <data name="Issues_CreateIssue" xml:space="preserve">
+    <value>イシューを作成</value>
+  </data>
+  <data name="Issues_CreateMilestone" xml:space="preserve">
+    <value>マイルストーンを作成</value>
+  </data>
+  <data name="Issues_CreateTemplate" xml:space="preserve">
+    <value>テンプレートを作成</value>
+  </data>
+  <data name="Issues_DefaultLabels" xml:space="preserve">
+    <value>デフォルトラベル</value>
+  </data>
+  <data name="Issues_Dependencies" xml:space="preserve">
+    <value>依存関係</value>
+  </data>
+  <data name="Issues_DescribeMilestone" xml:space="preserve">
+    <value>マイルストーンの説明</value>
+  </data>
+  <data name="Issues_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Issues_Draft" xml:space="preserve">
+    <value>下書き</value>
+  </data>
+  <data name="Issues_DraftDescription" xml:space="preserve">
+    <value>下書きのイシューは公開するまで他のユーザーには表示されません。</value>
+  </data>
+  <data name="Issues_DueDate" xml:space="preserve">
+    <value>期日</value>
+  </data>
+  <data name="Issues_IsBlockedBy" xml:space="preserve">
+    <value>次によりブロック中</value>
+  </data>
+  <data name="Issues_IssueTemplates" xml:space="preserve">
+    <value>イシューテンプレート</value>
+  </data>
+  <data name="Issues_IssueTitlePlaceholder" xml:space="preserve">
+    <value>イシューのタイトル</value>
+  </data>
+  <data name="Issues_LabelsLabel" xml:space="preserve">
+    <value>ラベル</value>
+  </data>
+  <data name="Issues_LeaveComment" xml:space="preserve">
+    <value>コメントを残す</value>
+  </data>
+  <data name="Issues_LockedMessage" xml:space="preserve">
+    <value>このイシューはロックされています。</value>
+  </data>
+  <data name="Issues_Milestone" xml:space="preserve">
+    <value>マイルストーン</value>
+  </data>
+  <data name="Issues_Milestones" xml:space="preserve">
+    <value>マイルストーン</value>
+  </data>
+  <data name="Issues_NewIssue" xml:space="preserve">
+    <value>新しいイシュー</value>
+  </data>
+  <data name="Issues_NewIssueTemplate" xml:space="preserve">
+    <value>新しいイシューテンプレート</value>
+  </data>
+  <data name="Issues_NewMilestone" xml:space="preserve">
+    <value>新しいマイルストーン</value>
+  </data>
+  <data name="Issues_NewTemplate" xml:space="preserve">
+    <value>新しいテンプレート</value>
+  </data>
+  <data name="Issues_NoDescription" xml:space="preserve">
+    <value>説明はありません。</value>
+  </data>
+  <data name="Issues_NoMilestone" xml:space="preserve">
+    <value>マイルストーンなし</value>
+  </data>
+  <data name="Issues_NoTemplate" xml:space="preserve">
+    <value>テンプレートなし</value>
+  </data>
+  <data name="Issues_NoTemplates" xml:space="preserve">
+    <value>テンプレートなし</value>
+  </data>
+  <data name="Issues_Open" xml:space="preserve">
+    <value>オープン</value>
+  </data>
+  <data name="Issues_Pinned" xml:space="preserve">
+    <value>ピン留め</value>
+  </data>
+  <data name="Issues_Reopen" xml:space="preserve">
+    <value>再オープン</value>
+  </data>
+  <data name="Issues_ReopenIssue" xml:space="preserve">
+    <value>イシューを再オープン</value>
+  </data>
+  <data name="Issues_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Issues_StartTimer" xml:space="preserve">
+    <value>タイマーを開始</value>
+  </data>
+  <data name="Issues_Template" xml:space="preserve">
+    <value>テンプレート</value>
+  </data>
+  <data name="Issues_TemplateBody" xml:space="preserve">
+    <value>テンプレート本文</value>
+  </data>
+  <data name="Issues_TemplateDescPlaceholder" xml:space="preserve">
+    <value>テンプレートの説明</value>
+  </data>
+  <data name="Issues_TemplateName" xml:space="preserve">
+    <value>テンプレート名</value>
+  </data>
+  <data name="Issues_Templates" xml:space="preserve">
+    <value>テンプレート</value>
+  </data>
+  <data name="Issues_TimeTracking" xml:space="preserve">
+    <value>時間管理</value>
+  </data>
+  <data name="Issues_Title" xml:space="preserve">
+    <value>イシュー</value>
+  </data>
+  <data name="Issues_TitleLabel" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <!-- Pull Requests -->
+  <data name="PR_Approve" xml:space="preserve">
+    <value>承認</value>
+  </data>
+  <data name="PR_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="PR_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="PR_Closed" xml:space="preserve">
+    <value>クローズ済み</value>
+  </data>
+  <data name="PR_Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="PR_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="PR_Conversation" xml:space="preserve">
+    <value>会話</value>
+  </data>
+  <data name="PR_ConvertToDraft" xml:space="preserve">
+    <value>下書きに変換</value>
+  </data>
+  <data name="PR_CreateAsDraft" xml:space="preserve">
+    <value>下書きとして作成</value>
+  </data>
+  <data name="PR_CreatePullRequest" xml:space="preserve">
+    <value>Pull requestを作成</value>
+  </data>
+  <data name="PR_DescribePlaceholder" xml:space="preserve">
+    <value>変更内容を記述...</value>
+  </data>
+  <data name="PR_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="PR_DisableAutoMerge" xml:space="preserve">
+    <value>自動マージを無効化</value>
+  </data>
+  <data name="PR_Draft" xml:space="preserve">
+    <value>下書き</value>
+  </data>
+  <data name="PR_EnableAutoMerge" xml:space="preserve">
+    <value>自動マージを有効化</value>
+  </data>
+  <data name="PR_AutoMergeEnabled" xml:space="preserve">
+    <value>自動マージ有効</value>
+  </data>
+  <data name="PR_FilesChanged" xml:space="preserve">
+    <value>変更されたファイル</value>
+  </data>
+  <data name="PR_Labels" xml:space="preserve">
+    <value>ラベル</value>
+  </data>
+  <data name="PR_LeaveReviewComment" xml:space="preserve">
+    <value>レビューコメントを残す</value>
+  </data>
+  <data name="PR_MarkAsResolved" xml:space="preserve">
+    <value>解決済みにする</value>
+  </data>
+  <data name="PR_MergeCommit" xml:space="preserve">
+    <value>Merge commit</value>
+  </data>
+  <data name="PR_MergePullRequest" xml:space="preserve">
+    <value>Pull requestをマージ</value>
+  </data>
+  <data name="PR_Merged" xml:space="preserve">
+    <value>マージ済み</value>
+  </data>
+  <data name="PR_NewPullRequest" xml:space="preserve">
+    <value>新しいPull request</value>
+  </data>
+  <data name="PR_NoDescription" xml:space="preserve">
+    <value>説明はありません。</value>
+  </data>
+  <data name="PR_NoLabels" xml:space="preserve">
+    <value>ラベルなし</value>
+  </data>
+  <data name="PR_NoReviewers" xml:space="preserve">
+    <value>レビュアーなし</value>
+  </data>
+  <data name="PR_Open" xml:space="preserve">
+    <value>オープン</value>
+  </data>
+  <data name="PR_ReadyForReview" xml:space="preserve">
+    <value>レビュー準備完了</value>
+  </data>
+  <data name="PR_RebaseAndMerge" xml:space="preserve">
+    <value>Rebaseしてマージ</value>
+  </data>
+  <data name="PR_RequestChanges" xml:space="preserve">
+    <value>変更を要求</value>
+  </data>
+  <data name="PR_ResolveConflicts" xml:space="preserve">
+    <value>コンフリクトを解決</value>
+  </data>
+  <data name="PR_ResolveMergeConflicts" xml:space="preserve">
+    <value>マージコンフリクトを解決</value>
+  </data>
+  <data name="PR_ReviewChanges" xml:space="preserve">
+    <value>変更をレビュー</value>
+  </data>
+  <data name="PR_Reviewers" xml:space="preserve">
+    <value>レビュアー</value>
+  </data>
+  <data name="PR_SelectBranch" xml:space="preserve">
+    <value>ブランチを選択</value>
+  </data>
+  <data name="PR_SourceBranch" xml:space="preserve">
+    <value>ソースブランチ</value>
+  </data>
+  <data name="PR_Split" xml:space="preserve">
+    <value>分割</value>
+  </data>
+  <data name="PR_SquashAndMerge" xml:space="preserve">
+    <value>Squashしてマージ</value>
+  </data>
+  <data name="PR_TargetBranch" xml:space="preserve">
+    <value>ターゲットブランチ</value>
+  </data>
+  <data name="PR_Title" xml:space="preserve">
+    <value>Pull Request</value>
+  </data>
+  <data name="PR_TitleLabel" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="PR_TitlePlaceholder" xml:space="preserve">
+    <value>Pull requestのタイトル</value>
+  </data>
+  <data name="PR_Unified" xml:space="preserve">
+    <value>統合</value>
+  </data>
+  <data name="PR_ViewComparison" xml:space="preserve">
+    <value>比較を表示</value>
+  </data>
+  <data name="PR_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="PR_Viewed" xml:space="preserve">
+    <value>確認済み</value>
+  </data>
+  <data name="PR_FilesViewed" xml:space="preserve">
+    <value>件のファイルを確認済み</value>
+  </data>
+  <data name="PR_Before" xml:space="preserve">
+    <value>変更前</value>
+  </data>
+  <data name="PR_After" xml:space="preserve">
+    <value>変更後</value>
+  </data>
+  <data name="PR_ImageDiff" xml:space="preserve">
+    <value>画像の比較</value>
+  </data>
+  <data name="Repo_RequireSignedCommits" xml:space="preserve">
+    <value>署名付きコミットを必須にする — すべてのコミットはGPG署名が必要です</value>
+  </data>
+  <data name="Repo_SignedCommits" xml:space="preserve">
+    <value>署名付きコミット</value>
+  </data>
+  <data name="Repo_ProtectedFilePatterns" xml:space="preserve">
+    <value>保護されたファイルパターン</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsPlaceholder" xml:space="preserve">
+    <value>*.lock, migrations/**, .github/workflows/*</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsHelp" xml:space="preserve">
+    <value>カンマ区切りのglobパターン。一致するファイルへの変更にはレビュー承認が必要です。</value>
+  </data>
+  <data name="Repo_GitHooks" xml:space="preserve">
+    <value>Git Hooks</value>
+  </data>
+  <data name="Repo_HookType" xml:space="preserve">
+    <value>Hookタイプ</value>
+  </data>
+  <data name="Repo_SaveHook" xml:space="preserve">
+    <value>Hookを保存</value>
+  </data>
+  <data name="Repo_DeleteHook" xml:space="preserve">
+    <value>Hookを削除</value>
+  </data>
+  <data name="Profile_PinnedRepos" xml:space="preserve">
+    <value>ピン留めされたリポジトリ</value>
+  </data>
+  <data name="Profile_Unpin" xml:space="preserve">
+    <value>ピン留め解除</value>
+  </data>
+  <data name="Profile_Pin" xml:space="preserve">
+    <value>ピン留め</value>
+  </data>
+  <!-- Compare -->
+  <data name="Compare_Base" xml:space="preserve">
+    <value>ベース</value>
+  </data>
+  <data name="Compare_BranchesIdentical" xml:space="preserve">
+    <value>これらのブランチは同一です。</value>
+  </data>
+  <data name="Compare_ChooseBranches" xml:space="preserve">
+    <value>ブランチを選択</value>
+  </data>
+  <data name="Compare_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Compare_Compare" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="Compare_CompareButton" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="Compare_ComparingChanges" xml:space="preserve">
+    <value>変更を比較中</value>
+  </data>
+  <data name="Compare_CreatePullRequest" xml:space="preserve">
+    <value>Pull requestを作成</value>
+  </data>
+  <data name="Compare_FilesChanged" xml:space="preserve">
+    <value>変更されたファイル</value>
+  </data>
+  <data name="Compare_Split" xml:space="preserve">
+    <value>分割</value>
+  </data>
+  <data name="Compare_Title" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="Compare_Unified" xml:space="preserve">
+    <value>統合</value>
+  </data>
+  <!-- Actions -->
+  <data name="Actions_AddWebhook" xml:space="preserve">
+    <value>Webhookを追加</value>
+  </data>
+  <data name="Actions_Artifacts" xml:space="preserve">
+    <value>アーティファクト</value>
+  </data>
+  <data name="Actions_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Actions_BackToRuns" xml:space="preserve">
+    <value>実行一覧に戻る</value>
+  </data>
+  <data name="Actions_BackToWebhooks" xml:space="preserve">
+    <value>Webhook一覧に戻る</value>
+  </data>
+  <data name="Actions_Branch" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Actions_BranchPlaceholder" xml:space="preserve">
+    <value>ブランチ名</value>
+  </data>
+  <data name="Actions_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Actions_CommitMessage" xml:space="preserve">
+    <value>コミットメッセージ</value>
+  </data>
+  <data name="Actions_CommitMessagePlaceholder" xml:space="preserve">
+    <value>コミットメッセージを入力</value>
+  </data>
+  <data name="Actions_CommitSHA" xml:space="preserve">
+    <value>コミットSHA</value>
+  </data>
+  <data name="Actions_CommitSHAPlaceholder" xml:space="preserve">
+    <value>コミットSHAを入力</value>
+  </data>
+  <data name="Actions_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Actions_CreateWorkflowRun" xml:space="preserve">
+    <value>ワークフロー実行を作成</value>
+  </data>
+  <data name="Actions_Download" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Actions_Events" xml:space="preserve">
+    <value>イベント</value>
+  </data>
+  <data name="Actions_NoDeliveries" xml:space="preserve">
+    <value>配信なし</value>
+  </data>
+  <data name="Actions_NoRunsYet" xml:space="preserve">
+    <value>まだ実行はありません</value>
+  </data>
+  <data name="Actions_NoWebhooks" xml:space="preserve">
+    <value>Webhookなし</value>
+  </data>
+  <data name="Actions_NoWebhooksDescription" xml:space="preserve">
+    <value>Webhookはまだ設定されていません。</value>
+  </data>
+  <data name="Actions_PayloadURL" xml:space="preserve">
+    <value>ペイロードURL</value>
+  </data>
+  <data name="Actions_RecentDeliveries" xml:space="preserve">
+    <value>最近の配信</value>
+  </data>
+  <data name="Actions_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Actions_RequestPayload" xml:space="preserve">
+    <value>リクエストペイロード</value>
+  </data>
+  <data name="Actions_Rerun" xml:space="preserve">
+    <value>再実行</value>
+  </data>
+  <data name="Actions_Response" xml:space="preserve">
+    <value>レスポンス</value>
+  </data>
+  <data name="Actions_Run" xml:space="preserve">
+    <value>実行</value>
+  </data>
+  <data name="Actions_RunNotFound" xml:space="preserve">
+    <value>実行が見つかりません</value>
+  </data>
+  <data name="Actions_RunWorkflow" xml:space="preserve">
+    <value>ワークフローを実行</value>
+  </data>
+  <data name="Actions_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Actions_SelectWorkflow" xml:space="preserve">
+    <value>ワークフローを選択</value>
+  </data>
+  <data name="Actions_Title" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_WebhookDetails" xml:space="preserve">
+    <value>Webhookの詳細</value>
+  </data>
+  <data name="Actions_Webhooks" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Actions_WorkflowName" xml:space="preserve">
+    <value>ワークフロー名</value>
+  </data>
+  <data name="Actions_WorkflowNamePlaceholder" xml:space="preserve">
+    <value>ワークフロー名を入力</value>
+  </data>
+  <data name="Actions_WorkflowRuns" xml:space="preserve">
+    <value>ワークフロー実行</value>
+  </data>
+  <!-- Blame -->
+  <data name="Blame_BackToFile" xml:space="preserve">
+    <value>ファイルに戻る</value>
+  </data>
+  <data name="Blame_FileNotFound" xml:space="preserve">
+    <value>ファイルが見つかりません</value>
+  </data>
+  <data name="Blame_Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Blame_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Blame_Title" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Blame_UnableToLoad" xml:space="preserve">
+    <value>Blameデータを読み込めません</value>
+  </data>
+  <!-- Discussions -->
+  <data name="Discussions_AcceptedAnswer" xml:space="preserve">
+    <value>承認された回答</value>
+  </data>
+  <data name="Discussions_AddComment" xml:space="preserve">
+    <value>コメントを追加</value>
+  </data>
+  <data name="Discussions_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Discussions_Announcements" xml:space="preserve">
+    <value>お知らせ</value>
+  </data>
+  <data name="Discussions_Answered" xml:space="preserve">
+    <value>回答済み</value>
+  </data>
+  <data name="Discussions_BackToList" xml:space="preserve">
+    <value>一覧に戻る</value>
+  </data>
+  <data name="Discussions_Body" xml:space="preserve">
+    <value>本文</value>
+  </data>
+  <data name="Discussions_BodyPlaceholder" xml:space="preserve">
+    <value>ディスカッションの本文を書く...</value>
+  </data>
+  <data name="Discussions_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Discussions_Category" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="Discussions_Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="Discussions_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Discussions_Empty" xml:space="preserve">
+    <value>ディスカッションはまだありません</value>
+  </data>
+  <data name="Discussions_General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Discussions_Ideas" xml:space="preserve">
+    <value>アイデア</value>
+  </data>
+  <data name="Discussions_LeaveComment" xml:space="preserve">
+    <value>コメントを残す</value>
+  </data>
+  <data name="Discussions_Lock" xml:space="preserve">
+    <value>ロック</value>
+  </data>
+  <data name="Discussions_Locked" xml:space="preserve">
+    <value>ロック済み</value>
+  </data>
+  <data name="Discussions_LockedMessage" xml:space="preserve">
+    <value>このディスカッションはロックされています。</value>
+  </data>
+  <data name="Discussions_MarkAsAnswer" xml:space="preserve">
+    <value>回答としてマーク</value>
+  </data>
+  <data name="Discussions_NewDiscussion" xml:space="preserve">
+    <value>新しいディスカッション</value>
+  </data>
+  <data name="Discussions_Pin" xml:space="preserve">
+    <value>ピン留め</value>
+  </data>
+  <data name="Discussions_Pinned" xml:space="preserve">
+    <value>ピン留め済み</value>
+  </data>
+  <data name="Discussions_Polls" xml:space="preserve">
+    <value>投票</value>
+  </data>
+  <data name="Discussions_QAndA" xml:space="preserve">
+    <value>Q&amp;A</value>
+  </data>
+  <data name="Discussions_Reply" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="Discussions_ShowAndTell" xml:space="preserve">
+    <value>発表・共有</value>
+  </data>
+  <data name="Discussions_StartDiscussion" xml:space="preserve">
+    <value>ディスカッションを開始</value>
+  </data>
+  <data name="Discussions_Title" xml:space="preserve">
+    <value>ディスカッション</value>
+  </data>
+  <data name="Discussions_TitleLabel" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Discussions_TitlePlaceholder" xml:space="preserve">
+    <value>ディスカッションのタイトル</value>
+  </data>
+  <data name="Discussions_Unlock" xml:space="preserve">
+    <value>ロック解除</value>
+  </data>
+  <data name="Discussions_Unmark" xml:space="preserve">
+    <value>マークを解除</value>
+  </data>
+  <data name="Discussions_Unpin" xml:space="preserve">
+    <value>ピン留め解除</value>
+  </data>
+  <data name="Discussions_WriteReply" xml:space="preserve">
+    <value>返信を書く...</value>
+  </data>
+  <!-- Insights -->
+  <data name="Insights_ActiveBranches" xml:space="preserve">
+    <value>アクティブなブランチ</value>
+  </data>
+  <data name="Insights_Additions" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Insights_Branches" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Insights_CodeFrequency" xml:space="preserve">
+    <value>コード頻度</value>
+  </data>
+  <data name="Insights_CodeFrequencyDescription" xml:space="preserve">
+    <value>時間経過に伴う追加と削除</value>
+  </data>
+  <data name="Insights_CommitActivity" xml:space="preserve">
+    <value>コミットアクティビティ</value>
+  </data>
+  <data name="Insights_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Insights_CommitsPerWeek" xml:space="preserve">
+    <value>週あたりのコミット数</value>
+  </data>
+  <data name="Insights_Contributors" xml:space="preserve">
+    <value>コントリビューター</value>
+  </data>
+  <data name="Insights_Deletions" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Insights_LinesAdded" xml:space="preserve">
+    <value>追加行数</value>
+  </data>
+  <data name="Insights_LinesDeleted" xml:space="preserve">
+    <value>削除行数</value>
+  </data>
+  <data name="Insights_Network" xml:space="preserve">
+    <value>ネットワーク</value>
+  </data>
+  <data name="Insights_NetworkDescription" xml:space="preserve">
+    <value>Forkとブランチのネットワークグラフ</value>
+  </data>
+  <data name="Insights_NetworkGraph" xml:space="preserve">
+    <value>ネットワークグラフ</value>
+  </data>
+  <data name="Insights_NetworkInfo" xml:space="preserve">
+    <value>ネットワーク情報</value>
+  </data>
+  <data name="Insights_NoCodeFrequency" xml:space="preserve">
+    <value>コード頻度データはありません。</value>
+  </data>
+  <data name="Insights_NoCommitActivity" xml:space="preserve">
+    <value>コミットアクティビティデータはありません。</value>
+  </data>
+  <data name="Insights_NoContributors" xml:space="preserve">
+    <value>コントリビューターデータはありません。</value>
+  </data>
+  <data name="Insights_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Insights_Title" xml:space="preserve">
+    <value>インサイト</value>
+  </data>
+  <data name="Insights_TotalCommits" xml:space="preserve">
+    <value>総コミット数</value>
+  </data>
+  <!-- Wiki -->
+  <data name="Wiki_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Wiki_CommitMessage" xml:space="preserve">
+    <value>コミットメッセージ</value>
+  </data>
+  <data name="Wiki_CommitMessagePlaceholder" xml:space="preserve">
+    <value>コミットメッセージを入力</value>
+  </data>
+  <data name="Wiki_ContentMarkdown" xml:space="preserve">
+    <value>コンテンツ（Markdown）</value>
+  </data>
+  <data name="Wiki_CreateFirstPage" xml:space="preserve">
+    <value>最初のページを作成</value>
+  </data>
+  <data name="Wiki_CreateFirstPrompt" xml:space="preserve">
+    <value>最初のWikiページを作成して始めましょう。</value>
+  </data>
+  <data name="Wiki_CreateNewPage" xml:space="preserve">
+    <value>新しいページを作成</value>
+  </data>
+  <data name="Wiki_CreatePage" xml:space="preserve">
+    <value>ページを作成</value>
+  </data>
+  <data name="Wiki_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Wiki_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Wiki_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Wiki_NoPagesYet" xml:space="preserve">
+    <value>まだページはありません</value>
+  </data>
+  <data name="Wiki_PageNotFound" xml:space="preserve">
+    <value>ページが見つかりません</value>
+  </data>
+  <data name="Wiki_PageTitle" xml:space="preserve">
+    <value>ページタイトル</value>
+  </data>
+  <data name="Wiki_PageTitlePlaceholder" xml:space="preserve">
+    <value>ページタイトルを入力</value>
+  </data>
+  <data name="Wiki_Pages" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Wiki_RevisionHistory" xml:space="preserve">
+    <value>変更履歴</value>
+  </data>
+  <data name="Wiki_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Wiki_Title" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Wiki_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Wiki_ViewCurrentVersion" xml:space="preserve">
+    <value>現在のバージョンを表示</value>
+  </data>
+  <data name="Wiki_Welcome" xml:space="preserve">
+    <value>Wikiへようこそ</value>
+  </data>
+  <!-- Projects -->
+  <data name="Projects_AddCard" xml:space="preserve">
+    <value>カードを追加</value>
+  </data>
+  <data name="Projects_AddColumn" xml:space="preserve">
+    <value>列を追加</value>
+  </data>
+  <data name="Projects_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Projects_CardTitle" xml:space="preserve">
+    <value>カードタイトル</value>
+  </data>
+  <data name="Projects_CardTitlePlaceholder" xml:space="preserve">
+    <value>カードタイトルを入力</value>
+  </data>
+  <data name="Projects_CardType" xml:space="preserve">
+    <value>カードタイプ</value>
+  </data>
+  <data name="Projects_CloseProject" xml:space="preserve">
+    <value>プロジェクトを閉じる</value>
+  </data>
+  <data name="Projects_Closed" xml:space="preserve">
+    <value>クローズ済み</value>
+  </data>
+  <data name="Projects_ClosedProjects" xml:space="preserve">
+    <value>クローズ済みプロジェクト</value>
+  </data>
+  <data name="Projects_Column" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Projects_ColumnName" xml:space="preserve">
+    <value>列名</value>
+  </data>
+  <data name="Projects_ColumnNamePlaceholder" xml:space="preserve">
+    <value>列名を入力</value>
+  </data>
+  <data name="Projects_CreateFirstProject" xml:space="preserve">
+    <value>最初のプロジェクトを作成</value>
+  </data>
+  <data name="Projects_CreateNewProject" xml:space="preserve">
+    <value>新しいプロジェクトを作成</value>
+  </data>
+  <data name="Projects_CreateProject" xml:space="preserve">
+    <value>プロジェクトを作成</value>
+  </data>
+  <data name="Projects_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Projects_DescriptionPlaceholder" xml:space="preserve">
+    <value>プロジェクトの説明を入力</value>
+  </data>
+  <data name="Projects_DropHere" xml:space="preserve">
+    <value>ここにドロップ</value>
+  </data>
+  <data name="Projects_IssueNumber" xml:space="preserve">
+    <value>イシュー番号</value>
+  </data>
+  <data name="Projects_NewProject" xml:space="preserve">
+    <value>新しいプロジェクト</value>
+  </data>
+  <data name="Projects_NoProjectsDescription" xml:space="preserve">
+    <value>プロジェクトは作業の整理と追跡に役立ちます。</value>
+  </data>
+  <data name="Projects_NoProjectsYet" xml:space="preserve">
+    <value>まだプロジェクトはありません</value>
+  </data>
+  <data name="Projects_Note" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="Projects_NotePlaceholder" xml:space="preserve">
+    <value>メモを入力</value>
+  </data>
+  <data name="Projects_Open" xml:space="preserve">
+    <value>オープン</value>
+  </data>
+  <data name="Projects_Project" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="Projects_ProjectName" xml:space="preserve">
+    <value>プロジェクト名</value>
+  </data>
+  <data name="Projects_ProjectNamePlaceholder" xml:space="preserve">
+    <value>プロジェクト名を入力</value>
+  </data>
+  <data name="Projects_ReopenProject" xml:space="preserve">
+    <value>プロジェクトを再オープン</value>
+  </data>
+  <data name="Projects_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Projects_Title" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <!-- Security -->
+  <data name="Security_Advisories" xml:space="preserve">
+    <value>アドバイザリ</value>
+  </data>
+  <data name="Security_AdvisoryDescription" xml:space="preserve">
+    <value>アドバイザリの説明</value>
+  </data>
+  <data name="Security_AdvisoryDescriptionPlaceholder" xml:space="preserve">
+    <value>セキュリティアドバイザリの内容を記述</value>
+  </data>
+  <data name="Security_AdvisoryTitle" xml:space="preserve">
+    <value>アドバイザリのタイトル</value>
+  </data>
+  <data name="Security_AdvisoryTitlePlaceholder" xml:space="preserve">
+    <value>アドバイザリのタイトルを入力</value>
+  </data>
+  <data name="Security_AffectedVersions" xml:space="preserve">
+    <value>影響を受けるバージョン</value>
+  </data>
+  <data name="Security_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Security_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Security_Closed" xml:space="preserve">
+    <value>クローズ済み</value>
+  </data>
+  <data name="Security_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Security_CreateAdvisory" xml:space="preserve">
+    <value>アドバイザリを作成</value>
+  </data>
+  <data name="Security_CreateSecurityAdvisory" xml:space="preserve">
+    <value>セキュリティアドバイザリを作成</value>
+  </data>
+  <data name="Security_Critical" xml:space="preserve">
+    <value>重大</value>
+  </data>
+  <data name="Security_Dependencies" xml:space="preserve">
+    <value>依存関係</value>
+  </data>
+  <data name="Security_Draft" xml:space="preserve">
+    <value>下書き</value>
+  </data>
+  <data name="Security_High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Security_Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Security_Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Security_NoAdvisories" xml:space="preserve">
+    <value>アドバイザリなし</value>
+  </data>
+  <data name="Security_NoAdvisoriesDescription" xml:space="preserve">
+    <value>セキュリティアドバイザリは公開されていません。</value>
+  </data>
+  <data name="Security_NoDependenciesDescription" xml:space="preserve">
+    <value>依存関係の情報はありません。</value>
+  </data>
+  <data name="Security_NoDependenciesScanned" xml:space="preserve">
+    <value>スキャンされた依存関係なし</value>
+  </data>
+  <data name="Security_NoKnownVulnerabilities" xml:space="preserve">
+    <value>既知の脆弱性なし</value>
+  </data>
+  <data name="Security_NoScansYet" xml:space="preserve">
+    <value>まだスキャンはありません</value>
+  </data>
+  <data name="Security_Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Security_Publish" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="Security_Published" xml:space="preserve">
+    <value>公開済み</value>
+  </data>
+  <data name="Security_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Security_RunSecurityScan" xml:space="preserve">
+    <value>セキュリティスキャンを実行</value>
+  </data>
+  <data name="Security_SecurityAdvisories" xml:space="preserve">
+    <value>セキュリティアドバイザリ</value>
+  </data>
+  <data name="Security_SecurityOverview" xml:space="preserve">
+    <value>セキュリティ概要</value>
+  </data>
+  <data name="Security_Severity" xml:space="preserve">
+    <value>深刻度</value>
+  </data>
+  <data name="Security_Title" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Security_TotalVulnerabilities" xml:space="preserve">
+    <value>脆弱性の合計</value>
+  </data>
+  <!-- Packages -->
+  <data name="Packages_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Packages_Install" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="Packages_NoPackages" xml:space="preserve">
+    <value>パッケージなし</value>
+  </data>
+  <data name="Packages_NoPackagesDescription" xml:space="preserve">
+    <value>まだパッケージは公開されていません。</value>
+  </data>
+  <data name="Packages_SearchPlaceholder" xml:space="preserve">
+    <value>パッケージを検索...</value>
+  </data>
+  <data name="Packages_Title" xml:space="preserve">
+    <value>パッケージ</value>
+  </data>
+  <data name="Packages_Versions" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <!-- Snippets -->
+  <data name="Snippets_AddFile" xml:space="preserve">
+    <value>ファイルを追加</value>
+  </data>
+  <data name="Snippets_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Snippets_CreateSnippet" xml:space="preserve">
+    <value>スニペットを作成</value>
+  </data>
+  <data name="Snippets_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Snippets_DescriptionPlaceholder" xml:space="preserve">
+    <value>スニペットの説明...</value>
+  </data>
+  <data name="Snippets_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Snippets_EditSnippet" xml:space="preserve">
+    <value>スニペットを編集</value>
+  </data>
+  <data name="Snippets_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Snippets_FormDescription" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Snippets_FormTitle" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Snippets_NewSnippet" xml:space="preserve">
+    <value>新しいスニペット</value>
+  </data>
+  <data name="Snippets_NoSnippetsDescription" xml:space="preserve">
+    <value>まだスニペットは作成されていません。</value>
+  </data>
+  <data name="Snippets_NoSnippetsYet" xml:space="preserve">
+    <value>まだスニペットはありません</value>
+  </data>
+  <data name="Snippets_Optional" xml:space="preserve">
+    <value>（任意）</value>
+  </data>
+  <data name="Snippets_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Snippets_Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Snippets_PublicSnippet" xml:space="preserve">
+    <value>公開スニペット</value>
+  </data>
+  <data name="Snippets_Title" xml:space="preserve">
+    <value>スニペット</value>
+  </data>
+  <data name="Snippets_TitlePlaceholder" xml:space="preserve">
+    <value>スニペットのタイトルを入力</value>
+  </data>
+  <data name="Snippets_UpdateSnippet" xml:space="preserve">
+    <value>スニペットを更新</value>
+  </data>
+  <!-- Notifications -->
+  <data name="Notif_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Notif_AuthRequired" xml:space="preserve">
+    <value>認証が必要です</value>
+  </data>
+  <data name="Notif_AuthRequiredMessage" xml:space="preserve">
+    <value>通知を表示するにはサインインが必要です。</value>
+  </data>
+  <data name="Notif_MarkAllRead" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
+  <data name="Notif_New" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="Notif_NoNotifications" xml:space="preserve">
+    <value>通知はありません</value>
+  </data>
+  <data name="Notif_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Notif_Title" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notif_Unread" xml:space="preserve">
+    <value>未読</value>
+  </data>
+  <!-- Import -->
+  <data name="Import_About" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Import_AuthRequired" xml:space="preserve">
+    <value>認証が必要です</value>
+  </data>
+  <data name="Import_AuthRequiredMessage" xml:space="preserve">
+    <value>リポジトリをインポートするにはサインインが必要です。</value>
+  </data>
+  <data name="Import_AuthToken" xml:space="preserve">
+    <value>認証トークン</value>
+  </data>
+  <data name="Import_BeginImport" xml:space="preserve">
+    <value>インポートを開始</value>
+  </data>
+  <data name="Import_FromExternalSource" xml:space="preserve">
+    <value>外部ソースから</value>
+  </data>
+  <data name="Import_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Import_ImportIssues" xml:space="preserve">
+    <value>イシューをインポート</value>
+  </data>
+  <data name="Import_ImportPullRequests" xml:space="preserve">
+    <value>Pull requestをインポート</value>
+  </data>
+  <data name="Import_MakePrivate" xml:space="preserve">
+    <value>プライベートにする</value>
+  </data>
+  <data name="Import_Optional" xml:space="preserve">
+    <value>（任意）</value>
+  </data>
+  <data name="Import_Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Import_Progress" xml:space="preserve">
+    <value>進捗</value>
+  </data>
+  <data name="Import_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Import_RepositoryName" xml:space="preserve">
+    <value>リポジトリ名</value>
+  </data>
+  <data name="Import_RepositoryUrl" xml:space="preserve">
+    <value>リポジトリURL</value>
+  </data>
+  <data name="Import_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Import_Source" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="Import_SourceType" xml:space="preserve">
+    <value>ソースタイプ</value>
+  </data>
+  <data name="Import_Started" xml:space="preserve">
+    <value>開始済み</value>
+  </data>
+  <data name="Import_StartingImport" xml:space="preserve">
+    <value>インポートを開始中...</value>
+  </data>
+  <data name="Import_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <!-- Profile -->
+  <data name="Profile_Activity" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="Profile_AllActivity" xml:space="preserve">
+    <value>すべてのアクティビティ</value>
+  </data>
+  <data name="Profile_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Profile_EditProfile" xml:space="preserve">
+    <value>プロフィールを編集</value>
+  </data>
+  <data name="Profile_Issues" xml:space="preserve">
+    <value>イシュー</value>
+  </data>
+  <data name="Profile_Less" xml:space="preserve">
+    <value>少ない</value>
+  </data>
+  <data name="Profile_More" xml:space="preserve">
+    <value>多い</value>
+  </data>
+  <data name="Profile_NoActivity" xml:space="preserve">
+    <value>アクティビティなし</value>
+  </data>
+  <data name="Profile_NoRecentActivity" xml:space="preserve">
+    <value>最近のアクティビティはありません</value>
+  </data>
+  <data name="Profile_NoRepositories" xml:space="preserve">
+    <value>リポジトリなし</value>
+  </data>
+  <data name="Profile_Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Profile_PullRequests" xml:space="preserve">
+    <value>Pull request</value>
+  </data>
+  <data name="Profile_RecentActivity" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Profile_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <!-- Organizations -->
+  <data name="Org_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Org_AddMemberPlaceholder" xml:space="preserve">
+    <value>メンバーを追加...</value>
+  </data>
+  <data name="Org_AddRepoPlaceholder" xml:space="preserve">
+    <value>リポジトリを追加...</value>
+  </data>
+  <data name="Org_BackToOrganizations" xml:space="preserve">
+    <value>組織一覧に戻る</value>
+  </data>
+  <data name="Org_BackToTeams" xml:space="preserve">
+    <value>チーム一覧に戻る</value>
+  </data>
+  <data name="Org_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Org_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Org_CreateOrganization" xml:space="preserve">
+    <value>組織を作成</value>
+  </data>
+  <data name="Org_CreateTeam" xml:space="preserve">
+    <value>チームを作成</value>
+  </data>
+  <data name="Org_DangerZone" xml:space="preserve">
+    <value>危険ゾーン</value>
+  </data>
+  <data name="Org_DeleteOrganization" xml:space="preserve">
+    <value>組織を削除</value>
+  </data>
+  <data name="Org_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Org_DisplayName" xml:space="preserve">
+    <value>表示名</value>
+  </data>
+  <data name="Org_DisplayNamePlaceholder" xml:space="preserve">
+    <value>表示名を入力</value>
+  </data>
+  <data name="Org_Members" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Org_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Org_NameHint" xml:space="preserve">
+    <value>組織名（URLに使用されます）</value>
+  </data>
+  <data name="Org_NewOrganization" xml:space="preserve">
+    <value>新しい組織</value>
+  </data>
+  <data name="Org_NewTeam" xml:space="preserve">
+    <value>新しいチーム</value>
+  </data>
+  <data name="Org_NoOrganizations" xml:space="preserve">
+    <value>組織なし</value>
+  </data>
+  <data name="Org_NoTeams" xml:space="preserve">
+    <value>チームなし</value>
+  </data>
+  <data name="Org_NotFound" xml:space="preserve">
+    <value>組織が見つかりません</value>
+  </data>
+  <data name="Org_Permission" xml:space="preserve">
+    <value>権限</value>
+  </data>
+  <data name="Org_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Org_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Org_SettingsHeader" xml:space="preserve">
+    <value>組織設定</value>
+  </data>
+  <data name="Org_TeamName" xml:space="preserve">
+    <value>チーム名</value>
+  </data>
+  <data name="Org_Teams" xml:space="preserve">
+    <value>チーム</value>
+  </data>
+  <data name="Org_Title" xml:space="preserve">
+    <value>組織</value>
+  </data>
+  <!-- Settings -->
+  <data name="Settings_AccessTokens" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="Settings_AccountSecurity" xml:space="preserve">
+    <value>アカウントセキュリティ</value>
+  </data>
+  <data name="Settings_AuthRequired" xml:space="preserve">
+    <value>認証が必要です</value>
+  </data>
+  <data name="Settings_AuthRequiredMessage" xml:space="preserve">
+    <value>設定にアクセスするにはサインインが必要です。</value>
+  </data>
+  <data name="Settings_AvatarUrl" xml:space="preserve">
+    <value>アバターURL</value>
+  </data>
+  <data name="Settings_Bio" xml:space="preserve">
+    <value>自己紹介</value>
+  </data>
+  <data name="Settings_ChangePassword" xml:space="preserve">
+    <value>パスワードを変更</value>
+  </data>
+  <data name="Settings_Company" xml:space="preserve">
+    <value>会社</value>
+  </data>
+  <data name="Settings_ConfirmNewPassword" xml:space="preserve">
+    <value>新しいパスワードの確認</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>現在のパスワード</value>
+  </data>
+  <data name="Settings_FullName" xml:space="preserve">
+    <value>氏名</value>
+  </data>
+  <data name="Settings_GPGKeys" xml:space="preserve">
+    <value>GPGキー</value>
+  </data>
+  <data name="Settings_LinkedAccounts" xml:space="preserve">
+    <value>連携アカウント</value>
+  </data>
+  <data name="Settings_Location" xml:space="preserve">
+    <value>所在地</value>
+  </data>
+  <data name="Settings_MakeProfilePublic" xml:space="preserve">
+    <value>プロフィールを公開する</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Settings_Passkeys" xml:space="preserve">
+    <value>パスキー</value>
+  </data>
+  <data name="Settings_Profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Settings_PublicProfile" xml:space="preserve">
+    <value>公開プロフィール</value>
+  </data>
+  <data name="Settings_SSHKeys" xml:space="preserve">
+    <value>SSHキー</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>プロフィールを保存</value>
+  </data>
+  <data name="Settings_Sessions" xml:space="preserve">
+    <value>セッション</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_TwitterUsername" xml:space="preserve">
+    <value>Twitterユーザー名</value>
+  </data>
+  <data name="Settings_TwoFactorAuth" xml:space="preserve">
+    <value>二要素認証</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>パスワードを更新</value>
+  </data>
+  <data name="Settings_Website" xml:space="preserve">
+    <value>ウェブサイト</value>
+  </data>
+  <!-- Admin -->
+  <data name="Admin_AccessDenied" xml:space="preserve">
+    <value>アクセスが拒否されました</value>
+  </data>
+  <data name="Admin_AccessDeniedMessage" xml:space="preserve">
+    <value>管理パネルにアクセスする権限がありません。</value>
+  </data>
+  <data name="Admin_Action" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Admin_Active24h" xml:space="preserve">
+    <value>アクティブ（24時間）</value>
+  </data>
+  <data name="Admin_AddNewUser" xml:space="preserve">
+    <value>新しいユーザーを追加</value>
+  </data>
+  <data name="Admin_AddSecret" xml:space="preserve">
+    <value>シークレットを追加</value>
+  </data>
+  <data name="Admin_AddUser" xml:space="preserve">
+    <value>ユーザーを追加</value>
+  </data>
+  <data name="Admin_AuditLogs" xml:space="preserve">
+    <value>監査ログ</value>
+  </data>
+  <data name="Admin_AuthRequired" xml:space="preserve">
+    <value>認証が必要です</value>
+  </data>
+  <data name="Admin_AuthRequiredMessage" xml:space="preserve">
+    <value>管理パネルにアクセスするにはサインインが必要です。</value>
+  </data>
+  <data name="Admin_BackToHome" xml:space="preserve">
+    <value>ホームに戻る</value>
+  </data>
+  <data name="Admin_Backups" xml:space="preserve">
+    <value>バックアップ</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Admin_Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Admin_Database" xml:space="preserve">
+    <value>データベース</value>
+  </data>
+  <data name="Admin_Details" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Admin_DownloadBackup" xml:space="preserve">
+    <value>バックアップをダウンロード</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>メールアドレス</value>
+  </data>
+  <data name="Admin_EmailNotifications" xml:space="preserve">
+    <value>メール通知</value>
+  </data>
+  <data name="Admin_FeatureToggles" xml:space="preserve">
+    <value>機能トグル</value>
+  </data>
+  <data name="Admin_GlobalSecrets" xml:space="preserve">
+    <value>グローバルシークレット</value>
+  </data>
+  <data name="Admin_IPAddress" xml:space="preserve">
+    <value>IPアドレス</value>
+  </data>
+  <data name="Admin_LDAPAuth" xml:space="preserve">
+    <value>LDAP認証</value>
+  </data>
+  <data name="Admin_MergeCommitSigning" xml:space="preserve">
+    <value>Merge commitの署名</value>
+  </data>
+  <data name="Admin_NoRecentActivity" xml:space="preserve">
+    <value>最近のアクティビティはありません</value>
+  </data>
+  <data name="Admin_OAuthSSO" xml:space="preserve">
+    <value>OAuth SSO</value>
+  </data>
+  <data name="Admin_OAuthSSOProviders" xml:space="preserve">
+    <value>OAuth SSOプロバイダー</value>
+  </data>
+  <data name="Admin_Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Admin_PushNotifications" xml:space="preserve">
+    <value>プッシュ通知</value>
+  </data>
+  <data name="Admin_RecentActivity" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Admin_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Admin_RestoreBackup" xml:space="preserve">
+    <value>バックアップを復元</value>
+  </data>
+  <data name="Admin_Role" xml:space="preserve">
+    <value>ロール</value>
+  </data>
+  <data name="Admin_SSHServer" xml:space="preserve">
+    <value>SSHサーバー</value>
+  </data>
+  <data name="Admin_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Admin_SiteBranding" xml:space="preserve">
+    <value>サイトブランディング</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Admin_StorageUsed" xml:space="preserve">
+    <value>使用ストレージ</value>
+  </data>
+  <data name="Admin_SystemInformation" xml:space="preserve">
+    <value>システム情報</value>
+  </data>
+  <data name="Admin_SystemSettings" xml:space="preserve">
+    <value>システム設定</value>
+  </data>
+  <data name="Admin_Timestamp" xml:space="preserve">
+    <value>タイムスタンプ</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Admin_TotalUsers" xml:space="preserve">
+    <value>ユーザー総数</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Admin_UserManagement" xml:space="preserve">
+    <value>ユーザー管理</value>
+  </data>
+  <data name="Admin_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <!-- Error -->
+  <data name="Error_DevModeDescription" xml:space="preserve">
+    <value>Development環境に切り替えると、発生したエラーの詳細情報が表示されます。</value>
+  </data>
+  <data name="Error_DevModeTitle" xml:space="preserve">
+    <value>開発モード</value>
+  </data>
+  <data name="Error_DevModeWarning" xml:space="preserve">
+    <value>デプロイ済みのアプリケーションではDevelopment環境を有効にしないでください。例外の機密情報がエンドユーザーに表示される可能性があります。ローカルデバッグの場合は、ASPNETCORE_ENVIRONMENT環境変数をDevelopmentに設定してアプリを再起動することでDevelopment環境を有効にできます。</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>リクエストID:</value>
+  </data>
+  <data name="Error_Subheading" xml:space="preserve">
+    <value>リクエストの処理中にエラーが発生しました。</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <!-- Not Found -->
+  <data name="NotFound_Message" xml:space="preserve">
+    <value>お探しのコンテンツは存在しません。</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>見つかりません</value>
+  </data>
+  <!-- Language names (for the language picker) -->
+  <data name="Language_en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_fr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Language_de" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Language_zh" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language_pt" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Language_ko" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="Language_ru" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Language_it" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_tr" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <!-- PR (new keys) -->
+  <data name="PR_Showing" xml:space="preserve">
+    <value>表示中</value>
+  </data>
+  <data name="PR_ChangedFiles" xml:space="preserve">
+    <value>変更されたファイル</value>
+  </data>
+  <data name="PR_Additions" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="PR_Deletions" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <!-- Compare (new keys) -->
+  <data name="Compare_SelectBothBranches" xml:space="preserve">
+    <value>両方のブランチを選択してください。</value>
+  </data>
+  <data name="Compare_RepoNotFound" xml:space="preserve">
+    <value>リポジトリが見つかりません。</value>
+  </data>
+  <data name="Compare_NoCommits" xml:space="preserve">
+    <value>一方または両方のブランチにコミットがありません。</value>
+  </data>
+  <!-- Actions (new keys) -->
+  <data name="Actions_Active" xml:space="preserve">
+    <value>アクティブ</value>
+  </data>
+  <data name="Actions_Inactive" xml:space="preserve">
+    <value>非アクティブ</value>
+  </data>
+  <data name="Actions_ClickRunWorkflow" xml:space="preserve">
+    <value>"Run workflow" をクリックして .github/workflows/ からワークフローを実行します</value>
+  </data>
+  <!-- Admin (new keys) -->
+  <data name="Admin_Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Admin_Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Admin_EnterClientId" xml:space="preserve">
+    <value>Client ID を入力</value>
+  </data>
+  <data name="Admin_EnterClientSecret" xml:space="preserve">
+    <value>Client Secret を入力</value>
+  </data>
+  <data name="Admin_SettingsSaved" xml:space="preserve">
+    <value>設定が正常に保存されました！</value>
+  </data>
+  <!-- Organizations (new keys) -->
+  <data name="Org_AlreadyMember" xml:space="preserve">
+    <value>ユーザーは既にメンバーです。</value>
+  </data>
+  <data name="Org_MemberAdded" xml:space="preserve">
+    <value>メンバーが追加されました。</value>
+  </data>
+  <data name="Org_SettingsSaved" xml:space="preserve">
+    <value>設定が保存されました。</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_InitializePrompt" xml:space="preserve">
+    <value>{0} にリポジトリを初期化して開始します。</value>
+  </data>
+  <data name="Home_NoMatchingSearch" xml:space="preserve">
+    <value>'{0}' に一致するリポジトリが見つかりませんでした</value>
+  </data>
+  <data name="Home_NoDescription" xml:space="preserve">
+    <value>説明はありません。</value>
+  </data>
+  <!-- Login page -->
+  <data name="Login_InvalidCredentials" xml:space="preserve">
+    <value>ユーザー名/メールアドレスまたはパスワードが無効です</value>
+  </data>
+  <data name="Login_Error" xml:space="preserve">
+    <value>ログイン中にエラーが発生しました。もう一度お試しください。</value>
+  </data>
+  <data name="Login_InvalidRecoveryCode" xml:space="preserve">
+    <value>リカバリーコードが無効です。もう一度お試しください。</value>
+  </data>
+  <data name="Login_InvalidAuthCode" xml:space="preserve">
+    <value>認証コードが無効です。もう一度お試しください。</value>
+  </data>
+  <data name="Login_VerificationError" xml:space="preserve">
+    <value>検証中にエラーが発生しました。もう一度お試しください。</value>
+  </data>
+  <data name="Login_SessionError" xml:space="preserve">
+    <value>セッションの作成に失敗しました。</value>
+  </data>
+  <data name="Login_PasskeyFailed" xml:space="preserve">
+    <value>パスキーの検証に失敗しました。もう一度お試しください。</value>
+  </data>
+  <data name="Login_PasskeyAuthFailed" xml:space="preserve">
+    <value>パスキー認証に失敗しました: {0}</value>
+  </data>
+  <data name="Login_SignInWith" xml:space="preserve">
+    <value>{0} でサインイン</value>
+  </data>
+  <data name="Login_RecoveryCode" xml:space="preserve">
+    <value>リカバリーコード</value>
+  </data>
+  <data name="Login_RecoveryCodePlaceholder" xml:space="preserve">
+    <value>8桁のリカバリーコードを入力</value>
+  </data>
+  <data name="Login_RecoveryCodeHelp" xml:space="preserve">
+    <value>リカバリーコードの1つを入力してください。</value>
+  </data>
+  <data name="Login_AuthenticationCode" xml:space="preserve">
+    <value>認証コード</value>
+  </data>
+  <data name="Login_AuthCodeHelp" xml:space="preserve">
+    <value>認証アプリの6桁のコードを入力してください。</value>
+  </data>
+  <data name="Login_UsePasskey" xml:space="preserve">
+    <value>パスキーを使用</value>
+  </data>
+  <data name="Login_UseAuthenticatorInstead" xml:space="preserve">
+    <value>代わりに認証コードを使用</value>
+  </data>
+  <data name="Login_BackToLogin" xml:space="preserve">
+    <value>ログインに戻る</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>アカウントをお持ちでないですか？</value>
+  </data>
+  <data name="Login_UsernamePlaceholder" xml:space="preserve">
+    <value>ユーザー名またはメールアドレスを入力</value>
+  </data>
+  <data name="Login_PasswordPlaceholder" xml:space="preserve">
+    <value>パスワードを入力</value>
+  </data>
+  <!-- Import page (new keys) -->
+  <data name="Import_GitUrl" xml:space="preserve">
+    <value>Git URL（コードのみ）</value>
+  </data>
+  <data name="Import_GitHub" xml:space="preserve">
+    <value>GitHub（オプションのissues/PR付き）</value>
+  </data>
+  <data name="Import_GitLab" xml:space="preserve">
+    <value>GitLab（オプションのissues/PR付き）</value>
+  </data>
+  <data name="Import_Bitbucket" xml:space="preserve">
+    <value>Bitbucket（オプションのissues付き）</value>
+  </data>
+  <data name="Import_Gitea" xml:space="preserve">
+    <value>Gitea / Forgejo / Gogs（オプションのissues/PR付き）</value>
+  </data>
+  <data name="Import_GitHubExample" xml:space="preserve">
+    <value>例: https://github.com/owner/repo</value>
+  </data>
+  <data name="Import_GitLabExample" xml:space="preserve">
+    <value>例: https://gitlab.com/owner/repo</value>
+  </data>
+  <data name="Import_BitbucketExample" xml:space="preserve">
+    <value>例: https://bitbucket.org/owner/repo</value>
+  </data>
+  <data name="Import_GiteaExample" xml:space="preserve">
+    <value>例: https://gitea.example.com/owner/repo</value>
+  </data>
+  <data name="Import_GitUrlExample" xml:space="preserve">
+    <value>任意の有効な Git URL（HTTPS または SSH）</value>
+  </data>
+  <data name="Import_RepoNameHelp" xml:space="preserve">
+    <value>新しいローカルリポジトリの名前</value>
+  </data>
+  <data name="Import_AuthTokenHelp" xml:space="preserve">
+    <value>プライベートリポジトリに必要です。読み取りアクセス権を持つ個人アクセストークンを使用してください。</value>
+  </data>
+  <data name="Import_AuthTokenPlaceholder" xml:space="preserve">
+    <value>プライベートリポジトリ用の個人アクセストークン</value>
+  </data>
+  <data name="Import_EnterUrl" xml:space="preserve">
+    <value>リポジトリのURLを入力してください。</value>
+  </data>
+  <data name="Import_EnterName" xml:space="preserve">
+    <value>リポジトリ名を入力してください。</value>
+  </data>
+  <data name="Import_FailedToStart" xml:space="preserve">
+    <value>インポートの開始に失敗しました: {0}</value>
+  </data>
+  <data name="Import_StatusPending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="Import_StatusCloning" xml:space="preserve">
+    <value>クローン中</value>
+  </data>
+  <data name="Import_StatusImportingIssues" xml:space="preserve">
+    <value>Issues をインポート中</value>
+  </data>
+  <data name="Import_StatusImportingPRs" xml:space="preserve">
+    <value>PR をインポート中</value>
+  </data>
+  <data name="Import_StatusCompleted" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Import_StatusFailed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Import_AboutDescription" xml:space="preserve">
+    <value>GitHub、GitLab、Bitbucket、または任意の Git URL からリポジトリをインポートします。リポジトリは完全な履歴と共にクローンされます。</value>
+  </data>
+  <data name="Import_AboutInclude" xml:space="preserve">
+    <value>GitHub / GitLab のインポートには以下も含められます:</value>
+  </data>
+  <data name="Import_AboutIssues" xml:space="preserve">
+    <value>説明と状態を含む Issues</value>
+  </data>
+  <data name="Import_AboutPRs" xml:space="preserve">
+    <value>プルリクエスト / マージリクエスト（Issues としてインポート）</value>
+  </data>
+  <data name="Import_AboutPrivate" xml:space="preserve">
+    <value>プライベートリポジトリの場合、適切な読み取り権限を持つ個人アクセストークンを提供してください。</value>
+  </data>
+  <!-- Environments -->
+  <data name="Env_Title" xml:space="preserve">
+    <value>環境</value>
+  </data>
+  <data name="Env_Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Env_NewEnvironment" xml:space="preserve">
+    <value>新しい環境</value>
+  </data>
+  <data name="Env_RequiredReviewers" xml:space="preserve">
+    <value>必須レビュアー:</value>
+  </data>
+  <data name="Env_WaitTimer" xml:space="preserve">
+    <value>待機タイマー:</value>
+  </data>
+  <data name="Env_WaitTimerMin" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="Env_Branches" xml:space="preserve">
+    <value>ブランチ:</value>
+  </data>
+  <data name="Env_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Env_Commit" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Env_Ref" xml:space="preserve">
+    <value>Ref</value>
+  </data>
+  <data name="Env_Creator" xml:space="preserve">
+    <value>作成者</value>
+  </data>
+  <data name="Env_Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Env_Approve" xml:space="preserve">
+    <value>承認</value>
+  </data>
+  <data name="Env_Reject" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="Env_NoDeployments" xml:space="preserve">
+    <value>デプロイメントはまだありません。</value>
+  </data>
+  <data name="Env_NoEnvironments" xml:space="preserve">
+    <value>環境はまだ設定されていません。</value>
+  </data>
+  <data name="Env_NoEnvironmentsDescription" xml:space="preserve">
+    <value>環境を使用すると、必須レビュアーや待機タイマーなどの保護ルールを備えたデプロイメントターゲットを設定できます。</value>
+  </data>
+  <data name="Env_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Env_NamePlaceholder" xml:space="preserve">
+    <value>例: production, staging</value>
+  </data>
+  <data name="Env_UrlOptional" xml:space="preserve">
+    <value>URL（任意）</value>
+  </data>
+  <data name="Env_WaitTimerMinutes" xml:space="preserve">
+    <value>待機タイマー（分）</value>
+  </data>
+  <data name="Env_RequireApproval" xml:space="preserve">
+    <value>承認を必須にする</value>
+  </data>
+  <data name="Env_RequiredReviewersInput" xml:space="preserve">
+    <value>必須レビュアー（カンマ区切りのユーザー名）</value>
+  </data>
+  <data name="Env_AllowedBranches" xml:space="preserve">
+    <value>許可されたブランチ（カンマ区切り、空 = すべて）</value>
+  </data>
+  <!-- Secret Scanning -->
+  <data name="SecretScan_Title" xml:space="preserve">
+    <value>シークレットスキャン</value>
+  </data>
+  <data name="SecretScan_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="SecretScan_Open" xml:space="preserve">
+    <value>未対応</value>
+  </data>
+  <data name="SecretScan_Resolved" xml:space="preserve">
+    <value>解決済み</value>
+  </data>
+  <data name="SecretScan_FullScan" xml:space="preserve">
+    <value>フルスキャン</value>
+  </data>
+  <data name="SecretScan_Scanning" xml:space="preserve">
+    <value>スキャン中...</value>
+  </data>
+  <data name="SecretScan_NoSecrets" xml:space="preserve">
+    <value>シークレットは検出されませんでした</value>
+  </data>
+  <data name="SecretScan_NoSecretsDescription" xml:space="preserve">
+    <value>シークレットスキャンは、APIキー、トークン、パスワードなど、誤ってコミットされた認証情報がないかコードをチェックします。</value>
+  </data>
+  <data name="SecretScan_Line" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="SecretScan_Commit" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="SecretScan_ResolvedBy" xml:space="preserve">
+    <value>解決者</value>
+  </data>
+  <data name="SecretScan_On" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="SecretScan_MarkResolved" xml:space="preserve">
+    <value>解決済みにする</value>
+  </data>
+  <data name="SecretScan_MarkFalsePositive" xml:space="preserve">
+    <value>誤検知としてマーク</value>
+  </data>
+  <!-- Traffic / Insights -->
+  <data name="Traffic_Title" xml:space="preserve">
+    <value>トラフィック</value>
+  </data>
+  <data name="Traffic_Clones14Days" xml:space="preserve">
+    <value>クローン（14日間）</value>
+  </data>
+  <data name="Traffic_UniqueCloners" xml:space="preserve">
+    <value>ユニーククローナー</value>
+  </data>
+  <data name="Traffic_PageViews" xml:space="preserve">
+    <value>ページビュー</value>
+  </data>
+  <data name="Traffic_UniqueVisitors" xml:space="preserve">
+    <value>ユニークビジター</value>
+  </data>
+  <data name="Traffic_Clones" xml:space="preserve">
+    <value>クローン</value>
+  </data>
+  <data name="Traffic_NoData" xml:space="preserve">
+    <value>トラフィックデータはまだありません。トラフィックデータは、ユーザーがリポジトリページをクローン、フェッチ、または閲覧したときに収集されます。</value>
+  </data>
+  <data name="Traffic_TopReferrers" xml:space="preserve">
+    <value>トップリファラー</value>
+  </data>
+  <data name="Traffic_Referrer" xml:space="preserve">
+    <value>リファラー</value>
+  </data>
+  <data name="Traffic_Views" xml:space="preserve">
+    <value>閲覧数</value>
+  </data>
+  <data name="Traffic_PopularContent" xml:space="preserve">
+    <value>人気コンテンツ</value>
+  </data>
+  <data name="Traffic_Path" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <!-- Cherry-pick / Revert -->
+  <data name="CherryPick_Title" xml:space="preserve">
+    <value>チェリーピック先...</value>
+  </data>
+  <data name="Revert_Title" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="PR_MergedBy" xml:space="preserve">
+    <value>マージ者</value>
+  </data>
+  <!-- Issue Transfer -->
+  <data name="Issues_TransferIssue" xml:space="preserve">
+    <value>イシューを移動</value>
+  </data>
+  <data name="Issues_TransferDescription" xml:space="preserve">
+    <value>このイシューを別のリポジトリに移動します。コメントと一致するラベルがコピーされます。</value>
+  </data>
+  <data name="Issues_TargetRepository" xml:space="preserve">
+    <value>移動先リポジトリ</value>
+  </data>
+  <data name="Issues_TargetRepoPlaceholder" xml:space="preserve">
+    <value>例: MyOtherRepo</value>
+  </data>
+  <!-- Contributing / Download -->
+  <data name="Issues_ContributingAlert" xml:space="preserve">
+    <value>イシューを送信する前に、コントリビューションガイドラインをお読みください。</value>
+  </data>
+  <data name="Issues_ViewContributing" xml:space="preserve">
+    <value>コントリビューションガイドラインを見る</value>
+  </data>
+  <!-- Pulse page -->
+  <data name="Pulse_Title" xml:space="preserve">
+    <value>パルス</value>
+  </data>
+  <data name="Pulse_Last7Days" xml:space="preserve">
+    <value>パルス — 過去7日間</value>
+  </data>
+  <data name="Pulse_PRsMerged" xml:space="preserve">
+    <value>マージされたPR</value>
+  </data>
+  <data name="Pulse_IssuesOpened" xml:space="preserve">
+    <value>作成されたイシュー</value>
+  </data>
+  <data name="Pulse_IssuesClosed" xml:space="preserve">
+    <value>クローズされたイシュー</value>
+  </data>
+  <data name="Pulse_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Pulse_TopContributors" xml:space="preserve">
+    <value>今週のトップコントリビューター</value>
+  </data>
+  <data name="Pulse_Contributor" xml:space="preserve">
+    <value>コントリビューター</value>
+  </data>
+  <data name="Pulse_ActiveBranches" xml:space="preserve">
+    <value>アクティブなブランチ</value>
+  </data>
+  <data name="Pulse_Branch" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Pulse_LastCommit" xml:space="preserve">
+    <value>最終コミット</value>
+  </data>
+  <data name="Pulse_Ahead" xml:space="preserve">
+    <value>先行</value>
+  </data>
+  <data name="Pulse_RecentActivity" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Pulse_NoActivity" xml:space="preserve">
+    <value>過去7日間のアクティビティはありません。</value>
+  </data>
+  <!-- Keyboard shortcuts -->
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>キーボードショートカット</value>
+  </data>
+  <data name="Shortcuts_FocusSearch" xml:space="preserve">
+    <value>検索にフォーカス</value>
+  </data>
+  <data name="Shortcuts_ShowHelp" xml:space="preserve">
+    <value>このヘルプを表示</value>
+  </data>
+  <data name="Shortcuts_GoHome" xml:space="preserve">
+    <value>ホームへ移動</value>
+  </data>
+  <data name="Shortcuts_GoIssues" xml:space="preserve">
+    <value>イシューへ移動</value>
+  </data>
+  <data name="Shortcuts_GoPRs" xml:space="preserve">
+    <value>プルリクエストへ移動</value>
+  </data>
+  <data name="Shortcuts_GoActions" xml:space="preserve">
+    <value>アクションへ移動</value>
+  </data>
+  <data name="Shortcuts_GoSettings" xml:space="preserve">
+    <value>設定へ移動</value>
+  </data>
+  <data name="Shortcuts_GoNotifications" xml:space="preserve">
+    <value>通知へ移動</value>
+  </data>
+  <data name="Shortcuts_CloseModal" xml:space="preserve">
+    <value>モーダルを閉じる / 入力を解除</value>
+  </data>
+  <!-- Dependabot settings -->
+  <data name="Depbot_Title" xml:space="preserve">
+    <value>Dependabot — 自動依存関係更新</value>
+  </data>
+  <data name="Depbot_Description" xml:space="preserve">
+    <value>古い依存関係を自動的にチェックし、更新用のプルリクエストを作成します。</value>
+  </data>
+  <data name="Depbot_Ecosystem" xml:space="preserve">
+    <value>エコシステム</value>
+  </data>
+  <data name="Depbot_Schedule" xml:space="preserve">
+    <value>スケジュール</value>
+  </data>
+  <data name="Depbot_Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Depbot_LastRun" xml:space="preserve">
+    <value>最終実行</value>
+  </data>
+  <data name="Depbot_Active" xml:space="preserve">
+    <value>アクティブ</value>
+  </data>
+  <data name="Depbot_Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Depbot_Never" xml:space="preserve">
+    <value>未実行</value>
+  </data>
+  <data name="Depbot_Daily" xml:space="preserve">
+    <value>毎日</value>
+  </data>
+  <data name="Depbot_Weekly" xml:space="preserve">
+    <value>毎週</value>
+  </data>
+  <data name="Depbot_Monthly" xml:space="preserve">
+    <value>毎月</value>
+  </data>
+  <data name="Depbot_Enable" xml:space="preserve">
+    <value>有効化</value>
+  </data>
+  <!-- Release editing -->
+  <data name="Release_NotesPlaceholder" xml:space="preserve">
+    <value>リリースノート（Markdown）</value>
+  </data>
+  <data name="Release_Draft" xml:space="preserve">
+    <value>ドラフト</value>
+  </data>
+  <data name="Release_PreRelease" xml:space="preserve">
+    <value>プレリリース</value>
+  </data>
+  <!-- Saved replies / Batch / Squash -->
+  <data name="SavedReply_Insert" xml:space="preserve">
+    <value>保存済み返信</value>
+  </data>
+  <data name="Issues_BatchSelect" xml:space="preserve">
+    <value>一括選択</value>
+  </data>
+  <data name="Issues_Selected" xml:space="preserve">
+    <value>件選択中</value>
+  </data>
+  <data name="Issues_CloseSelected" xml:space="preserve">
+    <value>選択を閉じる</value>
+  </data>
+  <data name="Issues_ReopenSelected" xml:space="preserve">
+    <value>選択を再開</value>
+  </data>
+  <data name="PR_SquashMessagePlaceholder" xml:space="preserve">
+    <value>カスタムスカッシュコミットメッセージ（任意）</value>
+  </data>
+  <!-- Branch delete -->
+  <data name="PR_DeleteBranchAfterMerge" xml:space="preserve">
+    <value>マージ後にソースブランチを削除</value>
+  </data>
+  <!-- IDEレイアウト -->
+  <data name="Ide_BackToRepo" xml:space="preserve">
+    <value>リポジトリに戻る</value>
+  </data>
+  <data name="Ide_NewBranch" xml:space="preserve">
+    <value>新しいブランチ</value>
+  </data>
+  <data name="Ide_ToggleTheme" xml:space="preserve">
+    <value>テーマを切り替え</value>
+  </data>
+  <data name="Ide_CreateNewBranch" xml:space="preserve">
+    <value>新しいブランチを作成</value>
+  </data>
+  <data name="Ide_BranchFrom" xml:space="preserve">
+    <value>ブランチ元</value>
+  </data>
+  <data name="Ide_NewBranchName" xml:space="preserve">
+    <value>新しいブランチ名</value>
+  </data>
+  <data name="Ide_BranchNameRequired" xml:space="preserve">
+    <value>ブランチ名は必須です。</value>
+  </data>
+  <data name="Ide_CreateBranch" xml:space="preserve">
+    <value>ブランチを作成</value>
+  </data>
+  <!-- IDEサイドバー -->
+  <data name="Ide_Explorer" xml:space="preserve">
+    <value>エクスプローラー</value>
+  </data>
+  <data name="Ide_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Ide_SourceControl" xml:space="preserve">
+    <value>ソース管理</value>
+  </data>
+  <data name="Ide_Outline" xml:space="preserve">
+    <value>アウトライン</value>
+  </data>
+  <data name="Ide_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Ide_NoChanges" xml:space="preserve">
+    <value>変更なし</value>
+  </data>
+  <data name="Ide_ClickViewDiff" xml:space="preserve">
+    <value>クリックして差分を表示</value>
+  </data>
+  <data name="Ide_Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Ide_OpenFileOutline" xml:space="preserve">
+    <value>ファイルを開いてアウトラインを表示</value>
+  </data>
+  <data name="Ide_NoSymbolsFound" xml:space="preserve">
+    <value>シンボルが見つかりません</value>
+  </data>
+  <!-- IDEタブとアクション -->
+  <data name="Ide_TogglePreview" xml:space="preserve">
+    <value>プレビューを切り替え</value>
+  </data>
+  <data name="Ide_ShowGitBlame" xml:space="preserve">
+    <value>Git Blameを表示</value>
+  </data>
+  <data name="Ide_HideGitBlame" xml:space="preserve">
+    <value>Git Blameを非表示</value>
+  </data>
+  <data name="Ide_FileHistory" xml:space="preserve">
+    <value>ファイル履歴</value>
+  </data>
+  <data name="Ide_ToggleMinimap" xml:space="preserve">
+    <value>Minimapを切り替え</value>
+  </data>
+  <data name="Ide_SplitEditor" xml:space="preserve">
+    <value>エディタを分割</value>
+  </data>
+  <data name="Ide_CloseSplit" xml:space="preserve">
+    <value>分割を閉じる</value>
+  </data>
+  <!-- IDEようこそ -->
+  <data name="Ide_WebIde" xml:space="preserve">
+    <value>Web IDE</value>
+  </data>
+  <data name="Ide_WelcomeMessage" xml:space="preserve">
+    <value>エクスプローラーからファイルを開くか、次を押してください</value>
+  </data>
+  <data name="Ide_ToGetStarted" xml:space="preserve">
+    <value>開始するには</value>
+  </data>
+  <data name="Ide_Commands" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="Ide_QuickOpen" xml:space="preserve">
+    <value>クイックオープン</value>
+  </data>
+  <data name="Ide_Terminal" xml:space="preserve">
+    <value>ターミナル</value>
+  </data>
+  <data name="Ide_Shortcuts" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <!-- IDEエディタ -->
+  <data name="Ide_Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Ide_Diff" xml:space="preserve">
+    <value>差分</value>
+  </data>
+  <data name="Ide_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Ide_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <!-- IDE下部パネル -->
+  <data name="Ide_Commits" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Ide_Graph" xml:space="preserve">
+    <value>グラフ</value>
+  </data>
+  <data name="Ide_NoCommits" xml:space="preserve">
+    <value>コミットなし</value>
+  </data>
+  <data name="Ide_NewTerminal" xml:space="preserve">
+    <value>新しいターミナル</value>
+  </data>
+  <data name="Ide_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Ide_NoHistoryFound" xml:space="preserve">
+    <value>履歴が見つかりません</value>
+  </data>
+  <!-- IDEステータスバー -->
+  <data name="Ide_Branch" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Ide_UnsavedChanges" xml:space="preserve">
+    <value>未保存の変更</value>
+  </data>
+  <data name="Ide_CursorPosition" xml:space="preserve">
+    <value>カーソル位置</value>
+  </data>
+  <data name="Ide_Selection" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="Ide_Selected" xml:space="preserve">
+    <value>選択済み</value>
+  </data>
+  <data name="Ide_ToggleWordWrap" xml:space="preserve">
+    <value>折り返しを切り替え</value>
+  </data>
+  <data name="Ide_WrapOn" xml:space="preserve">
+    <value>折り返し: オン</value>
+  </data>
+  <data name="Ide_WrapOff" xml:space="preserve">
+    <value>折り返し: オフ</value>
+  </data>
+  <data name="Ide_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Ide_Encoding" xml:space="preserve">
+    <value>エンコーディング</value>
+  </data>
+  <data name="Ide_ZenMode" xml:space="preserve">
+    <value>Zenモード</value>
+  </data>
+  <data name="Ide_KeyboardShortcuts" xml:space="preserve">
+    <value>キーボードショートカット</value>
+  </data>
+  <data name="Ide_Change" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <!-- IDEタブバー -->
+  <data name="Ide_NoFilesOpen" xml:space="preserve">
+    <value>開いているファイルがありません</value>
+  </data>
+  <data name="Ide_ScrollLeft" xml:space="preserve">
+    <value>左にスクロール</value>
+  </data>
+  <data name="Ide_ScrollRight" xml:space="preserve">
+    <value>右にスクロール</value>
+  </data>
+  <data name="Ide_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Ide_PinTab" xml:space="preserve">
+    <value>タブをピン留め</value>
+  </data>
+  <data name="Ide_UnpinTab" xml:space="preserve">
+    <value>タブのピン留めを解除</value>
+  </data>
+  <data name="Ide_CloseTab" xml:space="preserve">
+    <value>タブを閉じる</value>
+  </data>
+  <data name="Ide_CloseOtherTabs" xml:space="preserve">
+    <value>他のタブを閉じる</value>
+  </data>
+  <data name="Ide_CloseTabsToRight" xml:space="preserve">
+    <value>右側のタブを閉じる</value>
+  </data>
+  <data name="Ide_CloseSavedTabs" xml:space="preserve">
+    <value>保存済みのタブを閉じる</value>
+  </data>
+  <!-- IDEファイルツリー -->
+  <data name="Ide_FilterFiles" xml:space="preserve">
+    <value>ファイルをフィルター...</value>
+  </data>
+  <data name="Ide_NewFile" xml:space="preserve">
+    <value>新しいファイル</value>
+  </data>
+  <data name="Ide_NewFolder" xml:space="preserve">
+    <value>新しいフォルダー</value>
+  </data>
+  <data name="Ide_Rename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Ide_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Ide_Modified" xml:space="preserve">
+    <value>変更済み</value>
+  </data>
+  <!-- IDE設定パネル -->
+  <data name="Ide_EditorSettings" xml:space="preserve">
+    <value>エディタ設定</value>
+  </data>
+  <data name="Ide_FontFamily" xml:space="preserve">
+    <value>フォントファミリー</value>
+  </data>
+  <data name="Ide_FontSize" xml:space="preserve">
+    <value>フォントサイズ</value>
+  </data>
+  <data name="Ide_TabSize" xml:space="preserve">
+    <value>タブサイズ</value>
+  </data>
+  <data name="Ide_WordWrap" xml:space="preserve">
+    <value>折り返し</value>
+  </data>
+  <data name="Ide_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Ide_On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Ide_WordWrapColumn" xml:space="preserve">
+    <value>折り返し列</value>
+  </data>
+  <data name="Ide_Minimap" xml:space="preserve">
+    <value>Minimap</value>
+  </data>
+  <data name="Ide_Visible" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Ide_Hidden" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="Ide_LineNumbers" xml:space="preserve">
+    <value>行番号</value>
+  </data>
+  <data name="Ide_RenderWhitespace" xml:space="preserve">
+    <value>空白文字の表示</value>
+  </data>
+  <data name="Ide_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Ide_Boundary" xml:space="preserve">
+    <value>境界</value>
+  </data>
+  <data name="Ide_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Ide_CodeFolding" xml:space="preserve">
+    <value>コードの折りたたみ</value>
+  </data>
+  <data name="Ide_Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Ide_Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Ide_StickyScroll" xml:space="preserve">
+    <value>固定スクロール</value>
+  </data>
+  <data name="Ide_BracketPairGuides" xml:space="preserve">
+    <value>括弧ペアガイド</value>
+  </data>
+  <data name="Ide_FontLigatures" xml:space="preserve">
+    <value>フォントリガチャ</value>
+  </data>
+  <data name="Ide_FormatOnPaste" xml:space="preserve">
+    <value>貼り付け時にフォーマット</value>
+  </data>
+  <data name="Ide_AutoSave" xml:space="preserve">
+    <value>自動保存</value>
+  </data>
+  <data name="Ide_AutoSaveDelay" xml:space="preserve">
+    <value>自動保存の遅延</value>
+  </data>
+  <!-- IDEコマンドパレット -->
+  <data name="Ide_TypeCommand" xml:space="preserve">
+    <value>コマンドを入力...</value>
+  </data>
+  <data name="Ide_NoMatchingCommands" xml:space="preserve">
+    <value>一致するコマンドがありません</value>
+  </data>
+  <data name="Ide_CmdQuickOpen" xml:space="preserve">
+    <value>ファイルをクイックオープン</value>
+  </data>
+  <data name="Ide_CmdSearchFiles" xml:space="preserve">
+    <value>ファイル内を検索</value>
+  </data>
+  <data name="Ide_CmdToggleTerminal" xml:space="preserve">
+    <value>ターミナルを切り替え</value>
+  </data>
+  <data name="Ide_CmdToggleSplit" xml:space="preserve">
+    <value>分割エディタを切り替え</value>
+  </data>
+  <data name="Ide_CmdToggleTheme" xml:space="preserve">
+    <value>テーマを切り替え（ライト/ダーク）</value>
+  </data>
+  <data name="Ide_CmdShowBlame" xml:space="preserve">
+    <value>Git Blameを表示</value>
+  </data>
+  <data name="Ide_CmdHideBlame" xml:space="preserve">
+    <value>Git Blameを非表示</value>
+  </data>
+  <data name="Ide_CmdFileHistory" xml:space="preserve">
+    <value>ファイル履歴を表示</value>
+  </data>
+  <data name="Ide_CmdFindReplace" xml:space="preserve">
+    <value>エディタで検索と置換</value>
+  </data>
+  <data name="Ide_CmdGoToLine" xml:space="preserve">
+    <value>行に移動</value>
+  </data>
+  <data name="Ide_CmdToggleMinimap" xml:space="preserve">
+    <value>Minimapを切り替え</value>
+  </data>
+  <data name="Ide_CmdCloseTab" xml:space="preserve">
+    <value>現在のタブを閉じる</value>
+  </data>
+  <data name="Ide_CmdCloseAllTabs" xml:space="preserve">
+    <value>すべてのタブを閉じる</value>
+  </data>
+  <data name="Ide_CmdSourceControl" xml:space="preserve">
+    <value>ソース管理を開く</value>
+  </data>
+  <data name="Ide_CmdOutline" xml:space="preserve">
+    <value>アウトラインを開く</value>
+  </data>
+  <data name="Ide_CmdSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="Ide_CmdExplorer" xml:space="preserve">
+    <value>ファイルエクスプローラーを開く</value>
+  </data>
+  <data name="Ide_CmdZenMode" xml:space="preserve">
+    <value>Zenモードを切り替え</value>
+  </data>
+  <data name="Ide_CmdWordWrap" xml:space="preserve">
+    <value>折り返しを切り替え</value>
+  </data>
+  <data name="Ide_CmdFoldAll" xml:space="preserve">
+    <value>すべての領域を折りたたむ</value>
+  </data>
+  <data name="Ide_CmdUnfoldAll" xml:space="preserve">
+    <value>すべての領域を展開</value>
+  </data>
+  <data name="Ide_CmdShortcuts" xml:space="preserve">
+    <value>キーボードショートカットを表示</value>
+  </data>
+  <data name="Ide_CmdToggleAutoSave" xml:space="preserve">
+    <value>自動保存を切り替え</value>
+  </data>
+  <!-- IDEショートカットヘルプ -->
+  <data name="Ide_ShortGeneral" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Ide_ShortCommandPalette" xml:space="preserve">
+    <value>コマンドパレット</value>
+  </data>
+  <data name="Ide_ShortQuickOpen" xml:space="preserve">
+    <value>ファイルをクイックオープン</value>
+  </data>
+  <data name="Ide_ShortSearchFiles" xml:space="preserve">
+    <value>ファイル内を検索</value>
+  </data>
+  <data name="Ide_ShortToggleTerminal" xml:space="preserve">
+    <value>ターミナルを切り替え</value>
+  </data>
+  <data name="Ide_ShortShowHelp" xml:space="preserve">
+    <value>このヘルプを表示</value>
+  </data>
+  <data name="Ide_ShortEditor" xml:space="preserve">
+    <value>エディタ</value>
+  </data>
+  <data name="Ide_ShortSave" xml:space="preserve">
+    <value>保存（エディタ内）</value>
+  </data>
+  <data name="Ide_ShortFind" xml:space="preserve">
+    <value>ファイル内検索</value>
+  </data>
+  <data name="Ide_ShortFindReplace" xml:space="preserve">
+    <value>検索と置換</value>
+  </data>
+  <data name="Ide_ShortGoToLine" xml:space="preserve">
+    <value>行に移動</value>
+  </data>
+  <data name="Ide_ShortSelectNext" xml:space="preserve">
+    <value>次の出現箇所を選択</value>
+  </data>
+  <data name="Ide_ShortToggleComment" xml:space="preserve">
+    <value>コメントを切り替え</value>
+  </data>
+  <data name="Ide_ShortMoveLine" xml:space="preserve">
+    <value>行を上下に移動</value>
+  </data>
+  <data name="Ide_ShortDeleteLine" xml:space="preserve">
+    <value>行を削除</value>
+  </data>
+  <data name="Ide_ShortNavigation" xml:space="preserve">
+    <value>ナビゲーション</value>
+  </data>
+  <data name="Ide_ShortSwitchTab" xml:space="preserve">
+    <value>タブを切り替え（ブラウザ）</value>
+  </data>
+  <data name="Ide_ShortCloseTab" xml:space="preserve">
+    <value>タブを閉じる（ブラウザ）</value>
+  </data>
+  <data name="Ide_ShortView" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Ide_ShortZenMode" xml:space="preserve">
+    <value>集中編集モード（Escで終了）</value>
+  </data>
+  <data name="Ide_ShortFoldAll" xml:space="preserve">
+    <value>すべて折りたたむ（Monaco組み込み）</value>
+  </data>
+  <data name="Ide_ShortUnfoldAll" xml:space="preserve">
+    <value>すべて展開（Monaco組み込み）</value>
+  </data>
+  <data name="Ide_ShortFoldRegion" xml:space="preserve">
+    <value>領域を折りたたむ</value>
+  </data>
+  <data name="Ide_ShortUnfoldRegion" xml:space="preserve">
+    <value>領域を展開</value>
+  </data>
+  <!-- IDE検索パネル -->
+  <data name="Ide_ToggleReplace" xml:space="preserve">
+    <value>置換を切り替え</value>
+  </data>
+  <data name="Ide_SearchInFiles" xml:space="preserve">
+    <value>ファイル内を検索...</value>
+  </data>
+  <data name="Ide_ReplaceWith" xml:space="preserve">
+    <value>置換...</value>
+  </data>
+  <data name="Ide_FileExtFilter" xml:space="preserve">
+    <value>ファイル拡張子フィルター（例: .cs）</value>
+  </data>
+  <data name="Ide_Searching" xml:space="preserve">
+    <value>検索中...</value>
+  </data>
+  <data name="Ide_NoResults" xml:space="preserve">
+    <value>結果が見つかりません</value>
+  </data>
+  <data name="Ide_ReplaceAll" xml:space="preserve">
+    <value>すべて置換</value>
+  </data>
+  <data name="Ide_ReplaceAllInFile" xml:space="preserve">
+    <value>このファイル内をすべて置換</value>
+  </data>
+  <!-- IDEクイックオープン -->
+  <data name="Ide_SearchFilesByName" xml:space="preserve">
+    <value>名前でファイルを検索...</value>
+  </data>
+  <data name="Ide_NoMatchingFiles" xml:space="preserve">
+    <value>一致するファイルが見つかりません</value>
+  </data>
+  <!-- IDEコミットパネル -->
+  <data name="Ide_NoChangesToCommit" xml:space="preserve">
+    <value>コミットする変更がありません</value>
+  </data>
+  <data name="Ide_ChangedFiles" xml:space="preserve">
+    <value>変更されたファイル</value>
+  </data>
+  <data name="Ide_SelectAll" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="Ide_DeselectAll" xml:space="preserve">
+    <value>すべて選択解除</value>
+  </data>
+  <data name="Ide_CommitMessage" xml:space="preserve">
+    <value>コミットメッセージ...</value>
+  </data>
+  <data name="Ide_Committing" xml:space="preserve">
+    <value>コミット中...</value>
+  </data>
+  <data name="Ide_Commit" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <!-- Admin TLS / HTTPS -->
+  <data name="Admin_TlsHttps" xml:space="preserve">
+    <value>TLS / HTTPS</value>
+  </data>
+  <data name="Admin_TlsDescription" xml:space="preserve">
+    <value>安全な接続のためにHTTPSを有効にします。WebAuthn/Passkeysに必要であり、すべてのデプロイに推奨されます。</value>
+  </data>
+  <data name="Admin_RequiresRestart" xml:space="preserve">
+    <value>アプリケーションの再起動が必要です。</value>
+  </data>
+  <data name="Admin_EnableHttps" xml:space="preserve">
+    <value>HTTPSを有効にする</value>
+  </data>
+  <data name="Admin_InternalHttpsPort" xml:space="preserve">
+    <value>内部HTTPSポート</value>
+  </data>
+  <data name="Admin_InternalPortHelp" xml:space="preserve">
+    <value>コンテナ内でKestrelがリッスンするポート。デフォルト: 8443。</value>
+  </data>
+  <data name="Admin_ExternalHttpsPort" xml:space="preserve">
+    <value>外部HTTPSポート</value>
+  </data>
+  <data name="Admin_ExternalPortHelp" xml:space="preserve">
+    <value>ユーザーが外部からアクセスするポート（Docker -pマッピング）。リダイレクトに使用されます。</value>
+  </data>
+  <data name="Admin_RedirectHttps" xml:space="preserve">
+    <value>HTTPをHTTPSにリダイレクト</value>
+  </data>
+  <data name="Admin_CertSource" xml:space="preserve">
+    <value>証明書ソース</value>
+  </data>
+  <data name="Admin_CertSelfSigned" xml:space="preserve">
+    <value>自己署名証明書（自動生成）</value>
+  </data>
+  <data name="Admin_CertFile" xml:space="preserve">
+    <value>証明書ファイル（PEMまたはPFX）</value>
+  </data>
+  <data name="Admin_SelfSignedInfo" xml:space="preserve">
+    <value>自己署名証明書が自動的に生成され、/data/tls/selfsigned.pfxに保存されます。ブラウザはセキュリティ警告を表示します — 例外を追加するか、信頼されたストアに証明書をインポートできます。2年間有効で、再起動時に自動更新されます。</value>
+  </data>
+  <data name="Admin_RegenerateCert" xml:space="preserve">
+    <value>証明書を今すぐ再生成</value>
+  </data>
+  <data name="Admin_CertFileInfo" xml:space="preserve">
+    <value>PFXファイルまたはPEM証明書+鍵ペアを提供してください。ファイルをコンテナにマウントしてください。</value>
+  </data>
+  <data name="Admin_OptionPfx" xml:space="preserve">
+    <value>オプション1: PFX / PKCS#12</value>
+  </data>
+  <data name="Admin_PfxFilePath" xml:space="preserve">
+    <value>PFXファイルパス</value>
+  </data>
+  <data name="Admin_PfxPassword" xml:space="preserve">
+    <value>PFXパスワード</value>
+  </data>
+  <data name="Admin_OptionPem" xml:space="preserve">
+    <value>オプション2: PEM証明書 + 鍵（例: Let's Encrypt）</value>
+  </data>
+  <data name="Admin_CertPath" xml:space="preserve">
+    <value>証明書パス</value>
+  </data>
+  <data name="Admin_PrivateKeyPath" xml:space="preserve">
+    <value>秘密鍵パス</value>
+  </data>
+  <!-- Settings Passkeys -->
+  <data name="Settings_PasskeysTitle" xml:space="preserve">
+    <value>Passkeysとセキュリティキー</value>
+  </data>
+  <data name="Settings_RegisterNewKey" xml:space="preserve">
+    <value>新しいキーを登録</value>
+  </data>
+  <data name="Settings_KeyName" xml:space="preserve">
+    <value>キー名</value>
+  </data>
+  <data name="Settings_KeyNamePlaceholder" xml:space="preserve">
+    <value>例: YubiKey 5、iPhone</value>
+  </data>
+  <data name="Settings_Register" xml:space="preserve">
+    <value>登録</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Settings_NoPasskeys" xml:space="preserve">
+    <value>パスキーまたはセキュリティキーが登録されていません。</value>
+  </data>
+  <data name="Settings_PasskeysHelp" xml:space="preserve">
+    <value>安全な二要素認証のために、パスキー（Face ID、Windows Hello、Touch ID）またはハードウェアセキュリティキー（YubiKey）を追加してください。</value>
+  </data>
+  <data name="Settings_EnterKeyName" xml:space="preserve">
+    <value>このキーの名前を入力してください。</value>
+  </data>
+  <data name="Settings_PasskeyRegistered" xml:space="preserve">
+    <value>パスキーが正常に登録されました。</value>
+  </data>
+  <data name="Settings_PasskeyRemoved" xml:space="preserve">
+    <value>パスキーが削除されました。</value>
+  </data>
+  <!-- Register error/success messages -->
+  <data name="Register_PasswordsDontMatch" xml:space="preserve">
+    <value>パスワードが一致しません</value>
+  </data>
+  <data name="Register_PasswordTooShort" xml:space="preserve">
+    <value>パスワードは6文字以上である必要があります</value>
+  </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>アカウントが正常に作成されました！ログインページにリダイレクトしています...</value>
+  </data>
+  <data name="Register_UserExists" xml:space="preserve">
+    <value>ユーザー名またはメールアドレスは既に存在します</value>
+  </data>
+  <data name="Register_Error" xml:space="preserve">
+    <value>登録中にエラーが発生しました。もう一度お試しください。</value>
+  </data>
+  <!-- RepoDetails: badges and action buttons -->
+  <data name="Repo_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Repo_Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Repo_TemplateBadge" xml:space="preserve">
+    <value>テンプレート</value>
+  </data>
+  <data name="Repo_ArchivedBadge" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="Repo_Watch" xml:space="preserve">
+    <value>ウォッチ</value>
+  </data>
+  <data name="Repo_Unwatch" xml:space="preserve">
+    <value>ウォッチ解除</value>
+  </data>
+  <data name="Repo_Star" xml:space="preserve">
+    <value>スター</value>
+  </data>
+  <data name="Repo_Starred" xml:space="preserve">
+    <value>スター済み</value>
+  </data>
+  <data name="Repo_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Repo_Forked" xml:space="preserve">
+    <value>フォーク済み</value>
+  </data>
+  <!-- RepoDetails: clone/download section -->
+  <data name="Repo_CopyToClipboard" xml:space="preserve">
+    <value>クリップボードにコピー</value>
+  </data>
+  <data name="Repo_CloneHelp" xml:space="preserve">
+    <value>Git HTTP URLを使用してこのリポジトリをクローンしてください。</value>
+  </data>
+  <data name="Repo_DownloadZip" xml:space="preserve">
+    <value>ZIP をダウンロード</value>
+  </data>
+  <data name="Repo_DownloadTarGz" xml:space="preserve">
+    <value>TAR.GZ をダウンロード</value>
+  </data>
+  <!-- RepoDetails: file actions -->
+  <data name="Repo_CreateNewFile" xml:space="preserve">
+    <value>新しいファイルを作成</value>
+  </data>
+  <data name="Repo_UploadFiles" xml:space="preserve">
+    <value>ファイルをアップロード</value>
+  </data>
+  <data name="Repo_UploadFolder" xml:space="preserve">
+    <value>フォルダをアップロード</value>
+  </data>
+  <!-- RepoDetails: commit signatures -->
+  <data name="Repo_Verified" xml:space="preserve">
+    <value>検証済み</value>
+  </data>
+  <data name="Repo_SignedBadge" xml:space="preserve">
+    <value>署名済み</value>
+  </data>
+  <!-- RepoDetails: danger zone -->
+  <data name="Repo_DangerZone" xml:space="preserve">
+    <value>危険ゾーン</value>
+  </data>
+  <data name="Repo_DeleteThisRepo" xml:space="preserve">
+    <value>このリポジトリを削除</value>
+  </data>
+  <data name="Repo_DeleteRepoWarning" xml:space="preserve">
+    <value>リポジトリを削除すると、元に戻すことはできません。</value>
+  </data>
+  <!-- RepoDetails: editor/commit -->
+  <data name="Repo_CommitChanges" xml:space="preserve">
+    <value>変更をコミット</value>
+  </data>
+  <data name="Repo_CommitMessagePlaceholder" xml:space="preserve">
+    <value>コミットメッセージ</value>
+  </data>
+  <data name="Repo_AddDescriptionPlaceholder" xml:space="preserve">
+    <value>説明を追加...</value>
+  </data>
+  <data name="Repo_MustBeLoggedIn" xml:space="preserve">
+    <value>ファイルを編集するにはログインが必要です。</value>
+  </data>
+  <data name="Repo_ClearFilter" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Repo_UnableToLoadBlame" xml:space="preserve">
+    <value>Blame情報を読み込めませんでした。</value>
+  </data>
+  <!-- RepoDetails: diff view -->
+  <data name="Repo_Unified" xml:space="preserve">
+    <value>統合</value>
+  </data>
+  <data name="Repo_Split" xml:space="preserve">
+    <value>分割</value>
+  </data>
+  <data name="Repo_ChangedFiles" xml:space="preserve">
+    <value>変更されたファイル</value>
+  </data>
+  <!-- RepoDetails: commit comments -->
+  <data name="Repo_AddComment" xml:space="preserve">
+    <value>コメントを追加</value>
+  </data>
+  <data name="Repo_CommentPlaceholder" xml:space="preserve">
+    <value>このコミットにコメントを残す...</value>
+  </data>
+  <data name="Repo_CommentButton" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <!-- RepoDetails: archive -->
+  <data name="Repo_ArchiveHeader" xml:space="preserve">
+    <value>アーカイブ</value>
+  </data>
+  <data name="Repo_ArchiveThisRepo" xml:space="preserve">
+    <value>このリポジトリをアーカイブ</value>
+  </data>
+  <data name="Repo_UnarchiveThisRepo" xml:space="preserve">
+    <value>このリポジトリのアーカイブを解除</value>
+  </data>
+  <data name="Repo_ArchiveDesc" xml:space="preserve">
+    <value>アーカイブするとリポジトリは読み取り専用になります。新しいプッシュ、Issue、PRはできなくなります。</value>
+  </data>
+  <data name="Repo_UnarchiveDesc" xml:space="preserve">
+    <value>アーカイブ解除するとプッシュ、Issue、PRが再び有効になります。</value>
+  </data>
+  <data name="Repo_ArchiveButton" xml:space="preserve">
+    <value>アーカイブ</value>
+  </data>
+  <data name="Repo_UnarchiveButton" xml:space="preserve">
+    <value>アーカイブ解除</value>
+  </data>
+  <!-- RepoDetails: upload modals -->
+  <data name="Repo_DragDropFiles" xml:space="preserve">
+    <value>ここにファイルをドラッグ＆ドロップ</value>
+  </data>
+  <data name="Repo_Or" xml:space="preserve">
+    <value>または</value>
+  </data>
+  <data name="Repo_ChooseFiles" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="Repo_SelectedFiles" xml:space="preserve">
+    <value>選択されたファイル:</value>
+  </data>
+  <data name="Repo_CommitMessageLabel" xml:space="preserve">
+    <value>コミットメッセージ</value>
+  </data>
+  <data name="Repo_AddFilesViaUpload" xml:space="preserve">
+    <value>アップロードでファイルを追加</value>
+  </data>
+  <data name="Repo_UploadFolderTo" xml:space="preserve">
+    <value>フォルダをアップロード先</value>
+  </data>
+  <data name="Repo_SelectFolderToUpload" xml:space="preserve">
+    <value>アップロードするフォルダを選択</value>
+  </data>
+  <data name="Repo_AllFilesWillBeAdded" xml:space="preserve">
+    <value>フォルダ内のすべてのファイルがリポジトリに追加されます</value>
+  </data>
+  <data name="Repo_ChooseFolder" xml:space="preserve">
+    <value>フォルダを選択</value>
+  </data>
+  <!-- RepoDetails: C# error messages -->
+  <data name="Repo_AutolinkPrefixRequired" xml:space="preserve">
+    <value>プレフィックスは必須です。</value>
+  </data>
+  <data name="Repo_AutolinkUrlRequired" xml:space="preserve">
+    <value>URLテンプレートは必須で、{0}を含む必要があります。</value>
+  </data>
+  <data name="Repo_InvalidSecretName" xml:space="preserve">
+    <value>無効なシークレット名です。大文字、数字、アンダースコアのみを使用してください（例: MY_SECRET）。</value>
+  </data>
+  <data name="Repo_DeployKeyRequired" xml:space="preserve">
+    <value>タイトルと公開鍵は必須です。</value>
+  </data>
+  <data name="Repo_RepoNotFound" xml:space="preserve">
+    <value>リポジトリが見つかりません。</value>
+  </data>
+  <data name="Repo_DeployKeyFailed" xml:space="preserve">
+    <value>デプロイキーの追加に失敗しました。このフィンガープリントのキーが既に存在する可能性があります。</value>
+  </data>
+  <!-- NavMenu -->
+  <data name="Nav_Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Nav_Explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Nav_Organizations" xml:space="preserve">
+    <value>組織</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Nav_ToggleDarkMode" xml:space="preserve">
+    <value>ダークモード切替</value>
+  </data>
+  <data name="Nav_NewRepository" xml:space="preserve">
+    <value>新規リポジトリ</value>
+  </data>
+  <data name="Footer_Stats" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <!-- PullRequests inline comments -->
+  <data name="PR_AddComment" xml:space="preserve">
+    <value>コメントを追加</value>
+  </data>
+  <data name="PR_Reply" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="PR_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="PR_ReplyPlaceholder" xml:space="preserve">
+    <value>返信...</value>
+  </data>
+  <data name="PR_LeaveComment" xml:space="preserve">
+    <value>コメントを残す...</value>
+  </data>
+  <data name="PR_LeaveCommentOnLine" xml:space="preserve">
+    <value>この行にコメントを残す...</value>
+  </data>
+  <data name="PR_SuggestChanges" xml:space="preserve">
+    <value>変更を提案</value>
+  </data>
+  <data name="PR_ExplainSuggestion" xml:space="preserve">
+    <value>提案を説明...</value>
+  </data>
+  <data name="PR_Suggest" xml:space="preserve">
+    <value>提案</value>
+  </data>
+  <data name="PR_SuggestedChange" xml:space="preserve">
+    <value>提案された変更</value>
+  </data>
+  <data name="PR_SuggestedReplacementCode" xml:space="preserve">
+    <value>提案する置換コード...</value>
+  </data>
+  <!-- Discussions detail -->
+  <data name="Discussion_StartedBy" xml:space="preserve">
+    <value>開始者</value>
+  </data>
+  <data name="Discussion_Posted" xml:space="preserve">
+    <value>投稿</value>
+  </data>
+  <data name="Discussion_Commented" xml:space="preserve">
+    <value>コメントしました</value>
+  </data>
+  <!-- IDE -->
+  <data name="Ide_CommitSuccessful" xml:space="preserve">
+    <value>コミット成功</value>
+  </data>
+  <!-- Settings page -->
+  <data name="Settings_Confirm" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="Settings_Verify" xml:space="preserve">
+    <value>検証</value>
+  </data>
+  <data name="Settings_SecretValue" xml:space="preserve">
+    <value>シークレット値</value>
+  </data>
+  <data name="Settings_SshKeyPlaceholder" xml:space="preserve">
+    <value>マイSSHキー</value>
+  </data>
+  <data name="Settings_AddKey" xml:space="preserve">
+    <value>キーを追加</value>
+  </data>
+  <data name="Settings_TokenPlaceholder" xml:space="preserve">
+    <value>マイトークン</value>
+  </data>
+  <data name="Settings_GenerateToken" xml:space="preserve">
+    <value>トークンを生成</value>
+  </data>
+  <!-- Admin page -->
+  <data name="Admin_SmtpFromDefault" xml:space="preserve">
+    <value>空の場合はSMTPユーザー名がデフォルトになります</value>
+  </data>
+  <data name="Admin_BrandingHelp" xml:space="preserve">
+    <value>サイト名とフッターページの内容をカスタマイズします。Markdownを使用します。</value>
+  </data>
+  <data name="Admin_TermsOfService" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="Admin_PrivacyPolicy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <!-- Actions page -->
+  <data name="Actions_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Actions_Disable" xml:space="preserve">
+    <value>無効にする</value>
+  </data>
+  <data name="Actions_Enable" xml:space="preserve">
+    <value>有効にする</value>
+  </data>
+  <data name="Actions_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Actions_Redeliver" xml:space="preserve">
+    <value>再送信</value>
+  </data>
+  <!-- Issues page -->
+  <data name="Issues_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Issues_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Issues_Locked" xml:space="preserve">
+    <value>ロック済み</value>
+  </data>
+  <!-- Stats page -->
+  <data name="Stats_Title" xml:space="preserve">
+    <value>プラットフォーム統計</value>
+  </data>
+  <data name="Stats_LinesOfCode" xml:space="preserve">
+    <value>コード行数</value>
+  </data>
+  <data name="Stats_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <!-- Wiki page -->
+  <data name="Wiki_SearchPages" xml:space="preserve">
+    <value>ページを検索...</value>
+  </data>
+  <data name="Wiki_RevertRevision" xml:space="preserve">
+    <value>このリビジョンに戻す</value>
+  </data>
+  <!-- Snippets page -->
+  <data name="Snippets_PastePlaceholder" xml:space="preserve">
+    <value>ここにコードを貼り付けてください...</value>
+  </data>
+  <!-- UserProfilePage -->
+  <data name="Profile_UnpinRepo" xml:space="preserve">
+    <value>リポジトリのピン留めを解除</value>
+  </data>
+  <data name="Profile_PinRepo" xml:space="preserve">
+    <value>リポジトリをピン留め</value>
+  </data>
+  <!-- Notifications page -->
+  <data name="Notifications_AllCaughtUp" xml:space="preserve">
+    <value>すべて確認済みです！</value>
+  </data>
+  <data name="Notifications_NoNotifications" xml:space="preserve">
+    <value>まだ通知はありません</value>
+  </data>
+  <!-- Organizations page -->
+  <data name="Org_AddUserPlaceholder" xml:space="preserve">
+    <value>追加するユーザー名...</value>
+  </data>
+  <data name="Org_SecretValue" xml:space="preserve">
+    <value>シークレット値</value>
+  </data>
+  <!-- Projects page -->
+  <data name="Projects_Cards" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_ProjectDescription" xml:space="preserve">
+    <value>プロジェクトの簡単な説明</value>
+  </data>
+  <!-- TodoScanner page -->
+  <data name="Todo_Title" xml:space="preserve">
+    <value>TODOs</value>
+  </data>
+  <data name="Todo_Scanning" xml:space="preserve">
+    <value>コードのTODOをスキャン中...</value>
+  </data>
+  <data name="Todo_ScannerHeading" xml:space="preserve">
+    <value>TODOスキャナー</value>
+  </data>
+  <!-- FooterPage -->
+  <data name="Footer_NoContent" xml:space="preserve">
+    <value>まだコンテンツが設定されていません。管理者はAdmin &gt; 設定で編集できます。</value>
+  </data>
+  <!-- IDE Go to Definition -->
+  <data name="Ide_GoToDefinition" xml:space="preserve">
+    <value>定義へ移動</value>
+  </data>
+  <data name="Ide_NoDefinitionFound" xml:space="preserve">
+    <value>定義が見つかりません</value>
+  </data>
+  <data name="Ide_DefinitionFoundIn" xml:space="preserve">
+    <value>次の場所で見つかりました</value>
+  </data>
+  <data name="Ide_CmdGoToDefinition" xml:space="preserve">
+    <value>定義へ移動</value>
+  </data>
+  <!-- IDE Git Stash -->
+  <data name="Ide_Stash" xml:space="preserve">
+    <value>Stash</value>
+  </data>
+  <data name="Ide_StashChanges" xml:space="preserve">
+    <value>変更をStashに保存</value>
+  </data>
+  <data name="Ide_PopStash" xml:space="preserve">
+    <value>Pop Stash</value>
+  </data>
+  <data name="Ide_ApplyStash" xml:space="preserve">
+    <value>Stashを適用</value>
+  </data>
+  <data name="Ide_DropStash" xml:space="preserve">
+    <value>Stashを削除</value>
+  </data>
+  <data name="Ide_NoStashes" xml:space="preserve">
+    <value>Stashがありません</value>
+  </data>
+  <data name="Ide_StashMessage" xml:space="preserve">
+    <value>Stashメッセージ（任意）</value>
+  </data>
+  <data name="Ide_StashCreated" xml:space="preserve">
+    <value>変更をStashに保存しました</value>
+  </data>
+  <data name="Ide_StashApplied" xml:space="preserve">
+    <value>Stashを適用しました</value>
+  </data>
+  <data name="Ide_StashPopped" xml:space="preserve">
+    <value>Stashを復元しました</value>
+  </data>
+  <data name="Ide_StashDropped" xml:space="preserve">
+    <value>Stashを削除しました</value>
+  </data>
+  <data name="Ide_CmdStash" xml:space="preserve">
+    <value>変更をStashに保存</value>
+  </data>
+  <data name="Ide_CmdPopStash" xml:space="preserve">
+    <value>最新のStashをPop</value>
+  </data>
+  <!-- IDE Breadcrumb Dropdown -->
+  <data name="Ide_BreadcrumbSiblings" xml:space="preserve">
+    <value>兄弟要素に移動</value>
+  </data>
+  <!-- IDE Recent Files -->
+  <data name="Ide_RecentFiles" xml:space="preserve">
+    <value>最近のファイル</value>
+  </data>
+  <data name="A11y_SkipToContent" xml:space="preserve">
+    <value>メインコンテンツにスキップ</value>
+  </data>
+  <data name="A11y_ToggleNav" xml:space="preserve">
+    <value>ナビゲーションメニューを切り替え</value>
+  </data>
+  <data name="A11y_CreateNew" xml:space="preserve">
+    <value>新規作成</value>
+  </data>
+  <data name="A11y_AccountMenu" xml:space="preserve">
+    <value>アカウントメニュー</value>
+  </data>
+  <data name="A11y_ClearSearch" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
+  <data name="A11y_MarkRead" xml:space="preserve">
+    <value>既読にする</value>
+  </data>
+  <data name="A11y_SetDueDate" xml:space="preserve">
+    <value>期限を設定</value>
+  </data>
+  <data name="A11y_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="A11y_Filename" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="A11y_PrimaryNav" xml:space="preserve">
+    <value>メインナビゲーション</value>
+  </data>
+  <data name="Setup_Welcome" xml:space="preserve">
+    <value>MyPersonalGit へようこそ</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>初回セットアップ — 管理者アカウントを作成して始めましょう。</value>
+  </data>
+  <data name="Setup_SiteName" xml:space="preserve">
+    <value>サイト名</value>
+  </data>
+  <data name="Setup_AdminAccount" xml:space="preserve">
+    <value>管理者アカウント</value>
+  </data>
+  <data name="Setup_Username" xml:space="preserve">
+    <value>管理者ユーザー名</value>
+  </data>
+  <data name="Setup_Email" xml:space="preserve">
+    <value>管理者メール</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>（任意）</value>
+  </data>
+  <data name="Setup_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Setup_PasswordHint" xml:space="preserve">
+    <value>8文字以上。</value>
+  </data>
+  <data name="Setup_ConfirmPassword" xml:space="preserve">
+    <value>パスワードの確認</value>
+  </data>
+  <data name="Setup_InProgress" xml:space="preserve">
+    <value>セットアップ中…</value>
+  </data>
+  <data name="Setup_Submit" xml:space="preserve">
+    <value>管理者を作成してセットアップを完了</value>
+  </data>
+  <data name="Setup_ErrUsername" xml:space="preserve">
+    <value>ユーザー名は必須です。</value>
+  </data>
+  <data name="Setup_ErrPasswordLen" xml:space="preserve">
+    <value>パスワードは8文字以上である必要があります。</value>
+  </data>
+  <data name="Setup_ErrPasswordMatch" xml:space="preserve">
+    <value>パスワードが一致しません。</value>
+  </data>
+  <data name="Dep_Title" xml:space="preserve">
+    <value>依存関係</value>
+  </data>
+  <data name="Dep_Subtitle" xml:space="preserve">
+    <value>このリポジトリがマニフェストで宣言しているパッケージ</value>
+  </data>
+  <data name="Dep_Loading" xml:space="preserve">
+    <value>依存関係を読み込み中…</value>
+  </data>
+  <data name="Dep_Empty" xml:space="preserve">
+    <value>このリポジトリに依存関係マニフェストが見つかりませんでした。</value>
+  </data>
+  <data name="Dep_EmptyHint" xml:space="preserve">
+    <value>package.json、*.csproj、requirements.txt、go.mod、Cargo.toml、composer.json、Gemfile、または pom.xml を追加してください。</value>
+  </data>
+  <data name="Dep_TotalDeps" xml:space="preserve">
+    <value>依存関係</value>
+  </data>
+  <data name="Dep_Ecosystems" xml:space="preserve">
+    <value>エコシステム</value>
+  </data>
+  <data name="Dep_Manifests" xml:space="preserve">
+    <value>マニフェスト</value>
+  </data>
+  <data name="Dep_ColName" xml:space="preserve">
+    <value>パッケージ</value>
+  </data>
+  <data name="Dep_ColVersion" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="Dep_ColEcosystem" xml:space="preserve">
+    <value>エコシステム</value>
+  </data>
+  <data name="Dep_Dev" xml:space="preserve">
+    <value>dev</value>
+  </data>
+  <data name="Stats_Contributors" xml:space="preserve">
+    <value>貢献者</value>
+  </data>
+  <data name="Stats_Users" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Stats_Releases" xml:space="preserve">
+    <value>リリース</value>
+  </data>
+  <data name="Stats_WorkflowRuns" xml:space="preserve">
+    <value>ワークフロー実行</value>
+  </data>
+  <data name="Stats_Health" xml:space="preserve">
+    <value>リポジトリの健全性</value>
+  </data>
+  <data name="Stats_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Stats_RecentCommits" xml:space="preserve">
+    <value>最近のコミット</value>
+  </data>
+  <data name="Stats_Suggestions" xml:space="preserve">
+    <value>提案</value>
+  </data>
+  <data name="Stats_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Stats_FileTypes" xml:space="preserve">
+    <value>ファイルタイプ</value>
+  </data>
+  <data name="Stats_Extension" xml:space="preserve">
+    <value>拡張子</value>
+  </data>
+  <data name="Stats_Lines" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Stats_LinesSuffix" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Stats_Size" xml:space="preserve">
+    <value>リポジトリサイズ</value>
+  </data>
+  <data name="Stats_LargestDirs" xml:space="preserve">
+    <value>最大のディレクトリ</value>
+  </data>
+  <data name="Stats_LargestFiles" xml:space="preserve">
+    <value>最大のファイル</value>
+  </data>
+  <data name="Stats_FilesSuffix" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Stats_TopContributors" xml:space="preserve">
+    <value>トップコントリビューター</value>
+  </data>
+  <data name="Stats_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Stats_Additions" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Stats_Deletions" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Stats_Subtitle" xml:space="preserve">
+    <value>この Personal Git インスタンスのライブ統計</value>
+  </data>
+  <data name="Settings_Secrets" xml:space="preserve">
+    <value>シークレット</value>
+  </data>
+  <data name="Settings_AvatarPreview" xml:space="preserve">
+    <value>アバターのプレビュー</value>
+  </data>
+  <data name="Settings_Or" xml:space="preserve">
+    <value>または</value>
+  </data>
+  <data name="Settings_UploadImage" xml:space="preserve">
+    <value>画像をアップロード</value>
+  </data>
+  <data name="Settings_AvatarFormatHelp" xml:space="preserve">
+    <value>JPEG、PNG、GIF、または WebP。最大 5 MB。</value>
+  </data>
+  <data name="Settings_TwoFactorEnabled" xml:space="preserve">
+    <value>二要素認証が有効になっています</value>
+  </data>
+  <data name="Settings_EnabledOn" xml:space="preserve">
+    <value>有効化日</value>
+  </data>
+  <data name="Settings_RecoveryCodes" xml:space="preserve">
+    <value>リカバリーコード</value>
+  </data>
+  <data name="Settings_RecoveryCodesSaveHint" xml:space="preserve">
+    <value>これらのコードを安全な場所に保管してください。各コードは一度だけ使用できます。</value>
+  </data>
+  <data name="Settings_RegenerateRecoveryCodes" xml:space="preserve">
+    <value>リカバリーコードを再生成</value>
+  </data>
+  <data name="Settings_Disable2FA" xml:space="preserve">
+    <value>2FA を無効化</value>
+  </data>
+  <data name="Settings_Disable2FAPrompt" xml:space="preserve">
+    <value>2FA を無効にするには現在の TOTP コードを入力してください：</value>
+  </data>
+  <data name="Settings_2FAStep1" xml:space="preserve">
+    <value>ステップ 1：認証アプリに追加する</value>
+  </data>
+  <data name="Settings_2FAScanPrompt" xml:space="preserve">
+    <value>認証アプリで QR コードをスキャンしてください：</value>
+  </data>
+  <data name="Settings_2FACantScan" xml:space="preserve">
+    <value>スキャンできませんか？手動で入力</value>
+  </data>
+  <data name="Settings_SecretKey" xml:space="preserve">
+    <value>シークレットキー：</value>
+  </data>
+  <data name="Settings_FullUri" xml:space="preserve">
+    <value>完全な URI：</value>
+  </data>
+  <data name="Settings_2FAStep2" xml:space="preserve">
+    <value>ステップ 2：設定を確認する</value>
+  </data>
+  <data name="Settings_2FAVerifyPrompt" xml:space="preserve">
+    <value>設定を確認するには、認証アプリの 6 桁のコードを入力してください：</value>
+  </data>
+  <data name="Settings_SaveRecoveryCodes" xml:space="preserve">
+    <value>リカバリーコードを保存してください！</value>
+  </data>
+  <data name="Settings_RecoveryCodesLongHint" xml:space="preserve">
+    <value>認証デバイスを紛失した場合、これらのコードでアカウントにアクセスできます。各コードは一度だけ使用できます。安全に保管してください。</value>
+  </data>
+  <data name="Settings_TwoFactorNotEnabled" xml:space="preserve">
+    <value>二要素認証が有効になっていません</value>
+  </data>
+  <data name="Settings_TwoFactorIntro" xml:space="preserve">
+    <value>二要素認証を有効にして、アカウントのセキュリティを強化しましょう。</value>
+  </data>
+  <data name="Settings_Enable2FA" xml:space="preserve">
+    <value>2FA を有効化</value>
+  </data>
+  <data name="Settings_AddSSHKey" xml:space="preserve">
+    <value>SSH キーを追加</value>
+  </data>
+  <data name="Settings_NoSSHKeys" xml:space="preserve">
+    <value>SSH キーが設定されていません</value>
+  </data>
+  <data name="Settings_Added" xml:space="preserve">
+    <value>追加日</value>
+  </data>
+  <data name="Settings_AddGPGKey" xml:space="preserve">
+    <value>GPG キーを追加</value>
+  </data>
+  <data name="Settings_NoGPGKeys" xml:space="preserve">
+    <value>GPG キーが設定されていません。コミットの署名と検証のために GPG キーを追加してください。</value>
+  </data>
+  <data name="Settings_Verified" xml:space="preserve">
+    <value>検証済み</value>
+  </data>
+  <data name="Settings_KeyId" xml:space="preserve">
+    <value>キー ID：</value>
+  </data>
+  <data name="Settings_Email" xml:space="preserve">
+    <value>メール：</value>
+  </data>
+  <data name="Settings_Expires" xml:space="preserve">
+    <value>有効期限</value>
+  </data>
+  <data name="Settings_PersonalAccessTokens" xml:space="preserve">
+    <value>個人用アクセストークン</value>
+  </data>
+  <data name="Settings_YourNewToken" xml:space="preserve">
+    <value>新しいトークン：</value>
+  </data>
+  <data name="Settings_CopyTokenNow" xml:space="preserve">
+    <value>今すぐコピーしてください。再表示されません。</value>
+  </data>
+  <data name="Settings_NoTokens" xml:space="preserve">
+    <value>個人用アクセストークンがありません</value>
+  </data>
+  <data name="Settings_Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Settings_ActiveSessions" xml:space="preserve">
+    <value>アクティブなセッション</value>
+  </data>
+  <data name="Settings_NoActiveSessions" xml:space="preserve">
+    <value>アクティブなセッションがありません</value>
+  </data>
+  <data name="Settings_Started" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Settings_Revoke" xml:space="preserve">
+    <value>取り消し</value>
+  </data>
+  <data name="Settings_WebAuthnUnsupported" xml:space="preserve">
+    <value>お使いのブラウザは WebAuthn/パスキーに対応していません。</value>
+  </data>
+  <data name="Settings_Registered" xml:space="preserve">
+    <value>登録日</value>
+  </data>
+  <data name="Settings_NotificationPreferences" xml:space="preserve">
+    <value>通知の設定</value>
+  </data>
+  <data name="Settings_PushNotifications" xml:space="preserve">
+    <value>プッシュ通知 (ntfy/Gotify)</value>
+  </data>
+  <data name="Settings_PushNotificationsHelp" xml:space="preserve">
+    <value>管理者が設定した場合、外部プッシュサービスに通知を送信します</value>
+  </data>
+  <data name="Settings_EmailNotifications" xml:space="preserve">
+    <value>メール通知</value>
+  </data>
+  <data name="Settings_EmailNotificationsHelp" xml:space="preserve">
+    <value>管理者が SMTP を設定した場合、メール通知を受信します</value>
+  </data>
+  <data name="Settings_PullRequestNotifications" xml:space="preserve">
+    <value>プルリクエストの通知</value>
+  </data>
+  <data name="Settings_IssueNotifications" xml:space="preserve">
+    <value>イシューの通知</value>
+  </data>
+  <data name="Settings_MentionNotifications" xml:space="preserve">
+    <value>メンションの通知</value>
+  </data>
+  <data name="Settings_CommentNotifications" xml:space="preserve">
+    <value>コメントの通知</value>
+  </data>
+  <data name="Settings_SavePreferences" xml:space="preserve">
+    <value>設定を保存</value>
+  </data>
+  <data name="Settings_UserSecrets" xml:space="preserve">
+    <value>ユーザーシークレット</value>
+  </data>
+  <data name="Settings_UserSecretsHelp" xml:space="preserve">
+    <value>ユーザーレベルのシークレットは、リポジトリのすべてのワークフロー実行で利用できます。リポジトリレベルのシークレットがこれらを上書きします。</value>
+  </data>
+  <data name="Settings_Updated" xml:space="preserve">
+    <value>更新日</value>
+  </data>
+  <data name="Settings_NoUserSecrets" xml:space="preserve">
+    <value>ユーザーシークレットが設定されていません。</value>
+  </data>
+  <data name="Settings_UpdateSecret" xml:space="preserve">
+    <value>シークレットを更新</value>
+  </data>
+  <data name="Settings_AddSecret" xml:space="preserve">
+    <value>シークレットを追加</value>
+  </data>
+  <data name="Settings_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings_LinkedAccountsHelp" xml:space="preserve">
+    <value>シングルサインオンのために MyPersonalGit プロフィールに連携した外部アカウントを管理します。</value>
+  </data>
+  <data name="Settings_Linked" xml:space="preserve">
+    <value>連携日</value>
+  </data>
+  <data name="Settings_Unlink" xml:space="preserve">
+    <value>連携解除</value>
+  </data>
+  <data name="Settings_NoLinkedAccounts" xml:space="preserve">
+    <value>連携アカウントがありません。</value>
+  </data>
+  <data name="Settings_LinkNewAccount" xml:space="preserve">
+    <value>新しいアカウントを連携</value>
+  </data>
+  <data name="Settings_Link" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="Settings_Title_TitleLabel" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Settings_Key" xml:space="preserve">
+    <value>キー</value>
+  </data>
+  <data name="Settings_GeneratePersonalAccessToken" xml:space="preserve">
+    <value>個人用アクセストークンを生成</value>
+  </data>
+  <data name="Settings_TokenName" xml:space="preserve">
+    <value>トークン名</value>
+  </data>
+  <data name="Settings_Scopes" xml:space="preserve">
+    <value>スコープ</value>
+  </data>
+  <data name="Settings_ScopeRepo" xml:space="preserve">
+    <value>repo - リポジトリへのフルアクセス</value>
+  </data>
+  <data name="Settings_ScopeUser" xml:space="preserve">
+    <value>user - ユーザープロフィールへのアクセス</value>
+  </data>
+  <data name="Settings_ScopeAdmin" xml:space="preserve">
+    <value>admin - 管理者アクセス</value>
+  </data>
+  <data name="Settings_ExpirationDays" xml:space="preserve">
+    <value>有効期限（日）</value>
+  </data>
+  <data name="Settings_RouteRestrictions" xml:space="preserve">
+    <value>ルート制限</value>
+  </data>
+  <data name="Settings_RouteRestrictionsHelp" xml:space="preserve">
+    <value>1 行につき 1 つの glob パターン。空の場合、トークンはそのスコープに一致するすべてのルートにアクセスできます。</value>
+  </data>
+  <data name="Settings_GPGPublicKey" xml:space="preserve">
+    <value>GPG 公開鍵</value>
+  </data>
+  <data name="Settings_OptionalBadge" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Settings_RouteRestrictionsMatchHelp" xml:space="preserve">
+    <value>任意のサブパスに一致させるには &lt;code&gt;**&lt;/code&gt; を使用します（例：&lt;code&gt;/api/packages/**&lt;/code&gt;）。</value>
+  </data>
+  <data name="Settings_GPGPublicKeyHelp" xml:space="preserve">
+    <value>ASCII アーマー形式の GPG 公開鍵を貼り付けてください。</value>
+  </data>
+  <data name="Admin_ProjectRootLabel" xml:space="preserve">
+    <value>プロジェクトルート:</value>
+  </data>
+  <data name="Admin_AuthenticationLabel" xml:space="preserve">
+    <value>認証:</value>
+  </data>
+  <data name="Admin_UserRegistrationLabel" xml:space="preserve">
+    <value>ユーザー登録:</value>
+  </data>
+  <data name="Admin_ActionsCiCdLabel" xml:space="preserve">
+    <value>Actions/CI-CD:</value>
+  </data>
+  <data name="Admin_PrometheusMetricsLabel" xml:space="preserve">
+    <value>Prometheus メトリクス:</value>
+  </data>
+  <data name="Admin_ActiveProviderLabel" xml:space="preserve">
+    <value>アクティブなプロバイダー:</value>
+  </data>
+  <data name="Admin_DatabaseProvider" xml:space="preserve">
+    <value>データベースプロバイダー</value>
+  </data>
+  <data name="Admin_SqliteOption" xml:space="preserve">
+    <value>SQLite（デフォルト — 設定不要）</value>
+  </data>
+  <data name="Admin_PostgresqlOption" xml:space="preserve">
+    <value>PostgreSQL（大規模な展開向け）</value>
+  </data>
+  <data name="Admin_ConnectionString" xml:space="preserve">
+    <value>接続文字列</value>
+  </data>
+  <data name="Admin_ExampleLabel" xml:space="preserve">
+    <value>例:</value>
+  </data>
+  <data name="Admin_SaveDatabaseSettings" xml:space="preserve">
+    <value>データベース設定を保存</value>
+  </data>
+  <data name="Admin_RequiresRestartHint" xml:space="preserve">
+    <value>反映するにはアプリケーションの再起動が必要です</value>
+  </data>
+  <data name="Admin_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Admin_ProjectRootDirectory" xml:space="preserve">
+    <value>プロジェクトルートディレクトリ</value>
+  </data>
+  <data name="Admin_ProjectRootHelp" xml:space="preserve">
+    <value>リポジトリが保存されるルートディレクトリ</value>
+  </data>
+  <data name="Admin_RequireAuthentication" xml:space="preserve">
+    <value>認証を必須にする</value>
+  </data>
+  <data name="Admin_AllowUserRegistration" xml:space="preserve">
+    <value>ユーザー登録を許可する</value>
+  </data>
+  <data name="Admin_RequireEmailVerification" xml:space="preserve">
+    <value>メール認証を必須にする</value>
+  </data>
+  <data name="Admin_MaxReposPerUser" xml:space="preserve">
+    <value>ユーザーあたりの最大リポジトリ数</value>
+  </data>
+  <data name="Admin_MaxRepoSizeBytes" xml:space="preserve">
+    <value>最大リポジトリサイズ（バイト）</value>
+  </data>
+  <data name="Admin_CurrentLabel" xml:space="preserve">
+    <value>現在:</value>
+  </data>
+  <data name="Admin_ActionsCiCd" xml:space="preserve">
+    <value>Actions / CI-CD</value>
+  </data>
+  <data name="Admin_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Admin_Issues" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="Admin_Projects" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="Admin_EnableEmailNotifications" xml:space="preserve">
+    <value>メール通知を有効にする</value>
+  </data>
+  <data name="Admin_SmtpServer" xml:space="preserve">
+    <value>SMTP サーバー</value>
+  </data>
+  <data name="Admin_SmtpPort" xml:space="preserve">
+    <value>SMTP ポート</value>
+  </data>
+  <data name="Admin_SmtpUsername" xml:space="preserve">
+    <value>SMTP ユーザー名</value>
+  </data>
+  <data name="Admin_SmtpPassword" xml:space="preserve">
+    <value>SMTP パスワード</value>
+  </data>
+  <data name="Admin_EnableSslTls" xml:space="preserve">
+    <value>SSL/TLS を有効にする</value>
+  </data>
+  <data name="Admin_FromAddress" xml:space="preserve">
+    <value>差出人アドレス</value>
+  </data>
+  <data name="Admin_FromName" xml:space="preserve">
+    <value>差出人名</value>
+  </data>
+  <data name="Admin_SendTestEmail" xml:space="preserve">
+    <value>テストメールを送信</value>
+  </data>
+  <data name="Admin_EnablePushNotifications" xml:space="preserve">
+    <value>プッシュ通知を有効にする</value>
+  </data>
+  <data name="Admin_ServerUrl" xml:space="preserve">
+    <value>サーバー URL</value>
+  </data>
+  <data name="Admin_Topic" xml:space="preserve">
+    <value>トピック</value>
+  </data>
+  <data name="Admin_AccessToken" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="Admin_AppToken" xml:space="preserve">
+    <value>アプリトークン</value>
+  </data>
+  <data name="Admin_SiteName" xml:space="preserve">
+    <value>サイト名</value>
+  </data>
+  <data name="Admin_Preview" xml:space="preserve">
+    <value>（プレビュー）</value>
+  </data>
+  <data name="Admin_Documentation" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Admin_Contact" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="Admin_AiCodeCompletion" xml:space="preserve">
+    <value>AI コード補完</value>
+  </data>
+  <data name="Admin_AiCompletionHelp" xml:space="preserve">
+    <value>Web IDE で AI によるインラインコード補完を有効にします。OpenAI 互換の API エンドポイントを使用します。</value>
+  </data>
+  <data name="Admin_EnableAiCompletion" xml:space="preserve">
+    <value>AI 補完を有効にする</value>
+  </data>
+  <data name="Admin_ApiEndpoint" xml:space="preserve">
+    <value>API エンドポイント</value>
+  </data>
+  <data name="Admin_ApiEndpointHelp" xml:space="preserve">
+    <value>OpenAI 互換の API ベース URL（例: OpenAI、Ollama、LM Studio）</value>
+  </data>
+  <data name="Admin_ApiKey" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="Admin_Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Admin_ModelHelp" xml:space="preserve">
+    <value>モデル名（例: gpt-4o-mini、codestral-latest、deepseek-coder）</value>
+  </data>
+  <data name="Admin_AiChatAssistant" xml:space="preserve">
+    <value>AI チャット &amp; アシスタント</value>
+  </data>
+  <data name="Admin_AiChatHelp" xml:space="preserve">
+    <value>Web IDE で AI チャット、インライン説明、リファクタリング、テスト生成を有効にします。上記の AI 補完を有効にする必要があります（同じ API エンドポイントを使用します）。</value>
+  </data>
+  <data name="Admin_EnableAiChatAssistant" xml:space="preserve">
+    <value>AI チャット &amp; アシスタントを有効にする</value>
+  </data>
+  <data name="Admin_RealtimeCollaboration" xml:space="preserve">
+    <value>リアルタイムコラボレーション</value>
+  </data>
+  <data name="Admin_CollaborationHelp" xml:space="preserve">
+    <value>Web IDE でリアルタイムの共同編集を有効にします。複数のユーザーがライブカーソル追跡とプレゼンスインジケーターを使って同じファイルを同時に編集できます。</value>
+  </data>
+  <data name="Admin_EnableRealtimeCollaboration" xml:space="preserve">
+    <value>リアルタイムコラボレーションを有効にする</value>
+  </data>
+  <data name="Admin_SshServerHelp" xml:space="preserve">
+    <value>システムの OpenSSH を必要とせずに Git 操作用のネイティブ SSH サーバーを実行します。ユーザーは次の方法でクローン/プッシュできます</value>
+  </data>
+  <data name="Admin_EnableBuiltInSsh" xml:space="preserve">
+    <value>組み込み SSH サーバーを有効にする</value>
+  </data>
+  <data name="Admin_SshPort" xml:space="preserve">
+    <value>SSH ポート</value>
+  </data>
+  <data name="Admin_SshPortHelp" xml:space="preserve">
+    <value>デフォルト: 2222。システム SSH を実行していない場合は 22 を使用します。再起動が必要です。</value>
+  </data>
+  <data name="Admin_MergeSigningHelp" xml:space="preserve">
+    <value>Web UI で作成されたマージ、スカッシュ、リベースのコミットを GPG で署名します。GPG キーをサーバーのキーリングにインポートする必要があります（</value>
+  </data>
+  <data name="Admin_SignMergeCommits" xml:space="preserve">
+    <value>マージコミットを GPG で署名する</value>
+  </data>
+  <data name="Admin_ServerGpgKeyId" xml:space="preserve">
+    <value>サーバー GPG キー ID</value>
+  </data>
+  <data name="Admin_ServerGpgKeyIdHelp" xml:space="preserve">
+    <value>署名に使用する GPG キーの長いまたは短いキー ID</value>
+  </data>
+  <data name="Admin_LdapAuthHelp" xml:space="preserve">
+    <value>LDAP/AD 認証を有効にして、ユーザーがドメイン資格情報でサインインできるようにします。ユーザーは初回ログイン時に自動プロビジョニングされます。</value>
+  </data>
+  <data name="Admin_EnableLdapAuth" xml:space="preserve">
+    <value>LDAP 認証を有効にする</value>
+  </data>
+  <data name="Admin_LdapServer" xml:space="preserve">
+    <value>LDAP サーバー</value>
+  </data>
+  <data name="Admin_Port" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="Admin_LdapPortHelp" xml:space="preserve">
+    <value>389（LDAP）または 636（LDAPS）</value>
+  </data>
+  <data name="Admin_UseSslLdaps" xml:space="preserve">
+    <value>SSL（LDAPS）を使用する</value>
+  </data>
+  <data name="Admin_UseStartTls" xml:space="preserve">
+    <value>StartTLS を使用する</value>
+  </data>
+  <data name="Admin_SkipCertValidation" xml:space="preserve">
+    <value>証明書の検証をスキップする</value>
+  </data>
+  <data name="Admin_BindDn" xml:space="preserve">
+    <value>バインド DN</value>
+  </data>
+  <data name="Admin_ServiceAccount" xml:space="preserve">
+    <value>（サービスアカウント）</value>
+  </data>
+  <data name="Admin_AnonymousBindHelp" xml:space="preserve">
+    <value>匿名バインドの場合は空欄のままにします</value>
+  </data>
+  <data name="Admin_BindPassword" xml:space="preserve">
+    <value>バインドパスワード</value>
+  </data>
+  <data name="Admin_SearchBaseDn" xml:space="preserve">
+    <value>検索ベース DN</value>
+  </data>
+  <data name="Admin_UserSearchFilter" xml:space="preserve">
+    <value>ユーザー検索フィルター</value>
+  </data>
+  <data name="Admin_UserFilterHelp" xml:space="preserve">
+    <value>はユーザー名に置き換えられます。例:</value>
+  </data>
+  <data name="Admin_UsernameAttribute" xml:space="preserve">
+    <value>ユーザー名属性</value>
+  </data>
+  <data name="Admin_EmailAttribute" xml:space="preserve">
+    <value>メール属性</value>
+  </data>
+  <data name="Admin_DisplayNameAttribute" xml:space="preserve">
+    <value>表示名属性</value>
+  </data>
+  <data name="Admin_AdminGroupDn" xml:space="preserve">
+    <value>管理者グループ DN</value>
+  </data>
+  <data name="Admin_AdminGroupHelp" xml:space="preserve">
+    <value>このグループのメンバーは自動的に管理者に昇格されます。スキップする場合は空欄のままにします。</value>
+  </data>
+  <data name="Admin_TestLdapConnection" xml:space="preserve">
+    <value>LDAP 接続をテスト</value>
+  </data>
+  <data name="Admin_SaveAllSettings" xml:space="preserve">
+    <value>すべての設定を保存</value>
+  </data>
+  <data name="Admin_AdminRole" xml:space="preserve">
+    <value>管理者</value>
+  </data>
+  <data name="Admin_UserRole" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Admin_StatusActive" xml:space="preserve">
+    <value>アクティブ</value>
+  </data>
+  <data name="Admin_StatusInactive" xml:space="preserve">
+    <value>非アクティブ</value>
+  </data>
+  <data name="Admin_GlobalSecretsHelp" xml:space="preserve">
+    <value>グローバルシークレットはすべてのワークフロー実行で利用できます。同じ名前のリポジトリレベルのシークレットはグローバルシークレットを上書きします。</value>
+  </data>
+  <data name="Admin_UpdatedPrefix" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Admin_NoGlobalSecrets" xml:space="preserve">
+    <value>グローバルシークレットが設定されていません。</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Admin_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Admin_SecretValuePlaceholder" xml:space="preserve">
+    <value>シークレットの値</value>
+  </data>
+  <data name="Admin_DownloadBackupHelp" xml:space="preserve">
+    <value>すべてのリポジトリとデータベースの完全なバックアップを次の形式でダウンロードします</value>
+  </data>
+  <data name="Admin_BackupArchiveSuffix" xml:space="preserve">
+    <value>。</value>
+  </data>
+  <data name="Admin_RestoreWarningLabel" xml:space="preserve">
+    <value>警告:</value>
+  </data>
+  <data name="Admin_RestoreWarningText" xml:space="preserve">
+    <value>バックアップを復元すると、現在のすべてのデータが上書きされます。復元後はアプリケーションを再起動してください。</value>
+  </data>
+  <data name="Admin_RestoreApiHelp" xml:space="preserve">
+    <value>復元には API を直接使用します:</value>
+  </data>
+  <data name="Admin_RestoreApiSuffix" xml:space="preserve">
+    <value>に tar.gz ファイルを指定します。</value>
+  </data>
+  <data name="Admin_OAuthProvidersHelp" xml:space="preserve">
+    <value>外部認証プロバイダーを構成します。Client ID と Client Secret の両方が入力されたプロバイダーのみがログインページに表示されます。</value>
+  </data>
+  <data name="Admin_OAuthEnabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Admin_OAuthNotConfigured" xml:space="preserve">
+    <value>未構成</value>
+  </data>
+  <data name="Admin_ClientId" xml:space="preserve">
+    <value>クライアント ID</value>
+  </data>
+  <data name="Admin_ClientSecret" xml:space="preserve">
+    <value>クライアントシークレット</value>
+  </data>
+  <data name="Admin_EnableThisProvider" xml:space="preserve">
+    <value>このプロバイダーを有効にする</value>
+  </data>
+  <data name="Admin_CallbackUrlLabel" xml:space="preserve">
+    <value>コールバック URL:</value>
+  </data>
+  <data name="Admin_CallbackUrlHelp" xml:space="preserve">
+    <value>各プロバイダーはコールバック URL で構成する必要があります:</value>
+  </data>
+  <data name="Admin_CallbackReplaceHelp" xml:space="preserve">
+    <value>を次のいずれかに置き換えます: github、google、microsoft、gitlab、bitbucket、facebook、discord、または twitter</value>
+  </data>
+  <data name="Admin_EmailLabel" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Admin_Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Admin_Administrator" xml:space="preserve">
+    <value>管理者</value>
+  </data>
+  <data name="Admin_EditUserTitle" xml:space="preserve">
+    <value>ユーザーを編集:</value>
+  </data>
+  <data name="Admin_ActiveLabel" xml:space="preserve">
+    <value>アクティブ</value>
+  </data>
+  <data name="Admin_NewPassword" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="Admin_LeaveBlankKeep" xml:space="preserve">
+    <value>（現在のものを保持する場合は空欄のままにします）</value>
+  </data>
+  <data name="Org_SecretsTab" xml:space="preserve">
+    <value>シークレット</value>
+  </data>
+  <data name="Org_RoleMember" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Org_RoleOwner" xml:space="preserve">
+    <value>オーナー</value>
+  </data>
+  <data name="Org_MembersCount" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Org_RepositoriesCount" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Org_SecretsHeader" xml:space="preserve">
+    <value>組織のシークレット</value>
+  </data>
+  <data name="Org_SecretsDescription" xml:space="preserve">
+    <value>組織のシークレットは、この組織が所有するすべてのリポジトリのワークフロー実行で利用できます。ユーザーおよびリポジトリレベルのシークレットがこれらより優先されます。</value>
+  </data>
+  <data name="Org_SecretUpdatedPrefix" xml:space="preserve">
+    <value>更新日</value>
+  </data>
+  <data name="Org_NoSecrets" xml:space="preserve">
+    <value>組織のシークレットが設定されていません。</value>
+  </data>
+  <data name="Org_UpdateSecret" xml:space="preserve">
+    <value>シークレットを更新</value>
+  </data>
+  <data name="Org_AddSecret" xml:space="preserve">
+    <value>シークレットを追加</value>
+  </data>
+  <data name="Org_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Org_PermRead" xml:space="preserve">
+    <value>読み取り</value>
+  </data>
+  <data name="Org_PermWrite" xml:space="preserve">
+    <value>書き込み</value>
+  </data>
+  <data name="Org_PermAdmin" xml:space="preserve">
+    <value>管理者</value>
+  </data>
+  <data name="Wiki_TipSlashes" xml:space="preserve">
+    <value>ページ名に&lt;strong&gt;スラッシュ&lt;/strong&gt;を使って（例："guides/setup"）サブページを整理します</value>
+  </data>
+  <data name="Wiki_TipRevisionSuffix" xml:space="preserve">
+    <value>で追跡され、何も失われません</value>
+  </data>
+  <data name="Security_FixedInVersion" xml:space="preserve">
+    <value>修正バージョン:</value>
+  </data>
+  <data name="Security_SeverityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Todo_FilesSuffix" xml:space="preserve">
+    <value>ファイル。</value>
+  </data>
+  <data name="Actions_Total" xml:space="preserve">
+    <value>合計</value>
+  </data>
+  <data name="Security_SeverityMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Actions_Secret" xml:space="preserve">
+    <value>シークレット</value>
+  </data>
+  <data name="Profile_ContributionsInLastYear" xml:space="preserve">
+    <value>過去1年間の貢献</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrentPlaceholder" xml:space="preserve">
+    <value>現在の値を保持するには空欄のまま</value>
+  </data>
+  <data name="Actions_Collapse" xml:space="preserve">
+    <value>折りたたむ</value>
+  </data>
+  <data name="Profile_DayWed" xml:space="preserve">
+    <value>水</value>
+  </data>
+  <data name="Actions_UrlLabel" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Security_Scanning" xml:space="preserve">
+    <value>スキャン中...</value>
+  </data>
+  <data name="Wiki_On" xml:space="preserve">
+    <value>に</value>
+  </data>
+  <data name="Actions_Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Wiki_TipRevisionPrefix" xml:space="preserve">
+    <value>すべての編集は</value>
+  </data>
+  <data name="Wiki_ViewingRevision" xml:space="preserve">
+    <value>リビジョンを表示中</value>
+  </data>
+  <data name="Actions_EventPullRequest" xml:space="preserve">
+    <value>プルリクエスト</value>
+  </data>
+  <data name="Security_SeverityHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Wiki_Write" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Security_SeverityCritical" xml:space="preserve">
+    <value>緊急</value>
+  </data>
+  <data name="Actions_Started" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Actions_PageTitle" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="Wiki_Words" xml:space="preserve">
+    <value>語</value>
+  </data>
+  <data name="Todo_ColMessage" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Actions_LeaveBlankKeep" xml:space="preserve">
+    <value>現在の値を保持するには空欄のまま</value>
+  </data>
+  <data name="Wiki_LastUpdatedBy" xml:space="preserve">
+    <value>最終更新者</value>
+  </data>
+  <data name="Todo_FilesFound" xml:space="preserve">
+    <value>ファイル。見つかった項目:</value>
+  </data>
+  <data name="Wiki_NoPagesMatch" xml:space="preserve">
+    <value>検索に一致するページはありません</value>
+  </data>
+  <data name="Wiki_TipHome" xml:space="preserve">
+    <value>ウィキの主な入口として&lt;strong&gt;ホーム&lt;/strong&gt;ページを作成します</value>
+  </data>
+  <data name="Profile_ContributionsOn" xml:space="preserve">
+    <value>貢献</value>
+  </data>
+  <data name="Actions_EventCreate" xml:space="preserve">
+    <value>ブランチ/タグの作成</value>
+  </data>
+  <data name="Actions_Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Actions_Finished" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Wiki_TipMarkdown" xml:space="preserve">
+    <value>（表、コードブロック、画像を含む）</value>
+  </data>
+  <data name="Todo_ColFile" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Wiki_MinRead" xml:space="preserve">
+    <value>分で読了</value>
+  </data>
+  <data name="Wiki_QuickStartTips" xml:space="preserve">
+    <value>クイックスタートのヒント</value>
+  </data>
+  <data name="Actions_EnterWebhookSecret" xml:space="preserve">
+    <value>Webhook シークレットを入力</value>
+  </data>
+  <data name="Actions_AddYmlPrefix" xml:space="preserve">
+    <value>次のファイルを追加してください:</value>
+  </data>
+  <data name="Security_Patched" xml:space="preserve">
+    <value>修正済み:</value>
+  </data>
+  <data name="Profile_DayMon" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Actions_LastTriggeredLabel" xml:space="preserve">
+    <value>最終トリガー:</value>
+  </data>
+  <data name="Actions_EventFork" xml:space="preserve">
+    <value>フォーク</value>
+  </data>
+  <data name="Actions_LastTriggered" xml:space="preserve">
+    <value>最終トリガー</value>
+  </data>
+  <data name="Wiki_TipHomePage" xml:space="preserve">
+    <value>をウィキのメインの入口ページとして</value>
+  </data>
+  <data name="Todo_NoTodosFound" xml:space="preserve">
+    <value>TODO は見つかりませんでした</value>
+  </data>
+  <data name="Actions_CreatedLabel" xml:space="preserve">
+    <value>作成日:</value>
+  </data>
+  <data name="Todo_ScannedPrefix" xml:space="preserve">
+    <value>スキャン済み:</value>
+  </data>
+  <data name="Wiki_BreadcrumbWiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Security_PageTitle" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Wiki_TipRevisionHistory" xml:space="preserve">
+    <value>すべての編集は&lt;strong&gt;リビジョン履歴&lt;/strong&gt;で追跡され、何も失われません</value>
+  </data>
+  <data name="Wiki_Revert" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Wiki_ConfirmDelete" xml:space="preserve">
+    <value>削除を確認</value>
+  </data>
+  <data name="Projects_IssueNumberPlaceholder" xml:space="preserve">
+    <value>課題番号</value>
+  </data>
+  <data name="Actions_EventIssues" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="Todo_NoneFound" xml:space="preserve">
+    <value>TODO は見つかりませんでした</value>
+  </data>
+  <data name="Security_ReportedBy" xml:space="preserve">
+    <value>報告者:</value>
+  </data>
+  <data name="Profile_RepositoriesCountLabel" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Security_LastScanned" xml:space="preserve">
+    <value>最終スキャン:</value>
+  </data>
+  <data name="Todo_ColLine" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Actions_LeaveBlankParen" xml:space="preserve">
+    <value>(現在の値を保持するには空欄のまま)</value>
+  </data>
+  <data name="Actions_EditWebhook" xml:space="preserve">
+    <value>Webhook を編集</value>
+  </data>
+  <data name="Actions_Expand" xml:space="preserve">
+    <value>展開</value>
+  </data>
+  <data name="Actions_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="Actions_AddManualRunHint" xml:space="preserve">
+    <value>リポジトリに &lt;code&gt;.github/workflows/*.yml&lt;/code&gt; ファイルを追加するか、手動実行を作成してください。</value>
+  </data>
+  <data name="Todo_CleanCodebase" xml:space="preserve">
+    <value>コードベースはクリーンです。TODO、FIXME、HACK、XXX のコメントは検出されませんでした。</value>
+  </data>
+  <data name="Wiki_EditPrefix" xml:space="preserve">
+    <value>編集:</value>
+  </data>
+  <data name="Projects_CardTypeIssue" xml:space="preserve">
+    <value>課題</value>
+  </data>
+  <data name="Security_Type" xml:space="preserve">
+    <value>種類:</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrent" xml:space="preserve">
+    <value>(現在の値を保持するには空欄のまま)</value>
+  </data>
+  <data name="Wiki_Print" xml:space="preserve">
+    <value>印刷</value>
+  </data>
+  <data name="Actions_TriggeredBy" xml:space="preserve">
+    <value>トリガー実行者</value>
+  </data>
+  <data name="Todo_ItemsAcross" xml:space="preserve">
+    <value>件、対象ファイル:</value>
+  </data>
+  <data name="Todo_ColType" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Wiki_Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Profile_DayFri" xml:space="preserve">
+    <value>金</value>
+  </data>
+  <data name="Projects_CardTypeNote" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="Actions_EventsLabel" xml:space="preserve">
+    <value>イベント:</value>
+  </data>
+  <data name="Profile_PinnedRepositories" xml:space="preserve">
+    <value>ピン留めされたリポジトリ</value>
+  </data>
+  <data name="Wiki_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Actions_EventRelease" xml:space="preserve">
+    <value>リリース</value>
+  </data>
+  <data name="Profile_Public" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Security_VulnerabilitiesLabel" xml:space="preserve">
+    <value>件の脆弱性</value>
+  </data>
+  <data name="Actions_AddYmlSuffix" xml:space="preserve">
+    <value>をリポジトリに追加するか、手動実行を作成してください。</value>
+  </data>
+  <data name="Wiki_TipSlashesSuffix" xml:space="preserve">
+    <value>を使って（例: "guides/setup"）サブページを整理します</value>
+  </data>
+  <data name="Todo_FilesFoundMid" xml:space="preserve">
+    <value>ファイル。検出:</value>
+  </data>
+  <data name="Wiki_OnThisPage" xml:space="preserve">
+    <value>このページの目次</value>
+  </data>
+  <data name="Profile_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Security_Affected" xml:space="preserve">
+    <value>影響あり:</value>
+  </data>
+  <data name="Actions_EventDelete" xml:space="preserve">
+    <value>ブランチ/タグの削除</value>
+  </data>
+  <data name="Wiki_TipSlashesPrefix" xml:space="preserve">
+    <value>ページ名に</value>
+  </data>
+  <data name="Actions_EventPush" xml:space="preserve">
+    <value>Push</value>
+  </data>
+  <data name="Actions_EventWorkflowRun" xml:space="preserve">
+    <value>ワークフロー実行</value>
+  </data>
+  <data name="Actions_Delivered" xml:space="preserve">
+    <value>配信済み</value>
+  </data>
+  <data name="Dep_ColStatus" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Dep_Vulnerabilities" xml:space="preserve">
+    <value>脆弱性</value>
+  </data>
+  <data name="Dep_VulnScanning" xml:space="preserve">
+    <value>既知のアドバイザリを確認しています…</value>
+  </data>
+  <data name="Dep_VulnKnown" xml:space="preserve">
+    <value>既知のセキュリティアドバイザリ</value>
+  </data>
+  <data name="Dep_Secure" xml:space="preserve">
+    <value>既知のアドバイザリはありません</value>
+  </data>
+  <data name="Dep_DownloadSbom" xml:space="preserve">
+    <value>SBOM をダウンロード</value>
+  </data>
+  <data name="Dep_Outdated" xml:space="preserve">
+    <value>更新可能</value>
+  </data>
+  <data name="Dep_UpdateAvailable" xml:space="preserve">
+    <value>更新があります</value>
+  </data>
+  <data name="Dep_LastScanned" xml:space="preserve">
+    <value>前回のスキャン: {0}</value>
+  </data>
+  <data name="Dep_Sev_Critical" xml:space="preserve">
+    <value>緊急</value>
+  </data>
+  <data name="Dep_Sev_High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Dep_Sev_Moderate" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Dep_Sev_Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Dep_Sev_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Sec_DepAlerts" xml:space="preserve">
+    <value>依存関係アラート</value>
+  </data>
+  <data name="Sec_DepAlertsNone" xml:space="preserve">
+    <value>脆弱な依存関係は検出されませんでした</value>
+  </data>
+  <data name="Sec_DepAlertsNotScanned" xml:space="preserve">
+    <value>依存関係はまだスキャンされていません</value>
+  </data>
+  <data name="Sec_DepViewAll" xml:space="preserve">
+    <value>すべての依存関係を表示</value>
+  </data>
+  <data name="Sec_DepOutdatedNote" xml:space="preserve">
+    <value>{0} 件の依存関係に更新があります</value>
+  </data>
+</root>

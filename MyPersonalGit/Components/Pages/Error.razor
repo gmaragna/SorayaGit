@@ -1,0 +1,36 @@
+﻿@page "/Error"
+@using System.Diagnostics
+@using Microsoft.Extensions.Localization
+@using MyPersonalGit.Resources
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Error_Title"]</PageTitle>
+
+<h1 class="text-danger">@L["Error_Heading"]</h1>
+<h2 class="text-danger">@L["Error_Subheading"]</h2>
+
+@if (ShowRequestId)
+{
+    <p>
+        <strong>@L["Error_RequestId"]</strong> <code>@RequestId</code>
+    </p>
+}
+
+<h3>@L["Error_DevModeTitle"]</h3>
+<p>
+    @L["Error_DevModeDescription"]
+</p>
+<p>
+    @L["Error_DevModeWarning"]
+</p>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

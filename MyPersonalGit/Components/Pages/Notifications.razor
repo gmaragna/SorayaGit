@@ -1,0 +1,192 @@
+@page "/notifications"
+@using MyPersonalGit.Data
+@using MyPersonalGit.Models
+@using MyPersonalGit.Services
+@using Microsoft.Extensions.Localization
+@using MyPersonalGit.Resources
+@inject INotificationService NotificationService
+@inject CurrentUserService UserService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResource> L
+@rendermode InteractiveServer
+
+<PageTitle>@L["Notif_Title"]</PageTitle>
+
+@if (!UserService.IsLoggedIn)
+{
+    <div class="container py-5 text-center">
+        <i class="bi bi-bell" style="font-size: 4rem; color: #6c757d;"></i>
+        <h3 class="mt-3">@L["Notif_AuthRequired"]</h3>
+        <p class="text-muted">@L["Notif_AuthRequiredMessage"]</p>
+        <a href="/login" class="btn btn-primary">@L["Notif_SignIn"]</a>
+    </div>
+}
+else
+{
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@L["Notif_Title"]</h2>
+        <div class="btn-group">
+            <button class="btn btn-sm @(ShowUnreadOnly ? "btn-primary" : "btn-outline-primary")" @onclick="async () => { ShowUnreadOnly = true; await LoadNotifications(); }">
+                @L["Notif_Unread"] (@UnreadCount)
+            </button>
+            <button class="btn btn-sm @(!ShowUnreadOnly ? "btn-primary" : "btn-outline-primary")" @onclick="async () => { ShowUnreadOnly = false; await LoadNotifications(); }">
+                @L["Notif_All"]
+            </button>
+            @if (NotificationsList.Any(n => !n.IsRead))
+            {
+                <button class="btn btn-sm btn-outline-secondary" @onclick="MarkAllAsRead">
+                    <i class="bi bi-check-all"></i> @L["Notif_MarkAllRead"]
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">@L["Common_Loading"]</span></div>
+        </div>
+    }
+    else if (NotificationsList.Count == 0)
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-bell-slash" style="font-size: 4rem; color: #6c757d;" aria-hidden="true"></i>
+                <h3 class="mt-3">@L["Notif_NoNotifications"]</h3>
+                <p class="text-muted">@(ShowUnreadOnly ? L["Notifications_AllCaughtUp"] : L["Notifications_NoNotifications"])</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var notification in NotificationsList)
+            {
+                <div class="list-group-item @(notification.IsRead ? "" : "list-group-item-primary")">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1" style="cursor: pointer;" role="button" tabindex="0"
+                             @onclick="() => NavigateToNotification(notification)"
+                             @onkeydown="(e) => HandleNotificationKey(e, notification)">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="@GetNotificationIcon(notification.Type) me-2"></i>
+                                <h6 class="mb-0">@notification.Title</h6>
+                                @if (!notification.IsRead)
+                                {
+                                    <span class="badge bg-primary ms-2">@L["Notif_New"]</span>
+                                }
+                            </div>
+                            <p class="mb-1 text-muted">@notification.Message</p>
+                            <small class="text-muted">
+                                <i class="bi bi-journal-bookmark me-1"></i>@notification.RepoName
+                                <span class="mx-2">•</span>
+                                @FormatDate(notification.CreatedAt)
+                            </small>
+                        </div>
+                        <div class="btn-group">
+                            @if (!notification.IsRead)
+                            {
+                                <button class="btn btn-sm btn-outline-primary" @onclick="() => MarkAsRead(notification.Id)" title="@L["A11y_MarkRead"]" aria-label="@L["A11y_MarkRead"]">
+                                    <i class="bi bi-check" aria-hidden="true"></i>
+                                </button>
+                            }
+                            <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteNotification(notification.Id)" title="@L["Common_Delete"]" aria-label="@L["Common_Delete"]">
+                                <i class="bi bi-trash" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+} @* end else (IsLoggedIn) *@
+
+@code {
+    private List<Notification> NotificationsList { get; set; } = new();
+    private int UnreadCount { get; set; }
+    private bool ShowUnreadOnly { get; set; } = true;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadNotifications();
+    }
+
+    private async Task LoadNotifications()
+    {
+        if (!UserService.IsLoggedIn) return;
+        isLoading = true;
+        try
+        {
+            NotificationsList = await NotificationService.GetNotificationsAsync(UserService.Username, ShowUnreadOnly);
+            UnreadCount = await NotificationService.GetUnreadCountAsync(UserService.Username);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void HandleNotificationKey(KeyboardEventArgs e, Notification notification)
+    {
+        if (e.Key == "Enter" || e.Key == " ")
+            NavigateToNotification(notification);
+    }
+
+    private async Task MarkAsRead(int notificationId)
+    {
+        await NotificationService.MarkAsReadAsync(UserService.Username, notificationId);
+        await LoadNotifications();
+    }
+
+    private async Task MarkAllAsRead()
+    {
+        await NotificationService.MarkAllAsReadAsync(UserService.Username);
+        await LoadNotifications();
+    }
+
+    private async Task DeleteNotification(int notificationId)
+    {
+        await NotificationService.DeleteNotificationAsync(UserService.Username, notificationId);
+        await LoadNotifications();
+    }
+
+    private void NavigateToNotification(Notification notification)
+    {
+        if (!string.IsNullOrEmpty(notification.Url))
+        {
+            if (!notification.IsRead)
+            {
+                _ = MarkAsRead(notification.Id);
+            }
+            Navigation.NavigateTo(notification.Url);
+        }
+    }
+
+    private string GetNotificationIcon(string type)
+    {
+        return type switch
+        {
+            NotificationType.IssueCreated => "bi bi-circle-fill text-success",
+            NotificationType.IssueComment => "bi bi-chat-left-text text-primary",
+            NotificationType.IssueClosed => "bi bi-check-circle text-secondary",
+            NotificationType.PullRequestCreated => "bi bi-git text-info",
+            NotificationType.PullRequestReview => "bi bi-eye text-warning",
+            NotificationType.PullRequestMerged => "bi bi-check-circle-fill text-success",
+            NotificationType.Mention => "bi bi-at text-primary",
+            NotificationType.RepositoryStarred => "bi bi-star-fill text-warning",
+            _ => "bi bi-bell"
+        };
+    }
+
+    private string FormatDate(DateTime date)
+    {
+        var timeAgo = DateTime.UtcNow - date;
+        if (timeAgo.TotalMinutes < 1) return "just now";
+        if (timeAgo.TotalMinutes < 60) return $"{(int)timeAgo.TotalMinutes} minutes ago";
+        if (timeAgo.TotalHours < 24) return $"{(int)timeAgo.TotalHours} hours ago";
+        if (timeAgo.TotalDays < 7) return $"{(int)timeAgo.TotalDays} days ago";
+        return date.ToString("MMM dd, yyyy");
+    }
+}

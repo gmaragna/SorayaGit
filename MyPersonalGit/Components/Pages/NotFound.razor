@@ -1,0 +1,8 @@
+﻿@page "/not-found"
+@layout MainLayout
+@using Microsoft.Extensions.Localization
+@using MyPersonalGit.Resources
+@inject IStringLocalizer<SharedResource> L
+
+<h3>@L["NotFound_Title"]</h3>
+<p>@L["NotFound_Message"]</p>

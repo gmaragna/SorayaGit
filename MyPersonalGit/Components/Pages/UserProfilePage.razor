@@ -1,0 +1,571 @@
+@page "/profile/{Username}"
+@using LibGit2Sharp
+@using MyPersonalGit.Data
+@using MyPersonalGit.Models
+@using UserProfileModel = MyPersonalGit.Models.UserProfile
+@inject IUserProfileService ProfileService
+@inject IAdminService AdminService
+@inject IRepositoryService RepoService
+@inject IConfiguration Config
+@inject NavigationManager Navigation
+@using MyPersonalGit.Services
+@using Microsoft.Extensions.Localization
+@using MyPersonalGit.Resources
+@inject CurrentUserService UserService
+@inject IStringLocalizer<SharedResource> L
+@rendermode InteractiveServer
+
+<PageTitle>@Username - MyPersonalGit</PageTitle>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    @if (!string.IsNullOrEmpty(UserProfileData.AvatarUrl))
+                    {
+                        <img src="@UserProfileData.AvatarUrl" class="rounded-circle mb-3" style="width: 150px; height: 150px;" alt="Avatar" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 150px; height: 150px; font-size: 4rem; color: white;">
+                            @Username[0].ToString().ToUpper()
+                        </div>
+                    }
+                    <h4>@(string.IsNullOrEmpty(UserProfileData.FullName) ? Username : UserProfileData.FullName)</h4>
+                    <p class="text-muted">@("@" + Username)</p>
+
+                    @if (!string.IsNullOrEmpty(UserProfileData.Bio))
+                    {
+                        <p class="mt-3">@UserProfileData.Bio</p>
+                    }
+
+                    <div class="mt-3 text-start">
+                        @if (!string.IsNullOrEmpty(UserProfileData.Company))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-building"></i> @UserProfileData.Company
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(UserProfileData.Location))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-geo-alt"></i> @UserProfileData.Location
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(UserProfileData.Website))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-link-45deg"></i> <a href="@UserProfileData.Website" target="_blank">@UserProfileData.Website</a>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(UserProfileData.TwitterHandle))
+                        {
+                            <div class="mb-2">
+                                <i class="bi bi-twitter"></i> @("@" + UserProfileData.TwitterHandle)
+                            </div>
+                        }
+                    </div>
+
+                    @if (IsOwnProfile)
+                    {
+                        <button class="btn btn-primary w-100 mt-3" @onclick='() => Navigation.NavigateTo("/settings")'>
+                            <i class="bi bi-gear"></i> @L["Profile_EditProfile"]
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <ul class="nav nav-tabs mb-4">
+                <li class="nav-item">
+                    <a class="nav-link @(ActiveTab == "overview" ? "active" : "")" @onclick='() => ActiveTab = "overview"' style="cursor: pointer;">
+                        @L["Profile_Overview"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ActiveTab == "activity" ? "active" : "")" @onclick='() => ActiveTab = "activity"' style="cursor: pointer;">
+                        @L["Profile_Activity"]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ActiveTab == "repositories" ? "active" : "")" @onclick='() => ActiveTab = "repositories"' style="cursor: pointer;">
+                        @L["Profile_Repositories"]
+                    </a>
+                </li>
+            </ul>
+
+            @if (ActiveTab == "overview")
+            {
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="mb-0">@Statistics.TotalRepositories</h3>
+                                <small class="text-muted">@L["Profile_Repositories"]</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="mb-0">@Statistics.TotalCommits</h3>
+                                <small class="text-muted">@L["Profile_Commits"]</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="mb-0">@Statistics.TotalPullRequests</h3>
+                                <small class="text-muted">@L["Profile_PullRequests"]</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="mb-0">@Statistics.TotalIssues</h3>
+                                <small class="text-muted">@L["Profile_Issues"]</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            @Statistics.ContributionsThisYear @L["Profile_ContributionsInLastYear"]
+                        </h5>
+                    </div>
+                    <div class="card-body" style="overflow-x: auto;">
+                        <div class="contribution-graph">
+                            @{
+                                var contributionLookup = Contributions.ToDictionary(c => c.Date, c => c);
+                                var today = DateTime.UtcNow.Date;
+                                var graphStart = today.AddDays(-364);
+                                graphStart = graphStart.AddDays(-(int)graphStart.DayOfWeek);
+                                var monthLabels = BuildMonthLabels(graphStart);
+                            }
+                            <div class="d-flex align-items-start" style="gap: 2px;">
+                                <div class="d-flex flex-column me-1" style="gap: 2px; padding-top: 18px;">
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted"></div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted">@L["Profile_DayMon"]</div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted"></div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted">@L["Profile_DayWed"]</div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted"></div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted">@L["Profile_DayFri"]</div>
+                                    <div style="height: 11px; font-size: 9px; line-height: 11px;" class="text-muted"></div>
+                                </div>
+                                @for (int w = 0; w < 53; w++)
+                                {
+                                    var weekStart = graphStart.AddDays(w * 7);
+                                    var monthLabel = monthLabels.GetValueOrDefault(w, "");
+                                    <div class="d-flex flex-column" style="gap: 2px;">
+                                        <div style="height: 14px; font-size: 9px; line-height: 14px;" class="text-muted">@monthLabel</div>
+                                        @for (int d = 0; d < 7; d++)
+                                        {
+                                            var date = weekStart.AddDays(d);
+                                            if (date > today)
+                                            {
+                                                <div style="width: 11px; height: 11px;"></div>
+                                            }
+                                            else
+                                            {
+                                                var hasData = contributionLookup.TryGetValue(date, out var dayData);
+                                                var count = hasData ? dayData!.Count : 0;
+                                                var level = hasData ? dayData!.Level : 0;
+                                                <div class="contribution-day level-@level"
+                                                     title="@count @L["Profile_ContributionsOn"] @date.ToString("MMM d, yyyy")"
+                                                     style="width: 11px; height: 11px; border-radius: 2px;">
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="mt-3 d-flex align-items-center" style="gap: 4px;">
+                            <small class="text-muted me-1">@L["Profile_Less"]</small>
+                            <div class="contribution-day level-0" style="width: 11px; height: 11px; border-radius: 2px;"></div>
+                            <div class="contribution-day level-1" style="width: 11px; height: 11px; border-radius: 2px;"></div>
+                            <div class="contribution-day level-2" style="width: 11px; height: 11px; border-radius: 2px;"></div>
+                            <div class="contribution-day level-3" style="width: 11px; height: 11px; border-radius: 2px;"></div>
+                            <div class="contribution-day level-4" style="width: 11px; height: 11px; border-radius: 2px;"></div>
+                            <small class="text-muted ms-1">@L["Profile_More"]</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">@L["Profile_RecentActivity"]</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Activities.Count == 0)
+                        {
+                            <p class="text-muted">@L["Profile_NoRecentActivity"]</p>
+                        }
+                        else
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var activity in Activities.Take(10))
+                                {
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi @GetActivityIcon(activity.ActivityType)"></i>
+                                                <strong>@GetActivityVerb(activity.ActivityType)</strong> in
+                                                <a href="@activity.Url">@activity.Repository</a>
+                                            </div>
+                                            <small class="text-muted">@FormatTimeAgo(activity.Timestamp)</small>
+                                        </div>
+                                        <small class="text-muted">@activity.Description</small>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (ActiveTab == "activity")
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">@L["Profile_AllActivity"]</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Activities.Count == 0)
+                        {
+                            <p class="text-muted">@L["Profile_NoActivity"]</p>
+                        }
+                        else
+                        {
+                            <div class="list-group">
+                                @foreach (var activity in Activities)
+                                {
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">
+                                                    <i class="bi @GetActivityIcon(activity.ActivityType)"></i>
+                                                    @GetActivityVerb(activity.ActivityType)
+                                                </h6>
+                                                <p class="mb-1">@activity.Description</p>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-folder"></i>
+                                                    <a href="@activity.Url">@activity.Repository</a>
+                                                </small>
+                                            </div>
+                                            <small class="text-muted">@FormatTimeAgo(activity.Timestamp)</small>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (ActiveTab == "repositories")
+            {
+                @if (pinnedRepos.Any())
+                {
+                    <div class="mb-4">
+                        <h5 class="mb-3"><i class="bi bi-pin-angle-fill"></i> @L["Profile_PinnedRepositories"]</h5>
+                        <div class="row row-cols-1 row-cols-md-2 g-3">
+                            @foreach (var pin in pinnedRepos)
+                            {
+                                var repo = UserRepos.FirstOrDefault(r => r.DisplayName == pin.RepoName || r.Name == pin.RepoName);
+                                <div class="col">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="mb-1">
+                                                        <a href="/repo/@pin.RepoName" class="text-primary fw-bold text-decoration-none">@pin.RepoName</a>
+                                                    </h6>
+                                                    @if (repo != null && !string.IsNullOrEmpty(repo.Description))
+                                                    {
+                                                        <p class="mb-0 small text-muted">@repo.Description</p>
+                                                    }
+                                                    else if (repo != null)
+                                                    {
+                                                        <p class="mb-0 small text-muted fst-italic">@repo.LastCommitMessage</p>
+                                                    }
+                                                </div>
+                                                @if (IsOwnProfile)
+                                                {
+                                                    <button class="btn btn-sm btn-outline-secondary" title="@L["Profile_Unpin"]" @onclick="() => UnpinRepo(pin.RepoName)" @onclick:preventDefault @onclick:stopPropagation>
+                                                        <i class="bi bi-pin-fill"></i>
+                                                    </button>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@L["Profile_Repositories"]</h5>
+                        <small class="text-muted">@VisibleRepos.Count() @L["Profile_RepositoriesCountLabel"]</small>
+                    </div>
+                    @if (UserRepos.Count == 0)
+                    {
+                        <div class="card-body">
+                            <p class="text-muted">@L["Profile_NoRepositories"]</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var repo in VisibleRepos)
+                            {
+                                var isPinned = pinnedRepos.Any(p => p.RepoName == repo.DisplayName || p.RepoName == repo.Name);
+                                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+                                    <a href="/repo/@repo.DisplayName" class="text-decoration-none flex-grow-1">
+                                        <div>
+                                            <div class="d-flex align-items-center mb-1">
+                                                <h6 class="mb-0 text-primary fw-bold me-2">@repo.DisplayName</h6>
+                                                <span class="badge rounded-pill border @(repo.IsPrivate ? "bg-warning bg-opacity-10 text-warning border-warning-subtle" : "text-muted") fw-normal px-2" style="font-size: 11px;">
+                                                    @(repo.IsPrivate ? L["Profile_Private"] : L["Profile_Public"])
+                                                </span>
+                                            </div>
+                                            @if (!string.IsNullOrEmpty(repo.Description))
+                                            {
+                                                <p class="mb-1 small text-muted">@repo.Description</p>
+                                            }
+                                            else
+                                            {
+                                                <p class="mb-1 small text-muted fst-italic">@repo.LastCommitMessage</p>
+                                            }
+                                        </div>
+                                    </a>
+                                    <div class="d-flex align-items-center gap-2 ms-2">
+                                        <small class="text-muted text-nowrap">@FormatTimeAgo(repo.LastCommitDate ?? DateTime.UtcNow)</small>
+                                        @if (IsOwnProfile)
+                                        {
+                                            @if (isPinned)
+                                            {
+                                                <button class="btn btn-sm btn-outline-warning" title="@L["Profile_UnpinRepo"]" @onclick="() => UnpinRepo(repo.DisplayName)" @onclick:preventDefault @onclick:stopPropagation>
+                                                    <i class="bi bi-star-fill"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-sm btn-outline-secondary" title="@L["Profile_PinRepo"]" @onclick="() => PinRepo(repo.DisplayName)" @onclick:preventDefault @onclick:stopPropagation>
+                                                    <i class="bi bi-star"></i>
+                                                </button>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .contribution-day {
+        background-color: #ebedf0;
+    }
+    .contribution-day.level-1 {
+        background-color: #9be9a8;
+    }
+    .contribution-day.level-2 {
+        background-color: #40c463;
+    }
+    .contribution-day.level-3 {
+        background-color: #30a14e;
+    }
+    .contribution-day.level-4 {
+        background-color: #216e39;
+    }
+
+    [data-bs-theme="dark"] .contribution-day {
+        background-color: #161b22;
+    }
+    [data-bs-theme="dark"] .contribution-day.level-1 {
+        background-color: #0e4429;
+    }
+    [data-bs-theme="dark"] .contribution-day.level-2 {
+        background-color: #006d32;
+    }
+    [data-bs-theme="dark"] .contribution-day.level-3 {
+        background-color: #26a641;
+    }
+    [data-bs-theme="dark"] .contribution-day.level-4 {
+        background-color: #39d353;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public string Username { get; set; } = "";
+
+    private bool IsOwnProfile => UserService.IsLoggedIn && Username.Equals(UserService.Username, StringComparison.OrdinalIgnoreCase);
+
+    private string ActiveTab = "overview";
+    private UserProfileModel UserProfileData = new();
+    private UserStatistics Statistics = new();
+    private List<UserActivity> Activities = new();
+    private List<ContributionDay> Contributions = new();
+    private List<ProfileRepo> UserRepos = new();
+    private List<PinnedRepository> pinnedRepos = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        UserProfileData = await ProfileService.GetProfileAsync(Username);
+        Statistics = await ProfileService.GetStatisticsAsync(Username);
+        Activities = await ProfileService.GetActivityAsync(Username);
+        Contributions = await ProfileService.GetContributionsAsync(Username);
+        await LoadRepositories();
+        pinnedRepos = await ProfileService.GetPinnedReposAsync(Username);
+        Statistics.TotalRepositories = UserRepos.Count;
+    }
+
+    private async Task LoadRepositories()
+    {
+        UserRepos.Clear();
+        var rootPath = "/repos";
+
+        var systemSettings = await AdminService.GetSystemSettingsAsync();
+        if (!string.IsNullOrEmpty(systemSettings.ProjectRoot) && Directory.Exists(systemSettings.ProjectRoot))
+            rootPath = systemSettings.ProjectRoot;
+
+        if (string.IsNullOrEmpty(rootPath) || !Directory.Exists(rootPath))
+        {
+            var configuredPath = Config["Git:ProjectRoot"];
+            if (!string.IsNullOrEmpty(configuredPath) && Directory.Exists(configuredPath))
+                rootPath = configuredPath;
+        }
+
+        if (!Directory.Exists(rootPath)) return;
+
+        foreach (var dir in Directory.GetDirectories(rootPath))
+        {
+            if (!LibGit2Sharp.Repository.IsValid(dir)) continue;
+            try
+            {
+                using var gitRepo = new LibGit2Sharp.Repository(dir);
+                var latestCommit = gitRepo.Commits.FirstOrDefault();
+                var repoName = System.IO.Path.GetFileName(dir);
+
+                var meta = await RepoService.GetRepositoryAsync(repoName);
+                UserRepos.Add(new ProfileRepo
+                {
+                    Name = repoName,
+                    LastCommitMessage = latestCommit?.MessageShort ?? "No description provided.",
+                    LastCommitDate = latestCommit?.Author.When.UtcDateTime,
+                    IsPrivate = meta?.IsPrivate ?? false,
+                    Description = meta?.Description ?? ""
+                });
+            }
+            catch { }
+        }
+    }
+
+    private async Task PinRepo(string repoName)
+    {
+        await ProfileService.PinRepoAsync(Username, repoName);
+        pinnedRepos = await ProfileService.GetPinnedReposAsync(Username);
+    }
+
+    private async Task UnpinRepo(string repoName)
+    {
+        await ProfileService.UnpinRepoAsync(Username, repoName);
+        pinnedRepos = await ProfileService.GetPinnedReposAsync(Username);
+    }
+
+    private IEnumerable<ProfileRepo> VisibleRepos =>
+        UserRepos.Where(r => !r.IsPrivate || IsOwnProfile)
+                 .OrderByDescending(r => r.LastCommitDate);
+
+    private class ProfileRepo
+    {
+        public string Name { get; set; } = "";
+        public string DisplayName => Name.EndsWith(".git") ? Name[..^4] : Name;
+        public string LastCommitMessage { get; set; } = "";
+        public DateTime? LastCommitDate { get; set; }
+        public bool IsPrivate { get; set; }
+        public string Description { get; set; } = "";
+    }
+
+    private string GetActivityIcon(string activityType)
+    {
+        return activityType.ToLower() switch
+        {
+            "commit" => "bi-git",
+            "opened_pr" or "merged_pr" or "closed_pr" => "bi-arrow-left-right",
+            "opened_issue" or "closed_issue" => "bi-exclamation-circle",
+            "created_repo" => "bi-journal-plus",
+            "forked_repo" => "bi-diagram-3",
+            "starred_repo" => "bi-star-fill",
+            "created_release" => "bi-tag",
+            _ => "bi-circle"
+        };
+    }
+
+    private string GetActivityVerb(string activityType)
+    {
+        return activityType.ToLower() switch
+        {
+            "commit" => "Pushed a commit",
+            "opened_pr" => "Opened a pull request",
+            "merged_pr" => "Merged a pull request",
+            "closed_pr" => "Closed a pull request",
+            "opened_issue" => "Opened an issue",
+            "closed_issue" => "Closed an issue",
+            "created_repo" => "Created a repository",
+            "forked_repo" => "Forked a repository",
+            "starred_repo" => "Starred a repository",
+            "created_release" => "Published a release",
+            _ => activityType
+        };
+    }
+
+    private static Dictionary<int, string> BuildMonthLabels(DateTime graphStart)
+    {
+        var labels = new Dictionary<int, string>();
+        var lastMonth = -1;
+        for (int w = 0; w < 53; w++)
+        {
+            var weekStart = graphStart.AddDays(w * 7);
+            if (weekStart.Month != lastMonth)
+            {
+                labels[w] = weekStart.ToString("MMM");
+                lastMonth = weekStart.Month;
+            }
+        }
+        return labels;
+    }
+
+    private string FormatTimeAgo(DateTime timestamp)
+    {
+        var span = DateTime.UtcNow - timestamp;
+        if (span.TotalMinutes < 1) return "just now";
+        if (span.TotalMinutes < 60) return $"{(int)span.TotalMinutes}m ago";
+        if (span.TotalHours < 24) return $"{(int)span.TotalHours}h ago";
+        if (span.TotalDays < 30) return $"{(int)span.TotalDays}d ago";
+        return timestamp.ToString("MMM d, yyyy");
+    }
+}

@@ -1,0 +1,4978 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <!-- Navigation -->
+  <data name="Nav_Issues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Nav_Packages" xml:space="preserve">
+    <value>Paketler</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Profiliniz</value>
+  </data>
+  <data name="Nav_PullRequests" xml:space="preserve">
+    <value>Pull request'ler</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>Kayıt ol</value>
+  </data>
+  <data name="Nav_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Nav_Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Nav_SignOut" xml:space="preserve">
+    <value>Çıkış yap</value>
+  </data>
+  <data name="Nav_Snippets" xml:space="preserve">
+    <value>Kod parçacıkları</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Yönetim</value>
+  </data>
+  <data name="Nav_Notifications" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <!-- Common -->
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Common_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Common_Public" xml:space="preserve">
+    <value>Herkese açık</value>
+  </data>
+  <!-- Search -->
+  <data name="Search_Button" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Search_Heading" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Search_InitialHeading" xml:space="preserve">
+    <value>Tüm depolarda ara</value>
+  </data>
+  <data name="Search_InitialSubheading" xml:space="preserve">
+    <value>Depoları, kodu, sorunları ve pull request'leri bulun</value>
+  </data>
+  <data name="Search_InputPlaceholder" xml:space="preserve">
+    <value>Depoları, kodu, sorunları ve pull request'leri arayın...</value>
+  </data>
+  <data name="Search_NoCode" xml:space="preserve">
+    <value>Aramanızla eşleşen kod bulunamadı.</value>
+  </data>
+  <data name="Search_NoIssues" xml:space="preserve">
+    <value>Aramanızla eşleşen sorun bulunamadı.</value>
+  </data>
+  <data name="Search_NoPullRequests" xml:space="preserve">
+    <value>Aramanızla eşleşen pull request bulunamadı.</value>
+  </data>
+  <data name="Search_NoRepositories" xml:space="preserve">
+    <value>Aramanızla eşleşen depo bulunamadı.</value>
+  </data>
+  <data name="Search_PageTitle" xml:space="preserve">
+    <value>Arama · Personal Git</value>
+  </data>
+  <data name="Search_Placeholder" xml:space="preserve">
+    <value>Ara veya git...</value>
+  </data>
+  <data name="Search_Searching" xml:space="preserve">
+    <value>Tüm depolarda aranıyor...</value>
+  </data>
+  <data name="Search_TabCode" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="Search_TabIssues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Search_TabPullRequests" xml:space="preserve">
+    <value>Pull request'ler</value>
+  </data>
+  <data name="Search_TabRepositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <!-- Footer -->
+  <data name="Footer_Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="Footer_Docs" xml:space="preserve">
+    <value>Belgeler</value>
+  </data>
+  <data name="Footer_Documentation" xml:space="preserve">
+    <value>Belgeler</value>
+  </data>
+  <data name="Footer_Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="Footer_PageNotFound" xml:space="preserve">
+    <value>Sayfa bulunamadı</value>
+  </data>
+  <data name="Footer_Privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="Footer_PrivacyPolicy" xml:space="preserve">
+    <value>Gizlilik Politikası</value>
+  </data>
+  <data name="Footer_Terms" xml:space="preserve">
+    <value>Koşullar</value>
+  </data>
+  <data name="Footer_TermsOfService" xml:space="preserve">
+    <value>Hizmet Koşulları</value>
+  </data>
+  <!-- Home -->
+  <data name="Home_Archived" xml:space="preserve">
+    <value>Arşivlenmiş</value>
+  </data>
+  <data name="Home_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Home_CreateNewRepo" xml:space="preserve">
+    <value>Yeni depo oluştur</value>
+  </data>
+  <data name="Home_CreateRepository" xml:space="preserve">
+    <value>Depo oluştur</value>
+  </data>
+  <data name="Home_Creating" xml:space="preserve">
+    <value>Oluşturuluyor...</value>
+  </data>
+  <data name="Home_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Home_FindRepoPlaceholder" xml:space="preserve">
+    <value>Depo bul...</value>
+  </data>
+  <data name="Home_Import" xml:space="preserve">
+    <value>İçe aktar</value>
+  </data>
+  <data name="Home_InitializeWithFiles" xml:space="preserve">
+    <value>Dosyalarla başlat</value>
+  </data>
+  <data name="Home_NewRepo" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="Home_NoMatchingResults" xml:space="preserve">
+    <value>Eşleşen sonuç bulunamadı</value>
+  </data>
+  <data name="Home_NoReposYet" xml:space="preserve">
+    <value>Henüz depo yok</value>
+  </data>
+  <data name="Home_NoRepositoriesFound" xml:space="preserve">
+    <value>Depo bulunamadı</value>
+  </data>
+  <data name="Home_NoTemplate" xml:space="preserve">
+    <value>Şablon yok</value>
+  </data>
+  <data name="Home_Optional" xml:space="preserve">
+    <value>(isteğe bağlı)</value>
+  </data>
+  <data name="Home_PageTitle" xml:space="preserve">
+    <value>Depolar · Personal Git</value>
+  </data>
+  <data name="Home_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Home_PrivateDescription" xml:space="preserve">
+    <value>Bu depoyu yalnızca siz (ve ortak çalışanlar) görebilir.</value>
+  </data>
+  <data name="Home_Public" xml:space="preserve">
+    <value>Herkese açık</value>
+  </data>
+  <data name="Home_PublicDescription" xml:space="preserve">
+    <value>Bu depoyu herkes görebilir.</value>
+  </data>
+  <data name="Home_RecentActivity" xml:space="preserve">
+    <value>Son Etkinlik</value>
+  </data>
+  <data name="Home_RecentRepositories" xml:space="preserve">
+    <value>Son Depolar</value>
+  </data>
+  <data name="Home_RepoName" xml:space="preserve">
+    <value>Depo adı</value>
+  </data>
+  <data name="Home_RepoTemplate" xml:space="preserve">
+    <value>Depo şablonu</value>
+  </data>
+  <data name="Home_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Home_SearchRepos" xml:space="preserve">
+    <value>Depo bul...</value>
+  </data>
+  <data name="Home_NoRepos" xml:space="preserve">
+    <value>Depo bulunamadı</value>
+  </data>
+  <data name="Home_CreateFirst" xml:space="preserve">
+    <value>Başlamak için ilk deponuzu oluşturun.</value>
+  </data>
+  <data name="Home_StorageLocation" xml:space="preserve">
+    <value>Depolama konumu</value>
+  </data>
+  <data name="Home_StorageLocationHint" xml:space="preserve">
+    <value>Bare deponun oluşturulacağı tam yol.</value>
+  </data>
+  <data name="Home_Template" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="Home_UploadFolder" xml:space="preserve">
+    <value>Klasör Yükle</value>
+  </data>
+  <data name="Home_UploadZip" xml:space="preserve">
+    <value>Zip Yükle</value>
+  </data>
+  <data name="Home_UseThisTemplate" xml:space="preserve">
+    <value>Bu şablonu kullan</value>
+  </data>
+  <!-- Login -->
+  <data name="Login_CreateAccount" xml:space="preserve">
+    <value>Hesap oluştur</value>
+  </data>
+  <data name="Login_EnterCode" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamanızdaki 6 haneli kodu girin</value>
+  </data>
+  <data name="Login_OrSignInWith" xml:space="preserve">
+    <value>Veya şununla giriş yapın</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Login_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>MyPersonalGit'e giriş yap</value>
+  </data>
+  <data name="Login_TwoFactor" xml:space="preserve">
+    <value>İki faktörlü kimlik doğrulama</value>
+  </data>
+  <data name="Login_UseRecoveryCode" xml:space="preserve">
+    <value>Kurtarma kodu kullan</value>
+  </data>
+  <data name="Login_Username" xml:space="preserve">
+    <value>Kullanıcı adı veya e-posta</value>
+  </data>
+  <data name="Login_Verify" xml:space="preserve">
+    <value>Doğrula</value>
+  </data>
+  <!-- Register -->
+  <data name="Register_AlreadyHaveAccount" xml:space="preserve">
+    <value>Zaten bir hesabınız var mı?</value>
+  </data>
+  <data name="Register_ConfirmPassword" xml:space="preserve">
+    <value>Parolayı Onayla</value>
+  </data>
+  <data name="Register_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Parolanızı onaylayın</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>Hesap Oluştur</value>
+  </data>
+  <data name="Register_CreateAccountButton" xml:space="preserve">
+    <value>Hesap oluştur</value>
+  </data>
+  <data name="Register_CreatingAccount" xml:space="preserve">
+    <value>Hesap oluşturuluyor...</value>
+  </data>
+  <data name="Register_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Register_EmailPlaceholder" xml:space="preserve">
+    <value>E-postanızı girin</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Tam Ad (İsteğe bağlı)</value>
+  </data>
+  <data name="Register_FullNamePlaceholder" xml:space="preserve">
+    <value>Tam adınızı girin</value>
+  </data>
+  <data name="Register_PageTitle" xml:space="preserve">
+    <value>Kayıt - MyPersonalGit</value>
+  </data>
+  <data name="Register_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Register_PasswordPlaceholder" xml:space="preserve">
+    <value>Bir parola oluşturun</value>
+  </data>
+  <data name="Register_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Register_Subtitle" xml:space="preserve">
+    <value>Bugün MyPersonalGit'e katılın</value>
+  </data>
+  <data name="Register_Username" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="Register_UsernamePlaceholder" xml:space="preserve">
+    <value>Bir kullanıcı adı seçin</value>
+  </data>
+  <!-- Explore -->
+  <data name="Explore_Archived" xml:space="preserve">
+    <value>Arşivlenmiş</value>
+  </data>
+  <data name="Explore_ClearFilter" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="Explore_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Explore_Heading" xml:space="preserve">
+    <value>Depoları keşfet</value>
+  </data>
+  <data name="Explore_NoResults" xml:space="preserve">
+    <value>Kriterlerinizle eşleşen depo bulunamadı.</value>
+  </data>
+  <data name="Explore_PageTitle" xml:space="preserve">
+    <value>Keşfet · Personal Git</value>
+  </data>
+  <data name="Explore_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Explore_SearchPlaceholder" xml:space="preserve">
+    <value>Depo ara...</value>
+  </data>
+  <data name="Explore_SortMostForks" xml:space="preserve">
+    <value>En çok fork</value>
+  </data>
+  <data name="Explore_SortMostStars" xml:space="preserve">
+    <value>En çok yıldız</value>
+  </data>
+  <data name="Explore_SortName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Explore_SortRecentlyUpdated" xml:space="preserve">
+    <value>Son güncellenen</value>
+  </data>
+  <data name="Explore_Topics" xml:space="preserve">
+    <value>Konular</value>
+  </data>
+  <!-- Repository -->
+  <data name="Repo_About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="Repo_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Repo_ActiveBranches" xml:space="preserve">
+    <value>Aktif dallar</value>
+  </data>
+  <data name="Repo_AddFile" xml:space="preserve">
+    <value>Dosya ekle</value>
+  </data>
+  <data name="Repo_AddFiles" xml:space="preserve">
+    <value>Dosya ekle</value>
+  </data>
+  <data name="Repo_BackToDashboard" xml:space="preserve">
+    <value>Panoya dön</value>
+  </data>
+  <data name="Repo_Blame" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repo_Branches" xml:space="preserve">
+    <value>Dallar</value>
+  </data>
+  <data name="Repo_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Repo_Clone" xml:space="preserve">
+    <value>Klonla</value>
+  </data>
+  <data name="Repo_Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="Repo_CommitGraph" xml:space="preserve">
+    <value>Commit grafiği</value>
+  </data>
+  <data name="Repo_Commits" xml:space="preserve">
+    <value>Commit'ler</value>
+  </data>
+  <data name="Repo_ConfirmDeleteFile" xml:space="preserve">
+    <value>Bu dosyayı silmek istediğinizden emin misiniz?</value>
+  </data>
+  <data name="Repo_ConfirmDeleteRepo" xml:space="preserve">
+    <value>Bu depoyu silmek istediğinizden emin misiniz?</value>
+  </data>
+  <data name="Repo_ContainerImages" xml:space="preserve">
+    <value>Konteyner imajları</value>
+  </data>
+  <data name="Repo_ContainerImagesDescription" xml:space="preserve">
+    <value>Bu depo için konteyner imajları</value>
+  </data>
+  <data name="Repo_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="Repo_CreateBranch" xml:space="preserve">
+    <value>Dal oluştur</value>
+  </data>
+  <data name="Repo_CreateNewRelease" xml:space="preserve">
+    <value>Yeni sürüm oluştur</value>
+  </data>
+  <data name="Repo_CreateTag" xml:space="preserve">
+    <value>Etiket oluştur</value>
+  </data>
+  <data name="Repo_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Repo_DeleteFile" xml:space="preserve">
+    <value>Dosyayı sil</value>
+  </data>
+  <data name="Repo_DeleteRepository" xml:space="preserve">
+    <value>Depoyu sil</value>
+  </data>
+  <data name="Repo_DescribeRelease" xml:space="preserve">
+    <value>Bu sürümü açıklayın</value>
+  </data>
+  <data name="Repo_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Repo_Discussions" xml:space="preserve">
+    <value>Tartışmalar</value>
+  </data>
+  <data name="Repo_Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Repo_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Repo_GoToFile" xml:space="preserve">
+    <value>Dosyaya git</value>
+  </data>
+  <data name="Repo_Graph" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Repo_History" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="Repo_Insights" xml:space="preserve">
+    <value>İstatistikler</value>
+  </data>
+  <data name="Repo_Issues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Repo_Languages" xml:space="preserve">
+    <value>Diller</value>
+  </data>
+  <data name="Repo_NewBranch" xml:space="preserve">
+    <value>Yeni dal</value>
+  </data>
+  <data name="Repo_NewRelease" xml:space="preserve">
+    <value>Yeni sürüm</value>
+  </data>
+  <data name="Repo_NewTag" xml:space="preserve">
+    <value>Yeni etiket</value>
+  </data>
+  <data name="Repo_NoBranches" xml:space="preserve">
+    <value>Dal yok</value>
+  </data>
+  <data name="Repo_NoCommits" xml:space="preserve">
+    <value>Commit yok</value>
+  </data>
+  <data name="Repo_NoContainerImages" xml:space="preserve">
+    <value>Konteyner imajı yok</value>
+  </data>
+  <data name="Repo_NoReleases" xml:space="preserve">
+    <value>Sürüm yok</value>
+  </data>
+  <data name="Repo_NoReleasesDescription" xml:space="preserve">
+    <value>Henüz sürüm yayınlanmadı.</value>
+  </data>
+  <data name="Repo_NoTags" xml:space="preserve">
+    <value>Etiket yok</value>
+  </data>
+  <data name="Repo_NotFound" xml:space="preserve">
+    <value>Depo bulunamadı</value>
+  </data>
+  <data name="Repo_Packages" xml:space="preserve">
+    <value>Paketler</value>
+  </data>
+  <data name="Repo_Projects" xml:space="preserve">
+    <value>Projeler</value>
+  </data>
+  <data name="Repo_PublishRelease" xml:space="preserve">
+    <value>Sürümü yayınla</value>
+  </data>
+  <data name="Repo_PullRequests" xml:space="preserve">
+    <value>Pull Request'ler</value>
+  </data>
+  <data name="Repo_QuickSetup" xml:space="preserve">
+    <value>Hızlı kurulum</value>
+  </data>
+  <data name="Repo_ReleaseTags" xml:space="preserve">
+    <value>Sürüm etiketleri</value>
+  </data>
+  <data name="Repo_ReleaseTitle" xml:space="preserve">
+    <value>Sürüm başlığı</value>
+  </data>
+  <data name="Repo_Releases" xml:space="preserve">
+    <value>Sürümler</value>
+  </data>
+  <data name="Repo_Security" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Repo_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Repo_SettingsDescription" xml:space="preserve">
+    <value>Depo ayarlarını yönet</value>
+  </data>
+  <data name="Repo_SwitchBranches" xml:space="preserve">
+    <value>Dal değiştir</value>
+  </data>
+  <data name="Repo_Tags" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="Repo_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Repo_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Repo_Website" xml:space="preserve">
+    <value>Web sitesi</value>
+  </data>
+  <data name="Repo_Visibility" xml:space="preserve">
+    <value>Görünürlük</value>
+  </data>
+  <data name="Repo_PublicDesc" xml:space="preserve">
+    <value>Herkese açık — herkes bu depoyu görebilir</value>
+  </data>
+  <data name="Repo_PrivateDesc" xml:space="preserve">
+    <value>Özel — yalnızca siz bu depoyu görebilirsiniz</value>
+  </data>
+  <data name="Repo_Topics" xml:space="preserve">
+    <value>Konular</value>
+  </data>
+  <data name="Repo_AddTopic" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Repo_AddTopicPlaceholder" xml:space="preserve">
+    <value>Konu ekle...</value>
+  </data>
+  <data name="Repo_TopicsHelp" xml:space="preserve">
+    <value>Konular, kullanıcıların deponuzu keşfetmesine yardımcı olur.</value>
+  </data>
+  <data name="Repo_TemplateRepo" xml:space="preserve">
+    <value>Şablon depo</value>
+  </data>
+  <data name="Repo_TemplateRepoDesc" xml:space="preserve">
+    <value>bu deponun şablon olarak kullanılmasına izin ver</value>
+  </data>
+  <data name="Repo_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <data name="Repo_DescriptionPlaceholder" xml:space="preserve">
+    <value>Deponuzun kısa açıklaması</value>
+  </data>
+  <data name="Repo_DefaultBranch" xml:space="preserve">
+    <value>Varsayılan dal</value>
+  </data>
+  <data name="Repo_DefaultBranchHelp" xml:space="preserve">
+    <value>Varsayılan dal, pull request ve kod görüntüleme için "temel" dal olarak kabul edilir.</value>
+  </data>
+  <data name="Repo_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Repo_TransferRepo" xml:space="preserve">
+    <value>Depoyu aktar</value>
+  </data>
+  <data name="Repo_TransferDesc" xml:space="preserve">
+    <value>Bu depoyu başka bir kullanıcıya veya kuruluşa aktarın.</value>
+  </data>
+  <data name="Repo_TransferPlaceholder" xml:space="preserve">
+    <value>Yeni sahip kullanıcı adı</value>
+  </data>
+  <data name="Repo_Transfer" xml:space="preserve">
+    <value>Aktar</value>
+  </data>
+  <!-- Issues -->
+  <data name="Issues_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Issues_AddAssignee" xml:space="preserve">
+    <value>Atanan kişi ekle</value>
+  </data>
+  <data name="Issues_AddComment" xml:space="preserve">
+    <value>Yorum ekle</value>
+  </data>
+  <data name="Issues_AddDependency" xml:space="preserve">
+    <value>Bağımlılık ekle</value>
+  </data>
+  <data name="Issues_AllMilestones" xml:space="preserve">
+    <value>Tüm kilometre taşları</value>
+  </data>
+  <data name="Issues_Assignees" xml:space="preserve">
+    <value>Atananlar</value>
+  </data>
+  <data name="Issues_BlockedBy" xml:space="preserve">
+    <value>Engellenen</value>
+  </data>
+  <data name="Issues_Blocks" xml:space="preserve">
+    <value>Engelleyen</value>
+  </data>
+  <data name="Issues_BlocksOther" xml:space="preserve">
+    <value>Diğer sorunları engelliyor</value>
+  </data>
+  <data name="Issues_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Issues_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Issues_CloseIssue" xml:space="preserve">
+    <value>Sorunu kapat</value>
+  </data>
+  <data name="Issues_Closed" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Issues_Comment" xml:space="preserve">
+    <value>Yorum</value>
+  </data>
+  <data name="Issues_ConvertToIssue" xml:space="preserve">
+    <value>Soruna dönüştür</value>
+  </data>
+  <data name="Issues_CreateAsDraft" xml:space="preserve">
+    <value>Taslak olarak oluştur</value>
+  </data>
+  <data name="Issues_CreateDraft" xml:space="preserve">
+    <value>Taslak oluştur</value>
+  </data>
+  <data name="Issues_CreateIssue" xml:space="preserve">
+    <value>Sorun oluştur</value>
+  </data>
+  <data name="Issues_CreateMilestone" xml:space="preserve">
+    <value>Kilometre taşı oluştur</value>
+  </data>
+  <data name="Issues_CreateTemplate" xml:space="preserve">
+    <value>Şablon oluştur</value>
+  </data>
+  <data name="Issues_DefaultLabels" xml:space="preserve">
+    <value>Varsayılan etiketler</value>
+  </data>
+  <data name="Issues_Dependencies" xml:space="preserve">
+    <value>Bağımlılıklar</value>
+  </data>
+  <data name="Issues_DescribeMilestone" xml:space="preserve">
+    <value>Kilometre taşını açıklayın</value>
+  </data>
+  <data name="Issues_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Issues_Draft" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="Issues_DraftDescription" xml:space="preserve">
+    <value>Taslak sorunlar yayınlanana kadar başkaları tarafından görülemez.</value>
+  </data>
+  <data name="Issues_DueDate" xml:space="preserve">
+    <value>Son tarih</value>
+  </data>
+  <data name="Issues_IsBlockedBy" xml:space="preserve">
+    <value>Şunun tarafından engelleniyor</value>
+  </data>
+  <data name="Issues_IssueTemplates" xml:space="preserve">
+    <value>Sorun şablonları</value>
+  </data>
+  <data name="Issues_IssueTitlePlaceholder" xml:space="preserve">
+    <value>Sorun başlığı</value>
+  </data>
+  <data name="Issues_LabelsLabel" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="Issues_LeaveComment" xml:space="preserve">
+    <value>Yorum bırakın</value>
+  </data>
+  <data name="Issues_LockedMessage" xml:space="preserve">
+    <value>Bu sorun kilitlenmiştir.</value>
+  </data>
+  <data name="Issues_Milestone" xml:space="preserve">
+    <value>Kilometre taşı</value>
+  </data>
+  <data name="Issues_Milestones" xml:space="preserve">
+    <value>Kilometre taşları</value>
+  </data>
+  <data name="Issues_NewIssue" xml:space="preserve">
+    <value>Yeni sorun</value>
+  </data>
+  <data name="Issues_NewIssueTemplate" xml:space="preserve">
+    <value>Yeni sorun şablonu</value>
+  </data>
+  <data name="Issues_NewMilestone" xml:space="preserve">
+    <value>Yeni kilometre taşı</value>
+  </data>
+  <data name="Issues_NewTemplate" xml:space="preserve">
+    <value>Yeni şablon</value>
+  </data>
+  <data name="Issues_NoDescription" xml:space="preserve">
+    <value>Açıklama sağlanmadı.</value>
+  </data>
+  <data name="Issues_NoMilestone" xml:space="preserve">
+    <value>Kilometre taşı yok</value>
+  </data>
+  <data name="Issues_NoTemplate" xml:space="preserve">
+    <value>Şablon yok</value>
+  </data>
+  <data name="Issues_NoTemplates" xml:space="preserve">
+    <value>Şablon yok</value>
+  </data>
+  <data name="Issues_Open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Issues_Pinned" xml:space="preserve">
+    <value>Sabitlenmiş</value>
+  </data>
+  <data name="Issues_Reopen" xml:space="preserve">
+    <value>Yeniden aç</value>
+  </data>
+  <data name="Issues_ReopenIssue" xml:space="preserve">
+    <value>Sorunu yeniden aç</value>
+  </data>
+  <data name="Issues_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Issues_StartTimer" xml:space="preserve">
+    <value>Zamanlayıcıyı başlat</value>
+  </data>
+  <data name="Issues_Template" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="Issues_TemplateBody" xml:space="preserve">
+    <value>Şablon içeriği</value>
+  </data>
+  <data name="Issues_TemplateDescPlaceholder" xml:space="preserve">
+    <value>Şablonu açıklayın</value>
+  </data>
+  <data name="Issues_TemplateName" xml:space="preserve">
+    <value>Şablon adı</value>
+  </data>
+  <data name="Issues_Templates" xml:space="preserve">
+    <value>Şablonlar</value>
+  </data>
+  <data name="Issues_TimeTracking" xml:space="preserve">
+    <value>Zaman takibi</value>
+  </data>
+  <data name="Issues_Title" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Issues_TitleLabel" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <!-- Pull Requests -->
+  <data name="PR_Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="PR_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="PR_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PR_Closed" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="PR_Comment" xml:space="preserve">
+    <value>Yorum</value>
+  </data>
+  <data name="PR_Commits" xml:space="preserve">
+    <value>Commit'ler</value>
+  </data>
+  <data name="PR_Conversation" xml:space="preserve">
+    <value>Görüşme</value>
+  </data>
+  <data name="PR_ConvertToDraft" xml:space="preserve">
+    <value>Taslağa dönüştür</value>
+  </data>
+  <data name="PR_CreateAsDraft" xml:space="preserve">
+    <value>Taslak olarak oluştur</value>
+  </data>
+  <data name="PR_CreatePullRequest" xml:space="preserve">
+    <value>Pull request oluştur</value>
+  </data>
+  <data name="PR_DescribePlaceholder" xml:space="preserve">
+    <value>Değişikliklerinizi açıklayın...</value>
+  </data>
+  <data name="PR_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="PR_DisableAutoMerge" xml:space="preserve">
+    <value>Otomatik birleştirmeyi devre dışı bırak</value>
+  </data>
+  <data name="PR_Draft" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="PR_EnableAutoMerge" xml:space="preserve">
+    <value>Otomatik birleştirmeyi etkinleştir</value>
+  </data>
+  <data name="PR_AutoMergeEnabled" xml:space="preserve">
+    <value>Otomatik birleştirme etkin</value>
+  </data>
+  <data name="PR_FilesChanged" xml:space="preserve">
+    <value>Değişen dosyalar</value>
+  </data>
+  <data name="PR_Labels" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="PR_LeaveReviewComment" xml:space="preserve">
+    <value>İnceleme yorumu bırakın</value>
+  </data>
+  <data name="PR_MarkAsResolved" xml:space="preserve">
+    <value>Çözüldü olarak işaretle</value>
+  </data>
+  <data name="PR_MergeCommit" xml:space="preserve">
+    <value>Merge commit</value>
+  </data>
+  <data name="PR_MergePullRequest" xml:space="preserve">
+    <value>Pull request'i birleştir</value>
+  </data>
+  <data name="PR_Merged" xml:space="preserve">
+    <value>Birleştirildi</value>
+  </data>
+  <data name="PR_NewPullRequest" xml:space="preserve">
+    <value>Yeni pull request</value>
+  </data>
+  <data name="PR_NoDescription" xml:space="preserve">
+    <value>Açıklama sağlanmadı.</value>
+  </data>
+  <data name="PR_NoLabels" xml:space="preserve">
+    <value>Etiket yok</value>
+  </data>
+  <data name="PR_NoReviewers" xml:space="preserve">
+    <value>İnceleyici yok</value>
+  </data>
+  <data name="PR_Open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="PR_ReadyForReview" xml:space="preserve">
+    <value>İncelemeye hazır</value>
+  </data>
+  <data name="PR_RebaseAndMerge" xml:space="preserve">
+    <value>Rebase ve birleştir</value>
+  </data>
+  <data name="PR_RequestChanges" xml:space="preserve">
+    <value>Değişiklik iste</value>
+  </data>
+  <data name="PR_ResolveConflicts" xml:space="preserve">
+    <value>Çakışmaları çöz</value>
+  </data>
+  <data name="PR_ResolveMergeConflicts" xml:space="preserve">
+    <value>Birleştirme çakışmalarını çöz</value>
+  </data>
+  <data name="PR_ReviewChanges" xml:space="preserve">
+    <value>Değişiklikleri incele</value>
+  </data>
+  <data name="PR_Reviewers" xml:space="preserve">
+    <value>İnceleyiciler</value>
+  </data>
+  <data name="PR_SelectBranch" xml:space="preserve">
+    <value>Dal seç</value>
+  </data>
+  <data name="PR_SourceBranch" xml:space="preserve">
+    <value>Kaynak dal</value>
+  </data>
+  <data name="PR_Split" xml:space="preserve">
+    <value>Bölünmüş</value>
+  </data>
+  <data name="PR_SquashAndMerge" xml:space="preserve">
+    <value>Squash ve birleştir</value>
+  </data>
+  <data name="PR_TargetBranch" xml:space="preserve">
+    <value>Hedef dal</value>
+  </data>
+  <data name="PR_Title" xml:space="preserve">
+    <value>Pull Request'ler</value>
+  </data>
+  <data name="PR_TitleLabel" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="PR_TitlePlaceholder" xml:space="preserve">
+    <value>Pull request başlığı</value>
+  </data>
+  <data name="PR_Unified" xml:space="preserve">
+    <value>Birleşik</value>
+  </data>
+  <data name="PR_ViewComparison" xml:space="preserve">
+    <value>Karşılaştırmayı görüntüle</value>
+  </data>
+  <data name="PR_Files" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="PR_Viewed" xml:space="preserve">
+    <value>Görüldü</value>
+  </data>
+  <data name="PR_FilesViewed" xml:space="preserve">
+    <value>dosya görüldü</value>
+  </data>
+  <data name="PR_Before" xml:space="preserve">
+    <value>Önce</value>
+  </data>
+  <data name="PR_After" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="PR_ImageDiff" xml:space="preserve">
+    <value>Görsel karşılaştırma</value>
+  </data>
+  <data name="Repo_RequireSignedCommits" xml:space="preserve">
+    <value>İmzalı commit zorunlu — tüm commitler GPG ile imzalanmalıdır</value>
+  </data>
+  <data name="Repo_SignedCommits" xml:space="preserve">
+    <value>İmzalı commitler</value>
+  </data>
+  <data name="Repo_ProtectedFilePatterns" xml:space="preserve">
+    <value>Korumalı dosya kalıpları</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsPlaceholder" xml:space="preserve">
+    <value>*.lock, migrations/**, .github/workflows/*</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsHelp" xml:space="preserve">
+    <value>Virgülle ayrılmış glob kalıpları. Eşleşen dosyalardaki değişiklikler inceleme onayı gerektirir.</value>
+  </data>
+  <data name="Repo_GitHooks" xml:space="preserve">
+    <value>Git Hooks</value>
+  </data>
+  <data name="Repo_HookType" xml:space="preserve">
+    <value>Hook türü</value>
+  </data>
+  <data name="Repo_SaveHook" xml:space="preserve">
+    <value>Hook'u kaydet</value>
+  </data>
+  <data name="Repo_DeleteHook" xml:space="preserve">
+    <value>Hook'u sil</value>
+  </data>
+  <data name="Profile_PinnedRepos" xml:space="preserve">
+    <value>Sabitlenmiş depolar</value>
+  </data>
+  <data name="Profile_Unpin" xml:space="preserve">
+    <value>Sabitlemeyi kaldır</value>
+  </data>
+  <data name="Profile_Pin" xml:space="preserve">
+    <value>Sabitle</value>
+  </data>
+  <!-- Compare -->
+  <data name="Compare_Base" xml:space="preserve">
+    <value>Temel</value>
+  </data>
+  <data name="Compare_BranchesIdentical" xml:space="preserve">
+    <value>Bu dallar aynıdır.</value>
+  </data>
+  <data name="Compare_ChooseBranches" xml:space="preserve">
+    <value>Dalları seçin</value>
+  </data>
+  <data name="Compare_Commits" xml:space="preserve">
+    <value>Commit'ler</value>
+  </data>
+  <data name="Compare_Compare" xml:space="preserve">
+    <value>Karşılaştır</value>
+  </data>
+  <data name="Compare_CompareButton" xml:space="preserve">
+    <value>Karşılaştır</value>
+  </data>
+  <data name="Compare_ComparingChanges" xml:space="preserve">
+    <value>Değişiklikler karşılaştırılıyor</value>
+  </data>
+  <data name="Compare_CreatePullRequest" xml:space="preserve">
+    <value>Pull request oluştur</value>
+  </data>
+  <data name="Compare_FilesChanged" xml:space="preserve">
+    <value>Değişen dosyalar</value>
+  </data>
+  <data name="Compare_Split" xml:space="preserve">
+    <value>Bölünmüş</value>
+  </data>
+  <data name="Compare_Title" xml:space="preserve">
+    <value>Karşılaştırma</value>
+  </data>
+  <data name="Compare_Unified" xml:space="preserve">
+    <value>Birleşik</value>
+  </data>
+  <!-- Actions -->
+  <data name="Actions_AddWebhook" xml:space="preserve">
+    <value>Webhook ekle</value>
+  </data>
+  <data name="Actions_Artifacts" xml:space="preserve">
+    <value>Yapıtlar</value>
+  </data>
+  <data name="Actions_Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Actions_BackToRuns" xml:space="preserve">
+    <value>Çalıştırmalara dön</value>
+  </data>
+  <data name="Actions_BackToWebhooks" xml:space="preserve">
+    <value>Webhook'lara dön</value>
+  </data>
+  <data name="Actions_Branch" xml:space="preserve">
+    <value>Dal</value>
+  </data>
+  <data name="Actions_BranchPlaceholder" xml:space="preserve">
+    <value>Dal adı</value>
+  </data>
+  <data name="Actions_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Actions_CommitMessage" xml:space="preserve">
+    <value>Commit mesajı</value>
+  </data>
+  <data name="Actions_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit mesajını girin</value>
+  </data>
+  <data name="Actions_CommitSHA" xml:space="preserve">
+    <value>Commit SHA</value>
+  </data>
+  <data name="Actions_CommitSHAPlaceholder" xml:space="preserve">
+    <value>Commit SHA girin</value>
+  </data>
+  <data name="Actions_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="Actions_CreateWorkflowRun" xml:space="preserve">
+    <value>İş akışı çalıştırması oluştur</value>
+  </data>
+  <data name="Actions_Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Actions_Events" xml:space="preserve">
+    <value>Olaylar</value>
+  </data>
+  <data name="Actions_NoDeliveries" xml:space="preserve">
+    <value>Teslimat yok</value>
+  </data>
+  <data name="Actions_NoRunsYet" xml:space="preserve">
+    <value>Henüz çalıştırma yok</value>
+  </data>
+  <data name="Actions_NoWebhooks" xml:space="preserve">
+    <value>Webhook yok</value>
+  </data>
+  <data name="Actions_NoWebhooksDescription" xml:space="preserve">
+    <value>Henüz webhook yapılandırılmadı.</value>
+  </data>
+  <data name="Actions_PayloadURL" xml:space="preserve">
+    <value>Yük URL'si</value>
+  </data>
+  <data name="Actions_RecentDeliveries" xml:space="preserve">
+    <value>Son teslimatlar</value>
+  </data>
+  <data name="Actions_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Actions_RequestPayload" xml:space="preserve">
+    <value>İstek yükü</value>
+  </data>
+  <data name="Actions_Rerun" xml:space="preserve">
+    <value>Yeniden çalıştır</value>
+  </data>
+  <data name="Actions_Response" xml:space="preserve">
+    <value>Yanıt</value>
+  </data>
+  <data name="Actions_Run" xml:space="preserve">
+    <value>Çalıştır</value>
+  </data>
+  <data name="Actions_RunNotFound" xml:space="preserve">
+    <value>Çalıştırma bulunamadı</value>
+  </data>
+  <data name="Actions_RunWorkflow" xml:space="preserve">
+    <value>İş akışını çalıştır</value>
+  </data>
+  <data name="Actions_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <data name="Actions_SelectWorkflow" xml:space="preserve">
+    <value>İş akışı seç</value>
+  </data>
+  <data name="Actions_Title" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_WebhookDetails" xml:space="preserve">
+    <value>Webhook ayrıntıları</value>
+  </data>
+  <data name="Actions_Webhooks" xml:space="preserve">
+    <value>Webhook'lar</value>
+  </data>
+  <data name="Actions_WorkflowName" xml:space="preserve">
+    <value>İş akışı adı</value>
+  </data>
+  <data name="Actions_WorkflowNamePlaceholder" xml:space="preserve">
+    <value>İş akışı adını girin</value>
+  </data>
+  <data name="Actions_WorkflowRuns" xml:space="preserve">
+    <value>İş akışı çalıştırmaları</value>
+  </data>
+  <!-- Blame -->
+  <data name="Blame_BackToFile" xml:space="preserve">
+    <value>Dosyaya dön</value>
+  </data>
+  <data name="Blame_FileNotFound" xml:space="preserve">
+    <value>Dosya bulunamadı</value>
+  </data>
+  <data name="Blame_Loading" xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Blame_Repository" xml:space="preserve">
+    <value>Depo</value>
+  </data>
+  <data name="Blame_Title" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Blame_UnableToLoad" xml:space="preserve">
+    <value>Blame verileri yüklenemedi</value>
+  </data>
+  <!-- Discussions -->
+  <data name="Discussions_AcceptedAnswer" xml:space="preserve">
+    <value>Kabul edilen yanıt</value>
+  </data>
+  <data name="Discussions_AddComment" xml:space="preserve">
+    <value>Yorum ekle</value>
+  </data>
+  <data name="Discussions_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Discussions_Announcements" xml:space="preserve">
+    <value>Duyurular</value>
+  </data>
+  <data name="Discussions_Answered" xml:space="preserve">
+    <value>Yanıtlanmış</value>
+  </data>
+  <data name="Discussions_BackToList" xml:space="preserve">
+    <value>Listeye dön</value>
+  </data>
+  <data name="Discussions_Body" xml:space="preserve">
+    <value>İçerik</value>
+  </data>
+  <data name="Discussions_BodyPlaceholder" xml:space="preserve">
+    <value>Tartışma içeriğinizi yazın...</value>
+  </data>
+  <data name="Discussions_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Discussions_Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Discussions_Comment" xml:space="preserve">
+    <value>Yorum</value>
+  </data>
+  <data name="Discussions_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Discussions_Empty" xml:space="preserve">
+    <value>Henüz tartışma yok</value>
+  </data>
+  <data name="Discussions_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Discussions_Ideas" xml:space="preserve">
+    <value>Fikirler</value>
+  </data>
+  <data name="Discussions_LeaveComment" xml:space="preserve">
+    <value>Yorum bırakın</value>
+  </data>
+  <data name="Discussions_Lock" xml:space="preserve">
+    <value>Kilitle</value>
+  </data>
+  <data name="Discussions_Locked" xml:space="preserve">
+    <value>Kilitli</value>
+  </data>
+  <data name="Discussions_LockedMessage" xml:space="preserve">
+    <value>Bu tartışma kilitlenmiştir.</value>
+  </data>
+  <data name="Discussions_MarkAsAnswer" xml:space="preserve">
+    <value>Yanıt olarak işaretle</value>
+  </data>
+  <data name="Discussions_NewDiscussion" xml:space="preserve">
+    <value>Yeni tartışma</value>
+  </data>
+  <data name="Discussions_Pin" xml:space="preserve">
+    <value>Sabitle</value>
+  </data>
+  <data name="Discussions_Pinned" xml:space="preserve">
+    <value>Sabitlenmiş</value>
+  </data>
+  <data name="Discussions_Polls" xml:space="preserve">
+    <value>Anketler</value>
+  </data>
+  <data name="Discussions_QAndA" xml:space="preserve">
+    <value>Soru ve Yanıt</value>
+  </data>
+  <data name="Discussions_Reply" xml:space="preserve">
+    <value>Yanıtla</value>
+  </data>
+  <data name="Discussions_ShowAndTell" xml:space="preserve">
+    <value>Göster ve anlat</value>
+  </data>
+  <data name="Discussions_StartDiscussion" xml:space="preserve">
+    <value>Tartışma başlat</value>
+  </data>
+  <data name="Discussions_Title" xml:space="preserve">
+    <value>Tartışmalar</value>
+  </data>
+  <data name="Discussions_TitleLabel" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Discussions_TitlePlaceholder" xml:space="preserve">
+    <value>Tartışma başlığı</value>
+  </data>
+  <data name="Discussions_Unlock" xml:space="preserve">
+    <value>Kilidi aç</value>
+  </data>
+  <data name="Discussions_Unmark" xml:space="preserve">
+    <value>İşareti kaldır</value>
+  </data>
+  <data name="Discussions_Unpin" xml:space="preserve">
+    <value>Sabitlemeyi kaldır</value>
+  </data>
+  <data name="Discussions_WriteReply" xml:space="preserve">
+    <value>Bir yanıt yazın...</value>
+  </data>
+  <!-- Insights -->
+  <data name="Insights_ActiveBranches" xml:space="preserve">
+    <value>Aktif dallar</value>
+  </data>
+  <data name="Insights_Additions" xml:space="preserve">
+    <value>Eklemeler</value>
+  </data>
+  <data name="Insights_Branches" xml:space="preserve">
+    <value>Dallar</value>
+  </data>
+  <data name="Insights_CodeFrequency" xml:space="preserve">
+    <value>Kod sıklığı</value>
+  </data>
+  <data name="Insights_CodeFrequencyDescription" xml:space="preserve">
+    <value>Zaman içindeki ekleme ve silmeler</value>
+  </data>
+  <data name="Insights_CommitActivity" xml:space="preserve">
+    <value>Commit etkinliği</value>
+  </data>
+  <data name="Insights_Commits" xml:space="preserve">
+    <value>Commit'ler</value>
+  </data>
+  <data name="Insights_CommitsPerWeek" xml:space="preserve">
+    <value>Haftalık commit sayısı</value>
+  </data>
+  <data name="Insights_Contributors" xml:space="preserve">
+    <value>Katkıda bulunanlar</value>
+  </data>
+  <data name="Insights_Deletions" xml:space="preserve">
+    <value>Silmeler</value>
+  </data>
+  <data name="Insights_LinesAdded" xml:space="preserve">
+    <value>Eklenen satırlar</value>
+  </data>
+  <data name="Insights_LinesDeleted" xml:space="preserve">
+    <value>Silinen satırlar</value>
+  </data>
+  <data name="Insights_Network" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="Insights_NetworkDescription" xml:space="preserve">
+    <value>Fork'ların ve dalların ağ grafiği</value>
+  </data>
+  <data name="Insights_NetworkGraph" xml:space="preserve">
+    <value>Ağ grafiği</value>
+  </data>
+  <data name="Insights_NetworkInfo" xml:space="preserve">
+    <value>Ağ bilgileri</value>
+  </data>
+  <data name="Insights_NoCodeFrequency" xml:space="preserve">
+    <value>Kod sıklığı verisi mevcut değil.</value>
+  </data>
+  <data name="Insights_NoCommitActivity" xml:space="preserve">
+    <value>Commit etkinliği verisi mevcut değil.</value>
+  </data>
+  <data name="Insights_NoContributors" xml:space="preserve">
+    <value>Katkıda bulunan verisi mevcut değil.</value>
+  </data>
+  <data name="Insights_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Insights_Title" xml:space="preserve">
+    <value>İstatistikler</value>
+  </data>
+  <data name="Insights_TotalCommits" xml:space="preserve">
+    <value>Toplam commit</value>
+  </data>
+  <!-- Wiki -->
+  <data name="Wiki_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Wiki_CommitMessage" xml:space="preserve">
+    <value>Commit mesajı</value>
+  </data>
+  <data name="Wiki_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit mesajını girin</value>
+  </data>
+  <data name="Wiki_ContentMarkdown" xml:space="preserve">
+    <value>İçerik (Markdown)</value>
+  </data>
+  <data name="Wiki_CreateFirstPage" xml:space="preserve">
+    <value>İlk sayfayı oluştur</value>
+  </data>
+  <data name="Wiki_CreateFirstPrompt" xml:space="preserve">
+    <value>İlk wiki sayfasını oluşturarak başlayın.</value>
+  </data>
+  <data name="Wiki_CreateNewPage" xml:space="preserve">
+    <value>Yeni sayfa oluştur</value>
+  </data>
+  <data name="Wiki_CreatePage" xml:space="preserve">
+    <value>Sayfa oluştur</value>
+  </data>
+  <data name="Wiki_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Wiki_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Wiki_History" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="Wiki_NoPagesYet" xml:space="preserve">
+    <value>Henüz sayfa yok</value>
+  </data>
+  <data name="Wiki_PageNotFound" xml:space="preserve">
+    <value>Sayfa bulunamadı</value>
+  </data>
+  <data name="Wiki_PageTitle" xml:space="preserve">
+    <value>Sayfa başlığı</value>
+  </data>
+  <data name="Wiki_PageTitlePlaceholder" xml:space="preserve">
+    <value>Sayfa başlığını girin</value>
+  </data>
+  <data name="Wiki_Pages" xml:space="preserve">
+    <value>Sayfalar</value>
+  </data>
+  <data name="Wiki_RevisionHistory" xml:space="preserve">
+    <value>Revizyon geçmişi</value>
+  </data>
+  <data name="Wiki_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <data name="Wiki_Title" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Wiki_View" xml:space="preserve">
+    <value>Görüntüle</value>
+  </data>
+  <data name="Wiki_ViewCurrentVersion" xml:space="preserve">
+    <value>Geçerli sürümü görüntüle</value>
+  </data>
+  <data name="Wiki_Welcome" xml:space="preserve">
+    <value>Wiki'ye hoş geldiniz</value>
+  </data>
+  <!-- Projects -->
+  <data name="Projects_AddCard" xml:space="preserve">
+    <value>Kart ekle</value>
+  </data>
+  <data name="Projects_AddColumn" xml:space="preserve">
+    <value>Sütun ekle</value>
+  </data>
+  <data name="Projects_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Projects_CardTitle" xml:space="preserve">
+    <value>Kart başlığı</value>
+  </data>
+  <data name="Projects_CardTitlePlaceholder" xml:space="preserve">
+    <value>Kart başlığını girin</value>
+  </data>
+  <data name="Projects_CardType" xml:space="preserve">
+    <value>Kart türü</value>
+  </data>
+  <data name="Projects_CloseProject" xml:space="preserve">
+    <value>Projeyi kapat</value>
+  </data>
+  <data name="Projects_Closed" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Projects_ClosedProjects" xml:space="preserve">
+    <value>Kapalı projeler</value>
+  </data>
+  <data name="Projects_Column" xml:space="preserve">
+    <value>Sütun</value>
+  </data>
+  <data name="Projects_ColumnName" xml:space="preserve">
+    <value>Sütun adı</value>
+  </data>
+  <data name="Projects_ColumnNamePlaceholder" xml:space="preserve">
+    <value>Sütun adını girin</value>
+  </data>
+  <data name="Projects_CreateFirstProject" xml:space="preserve">
+    <value>İlk projeyi oluştur</value>
+  </data>
+  <data name="Projects_CreateNewProject" xml:space="preserve">
+    <value>Yeni proje oluştur</value>
+  </data>
+  <data name="Projects_CreateProject" xml:space="preserve">
+    <value>Proje oluştur</value>
+  </data>
+  <data name="Projects_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Projects_DescriptionPlaceholder" xml:space="preserve">
+    <value>Proje açıklamasını girin</value>
+  </data>
+  <data name="Projects_DropHere" xml:space="preserve">
+    <value>Buraya bırakın</value>
+  </data>
+  <data name="Projects_IssueNumber" xml:space="preserve">
+    <value>Sorun numarası</value>
+  </data>
+  <data name="Projects_NewProject" xml:space="preserve">
+    <value>Yeni proje</value>
+  </data>
+  <data name="Projects_NoProjectsDescription" xml:space="preserve">
+    <value>Projeler çalışmanızı düzenlemenize ve takip etmenize yardımcı olur.</value>
+  </data>
+  <data name="Projects_NoProjectsYet" xml:space="preserve">
+    <value>Henüz proje yok</value>
+  </data>
+  <data name="Projects_Note" xml:space="preserve">
+    <value>Not</value>
+  </data>
+  <data name="Projects_NotePlaceholder" xml:space="preserve">
+    <value>Bir not girin</value>
+  </data>
+  <data name="Projects_Open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Projects_Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Projects_ProjectName" xml:space="preserve">
+    <value>Proje adı</value>
+  </data>
+  <data name="Projects_ProjectNamePlaceholder" xml:space="preserve">
+    <value>Proje adını girin</value>
+  </data>
+  <data name="Projects_ReopenProject" xml:space="preserve">
+    <value>Projeyi yeniden aç</value>
+  </data>
+  <data name="Projects_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Projects_Title" xml:space="preserve">
+    <value>Projeler</value>
+  </data>
+  <!-- Security -->
+  <data name="Security_Advisories" xml:space="preserve">
+    <value>Güvenlik önerileri</value>
+  </data>
+  <data name="Security_AdvisoryDescription" xml:space="preserve">
+    <value>Öneri açıklaması</value>
+  </data>
+  <data name="Security_AdvisoryDescriptionPlaceholder" xml:space="preserve">
+    <value>Güvenlik önerisini açıklayın</value>
+  </data>
+  <data name="Security_AdvisoryTitle" xml:space="preserve">
+    <value>Öneri başlığı</value>
+  </data>
+  <data name="Security_AdvisoryTitlePlaceholder" xml:space="preserve">
+    <value>Öneri başlığını girin</value>
+  </data>
+  <data name="Security_AffectedVersions" xml:space="preserve">
+    <value>Etkilenen sürümler</value>
+  </data>
+  <data name="Security_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Security_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Security_Closed" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Security_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="Security_CreateAdvisory" xml:space="preserve">
+    <value>Öneri oluştur</value>
+  </data>
+  <data name="Security_CreateSecurityAdvisory" xml:space="preserve">
+    <value>Güvenlik önerisi oluştur</value>
+  </data>
+  <data name="Security_Critical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="Security_Dependencies" xml:space="preserve">
+    <value>Bağımlılıklar</value>
+  </data>
+  <data name="Security_Draft" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="Security_High" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Security_Low" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Security_Medium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Security_NoAdvisories" xml:space="preserve">
+    <value>Öneri yok</value>
+  </data>
+  <data name="Security_NoAdvisoriesDescription" xml:space="preserve">
+    <value>Henüz güvenlik önerisi yayınlanmadı.</value>
+  </data>
+  <data name="Security_NoDependenciesDescription" xml:space="preserve">
+    <value>Bağımlılık bilgisi mevcut değil.</value>
+  </data>
+  <data name="Security_NoDependenciesScanned" xml:space="preserve">
+    <value>Taranan bağımlılık yok</value>
+  </data>
+  <data name="Security_NoKnownVulnerabilities" xml:space="preserve">
+    <value>Bilinen güvenlik açığı yok</value>
+  </data>
+  <data name="Security_NoScansYet" xml:space="preserve">
+    <value>Henüz tarama yapılmadı</value>
+  </data>
+  <data name="Security_Overview" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="Security_Publish" xml:space="preserve">
+    <value>Yayınla</value>
+  </data>
+  <data name="Security_Published" xml:space="preserve">
+    <value>Yayınlandı</value>
+  </data>
+  <data name="Security_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Security_RunSecurityScan" xml:space="preserve">
+    <value>Güvenlik taraması başlat</value>
+  </data>
+  <data name="Security_SecurityAdvisories" xml:space="preserve">
+    <value>Güvenlik önerileri</value>
+  </data>
+  <data name="Security_SecurityOverview" xml:space="preserve">
+    <value>Güvenlik genel bakışı</value>
+  </data>
+  <data name="Security_Severity" xml:space="preserve">
+    <value>Önem derecesi</value>
+  </data>
+  <data name="Security_Title" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Security_TotalVulnerabilities" xml:space="preserve">
+    <value>Toplam güvenlik açığı</value>
+  </data>
+  <!-- Packages -->
+  <data name="Packages_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Packages_Install" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="Packages_NoPackages" xml:space="preserve">
+    <value>Paket yok</value>
+  </data>
+  <data name="Packages_NoPackagesDescription" xml:space="preserve">
+    <value>Henüz paket yayınlanmadı.</value>
+  </data>
+  <data name="Packages_SearchPlaceholder" xml:space="preserve">
+    <value>Paket ara...</value>
+  </data>
+  <data name="Packages_Title" xml:space="preserve">
+    <value>Paketler</value>
+  </data>
+  <data name="Packages_Versions" xml:space="preserve">
+    <value>Sürümler</value>
+  </data>
+  <!-- Snippets -->
+  <data name="Snippets_AddFile" xml:space="preserve">
+    <value>Dosya ekle</value>
+  </data>
+  <data name="Snippets_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Snippets_CreateSnippet" xml:space="preserve">
+    <value>Kod parçacığı oluştur</value>
+  </data>
+  <data name="Snippets_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Snippets_DescriptionPlaceholder" xml:space="preserve">
+    <value>Kod parçacığınızı açıklayın...</value>
+  </data>
+  <data name="Snippets_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Snippets_EditSnippet" xml:space="preserve">
+    <value>Kod parçacığını düzenle</value>
+  </data>
+  <data name="Snippets_Files" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="Snippets_FormDescription" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Snippets_FormTitle" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Snippets_NewSnippet" xml:space="preserve">
+    <value>Yeni kod parçacığı</value>
+  </data>
+  <data name="Snippets_NoSnippetsDescription" xml:space="preserve">
+    <value>Henüz kod parçacığı oluşturulmadı.</value>
+  </data>
+  <data name="Snippets_NoSnippetsYet" xml:space="preserve">
+    <value>Henüz kod parçacığı yok</value>
+  </data>
+  <data name="Snippets_Optional" xml:space="preserve">
+    <value>(isteğe bağlı)</value>
+  </data>
+  <data name="Snippets_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Snippets_Public" xml:space="preserve">
+    <value>Herkese açık</value>
+  </data>
+  <data name="Snippets_PublicSnippet" xml:space="preserve">
+    <value>Herkese açık kod parçacığı</value>
+  </data>
+  <data name="Snippets_Title" xml:space="preserve">
+    <value>Kod parçacıkları</value>
+  </data>
+  <data name="Snippets_TitlePlaceholder" xml:space="preserve">
+    <value>Kod parçacığı başlığını girin</value>
+  </data>
+  <data name="Snippets_UpdateSnippet" xml:space="preserve">
+    <value>Kod parçacığını güncelle</value>
+  </data>
+  <!-- Notifications -->
+  <data name="Notif_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Notif_AuthRequired" xml:space="preserve">
+    <value>Kimlik doğrulama gerekli</value>
+  </data>
+  <data name="Notif_AuthRequiredMessage" xml:space="preserve">
+    <value>Bildirimleri görüntülemek için giriş yapmalısınız.</value>
+  </data>
+  <data name="Notif_MarkAllRead" xml:space="preserve">
+    <value>Tümünü okundu olarak işaretle</value>
+  </data>
+  <data name="Notif_New" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="Notif_NoNotifications" xml:space="preserve">
+    <value>Bildirim yok</value>
+  </data>
+  <data name="Notif_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Notif_Title" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="Notif_Unread" xml:space="preserve">
+    <value>Okunmamış</value>
+  </data>
+  <!-- Import -->
+  <data name="Import_About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="Import_AuthRequired" xml:space="preserve">
+    <value>Kimlik doğrulama gerekli</value>
+  </data>
+  <data name="Import_AuthRequiredMessage" xml:space="preserve">
+    <value>Depoları içe aktarmak için giriş yapmalısınız.</value>
+  </data>
+  <data name="Import_AuthToken" xml:space="preserve">
+    <value>Kimlik doğrulama belirteci</value>
+  </data>
+  <data name="Import_BeginImport" xml:space="preserve">
+    <value>İçe aktarmayı başlat</value>
+  </data>
+  <data name="Import_FromExternalSource" xml:space="preserve">
+    <value>Harici kaynaktan</value>
+  </data>
+  <data name="Import_History" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="Import_ImportIssues" xml:space="preserve">
+    <value>Sorunları içe aktar</value>
+  </data>
+  <data name="Import_ImportPullRequests" xml:space="preserve">
+    <value>Pull request'leri içe aktar</value>
+  </data>
+  <data name="Import_MakePrivate" xml:space="preserve">
+    <value>Özel yap</value>
+  </data>
+  <data name="Import_Optional" xml:space="preserve">
+    <value>(isteğe bağlı)</value>
+  </data>
+  <data name="Import_Options" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="Import_Progress" xml:space="preserve">
+    <value>İlerleme</value>
+  </data>
+  <data name="Import_Repository" xml:space="preserve">
+    <value>Depo</value>
+  </data>
+  <data name="Import_RepositoryName" xml:space="preserve">
+    <value>Depo adı</value>
+  </data>
+  <data name="Import_RepositoryUrl" xml:space="preserve">
+    <value>Depo URL'si</value>
+  </data>
+  <data name="Import_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Import_Source" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="Import_SourceType" xml:space="preserve">
+    <value>Kaynak türü</value>
+  </data>
+  <data name="Import_Started" xml:space="preserve">
+    <value>Başlatıldı</value>
+  </data>
+  <data name="Import_StartingImport" xml:space="preserve">
+    <value>İçe aktarma başlatılıyor...</value>
+  </data>
+  <data name="Import_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>İçe Aktar</value>
+  </data>
+  <!-- Profile -->
+  <data name="Profile_Activity" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="Profile_AllActivity" xml:space="preserve">
+    <value>Tüm etkinlik</value>
+  </data>
+  <data name="Profile_Commits" xml:space="preserve">
+    <value>Commit'ler</value>
+  </data>
+  <data name="Profile_EditProfile" xml:space="preserve">
+    <value>Profili düzenle</value>
+  </data>
+  <data name="Profile_Issues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Profile_Less" xml:space="preserve">
+    <value>Daha az</value>
+  </data>
+  <data name="Profile_More" xml:space="preserve">
+    <value>Daha fazla</value>
+  </data>
+  <data name="Profile_NoActivity" xml:space="preserve">
+    <value>Etkinlik yok</value>
+  </data>
+  <data name="Profile_NoRecentActivity" xml:space="preserve">
+    <value>Son etkinlik yok</value>
+  </data>
+  <data name="Profile_NoRepositories" xml:space="preserve">
+    <value>Depo yok</value>
+  </data>
+  <data name="Profile_Overview" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="Profile_PullRequests" xml:space="preserve">
+    <value>Pull request'ler</value>
+  </data>
+  <data name="Profile_RecentActivity" xml:space="preserve">
+    <value>Son etkinlik</value>
+  </data>
+  <data name="Profile_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <!-- Organizations -->
+  <data name="Org_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Org_AddMemberPlaceholder" xml:space="preserve">
+    <value>Üye ekle...</value>
+  </data>
+  <data name="Org_AddRepoPlaceholder" xml:space="preserve">
+    <value>Depo ekle...</value>
+  </data>
+  <data name="Org_BackToOrganizations" xml:space="preserve">
+    <value>Kuruluşlara dön</value>
+  </data>
+  <data name="Org_BackToTeams" xml:space="preserve">
+    <value>Takımlara dön</value>
+  </data>
+  <data name="Org_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Org_Create" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="Org_CreateOrganization" xml:space="preserve">
+    <value>Kuruluş oluştur</value>
+  </data>
+  <data name="Org_CreateTeam" xml:space="preserve">
+    <value>Takım oluştur</value>
+  </data>
+  <data name="Org_DangerZone" xml:space="preserve">
+    <value>Tehlikeli bölge</value>
+  </data>
+  <data name="Org_DeleteOrganization" xml:space="preserve">
+    <value>Kuruluşu sil</value>
+  </data>
+  <data name="Org_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Org_DisplayName" xml:space="preserve">
+    <value>Görünen ad</value>
+  </data>
+  <data name="Org_DisplayNamePlaceholder" xml:space="preserve">
+    <value>Görünen adı girin</value>
+  </data>
+  <data name="Org_Members" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Org_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Org_NameHint" xml:space="preserve">
+    <value>Kuruluş adı (URL'lerde kullanılır)</value>
+  </data>
+  <data name="Org_NewOrganization" xml:space="preserve">
+    <value>Yeni kuruluş</value>
+  </data>
+  <data name="Org_NewTeam" xml:space="preserve">
+    <value>Yeni takım</value>
+  </data>
+  <data name="Org_NoOrganizations" xml:space="preserve">
+    <value>Kuruluş yok</value>
+  </data>
+  <data name="Org_NoTeams" xml:space="preserve">
+    <value>Takım yok</value>
+  </data>
+  <data name="Org_NotFound" xml:space="preserve">
+    <value>Kuruluş bulunamadı</value>
+  </data>
+  <data name="Org_Permission" xml:space="preserve">
+    <value>İzin</value>
+  </data>
+  <data name="Org_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <data name="Org_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Org_SettingsHeader" xml:space="preserve">
+    <value>Kuruluş ayarları</value>
+  </data>
+  <data name="Org_TeamName" xml:space="preserve">
+    <value>Takım adı</value>
+  </data>
+  <data name="Org_Teams" xml:space="preserve">
+    <value>Takımlar</value>
+  </data>
+  <data name="Org_Title" xml:space="preserve">
+    <value>Kuruluşlar</value>
+  </data>
+  <!-- Settings -->
+  <data name="Settings_AccessTokens" xml:space="preserve">
+    <value>Erişim belirteçleri</value>
+  </data>
+  <data name="Settings_AccountSecurity" xml:space="preserve">
+    <value>Hesap güvenliği</value>
+  </data>
+  <data name="Settings_AuthRequired" xml:space="preserve">
+    <value>Kimlik doğrulama gerekli</value>
+  </data>
+  <data name="Settings_AuthRequiredMessage" xml:space="preserve">
+    <value>Ayarlara erişmek için giriş yapmalısınız.</value>
+  </data>
+  <data name="Settings_AvatarUrl" xml:space="preserve">
+    <value>Avatar URL'si</value>
+  </data>
+  <data name="Settings_Bio" xml:space="preserve">
+    <value>Biyografi</value>
+  </data>
+  <data name="Settings_ChangePassword" xml:space="preserve">
+    <value>Parolayı değiştir</value>
+  </data>
+  <data name="Settings_Company" xml:space="preserve">
+    <value>Şirket</value>
+  </data>
+  <data name="Settings_ConfirmNewPassword" xml:space="preserve">
+    <value>Yeni parolayı onayla</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>Mevcut parola</value>
+  </data>
+  <data name="Settings_FullName" xml:space="preserve">
+    <value>Tam ad</value>
+  </data>
+  <data name="Settings_GPGKeys" xml:space="preserve">
+    <value>GPG anahtarları</value>
+  </data>
+  <data name="Settings_LinkedAccounts" xml:space="preserve">
+    <value>Bağlı hesaplar</value>
+  </data>
+  <data name="Settings_Location" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="Settings_MakeProfilePublic" xml:space="preserve">
+    <value>Profili herkese açık yap</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>Yeni parola</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="Settings_Passkeys" xml:space="preserve">
+    <value>Geçiş anahtarları</value>
+  </data>
+  <data name="Settings_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Settings_PublicProfile" xml:space="preserve">
+    <value>Herkese açık profil</value>
+  </data>
+  <data name="Settings_SSHKeys" xml:space="preserve">
+    <value>SSH anahtarları</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>Profili kaydet</value>
+  </data>
+  <data name="Settings_Sessions" xml:space="preserve">
+    <value>Oturumlar</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Settings_TwitterUsername" xml:space="preserve">
+    <value>Twitter kullanıcı adı</value>
+  </data>
+  <data name="Settings_TwoFactorAuth" xml:space="preserve">
+    <value>İki faktörlü kimlik doğrulama</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>Parolayı güncelle</value>
+  </data>
+  <data name="Settings_Website" xml:space="preserve">
+    <value>Web sitesi</value>
+  </data>
+  <!-- Admin -->
+  <data name="Admin_AccessDenied" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="Admin_AccessDeniedMessage" xml:space="preserve">
+    <value>Yönetim paneline erişim izniniz yok.</value>
+  </data>
+  <data name="Admin_Action" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Admin_Active24h" xml:space="preserve">
+    <value>Aktif (24s)</value>
+  </data>
+  <data name="Admin_AddNewUser" xml:space="preserve">
+    <value>Yeni kullanıcı ekle</value>
+  </data>
+  <data name="Admin_AddSecret" xml:space="preserve">
+    <value>Gizli anahtar ekle</value>
+  </data>
+  <data name="Admin_AddUser" xml:space="preserve">
+    <value>Kullanıcı ekle</value>
+  </data>
+  <data name="Admin_AuditLogs" xml:space="preserve">
+    <value>Denetim günlükleri</value>
+  </data>
+  <data name="Admin_AuthRequired" xml:space="preserve">
+    <value>Kimlik doğrulama gerekli</value>
+  </data>
+  <data name="Admin_AuthRequiredMessage" xml:space="preserve">
+    <value>Yönetim paneline erişmek için giriş yapmalısınız.</value>
+  </data>
+  <data name="Admin_BackToHome" xml:space="preserve">
+    <value>Ana sayfaya dön</value>
+  </data>
+  <data name="Admin_Backups" xml:space="preserve">
+    <value>Yedekler</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Admin_Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Admin_Database" xml:space="preserve">
+    <value>Veritabanı</value>
+  </data>
+  <data name="Admin_Details" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="Admin_DownloadBackup" xml:space="preserve">
+    <value>Yedeği indir</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Admin_EmailNotifications" xml:space="preserve">
+    <value>E-posta bildirimleri</value>
+  </data>
+  <data name="Admin_FeatureToggles" xml:space="preserve">
+    <value>Özellik anahtarları</value>
+  </data>
+  <data name="Admin_GlobalSecrets" xml:space="preserve">
+    <value>Genel gizli anahtarlar</value>
+  </data>
+  <data name="Admin_IPAddress" xml:space="preserve">
+    <value>IP adresi</value>
+  </data>
+  <data name="Admin_LDAPAuth" xml:space="preserve">
+    <value>LDAP kimlik doğrulama</value>
+  </data>
+  <data name="Admin_MergeCommitSigning" xml:space="preserve">
+    <value>Merge commit imzalama</value>
+  </data>
+  <data name="Admin_NoRecentActivity" xml:space="preserve">
+    <value>Son etkinlik yok</value>
+  </data>
+  <data name="Admin_OAuthSSO" xml:space="preserve">
+    <value>OAuth SSO</value>
+  </data>
+  <data name="Admin_OAuthSSOProviders" xml:space="preserve">
+    <value>OAuth SSO sağlayıcıları</value>
+  </data>
+  <data name="Admin_Overview" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="Admin_PushNotifications" xml:space="preserve">
+    <value>Anlık bildirimler</value>
+  </data>
+  <data name="Admin_RecentActivity" xml:space="preserve">
+    <value>Son etkinlik</value>
+  </data>
+  <data name="Admin_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Admin_RestoreBackup" xml:space="preserve">
+    <value>Yedeği geri yükle</value>
+  </data>
+  <data name="Admin_Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Admin_SSHServer" xml:space="preserve">
+    <value>SSH sunucusu</value>
+  </data>
+  <data name="Admin_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="Admin_SiteBranding" xml:space="preserve">
+    <value>Site markalaması</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Admin_StorageUsed" xml:space="preserve">
+    <value>Kullanılan depolama</value>
+  </data>
+  <data name="Admin_SystemInformation" xml:space="preserve">
+    <value>Sistem bilgileri</value>
+  </data>
+  <data name="Admin_SystemSettings" xml:space="preserve">
+    <value>Sistem ayarları</value>
+  </data>
+  <data name="Admin_Timestamp" xml:space="preserve">
+    <value>Zaman damgası</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Yönetim</value>
+  </data>
+  <data name="Admin_TotalUsers" xml:space="preserve">
+    <value>Toplam kullanıcı</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Admin_UserManagement" xml:space="preserve">
+    <value>Kullanıcı yönetimi</value>
+  </data>
+  <data name="Admin_Username" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <!-- Error -->
+  <data name="Error_DevModeDescription" xml:space="preserve">
+    <value>Geliştirme ortamına geçmek, oluşan hata hakkında daha ayrıntılı bilgi gösterecektir.</value>
+  </data>
+  <data name="Error_DevModeTitle" xml:space="preserve">
+    <value>Geliştirme Modu</value>
+  </data>
+  <data name="Error_DevModeWarning" xml:space="preserve">
+    <value>Geliştirme ortamı dağıtılmış uygulamalar için etkinleştirilmemelidir. Son kullanıcılara istisnalardan hassas bilgilerin gösterilmesine neden olabilir. Yerel hata ayıklama için ASPNETCORE_ENVIRONMENT ortam değişkenini Development olarak ayarlayıp uygulamayı yeniden başlatarak Geliştirme ortamını etkinleştirin.</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Hata.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>İstek Kimliği:</value>
+  </data>
+  <data name="Error_Subheading" xml:space="preserve">
+    <value>İsteğiniz işlenirken bir hata oluştu.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <!-- Not Found -->
+  <data name="NotFound_Message" xml:space="preserve">
+    <value>Üzgünüz, aradığınız içerik mevcut değil.</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Bulunamadı</value>
+  </data>
+  <!-- Language names (for the language picker) -->
+  <data name="Language_en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_fr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Language_de" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Language_zh" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language_pt" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Language_ko" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="Language_ru" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Language_it" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_tr" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <!-- PR (new keys) -->
+  <data name="PR_Showing" xml:space="preserve">
+    <value>Gösterilen</value>
+  </data>
+  <data name="PR_ChangedFiles" xml:space="preserve">
+    <value>değişen dosya</value>
+  </data>
+  <data name="PR_Additions" xml:space="preserve">
+    <value>ekleme</value>
+  </data>
+  <data name="PR_Deletions" xml:space="preserve">
+    <value>silme</value>
+  </data>
+  <!-- Compare (new keys) -->
+  <data name="Compare_SelectBothBranches" xml:space="preserve">
+    <value>Lütfen her iki dalı da seçin.</value>
+  </data>
+  <data name="Compare_RepoNotFound" xml:space="preserve">
+    <value>Depo bulunamadı.</value>
+  </data>
+  <data name="Compare_NoCommits" xml:space="preserve">
+    <value>Bir veya her iki dalda commit bulunmuyor.</value>
+  </data>
+  <!-- Actions (new keys) -->
+  <data name="Actions_Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Actions_Inactive" xml:space="preserve">
+    <value>Pasif</value>
+  </data>
+  <data name="Actions_ClickRunWorkflow" xml:space="preserve">
+    <value>.github/workflows/ dizininden bir iş akışı çalıştırmak için "Run workflow"a tıklayın</value>
+  </data>
+  <!-- Admin (new keys) -->
+  <data name="Admin_Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="Admin_Enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Admin_EnterClientId" xml:space="preserve">
+    <value>Client ID girin</value>
+  </data>
+  <data name="Admin_EnterClientSecret" xml:space="preserve">
+    <value>Client Secret girin</value>
+  </data>
+  <data name="Admin_SettingsSaved" xml:space="preserve">
+    <value>Ayarlar başarıyla kaydedildi!</value>
+  </data>
+  <!-- Organizations (new keys) -->
+  <data name="Org_AlreadyMember" xml:space="preserve">
+    <value>Kullanıcı zaten üyedir.</value>
+  </data>
+  <data name="Org_MemberAdded" xml:space="preserve">
+    <value>Üye eklendi.</value>
+  </data>
+  <data name="Org_SettingsSaved" xml:space="preserve">
+    <value>Ayarlar kaydedildi.</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_InitializePrompt" xml:space="preserve">
+    <value>Başlamak için {0} konumunda bir depo başlatın.</value>
+  </data>
+  <data name="Home_NoMatchingSearch" xml:space="preserve">
+    <value>'{0}' ile eşleşen depo bulunamadı</value>
+  </data>
+  <data name="Home_NoDescription" xml:space="preserve">
+    <value>Açıklama sağlanmadı.</value>
+  </data>
+  <!-- Login page -->
+  <data name="Login_InvalidCredentials" xml:space="preserve">
+    <value>Geçersiz kullanıcı adı/e-posta veya şifre</value>
+  </data>
+  <data name="Login_Error" xml:space="preserve">
+    <value>Giriş sırasında bir hata oluştu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Login_InvalidRecoveryCode" xml:space="preserve">
+    <value>Geçersiz kurtarma kodu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Login_InvalidAuthCode" xml:space="preserve">
+    <value>Geçersiz doğrulama kodu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Login_VerificationError" xml:space="preserve">
+    <value>Doğrulama sırasında bir hata oluştu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Login_SessionError" xml:space="preserve">
+    <value>Oturum oluşturulamadı.</value>
+  </data>
+  <data name="Login_PasskeyFailed" xml:space="preserve">
+    <value>Geçiş anahtarı doğrulaması başarısız oldu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Login_PasskeyAuthFailed" xml:space="preserve">
+    <value>Geçiş anahtarı kimlik doğrulaması başarısız oldu: {0}</value>
+  </data>
+  <data name="Login_SignInWith" xml:space="preserve">
+    <value>{0} ile giriş yap</value>
+  </data>
+  <data name="Login_RecoveryCode" xml:space="preserve">
+    <value>Kurtarma Kodu</value>
+  </data>
+  <data name="Login_RecoveryCodePlaceholder" xml:space="preserve">
+    <value>8 haneli kurtarma kodunu girin</value>
+  </data>
+  <data name="Login_RecoveryCodeHelp" xml:space="preserve">
+    <value>Kurtarma kodlarınızdan birini girin.</value>
+  </data>
+  <data name="Login_AuthenticationCode" xml:space="preserve">
+    <value>Doğrulama Kodu</value>
+  </data>
+  <data name="Login_AuthCodeHelp" xml:space="preserve">
+    <value>Kimlik doğrulama uygulamanızdaki 6 haneli kodu girin.</value>
+  </data>
+  <data name="Login_UsePasskey" xml:space="preserve">
+    <value>Geçiş anahtarı kullan</value>
+  </data>
+  <data name="Login_UseAuthenticatorInstead" xml:space="preserve">
+    <value>Bunun yerine doğrulama kodu kullan</value>
+  </data>
+  <data name="Login_BackToLogin" xml:space="preserve">
+    <value>Girişe geri dön</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>Hesabınız yok mu?</value>
+  </data>
+  <data name="Login_UsernamePlaceholder" xml:space="preserve">
+    <value>Kullanıcı adı veya e-posta girin</value>
+  </data>
+  <data name="Login_PasswordPlaceholder" xml:space="preserve">
+    <value>Şifre girin</value>
+  </data>
+  <!-- Import page (new keys) -->
+  <data name="Import_GitUrl" xml:space="preserve">
+    <value>Git URL (yalnızca kod)</value>
+  </data>
+  <data name="Import_GitHub" xml:space="preserve">
+    <value>GitHub (isteğe bağlı issues/PR ile)</value>
+  </data>
+  <data name="Import_GitLab" xml:space="preserve">
+    <value>GitLab (isteğe bağlı issues/PR ile)</value>
+  </data>
+  <data name="Import_Bitbucket" xml:space="preserve">
+    <value>Bitbucket (isteğe bağlı issues ile)</value>
+  </data>
+  <data name="Import_Gitea" xml:space="preserve">
+    <value>Gitea / Forgejo / Gogs (isteğe bağlı issues/PR ile)</value>
+  </data>
+  <data name="Import_GitHubExample" xml:space="preserve">
+    <value>örn., https://github.com/owner/repo</value>
+  </data>
+  <data name="Import_GitLabExample" xml:space="preserve">
+    <value>örn., https://gitlab.com/owner/repo</value>
+  </data>
+  <data name="Import_BitbucketExample" xml:space="preserve">
+    <value>örn., https://bitbucket.org/owner/repo</value>
+  </data>
+  <data name="Import_GiteaExample" xml:space="preserve">
+    <value>örn., https://gitea.example.com/owner/repo</value>
+  </data>
+  <data name="Import_GitUrlExample" xml:space="preserve">
+    <value>Geçerli herhangi bir Git URL (HTTPS veya SSH)</value>
+  </data>
+  <data name="Import_RepoNameHelp" xml:space="preserve">
+    <value>Yeni yerel deponun adı</value>
+  </data>
+  <data name="Import_AuthTokenHelp" xml:space="preserve">
+    <value>Özel depolar için gereklidir. Okuma erişimi olan bir kişisel erişim belirteci kullanın.</value>
+  </data>
+  <data name="Import_AuthTokenPlaceholder" xml:space="preserve">
+    <value>Özel depolar için kişisel erişim belirteci</value>
+  </data>
+  <data name="Import_EnterUrl" xml:space="preserve">
+    <value>Lütfen bir depo URL'si girin.</value>
+  </data>
+  <data name="Import_EnterName" xml:space="preserve">
+    <value>Lütfen bir depo adı girin.</value>
+  </data>
+  <data name="Import_FailedToStart" xml:space="preserve">
+    <value>İçe aktarma başlatılamadı: {0}</value>
+  </data>
+  <data name="Import_StatusPending" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="Import_StatusCloning" xml:space="preserve">
+    <value>Klonlanıyor</value>
+  </data>
+  <data name="Import_StatusImportingIssues" xml:space="preserve">
+    <value>Issues içe aktarılıyor</value>
+  </data>
+  <data name="Import_StatusImportingPRs" xml:space="preserve">
+    <value>PR'ler içe aktarılıyor</value>
+  </data>
+  <data name="Import_StatusCompleted" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="Import_StatusFailed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="Import_AboutDescription" xml:space="preserve">
+    <value>GitHub, GitLab, Bitbucket veya herhangi bir Git URL'sinden depo içe aktarın. Depo, tam geçmişiyle birlikte klonlanacaktır.</value>
+  </data>
+  <data name="Import_AboutInclude" xml:space="preserve">
+    <value>GitHub / GitLab içe aktarmaları ayrıca şunları içerebilir:</value>
+  </data>
+  <data name="Import_AboutIssues" xml:space="preserve">
+    <value>Açıklamaları ve durumları ile Issues</value>
+  </data>
+  <data name="Import_AboutPRs" xml:space="preserve">
+    <value>Pull request'ler / merge request'ler (issues olarak içe aktarılır)</value>
+  </data>
+  <data name="Import_AboutPrivate" xml:space="preserve">
+    <value>Özel depolar için uygun okuma izinlerine sahip bir kişisel erişim belirteci sağlayın.</value>
+  </data>
+  <!-- Environments -->
+  <data name="Env_Title" xml:space="preserve">
+    <value>Ortamlar</value>
+  </data>
+  <data name="Env_Repositories" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Env_NewEnvironment" xml:space="preserve">
+    <value>Yeni ortam</value>
+  </data>
+  <data name="Env_RequiredReviewers" xml:space="preserve">
+    <value>Gerekli inceleyiciler:</value>
+  </data>
+  <data name="Env_WaitTimer" xml:space="preserve">
+    <value>Bekleme zamanlayıcısı:</value>
+  </data>
+  <data name="Env_WaitTimerMin" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="Env_Branches" xml:space="preserve">
+    <value>Dallar:</value>
+  </data>
+  <data name="Env_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Env_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Env_Ref" xml:space="preserve">
+    <value>Ref</value>
+  </data>
+  <data name="Env_Creator" xml:space="preserve">
+    <value>Oluşturan</value>
+  </data>
+  <data name="Env_Created" xml:space="preserve">
+    <value>Oluşturulma</value>
+  </data>
+  <data name="Env_Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Env_Reject" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Env_NoDeployments" xml:space="preserve">
+    <value>Henüz dağıtım yok.</value>
+  </data>
+  <data name="Env_NoEnvironments" xml:space="preserve">
+    <value>Henüz yapılandırılmış ortam yok.</value>
+  </data>
+  <data name="Env_NoEnvironmentsDescription" xml:space="preserve">
+    <value>Ortamlar, gerekli inceleyiciler ve bekleme zamanlayıcıları gibi koruma kurallarıyla dağıtım hedeflerini yapılandırmanıza olanak tanır.</value>
+  </data>
+  <data name="Env_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Env_NamePlaceholder" xml:space="preserve">
+    <value>ör. production, staging</value>
+  </data>
+  <data name="Env_UrlOptional" xml:space="preserve">
+    <value>URL (isteğe bağlı)</value>
+  </data>
+  <data name="Env_WaitTimerMinutes" xml:space="preserve">
+    <value>Bekleme zamanlayıcısı (dakika)</value>
+  </data>
+  <data name="Env_RequireApproval" xml:space="preserve">
+    <value>Onay gerektir</value>
+  </data>
+  <data name="Env_RequiredReviewersInput" xml:space="preserve">
+    <value>Gerekli inceleyiciler (virgülle ayrılmış kullanıcı adları)</value>
+  </data>
+  <data name="Env_AllowedBranches" xml:space="preserve">
+    <value>İzin verilen dallar (virgülle ayrılmış, boş = tümü)</value>
+  </data>
+  <!-- Secret Scanning -->
+  <data name="SecretScan_Title" xml:space="preserve">
+    <value>Gizli anahtar taraması</value>
+  </data>
+  <data name="SecretScan_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="SecretScan_Open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SecretScan_Resolved" xml:space="preserve">
+    <value>Çözüldü</value>
+  </data>
+  <data name="SecretScan_FullScan" xml:space="preserve">
+    <value>Tam tarama</value>
+  </data>
+  <data name="SecretScan_Scanning" xml:space="preserve">
+    <value>Taranıyor...</value>
+  </data>
+  <data name="SecretScan_NoSecrets" xml:space="preserve">
+    <value>Gizli anahtar tespit edilmedi</value>
+  </data>
+  <data name="SecretScan_NoSecretsDescription" xml:space="preserve">
+    <value>Gizli anahtar taraması, kodunuzu yanlışlıkla commit edilmiş API anahtarları, belirteçler ve parolalar gibi kimlik bilgileri açısından kontrol eder.</value>
+  </data>
+  <data name="SecretScan_Line" xml:space="preserve">
+    <value>satır</value>
+  </data>
+  <data name="SecretScan_Commit" xml:space="preserve">
+    <value>commit</value>
+  </data>
+  <data name="SecretScan_ResolvedBy" xml:space="preserve">
+    <value>Çözen</value>
+  </data>
+  <data name="SecretScan_On" xml:space="preserve">
+    <value>tarih</value>
+  </data>
+  <data name="SecretScan_MarkResolved" xml:space="preserve">
+    <value>Çözüldü olarak işaretle</value>
+  </data>
+  <data name="SecretScan_MarkFalsePositive" xml:space="preserve">
+    <value>Yanlış pozitif olarak işaretle</value>
+  </data>
+  <!-- Traffic / Insights -->
+  <data name="Traffic_Title" xml:space="preserve">
+    <value>Trafik</value>
+  </data>
+  <data name="Traffic_Clones14Days" xml:space="preserve">
+    <value>Klonlar (14 gün)</value>
+  </data>
+  <data name="Traffic_UniqueCloners" xml:space="preserve">
+    <value>Benzersiz klonlayıcılar</value>
+  </data>
+  <data name="Traffic_PageViews" xml:space="preserve">
+    <value>Sayfa görüntülemeleri</value>
+  </data>
+  <data name="Traffic_UniqueVisitors" xml:space="preserve">
+    <value>Benzersiz ziyaretçiler</value>
+  </data>
+  <data name="Traffic_Clones" xml:space="preserve">
+    <value>Klonlar</value>
+  </data>
+  <data name="Traffic_NoData" xml:space="preserve">
+    <value>Henüz trafik verisi yok. Trafik verileri, kullanıcılar depo sayfalarını klonladığında, çektiğinde veya görüntülediğinde toplanır.</value>
+  </data>
+  <data name="Traffic_TopReferrers" xml:space="preserve">
+    <value>En çok yönlendiren kaynaklar</value>
+  </data>
+  <data name="Traffic_Referrer" xml:space="preserve">
+    <value>Yönlendiren</value>
+  </data>
+  <data name="Traffic_Views" xml:space="preserve">
+    <value>Görüntülemeler</value>
+  </data>
+  <data name="Traffic_PopularContent" xml:space="preserve">
+    <value>Popüler içerik</value>
+  </data>
+  <data name="Traffic_Path" xml:space="preserve">
+    <value>Yol</value>
+  </data>
+  <!-- Cherry-pick / Revert -->
+  <data name="CherryPick_Title" xml:space="preserve">
+    <value>Cherry-pick hedefi...</value>
+  </data>
+  <data name="Revert_Title" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="PR_MergedBy" xml:space="preserve">
+    <value>Birleştiren</value>
+  </data>
+  <!-- Issue Transfer -->
+  <data name="Issues_TransferIssue" xml:space="preserve">
+    <value>Konu aktar</value>
+  </data>
+  <data name="Issues_TransferDescription" xml:space="preserve">
+    <value>Bu konuyu başka bir depoya taşıyın. Yorumlar ve eşleşen etiketler kopyalanacaktır.</value>
+  </data>
+  <data name="Issues_TargetRepository" xml:space="preserve">
+    <value>Hedef depo</value>
+  </data>
+  <data name="Issues_TargetRepoPlaceholder" xml:space="preserve">
+    <value>ör. DiğerDepom</value>
+  </data>
+  <!-- Contributing / Download -->
+  <data name="Issues_ContributingAlert" xml:space="preserve">
+    <value>Bir konu göndermeden önce lütfen katkı kurallarını okuyun.</value>
+  </data>
+  <data name="Issues_ViewContributing" xml:space="preserve">
+    <value>Katkı kurallarını görüntüle</value>
+  </data>
+  <!-- Pulse page -->
+  <data name="Pulse_Title" xml:space="preserve">
+    <value>Nabız</value>
+  </data>
+  <data name="Pulse_Last7Days" xml:space="preserve">
+    <value>Nabız — son 7 gün</value>
+  </data>
+  <data name="Pulse_PRsMerged" xml:space="preserve">
+    <value>Birleştirilen PR'ler</value>
+  </data>
+  <data name="Pulse_IssuesOpened" xml:space="preserve">
+    <value>Açılan konular</value>
+  </data>
+  <data name="Pulse_IssuesClosed" xml:space="preserve">
+    <value>Kapatılan konular</value>
+  </data>
+  <data name="Pulse_Commits" xml:space="preserve">
+    <value>Commitler</value>
+  </data>
+  <data name="Pulse_TopContributors" xml:space="preserve">
+    <value>Bu haftanın en iyi katkıda bulunanları</value>
+  </data>
+  <data name="Pulse_Contributor" xml:space="preserve">
+    <value>Katkıda bulunan</value>
+  </data>
+  <data name="Pulse_ActiveBranches" xml:space="preserve">
+    <value>Aktif dallar</value>
+  </data>
+  <data name="Pulse_Branch" xml:space="preserve">
+    <value>Dal</value>
+  </data>
+  <data name="Pulse_LastCommit" xml:space="preserve">
+    <value>Son commit</value>
+  </data>
+  <data name="Pulse_Ahead" xml:space="preserve">
+    <value>İleride</value>
+  </data>
+  <data name="Pulse_RecentActivity" xml:space="preserve">
+    <value>Son aktivite</value>
+  </data>
+  <data name="Pulse_NoActivity" xml:space="preserve">
+    <value>Son 7 günde aktivite yok.</value>
+  </data>
+  <!-- Keyboard shortcuts -->
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="Shortcuts_FocusSearch" xml:space="preserve">
+    <value>Aramayı odakla</value>
+  </data>
+  <data name="Shortcuts_ShowHelp" xml:space="preserve">
+    <value>Bu yardımı göster</value>
+  </data>
+  <data name="Shortcuts_GoHome" xml:space="preserve">
+    <value>Ana sayfaya git</value>
+  </data>
+  <data name="Shortcuts_GoIssues" xml:space="preserve">
+    <value>Konulara git</value>
+  </data>
+  <data name="Shortcuts_GoPRs" xml:space="preserve">
+    <value>Pull request'lere git</value>
+  </data>
+  <data name="Shortcuts_GoActions" xml:space="preserve">
+    <value>Aksiyonlara git</value>
+  </data>
+  <data name="Shortcuts_GoSettings" xml:space="preserve">
+    <value>Ayarlara git</value>
+  </data>
+  <data name="Shortcuts_GoNotifications" xml:space="preserve">
+    <value>Bildirimlere git</value>
+  </data>
+  <data name="Shortcuts_CloseModal" xml:space="preserve">
+    <value>Modalı kapat / odağı kaldır</value>
+  </data>
+  <!-- Dependabot settings -->
+  <data name="Depbot_Title" xml:space="preserve">
+    <value>Dependabot — Otomatik bağımlılık güncellemeleri</value>
+  </data>
+  <data name="Depbot_Description" xml:space="preserve">
+    <value>Güncel olmayan bağımlılıkları otomatik olarak kontrol edin ve güncellemek için pull request oluşturun.</value>
+  </data>
+  <data name="Depbot_Ecosystem" xml:space="preserve">
+    <value>Ekosistem</value>
+  </data>
+  <data name="Depbot_Schedule" xml:space="preserve">
+    <value>Zamanlama</value>
+  </data>
+  <data name="Depbot_Enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Depbot_LastRun" xml:space="preserve">
+    <value>Son çalıştırma</value>
+  </data>
+  <data name="Depbot_Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Depbot_Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="Depbot_Never" xml:space="preserve">
+    <value>Hiçbir zaman</value>
+  </data>
+  <data name="Depbot_Daily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="Depbot_Weekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="Depbot_Monthly" xml:space="preserve">
+    <value>Aylık</value>
+  </data>
+  <data name="Depbot_Enable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <!-- Release editing -->
+  <data name="Release_NotesPlaceholder" xml:space="preserve">
+    <value>Sürüm notları (Markdown)</value>
+  </data>
+  <data name="Release_Draft" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="Release_PreRelease" xml:space="preserve">
+    <value>Ön sürüm</value>
+  </data>
+  <!-- Saved replies / Batch / Squash -->
+  <data name="SavedReply_Insert" xml:space="preserve">
+    <value>Kayıtlı yanıtlar</value>
+  </data>
+  <data name="Issues_BatchSelect" xml:space="preserve">
+    <value>Toplu seçim</value>
+  </data>
+  <data name="Issues_Selected" xml:space="preserve">
+    <value>seçildi</value>
+  </data>
+  <data name="Issues_CloseSelected" xml:space="preserve">
+    <value>Seçilenleri kapat</value>
+  </data>
+  <data name="Issues_ReopenSelected" xml:space="preserve">
+    <value>Seçilenleri yeniden aç</value>
+  </data>
+  <data name="PR_SquashMessagePlaceholder" xml:space="preserve">
+    <value>Özel squash commit mesajı (isteğe bağlı)</value>
+  </data>
+  <!-- Branch delete -->
+  <data name="PR_DeleteBranchAfterMerge" xml:space="preserve">
+    <value>Birleştirmeden sonra kaynak dalı sil</value>
+  </data>
+  <!-- IDE Düzeni -->
+  <data name="Ide_BackToRepo" xml:space="preserve">
+    <value>Depoya geri dön</value>
+  </data>
+  <data name="Ide_NewBranch" xml:space="preserve">
+    <value>Yeni dal</value>
+  </data>
+  <data name="Ide_ToggleTheme" xml:space="preserve">
+    <value>Temayı değiştir</value>
+  </data>
+  <data name="Ide_CreateNewBranch" xml:space="preserve">
+    <value>Yeni dal oluştur</value>
+  </data>
+  <data name="Ide_BranchFrom" xml:space="preserve">
+    <value>Dallanma kaynağı</value>
+  </data>
+  <data name="Ide_NewBranchName" xml:space="preserve">
+    <value>Yeni dal adı</value>
+  </data>
+  <data name="Ide_BranchNameRequired" xml:space="preserve">
+    <value>Dal adı gereklidir.</value>
+  </data>
+  <data name="Ide_CreateBranch" xml:space="preserve">
+    <value>Dal oluştur</value>
+  </data>
+  <!-- IDE Kenar Çubuğu -->
+  <data name="Ide_Explorer" xml:space="preserve">
+    <value>Gezgin</value>
+  </data>
+  <data name="Ide_Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Ide_SourceControl" xml:space="preserve">
+    <value>Kaynak Denetimi</value>
+  </data>
+  <data name="Ide_Outline" xml:space="preserve">
+    <value>Anahat</value>
+  </data>
+  <data name="Ide_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Ide_NoChanges" xml:space="preserve">
+    <value>Değişiklik yok</value>
+  </data>
+  <data name="Ide_ClickViewDiff" xml:space="preserve">
+    <value>Farkları görüntülemek için tıklayın</value>
+  </data>
+  <data name="Ide_Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="Ide_OpenFileOutline" xml:space="preserve">
+    <value>Anahatını görmek için bir dosya açın</value>
+  </data>
+  <data name="Ide_NoSymbolsFound" xml:space="preserve">
+    <value>Sembol bulunamadı</value>
+  </data>
+  <!-- IDE Sekmeleri ve Eylemleri -->
+  <data name="Ide_TogglePreview" xml:space="preserve">
+    <value>Önizlemeyi aç/kapat</value>
+  </data>
+  <data name="Ide_ShowGitBlame" xml:space="preserve">
+    <value>Git Blame göster</value>
+  </data>
+  <data name="Ide_HideGitBlame" xml:space="preserve">
+    <value>Git Blame gizle</value>
+  </data>
+  <data name="Ide_FileHistory" xml:space="preserve">
+    <value>Dosya geçmişi</value>
+  </data>
+  <data name="Ide_ToggleMinimap" xml:space="preserve">
+    <value>Minimap aç/kapat</value>
+  </data>
+  <data name="Ide_SplitEditor" xml:space="preserve">
+    <value>Düzenleyiciyi böl</value>
+  </data>
+  <data name="Ide_CloseSplit" xml:space="preserve">
+    <value>Bölmeyi kapat</value>
+  </data>
+  <!-- IDE Hoş Geldiniz -->
+  <data name="Ide_WebIde" xml:space="preserve">
+    <value>Web IDE</value>
+  </data>
+  <data name="Ide_WelcomeMessage" xml:space="preserve">
+    <value>Gezginden bir dosya açın veya basın</value>
+  </data>
+  <data name="Ide_ToGetStarted" xml:space="preserve">
+    <value>başlamak için</value>
+  </data>
+  <data name="Ide_Commands" xml:space="preserve">
+    <value>Komutlar</value>
+  </data>
+  <data name="Ide_QuickOpen" xml:space="preserve">
+    <value>Hızlı aç</value>
+  </data>
+  <data name="Ide_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Ide_Shortcuts" xml:space="preserve">
+    <value>Kısayollar</value>
+  </data>
+  <!-- IDE Düzenleyici -->
+  <data name="Ide_Loading" xml:space="preserve">
+    <value>Yükleniyor...</value>
+  </data>
+  <data name="Ide_Diff" xml:space="preserve">
+    <value>Farklar</value>
+  </data>
+  <data name="Ide_Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Ide_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <!-- IDE Alt Panel -->
+  <data name="Ide_Commits" xml:space="preserve">
+    <value>Commitler</value>
+  </data>
+  <data name="Ide_Graph" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Ide_NoCommits" xml:space="preserve">
+    <value>Commit yok</value>
+  </data>
+  <data name="Ide_NewTerminal" xml:space="preserve">
+    <value>Yeni terminal</value>
+  </data>
+  <data name="Ide_History" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="Ide_NoHistoryFound" xml:space="preserve">
+    <value>Geçmiş bulunamadı</value>
+  </data>
+  <!-- IDE Durum Çubuğu -->
+  <data name="Ide_Branch" xml:space="preserve">
+    <value>Dal</value>
+  </data>
+  <data name="Ide_UnsavedChanges" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler</value>
+  </data>
+  <data name="Ide_CursorPosition" xml:space="preserve">
+    <value>İmleç konumu</value>
+  </data>
+  <data name="Ide_Selection" xml:space="preserve">
+    <value>Seçim</value>
+  </data>
+  <data name="Ide_Selected" xml:space="preserve">
+    <value>seçili</value>
+  </data>
+  <data name="Ide_ToggleWordWrap" xml:space="preserve">
+    <value>Sözcük kaydırmayı aç/kapat</value>
+  </data>
+  <data name="Ide_WrapOn" xml:space="preserve">
+    <value>Kaydırma: Açık</value>
+  </data>
+  <data name="Ide_WrapOff" xml:space="preserve">
+    <value>Kaydırma: Kapalı</value>
+  </data>
+  <data name="Ide_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Ide_Encoding" xml:space="preserve">
+    <value>Kodlama</value>
+  </data>
+  <data name="Ide_ZenMode" xml:space="preserve">
+    <value>Zen Modu</value>
+  </data>
+  <data name="Ide_KeyboardShortcuts" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="Ide_Change" xml:space="preserve">
+    <value>değişiklik</value>
+  </data>
+  <!-- IDE Sekme Çubuğu -->
+  <data name="Ide_NoFilesOpen" xml:space="preserve">
+    <value>Açık dosya yok</value>
+  </data>
+  <data name="Ide_ScrollLeft" xml:space="preserve">
+    <value>Sola kaydır</value>
+  </data>
+  <data name="Ide_ScrollRight" xml:space="preserve">
+    <value>Sağa kaydır</value>
+  </data>
+  <data name="Ide_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Ide_PinTab" xml:space="preserve">
+    <value>Sekmeyi sabitle</value>
+  </data>
+  <data name="Ide_UnpinTab" xml:space="preserve">
+    <value>Sekme sabitlemesini kaldır</value>
+  </data>
+  <data name="Ide_CloseTab" xml:space="preserve">
+    <value>Sekmeyi kapat</value>
+  </data>
+  <data name="Ide_CloseOtherTabs" xml:space="preserve">
+    <value>Diğer sekmeleri kapat</value>
+  </data>
+  <data name="Ide_CloseTabsToRight" xml:space="preserve">
+    <value>Sağdaki sekmeleri kapat</value>
+  </data>
+  <data name="Ide_CloseSavedTabs" xml:space="preserve">
+    <value>Kaydedilmiş sekmeleri kapat</value>
+  </data>
+  <!-- IDE Dosya Ağacı -->
+  <data name="Ide_FilterFiles" xml:space="preserve">
+    <value>Dosyaları filtrele...</value>
+  </data>
+  <data name="Ide_NewFile" xml:space="preserve">
+    <value>Yeni dosya</value>
+  </data>
+  <data name="Ide_NewFolder" xml:space="preserve">
+    <value>Yeni klasör</value>
+  </data>
+  <data name="Ide_Rename" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="Ide_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Ide_Modified" xml:space="preserve">
+    <value>Değiştirilmiş</value>
+  </data>
+  <!-- IDE Ayarlar Paneli -->
+  <data name="Ide_EditorSettings" xml:space="preserve">
+    <value>Düzenleyici ayarları</value>
+  </data>
+  <data name="Ide_FontFamily" xml:space="preserve">
+    <value>Yazı tipi ailesi</value>
+  </data>
+  <data name="Ide_FontSize" xml:space="preserve">
+    <value>Yazı tipi boyutu</value>
+  </data>
+  <data name="Ide_TabSize" xml:space="preserve">
+    <value>Sekme boyutu</value>
+  </data>
+  <data name="Ide_WordWrap" xml:space="preserve">
+    <value>Sözcük kaydırma</value>
+  </data>
+  <data name="Ide_Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Ide_On" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Ide_WordWrapColumn" xml:space="preserve">
+    <value>Sözcük kaydırma sütunu</value>
+  </data>
+  <data name="Ide_Minimap" xml:space="preserve">
+    <value>Minimap</value>
+  </data>
+  <data name="Ide_Visible" xml:space="preserve">
+    <value>Görünür</value>
+  </data>
+  <data name="Ide_Hidden" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="Ide_LineNumbers" xml:space="preserve">
+    <value>Satır numaraları</value>
+  </data>
+  <data name="Ide_RenderWhitespace" xml:space="preserve">
+    <value>Boşlukları göster</value>
+  </data>
+  <data name="Ide_None" xml:space="preserve">
+    <value>Hiçbiri</value>
+  </data>
+  <data name="Ide_Boundary" xml:space="preserve">
+    <value>Sınır</value>
+  </data>
+  <data name="Ide_All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Ide_CodeFolding" xml:space="preserve">
+    <value>Kod katlama</value>
+  </data>
+  <data name="Ide_Enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Ide_Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="Ide_StickyScroll" xml:space="preserve">
+    <value>Sabit kaydırma</value>
+  </data>
+  <data name="Ide_BracketPairGuides" xml:space="preserve">
+    <value>Parantez çifti kılavuzları</value>
+  </data>
+  <data name="Ide_FontLigatures" xml:space="preserve">
+    <value>Yazı tipi bitişik harfleri</value>
+  </data>
+  <data name="Ide_FormatOnPaste" xml:space="preserve">
+    <value>Yapıştırırken biçimlendir</value>
+  </data>
+  <data name="Ide_AutoSave" xml:space="preserve">
+    <value>Otomatik kaydet</value>
+  </data>
+  <data name="Ide_AutoSaveDelay" xml:space="preserve">
+    <value>Otomatik kaydetme gecikmesi</value>
+  </data>
+  <!-- IDE Komut Paleti -->
+  <data name="Ide_TypeCommand" xml:space="preserve">
+    <value>Bir komut yazın...</value>
+  </data>
+  <data name="Ide_NoMatchingCommands" xml:space="preserve">
+    <value>Eşleşen komut yok</value>
+  </data>
+  <data name="Ide_CmdQuickOpen" xml:space="preserve">
+    <value>Dosyayı hızlı aç</value>
+  </data>
+  <data name="Ide_CmdSearchFiles" xml:space="preserve">
+    <value>Dosyalarda ara</value>
+  </data>
+  <data name="Ide_CmdToggleTerminal" xml:space="preserve">
+    <value>Terminali aç/kapat</value>
+  </data>
+  <data name="Ide_CmdToggleSplit" xml:space="preserve">
+    <value>Bölünmüş düzenleyiciyi aç/kapat</value>
+  </data>
+  <data name="Ide_CmdToggleTheme" xml:space="preserve">
+    <value>Temayı değiştir (Açık/Koyu)</value>
+  </data>
+  <data name="Ide_CmdShowBlame" xml:space="preserve">
+    <value>Git Blame göster</value>
+  </data>
+  <data name="Ide_CmdHideBlame" xml:space="preserve">
+    <value>Git Blame gizle</value>
+  </data>
+  <data name="Ide_CmdFileHistory" xml:space="preserve">
+    <value>Dosya geçmişini göster</value>
+  </data>
+  <data name="Ide_CmdFindReplace" xml:space="preserve">
+    <value>Düzenleyicide bul ve değiştir</value>
+  </data>
+  <data name="Ide_CmdGoToLine" xml:space="preserve">
+    <value>Satıra git</value>
+  </data>
+  <data name="Ide_CmdToggleMinimap" xml:space="preserve">
+    <value>Minimap aç/kapat</value>
+  </data>
+  <data name="Ide_CmdCloseTab" xml:space="preserve">
+    <value>Geçerli sekmeyi kapat</value>
+  </data>
+  <data name="Ide_CmdCloseAllTabs" xml:space="preserve">
+    <value>Tüm sekmeleri kapat</value>
+  </data>
+  <data name="Ide_CmdSourceControl" xml:space="preserve">
+    <value>Kaynak denetimini aç</value>
+  </data>
+  <data name="Ide_CmdOutline" xml:space="preserve">
+    <value>Anahatı aç</value>
+  </data>
+  <data name="Ide_CmdSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="Ide_CmdExplorer" xml:space="preserve">
+    <value>Dosya gezginini aç</value>
+  </data>
+  <data name="Ide_CmdZenMode" xml:space="preserve">
+    <value>Zen modunu aç/kapat</value>
+  </data>
+  <data name="Ide_CmdWordWrap" xml:space="preserve">
+    <value>Sözcük kaydırmayı aç/kapat</value>
+  </data>
+  <data name="Ide_CmdFoldAll" xml:space="preserve">
+    <value>Tüm bölgeleri katla</value>
+  </data>
+  <data name="Ide_CmdUnfoldAll" xml:space="preserve">
+    <value>Tüm bölgeleri aç</value>
+  </data>
+  <data name="Ide_CmdShortcuts" xml:space="preserve">
+    <value>Klavye kısayollarını göster</value>
+  </data>
+  <data name="Ide_CmdToggleAutoSave" xml:space="preserve">
+    <value>Otomatik kaydetmeyi aç/kapat</value>
+  </data>
+  <!-- IDE Kısayol Yardımı -->
+  <data name="Ide_ShortGeneral" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Ide_ShortCommandPalette" xml:space="preserve">
+    <value>Komut paleti</value>
+  </data>
+  <data name="Ide_ShortQuickOpen" xml:space="preserve">
+    <value>Dosyayı hızlı aç</value>
+  </data>
+  <data name="Ide_ShortSearchFiles" xml:space="preserve">
+    <value>Dosyalarda ara</value>
+  </data>
+  <data name="Ide_ShortToggleTerminal" xml:space="preserve">
+    <value>Terminali aç/kapat</value>
+  </data>
+  <data name="Ide_ShortShowHelp" xml:space="preserve">
+    <value>Bu yardımı göster</value>
+  </data>
+  <data name="Ide_ShortEditor" xml:space="preserve">
+    <value>Düzenleyici</value>
+  </data>
+  <data name="Ide_ShortSave" xml:space="preserve">
+    <value>Kaydet (düzenleyicide)</value>
+  </data>
+  <data name="Ide_ShortFind" xml:space="preserve">
+    <value>Dosyada bul</value>
+  </data>
+  <data name="Ide_ShortFindReplace" xml:space="preserve">
+    <value>Bul ve değiştir</value>
+  </data>
+  <data name="Ide_ShortGoToLine" xml:space="preserve">
+    <value>Satıra git</value>
+  </data>
+  <data name="Ide_ShortSelectNext" xml:space="preserve">
+    <value>Sonraki eşleşmeyi seç</value>
+  </data>
+  <data name="Ide_ShortToggleComment" xml:space="preserve">
+    <value>Yorumu aç/kapat</value>
+  </data>
+  <data name="Ide_ShortMoveLine" xml:space="preserve">
+    <value>Satırı yukarı/aşağı taşı</value>
+  </data>
+  <data name="Ide_ShortDeleteLine" xml:space="preserve">
+    <value>Satırı sil</value>
+  </data>
+  <data name="Ide_ShortNavigation" xml:space="preserve">
+    <value>Gezinme</value>
+  </data>
+  <data name="Ide_ShortSwitchTab" xml:space="preserve">
+    <value>Sekme değiştir (tarayıcı)</value>
+  </data>
+  <data name="Ide_ShortCloseTab" xml:space="preserve">
+    <value>Sekmeyi kapat (tarayıcı)</value>
+  </data>
+  <data name="Ide_ShortView" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Ide_ShortZenMode" xml:space="preserve">
+    <value>Dikkat dağıtmayan düzenleme (çıkmak için Esc)</value>
+  </data>
+  <data name="Ide_ShortFoldAll" xml:space="preserve">
+    <value>Tümünü katla (Monaco yerleşik)</value>
+  </data>
+  <data name="Ide_ShortUnfoldAll" xml:space="preserve">
+    <value>Tümünü aç (Monaco yerleşik)</value>
+  </data>
+  <data name="Ide_ShortFoldRegion" xml:space="preserve">
+    <value>Bölgeyi katla</value>
+  </data>
+  <data name="Ide_ShortUnfoldRegion" xml:space="preserve">
+    <value>Bölgeyi aç</value>
+  </data>
+  <!-- IDE Arama Paneli -->
+  <data name="Ide_ToggleReplace" xml:space="preserve">
+    <value>Değiştirmeyi aç/kapat</value>
+  </data>
+  <data name="Ide_SearchInFiles" xml:space="preserve">
+    <value>Dosyalarda ara...</value>
+  </data>
+  <data name="Ide_ReplaceWith" xml:space="preserve">
+    <value>Şununla değiştir...</value>
+  </data>
+  <data name="Ide_FileExtFilter" xml:space="preserve">
+    <value>Dosya uzantısı filtresi (ör. .cs)</value>
+  </data>
+  <data name="Ide_Searching" xml:space="preserve">
+    <value>Aranıyor...</value>
+  </data>
+  <data name="Ide_NoResults" xml:space="preserve">
+    <value>Sonuç bulunamadı</value>
+  </data>
+  <data name="Ide_ReplaceAll" xml:space="preserve">
+    <value>Tümünü değiştir</value>
+  </data>
+  <data name="Ide_ReplaceAllInFile" xml:space="preserve">
+    <value>Bu dosyadaki tümünü değiştir</value>
+  </data>
+  <!-- IDE Hızlı Açma -->
+  <data name="Ide_SearchFilesByName" xml:space="preserve">
+    <value>Ada göre dosya ara...</value>
+  </data>
+  <data name="Ide_NoMatchingFiles" xml:space="preserve">
+    <value>Eşleşen dosya bulunamadı</value>
+  </data>
+  <!-- IDE Commit Paneli -->
+  <data name="Ide_NoChangesToCommit" xml:space="preserve">
+    <value>Commit edilecek değişiklik yok</value>
+  </data>
+  <data name="Ide_ChangedFiles" xml:space="preserve">
+    <value>Değiştirilen dosyalar</value>
+  </data>
+  <data name="Ide_SelectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="Ide_DeselectAll" xml:space="preserve">
+    <value>Tüm seçimi kaldır</value>
+  </data>
+  <data name="Ide_CommitMessage" xml:space="preserve">
+    <value>Commit mesajı...</value>
+  </data>
+  <data name="Ide_Committing" xml:space="preserve">
+    <value>Commit ediliyor...</value>
+  </data>
+  <data name="Ide_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <!-- Admin TLS / HTTPS -->
+  <data name="Admin_TlsHttps" xml:space="preserve">
+    <value>TLS / HTTPS</value>
+  </data>
+  <data name="Admin_TlsDescription" xml:space="preserve">
+    <value>Güvenli bağlantılar için HTTPS'yi etkinleştirin. WebAuthn/Passkeys için gereklidir ve tüm dağıtımlar için önerilir.</value>
+  </data>
+  <data name="Admin_RequiresRestart" xml:space="preserve">
+    <value>Uygulama yeniden başlatılması gerekir.</value>
+  </data>
+  <data name="Admin_EnableHttps" xml:space="preserve">
+    <value>HTTPS'yi Etkinleştir</value>
+  </data>
+  <data name="Admin_InternalHttpsPort" xml:space="preserve">
+    <value>Dahili HTTPS Portu</value>
+  </data>
+  <data name="Admin_InternalPortHelp" xml:space="preserve">
+    <value>Kestrel'in konteyner içinde dinlediği port. Varsayılan: 8443.</value>
+  </data>
+  <data name="Admin_ExternalHttpsPort" xml:space="preserve">
+    <value>Harici HTTPS Portu</value>
+  </data>
+  <data name="Admin_ExternalPortHelp" xml:space="preserve">
+    <value>Kullanıcıların dışarıdan eriştiği port (Docker -p eşlemesi). Yönlendirmeler için kullanılır.</value>
+  </data>
+  <data name="Admin_RedirectHttps" xml:space="preserve">
+    <value>HTTP'yi HTTPS'ye Yönlendir</value>
+  </data>
+  <data name="Admin_CertSource" xml:space="preserve">
+    <value>Sertifika Kaynağı</value>
+  </data>
+  <data name="Admin_CertSelfSigned" xml:space="preserve">
+    <value>Kendinden imzalı sertifika (otomatik oluşturulur)</value>
+  </data>
+  <data name="Admin_CertFile" xml:space="preserve">
+    <value>Sertifika Dosyası (PEM veya PFX)</value>
+  </data>
+  <data name="Admin_SelfSignedInfo" xml:space="preserve">
+    <value>Kendinden imzalı bir sertifika otomatik olarak oluşturulacak ve /data/tls/selfsigned.pfx konumunda saklanacaktır. Tarayıcılar güvenlik uyarısı gösterecektir — bir istisna ekleyebilir veya sertifikayı güvenilir deponuza aktarabilirsiniz. 2 yıl geçerli, yeniden başlatmada otomatik yenilenir.</value>
+  </data>
+  <data name="Admin_RegenerateCert" xml:space="preserve">
+    <value>Sertifikayı Şimdi Yeniden Oluştur</value>
+  </data>
+  <data name="Admin_CertFileInfo" xml:space="preserve">
+    <value>Bir PFX dosyası veya PEM sertifikası + anahtar çifti sağlayın. Dosyaları konteynere bağlayın.</value>
+  </data>
+  <data name="Admin_OptionPfx" xml:space="preserve">
+    <value>Seçenek 1: PFX / PKCS#12</value>
+  </data>
+  <data name="Admin_PfxFilePath" xml:space="preserve">
+    <value>PFX Dosya Yolu</value>
+  </data>
+  <data name="Admin_PfxPassword" xml:space="preserve">
+    <value>PFX Şifresi</value>
+  </data>
+  <data name="Admin_OptionPem" xml:space="preserve">
+    <value>Seçenek 2: PEM Sertifikası + Anahtar (ör., Let's Encrypt)</value>
+  </data>
+  <data name="Admin_CertPath" xml:space="preserve">
+    <value>Sertifika Yolu</value>
+  </data>
+  <data name="Admin_PrivateKeyPath" xml:space="preserve">
+    <value>Özel Anahtar Yolu</value>
+  </data>
+  <!-- Settings Passkeys -->
+  <data name="Settings_PasskeysTitle" xml:space="preserve">
+    <value>Passkeys ve Güvenlik Anahtarları</value>
+  </data>
+  <data name="Settings_RegisterNewKey" xml:space="preserve">
+    <value>Yeni Anahtar Kaydet</value>
+  </data>
+  <data name="Settings_KeyName" xml:space="preserve">
+    <value>Anahtar Adı</value>
+  </data>
+  <data name="Settings_KeyNamePlaceholder" xml:space="preserve">
+    <value>ör. YubiKey 5, iPhone</value>
+  </data>
+  <data name="Settings_Register" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Settings_NoPasskeys" xml:space="preserve">
+    <value>Kayıtlı geçiş anahtarı veya güvenlik anahtarı yok.</value>
+  </data>
+  <data name="Settings_PasskeysHelp" xml:space="preserve">
+    <value>Güvenli iki faktörlü kimlik doğrulama için bir geçiş anahtarı (Face ID, Windows Hello, Touch ID) veya donanım güvenlik anahtarı (YubiKey) ekleyin.</value>
+  </data>
+  <data name="Settings_EnterKeyName" xml:space="preserve">
+    <value>Lütfen bu anahtar için bir ad girin.</value>
+  </data>
+  <data name="Settings_PasskeyRegistered" xml:space="preserve">
+    <value>Geçiş anahtarı başarıyla kaydedildi.</value>
+  </data>
+  <data name="Settings_PasskeyRemoved" xml:space="preserve">
+    <value>Geçiş anahtarı kaldırıldı.</value>
+  </data>
+  <!-- Register error/success messages -->
+  <data name="Register_PasswordsDontMatch" xml:space="preserve">
+    <value>Şifreler eşleşmiyor</value>
+  </data>
+  <data name="Register_PasswordTooShort" xml:space="preserve">
+    <value>Şifre en az 6 karakter uzunluğunda olmalıdır</value>
+  </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>Hesap başarıyla oluşturuldu! Giriş sayfasına yönlendiriliyor...</value>
+  </data>
+  <data name="Register_UserExists" xml:space="preserve">
+    <value>Kullanıcı adı veya e-posta zaten mevcut</value>
+  </data>
+  <data name="Register_Error" xml:space="preserve">
+    <value>Kayıt sırasında bir hata oluştu. Lütfen tekrar deneyin.</value>
+  </data>
+  <!-- RepoDetails: badges and action buttons -->
+  <data name="Repo_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Repo_Public" xml:space="preserve">
+    <value>Herkese Açık</value>
+  </data>
+  <data name="Repo_TemplateBadge" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="Repo_ArchivedBadge" xml:space="preserve">
+    <value>Arşivlendi</value>
+  </data>
+  <data name="Repo_Watch" xml:space="preserve">
+    <value>İzle</value>
+  </data>
+  <data name="Repo_Unwatch" xml:space="preserve">
+    <value>İzlemeyi Bırak</value>
+  </data>
+  <data name="Repo_Star" xml:space="preserve">
+    <value>Yıldız</value>
+  </data>
+  <data name="Repo_Starred" xml:space="preserve">
+    <value>Yıldızlandı</value>
+  </data>
+  <data name="Repo_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Repo_Forked" xml:space="preserve">
+    <value>Forklandı</value>
+  </data>
+  <!-- RepoDetails: clone/download section -->
+  <data name="Repo_CopyToClipboard" xml:space="preserve">
+    <value>Panoya kopyala</value>
+  </data>
+  <data name="Repo_CloneHelp" xml:space="preserve">
+    <value>Bu depoyu klonlamak için Git HTTP URL'sini kullanın.</value>
+  </data>
+  <data name="Repo_DownloadZip" xml:space="preserve">
+    <value>ZIP İndir</value>
+  </data>
+  <data name="Repo_DownloadTarGz" xml:space="preserve">
+    <value>TAR.GZ İndir</value>
+  </data>
+  <!-- RepoDetails: file actions -->
+  <data name="Repo_CreateNewFile" xml:space="preserve">
+    <value>Yeni dosya oluştur</value>
+  </data>
+  <data name="Repo_UploadFiles" xml:space="preserve">
+    <value>Dosya yükle</value>
+  </data>
+  <data name="Repo_UploadFolder" xml:space="preserve">
+    <value>Klasör yükle</value>
+  </data>
+  <!-- RepoDetails: commit signatures -->
+  <data name="Repo_Verified" xml:space="preserve">
+    <value>Doğrulanmış</value>
+  </data>
+  <data name="Repo_SignedBadge" xml:space="preserve">
+    <value>İmzalı</value>
+  </data>
+  <!-- RepoDetails: danger zone -->
+  <data name="Repo_DangerZone" xml:space="preserve">
+    <value>Tehlikeli Bölge</value>
+  </data>
+  <data name="Repo_DeleteThisRepo" xml:space="preserve">
+    <value>Bu depoyu sil</value>
+  </data>
+  <data name="Repo_DeleteRepoWarning" xml:space="preserve">
+    <value>Bir depoyu sildikten sonra geri dönüş yoktur.</value>
+  </data>
+  <!-- RepoDetails: editor/commit -->
+  <data name="Repo_CommitChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <data name="Repo_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit mesajı</value>
+  </data>
+  <data name="Repo_AddDescriptionPlaceholder" xml:space="preserve">
+    <value>Açıklama ekle...</value>
+  </data>
+  <data name="Repo_MustBeLoggedIn" xml:space="preserve">
+    <value>Dosyaları düzenlemek için giriş yapmalısınız.</value>
+  </data>
+  <data name="Repo_ClearFilter" xml:space="preserve">
+    <value>Filtreyi temizle</value>
+  </data>
+  <data name="Repo_UnableToLoadBlame" xml:space="preserve">
+    <value>Blame bilgileri yüklenemedi.</value>
+  </data>
+  <!-- RepoDetails: diff view -->
+  <data name="Repo_Unified" xml:space="preserve">
+    <value>Birleşik</value>
+  </data>
+  <data name="Repo_Split" xml:space="preserve">
+    <value>Bölünmüş</value>
+  </data>
+  <data name="Repo_ChangedFiles" xml:space="preserve">
+    <value>Değişen dosyalar</value>
+  </data>
+  <!-- RepoDetails: commit comments -->
+  <data name="Repo_AddComment" xml:space="preserve">
+    <value>Yorum ekle</value>
+  </data>
+  <data name="Repo_CommentPlaceholder" xml:space="preserve">
+    <value>Bu commit'e bir yorum bırakın...</value>
+  </data>
+  <data name="Repo_CommentButton" xml:space="preserve">
+    <value>Yorum Yap</value>
+  </data>
+  <!-- RepoDetails: archive -->
+  <data name="Repo_ArchiveHeader" xml:space="preserve">
+    <value>Arşiv</value>
+  </data>
+  <data name="Repo_ArchiveThisRepo" xml:space="preserve">
+    <value>Bu depoyu arşivle</value>
+  </data>
+  <data name="Repo_UnarchiveThisRepo" xml:space="preserve">
+    <value>Bu deponun arşivini kaldır</value>
+  </data>
+  <data name="Repo_ArchiveDesc" xml:space="preserve">
+    <value>Arşivleme depoyu salt okunur yapar. Yeni push, issue veya PR yapılamaz.</value>
+  </data>
+  <data name="Repo_UnarchiveDesc" xml:space="preserve">
+    <value>Arşivden çıkarma push, issue ve PR'ları yeniden etkinleştirir.</value>
+  </data>
+  <data name="Repo_ArchiveButton" xml:space="preserve">
+    <value>Arşivle</value>
+  </data>
+  <data name="Repo_UnarchiveButton" xml:space="preserve">
+    <value>Arşivden Çıkar</value>
+  </data>
+  <!-- RepoDetails: upload modals -->
+  <data name="Repo_DragDropFiles" xml:space="preserve">
+    <value>Dosyaları buraya sürükleyip bırakın</value>
+  </data>
+  <data name="Repo_Or" xml:space="preserve">
+    <value>veya</value>
+  </data>
+  <data name="Repo_ChooseFiles" xml:space="preserve">
+    <value>Dosya seç</value>
+  </data>
+  <data name="Repo_SelectedFiles" xml:space="preserve">
+    <value>Seçilen dosyalar:</value>
+  </data>
+  <data name="Repo_CommitMessageLabel" xml:space="preserve">
+    <value>Commit mesajı</value>
+  </data>
+  <data name="Repo_AddFilesViaUpload" xml:space="preserve">
+    <value>Yükleme ile dosya ekle</value>
+  </data>
+  <data name="Repo_UploadFolderTo" xml:space="preserve">
+    <value>Klasörü şuraya yükle</value>
+  </data>
+  <data name="Repo_SelectFolderToUpload" xml:space="preserve">
+    <value>Yüklenecek bir klasör seçin</value>
+  </data>
+  <data name="Repo_AllFilesWillBeAdded" xml:space="preserve">
+    <value>Klasördeki tüm dosyalar depoya eklenecektir</value>
+  </data>
+  <data name="Repo_ChooseFolder" xml:space="preserve">
+    <value>Klasör seç</value>
+  </data>
+  <!-- RepoDetails: C# error messages -->
+  <data name="Repo_AutolinkPrefixRequired" xml:space="preserve">
+    <value>Ön ek gereklidir.</value>
+  </data>
+  <data name="Repo_AutolinkUrlRequired" xml:space="preserve">
+    <value>URL şablonu gereklidir ve {0} içermelidir.</value>
+  </data>
+  <data name="Repo_InvalidSecretName" xml:space="preserve">
+    <value>Geçersiz gizli anahtar adı. Yalnızca büyük harf, rakam ve alt çizgi kullanın (ör. MY_SECRET).</value>
+  </data>
+  <data name="Repo_DeployKeyRequired" xml:space="preserve">
+    <value>Başlık ve genel anahtar gereklidir.</value>
+  </data>
+  <data name="Repo_RepoNotFound" xml:space="preserve">
+    <value>Depo bulunamadı.</value>
+  </data>
+  <data name="Repo_DeployKeyFailed" xml:space="preserve">
+    <value>Dağıtım anahtarı eklenemedi. Bu parmak izine sahip bir anahtar zaten mevcut olabilir.</value>
+  </data>
+  <!-- NavMenu -->
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Nav_Explore" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="Nav_Organizations" xml:space="preserve">
+    <value>Organizasyonlar</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Nav_ToggleDarkMode" xml:space="preserve">
+    <value>Karanlık modu değiştir</value>
+  </data>
+  <data name="Nav_NewRepository" xml:space="preserve">
+    <value>Yeni depo</value>
+  </data>
+  <data name="Footer_Stats" xml:space="preserve">
+    <value>İstatistikler</value>
+  </data>
+  <!-- PullRequests inline comments -->
+  <data name="PR_AddComment" xml:space="preserve">
+    <value>Yorum ekle</value>
+  </data>
+  <data name="PR_Reply" xml:space="preserve">
+    <value>Yanıtla</value>
+  </data>
+  <data name="PR_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="PR_ReplyPlaceholder" xml:space="preserve">
+    <value>Yanıtla...</value>
+  </data>
+  <data name="PR_LeaveComment" xml:space="preserve">
+    <value>Bir yorum bırakın...</value>
+  </data>
+  <data name="PR_LeaveCommentOnLine" xml:space="preserve">
+    <value>Bu satıra bir yorum bırakın...</value>
+  </data>
+  <data name="PR_SuggestChanges" xml:space="preserve">
+    <value>Değişiklik öner</value>
+  </data>
+  <data name="PR_ExplainSuggestion" xml:space="preserve">
+    <value>Öneriyi açıklayın...</value>
+  </data>
+  <data name="PR_Suggest" xml:space="preserve">
+    <value>Öner</value>
+  </data>
+  <data name="PR_SuggestedChange" xml:space="preserve">
+    <value>Önerilen değişiklik</value>
+  </data>
+  <data name="PR_SuggestedReplacementCode" xml:space="preserve">
+    <value>Önerilen değiştirme kodu...</value>
+  </data>
+  <!-- Discussions detail -->
+  <data name="Discussion_StartedBy" xml:space="preserve">
+    <value>Başlatan</value>
+  </data>
+  <data name="Discussion_Posted" xml:space="preserve">
+    <value>yayınladı</value>
+  </data>
+  <data name="Discussion_Commented" xml:space="preserve">
+    <value>yorum yaptı</value>
+  </data>
+  <!-- IDE -->
+  <data name="Ide_CommitSuccessful" xml:space="preserve">
+    <value>Commit başarılı</value>
+  </data>
+  <!-- Settings page -->
+  <data name="Settings_Confirm" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Settings_Verify" xml:space="preserve">
+    <value>Doğrula</value>
+  </data>
+  <data name="Settings_SecretValue" xml:space="preserve">
+    <value>Gizli değer</value>
+  </data>
+  <data name="Settings_SshKeyPlaceholder" xml:space="preserve">
+    <value>SSH Anahtarım</value>
+  </data>
+  <data name="Settings_AddKey" xml:space="preserve">
+    <value>Anahtar ekle</value>
+  </data>
+  <data name="Settings_TokenPlaceholder" xml:space="preserve">
+    <value>Tokenim</value>
+  </data>
+  <data name="Settings_GenerateToken" xml:space="preserve">
+    <value>Token oluştur</value>
+  </data>
+  <!-- Admin page -->
+  <data name="Admin_SmtpFromDefault" xml:space="preserve">
+    <value>Boşsa varsayılan olarak SMTP kullanıcı adını kullanır</value>
+  </data>
+  <data name="Admin_BrandingHelp" xml:space="preserve">
+    <value>Site adını ve alt bilgi sayfa içeriğini özelleştirin. Markdown kullanır.</value>
+  </data>
+  <data name="Admin_TermsOfService" xml:space="preserve">
+    <value>Hizmet Şartları</value>
+  </data>
+  <data name="Admin_PrivacyPolicy" xml:space="preserve">
+    <value>Gizlilik Politikası</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri kaydet</value>
+  </data>
+  <!-- Actions page -->
+  <data name="Actions_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Actions_Disable" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="Actions_Enable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="Actions_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Actions_Redeliver" xml:space="preserve">
+    <value>Yeniden gönder</value>
+  </data>
+  <!-- Issues page -->
+  <data name="Issues_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Issues_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Issues_Locked" xml:space="preserve">
+    <value>Kilitli</value>
+  </data>
+  <!-- Stats page -->
+  <data name="Stats_Title" xml:space="preserve">
+    <value>Platform İstatistikleri</value>
+  </data>
+  <data name="Stats_LinesOfCode" xml:space="preserve">
+    <value>Kod satırı</value>
+  </data>
+  <data name="Stats_Files" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <!-- Wiki page -->
+  <data name="Wiki_SearchPages" xml:space="preserve">
+    <value>Sayfa ara...</value>
+  </data>
+  <data name="Wiki_RevertRevision" xml:space="preserve">
+    <value>Bu revizyona geri dön</value>
+  </data>
+  <!-- Snippets page -->
+  <data name="Snippets_PastePlaceholder" xml:space="preserve">
+    <value>Kodunuzu buraya yapıştırın...</value>
+  </data>
+  <!-- UserProfilePage -->
+  <data name="Profile_UnpinRepo" xml:space="preserve">
+    <value>Depo sabitlemesini kaldır</value>
+  </data>
+  <data name="Profile_PinRepo" xml:space="preserve">
+    <value>Depoyu sabitle</value>
+  </data>
+  <!-- Notifications page -->
+  <data name="Notifications_AllCaughtUp" xml:space="preserve">
+    <value>Hepsini gördünüz!</value>
+  </data>
+  <data name="Notifications_NoNotifications" xml:space="preserve">
+    <value>Henüz bildiriminiz yok</value>
+  </data>
+  <!-- Organizations page -->
+  <data name="Org_AddUserPlaceholder" xml:space="preserve">
+    <value>Eklenecek kullanıcı adı...</value>
+  </data>
+  <data name="Org_SecretValue" xml:space="preserve">
+    <value>Gizli değer</value>
+  </data>
+  <!-- Projects page -->
+  <data name="Projects_Cards" xml:space="preserve">
+    <value>kartlar</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_ProjectDescription" xml:space="preserve">
+    <value>Projenizin kısa açıklaması</value>
+  </data>
+  <!-- TodoScanner page -->
+  <data name="Todo_Title" xml:space="preserve">
+    <value>TODOs</value>
+  </data>
+  <data name="Todo_Scanning" xml:space="preserve">
+    <value>Kod TODO'lar için taranıyor...</value>
+  </data>
+  <data name="Todo_ScannerHeading" xml:space="preserve">
+    <value>TODO Tarayıcı</value>
+  </data>
+  <!-- FooterPage -->
+  <data name="Footer_NoContent" xml:space="preserve">
+    <value>Henüz yapılandırılmış içerik yok. Yöneticiler Admin &gt; Ayarlar'dan düzenleyebilir.</value>
+  </data>
+  <!-- IDE Go to Definition -->
+  <data name="Ide_GoToDefinition" xml:space="preserve">
+    <value>Tanıma git</value>
+  </data>
+  <data name="Ide_NoDefinitionFound" xml:space="preserve">
+    <value>Tanım bulunamadı</value>
+  </data>
+  <data name="Ide_DefinitionFoundIn" xml:space="preserve">
+    <value>Şurada bulundu</value>
+  </data>
+  <data name="Ide_CmdGoToDefinition" xml:space="preserve">
+    <value>Tanıma git</value>
+  </data>
+  <!-- IDE Git Stash -->
+  <data name="Ide_Stash" xml:space="preserve">
+    <value>Stash</value>
+  </data>
+  <data name="Ide_StashChanges" xml:space="preserve">
+    <value>Değişiklikleri Stash'e kaydet</value>
+  </data>
+  <data name="Ide_PopStash" xml:space="preserve">
+    <value>Pop Stash</value>
+  </data>
+  <data name="Ide_ApplyStash" xml:space="preserve">
+    <value>Stash uygula</value>
+  </data>
+  <data name="Ide_DropStash" xml:space="preserve">
+    <value>Stash sil</value>
+  </data>
+  <data name="Ide_NoStashes" xml:space="preserve">
+    <value>Stash yok</value>
+  </data>
+  <data name="Ide_StashMessage" xml:space="preserve">
+    <value>Stash mesajı (isteğe bağlı)</value>
+  </data>
+  <data name="Ide_StashCreated" xml:space="preserve">
+    <value>Değişiklikler Stash'e kaydedildi</value>
+  </data>
+  <data name="Ide_StashApplied" xml:space="preserve">
+    <value>Stash uygulandı</value>
+  </data>
+  <data name="Ide_StashPopped" xml:space="preserve">
+    <value>Stash geri yüklendi</value>
+  </data>
+  <data name="Ide_StashDropped" xml:space="preserve">
+    <value>Stash silindi</value>
+  </data>
+  <data name="Ide_CmdStash" xml:space="preserve">
+    <value>Değişiklikleri Stash'e kaydet</value>
+  </data>
+  <data name="Ide_CmdPopStash" xml:space="preserve">
+    <value>Son Stash'i Pop et</value>
+  </data>
+  <!-- IDE Breadcrumb Dropdown -->
+  <data name="Ide_BreadcrumbSiblings" xml:space="preserve">
+    <value>Kardeş öğeye git</value>
+  </data>
+  <!-- IDE Recent Files -->
+  <data name="Ide_RecentFiles" xml:space="preserve">
+    <value>Son dosyalar</value>
+  </data>
+  <data name="A11y_SkipToContent" xml:space="preserve">
+    <value>Ana içeriğe geç</value>
+  </data>
+  <data name="A11y_ToggleNav" xml:space="preserve">
+    <value>Gezinme menüsünü aç/kapat</value>
+  </data>
+  <data name="A11y_CreateNew" xml:space="preserve">
+    <value>Yeni oluştur</value>
+  </data>
+  <data name="A11y_AccountMenu" xml:space="preserve">
+    <value>Hesap menüsü</value>
+  </data>
+  <data name="A11y_ClearSearch" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
+  <data name="A11y_MarkRead" xml:space="preserve">
+    <value>Okundu olarak işaretle</value>
+  </data>
+  <data name="A11y_SetDueDate" xml:space="preserve">
+    <value>Bitiş tarihini ayarla</value>
+  </data>
+  <data name="A11y_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="A11y_Filename" xml:space="preserve">
+    <value>Dosya adı</value>
+  </data>
+  <data name="A11y_PrimaryNav" xml:space="preserve">
+    <value>Ana gezinme</value>
+  </data>
+  <data name="Setup_Welcome" xml:space="preserve">
+    <value>MyPersonalGit'e hoş geldiniz</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>İlk kurulum — başlamak için yönetici hesabını oluşturun.</value>
+  </data>
+  <data name="Setup_SiteName" xml:space="preserve">
+    <value>Site adı</value>
+  </data>
+  <data name="Setup_AdminAccount" xml:space="preserve">
+    <value>Yönetici hesabı</value>
+  </data>
+  <data name="Setup_Username" xml:space="preserve">
+    <value>Yönetici kullanıcı adı</value>
+  </data>
+  <data name="Setup_Email" xml:space="preserve">
+    <value>Yönetici e-postası</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>(isteğe bağlı)</value>
+  </data>
+  <data name="Setup_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Setup_PasswordHint" xml:space="preserve">
+    <value>En az 8 karakter.</value>
+  </data>
+  <data name="Setup_ConfirmPassword" xml:space="preserve">
+    <value>Parolayı onayla</value>
+  </data>
+  <data name="Setup_InProgress" xml:space="preserve">
+    <value>Kuruluyor…</value>
+  </data>
+  <data name="Setup_Submit" xml:space="preserve">
+    <value>Yönetici oluştur ve kurulumu bitir</value>
+  </data>
+  <data name="Setup_ErrUsername" xml:space="preserve">
+    <value>Kullanıcı adı gereklidir.</value>
+  </data>
+  <data name="Setup_ErrPasswordLen" xml:space="preserve">
+    <value>Parola en az 8 karakter olmalıdır.</value>
+  </data>
+  <data name="Setup_ErrPasswordMatch" xml:space="preserve">
+    <value>Parolalar eşleşmiyor.</value>
+  </data>
+  <data name="Dep_Title" xml:space="preserve">
+    <value>Bağımlılıklar</value>
+  </data>
+  <data name="Dep_Subtitle" xml:space="preserve">
+    <value>Bu deponun manifestolarında bildirdiği paketler</value>
+  </data>
+  <data name="Dep_Loading" xml:space="preserve">
+    <value>Bağımlılıklar yükleniyor…</value>
+  </data>
+  <data name="Dep_Empty" xml:space="preserve">
+    <value>Bu depoda bağımlılık manifestosu bulunamadı.</value>
+  </data>
+  <data name="Dep_EmptyHint" xml:space="preserve">
+    <value>Bir package.json, *.csproj, requirements.txt, go.mod, Cargo.toml, composer.json, Gemfile veya pom.xml ekleyin.</value>
+  </data>
+  <data name="Dep_TotalDeps" xml:space="preserve">
+    <value>bağımlılık</value>
+  </data>
+  <data name="Dep_Ecosystems" xml:space="preserve">
+    <value>ekosistem</value>
+  </data>
+  <data name="Dep_Manifests" xml:space="preserve">
+    <value>manifesto</value>
+  </data>
+  <data name="Dep_ColName" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="Dep_ColVersion" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="Dep_ColEcosystem" xml:space="preserve">
+    <value>Ekosistem</value>
+  </data>
+  <data name="Dep_Dev" xml:space="preserve">
+    <value>dev</value>
+  </data>
+  <data name="Stats_Contributors" xml:space="preserve">
+    <value>Katkıda bulunanlar</value>
+  </data>
+  <data name="Stats_Users" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="Stats_Releases" xml:space="preserve">
+    <value>Sürümler</value>
+  </data>
+  <data name="Stats_WorkflowRuns" xml:space="preserve">
+    <value>İş akışı çalıştırmaları</value>
+  </data>
+  <data name="Stats_Health" xml:space="preserve">
+    <value>Depo sağlığı</value>
+  </data>
+  <data name="Stats_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Stats_RecentCommits" xml:space="preserve">
+    <value>Son commitler</value>
+  </data>
+  <data name="Stats_Suggestions" xml:space="preserve">
+    <value>Öneriler</value>
+  </data>
+  <data name="Stats_Languages" xml:space="preserve">
+    <value>Diller</value>
+  </data>
+  <data name="Stats_FileTypes" xml:space="preserve">
+    <value>Dosya türleri</value>
+  </data>
+  <data name="Stats_Extension" xml:space="preserve">
+    <value>Uzantı</value>
+  </data>
+  <data name="Stats_Lines" xml:space="preserve">
+    <value>Satırlar</value>
+  </data>
+  <data name="Stats_LinesSuffix" xml:space="preserve">
+    <value>satır</value>
+  </data>
+  <data name="Stats_Size" xml:space="preserve">
+    <value>Depo boyutu</value>
+  </data>
+  <data name="Stats_LargestDirs" xml:space="preserve">
+    <value>En büyük dizinler</value>
+  </data>
+  <data name="Stats_LargestFiles" xml:space="preserve">
+    <value>En büyük dosyalar</value>
+  </data>
+  <data name="Stats_FilesSuffix" xml:space="preserve">
+    <value>dosya</value>
+  </data>
+  <data name="Stats_TopContributors" xml:space="preserve">
+    <value>En çok katkıda bulunanlar</value>
+  </data>
+  <data name="Stats_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Stats_Additions" xml:space="preserve">
+    <value>Eklemeler</value>
+  </data>
+  <data name="Stats_Deletions" xml:space="preserve">
+    <value>Silmeler</value>
+  </data>
+  <data name="Stats_Subtitle" xml:space="preserve">
+    <value>Bu Personal Git örneği için canlı istatistikler</value>
+  </data>
+  <data name="Settings_Secrets" xml:space="preserve">
+    <value>Gizli Anahtarlar</value>
+  </data>
+  <data name="Settings_AvatarPreview" xml:space="preserve">
+    <value>Avatar önizlemesi</value>
+  </data>
+  <data name="Settings_Or" xml:space="preserve">
+    <value>veya</value>
+  </data>
+  <data name="Settings_UploadImage" xml:space="preserve">
+    <value>Resim yükle</value>
+  </data>
+  <data name="Settings_AvatarFormatHelp" xml:space="preserve">
+    <value>JPEG, PNG, GIF veya WebP. En fazla 5 MB.</value>
+  </data>
+  <data name="Settings_TwoFactorEnabled" xml:space="preserve">
+    <value>İki faktörlü kimlik doğrulama etkin</value>
+  </data>
+  <data name="Settings_EnabledOn" xml:space="preserve">
+    <value>Etkinleştirilme tarihi</value>
+  </data>
+  <data name="Settings_RecoveryCodes" xml:space="preserve">
+    <value>Kurtarma kodları</value>
+  </data>
+  <data name="Settings_RecoveryCodesSaveHint" xml:space="preserve">
+    <value>Bu kodları güvenli bir yerde saklayın. Her kod yalnızca bir kez kullanılabilir.</value>
+  </data>
+  <data name="Settings_RegenerateRecoveryCodes" xml:space="preserve">
+    <value>Kurtarma kodlarını yeniden oluştur</value>
+  </data>
+  <data name="Settings_Disable2FA" xml:space="preserve">
+    <value>2FA'yı devre dışı bırak</value>
+  </data>
+  <data name="Settings_Disable2FAPrompt" xml:space="preserve">
+    <value>2FA'yı devre dışı bırakmak için mevcut TOTP kodunuzu girin:</value>
+  </data>
+  <data name="Settings_2FAStep1" xml:space="preserve">
+    <value>Adım 1: Kimlik doğrulayıcı uygulamanıza ekleyin</value>
+  </data>
+  <data name="Settings_2FAScanPrompt" xml:space="preserve">
+    <value>QR kodunu kimlik doğrulayıcı uygulamanızla tarayın:</value>
+  </data>
+  <data name="Settings_2FACantScan" xml:space="preserve">
+    <value>Tarayamıyor musunuz? Elle girin</value>
+  </data>
+  <data name="Settings_SecretKey" xml:space="preserve">
+    <value>Gizli anahtar:</value>
+  </data>
+  <data name="Settings_FullUri" xml:space="preserve">
+    <value>Tam URI:</value>
+  </data>
+  <data name="Settings_2FAStep2" xml:space="preserve">
+    <value>Adım 2: Kurulumu doğrulayın</value>
+  </data>
+  <data name="Settings_2FAVerifyPrompt" xml:space="preserve">
+    <value>Kurulumu onaylamak için kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin:</value>
+  </data>
+  <data name="Settings_SaveRecoveryCodes" xml:space="preserve">
+    <value>Kurtarma kodlarınızı kaydedin!</value>
+  </data>
+  <data name="Settings_RecoveryCodesLongHint" xml:space="preserve">
+    <value>Kimlik doğrulayıcı cihazınızı kaybederseniz bu kodlar hesabınıza erişmek için kullanılabilir. Her kod yalnızca bir kez kullanılabilir. Güvenli bir şekilde saklayın.</value>
+  </data>
+  <data name="Settings_TwoFactorNotEnabled" xml:space="preserve">
+    <value>İki faktörlü kimlik doğrulama etkin değil</value>
+  </data>
+  <data name="Settings_TwoFactorIntro" xml:space="preserve">
+    <value>İki faktörlü kimlik doğrulamayı etkinleştirerek hesabınıza ekstra bir güvenlik katmanı ekleyin.</value>
+  </data>
+  <data name="Settings_Enable2FA" xml:space="preserve">
+    <value>2FA'yı etkinleştir</value>
+  </data>
+  <data name="Settings_AddSSHKey" xml:space="preserve">
+    <value>SSH Anahtarı Ekle</value>
+  </data>
+  <data name="Settings_NoSSHKeys" xml:space="preserve">
+    <value>Yapılandırılmış SSH anahtarı yok</value>
+  </data>
+  <data name="Settings_Added" xml:space="preserve">
+    <value>Eklendi</value>
+  </data>
+  <data name="Settings_AddGPGKey" xml:space="preserve">
+    <value>GPG Anahtarı Ekle</value>
+  </data>
+  <data name="Settings_NoGPGKeys" xml:space="preserve">
+    <value>Yapılandırılmış GPG anahtarı yok. Commit'leri imzalamak ve doğrulamak için bir GPG anahtarı ekleyin.</value>
+  </data>
+  <data name="Settings_Verified" xml:space="preserve">
+    <value>Doğrulandı</value>
+  </data>
+  <data name="Settings_KeyId" xml:space="preserve">
+    <value>Anahtar Kimliği:</value>
+  </data>
+  <data name="Settings_Email" xml:space="preserve">
+    <value>E-posta:</value>
+  </data>
+  <data name="Settings_Expires" xml:space="preserve">
+    <value>Sona eriyor</value>
+  </data>
+  <data name="Settings_PersonalAccessTokens" xml:space="preserve">
+    <value>Kişisel Erişim Belirteçleri</value>
+  </data>
+  <data name="Settings_YourNewToken" xml:space="preserve">
+    <value>Yeni belirteciniz:</value>
+  </data>
+  <data name="Settings_CopyTokenNow" xml:space="preserve">
+    <value>Şimdi kopyalayın — onu bir daha görmeyeceksiniz.</value>
+  </data>
+  <data name="Settings_NoTokens" xml:space="preserve">
+    <value>Kişisel erişim belirteci yok</value>
+  </data>
+  <data name="Settings_Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Settings_ActiveSessions" xml:space="preserve">
+    <value>Etkin Oturumlar</value>
+  </data>
+  <data name="Settings_NoActiveSessions" xml:space="preserve">
+    <value>Etkin oturum yok</value>
+  </data>
+  <data name="Settings_Started" xml:space="preserve">
+    <value>Başladı</value>
+  </data>
+  <data name="Settings_Revoke" xml:space="preserve">
+    <value>İptal et</value>
+  </data>
+  <data name="Settings_WebAuthnUnsupported" xml:space="preserve">
+    <value>Tarayıcınız WebAuthn/Geçiş anahtarlarını desteklemiyor.</value>
+  </data>
+  <data name="Settings_Registered" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="Settings_NotificationPreferences" xml:space="preserve">
+    <value>Bildirim Tercihleri</value>
+  </data>
+  <data name="Settings_PushNotifications" xml:space="preserve">
+    <value>Anlık bildirimler (ntfy/Gotify)</value>
+  </data>
+  <data name="Settings_PushNotificationsHelp" xml:space="preserve">
+    <value>Yönetici tarafından yapılandırıldığında harici anlık bildirim hizmetlerine bildirim gönder</value>
+  </data>
+  <data name="Settings_EmailNotifications" xml:space="preserve">
+    <value>E-posta bildirimleri</value>
+  </data>
+  <data name="Settings_EmailNotificationsHelp" xml:space="preserve">
+    <value>Yönetici SMTP'yi yapılandırdığında e-posta bildirimleri al</value>
+  </data>
+  <data name="Settings_PullRequestNotifications" xml:space="preserve">
+    <value>Çekme isteği bildirimleri</value>
+  </data>
+  <data name="Settings_IssueNotifications" xml:space="preserve">
+    <value>Sorun bildirimleri</value>
+  </data>
+  <data name="Settings_MentionNotifications" xml:space="preserve">
+    <value>Bahsetme bildirimleri</value>
+  </data>
+  <data name="Settings_CommentNotifications" xml:space="preserve">
+    <value>Yorum bildirimleri</value>
+  </data>
+  <data name="Settings_SavePreferences" xml:space="preserve">
+    <value>Tercihleri Kaydet</value>
+  </data>
+  <data name="Settings_UserSecrets" xml:space="preserve">
+    <value>Kullanıcı Gizli Anahtarları</value>
+  </data>
+  <data name="Settings_UserSecretsHelp" xml:space="preserve">
+    <value>Kullanıcı düzeyindeki gizli anahtarlar, depolarınızdaki tüm iş akışı çalıştırmalarında kullanılabilir. Depo düzeyindeki gizli anahtarlar bunları geçersiz kılar.</value>
+  </data>
+  <data name="Settings_Updated" xml:space="preserve">
+    <value>Güncellendi</value>
+  </data>
+  <data name="Settings_NoUserSecrets" xml:space="preserve">
+    <value>Yapılandırılmış kullanıcı gizli anahtarı yok.</value>
+  </data>
+  <data name="Settings_UpdateSecret" xml:space="preserve">
+    <value>Gizli Anahtarı Güncelle</value>
+  </data>
+  <data name="Settings_AddSecret" xml:space="preserve">
+    <value>Gizli Anahtar Ekle</value>
+  </data>
+  <data name="Settings_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Settings_LinkedAccountsHelp" xml:space="preserve">
+    <value>Tek oturum açma için MyPersonalGit profilinize bağlı harici hesapları yönetin.</value>
+  </data>
+  <data name="Settings_Linked" xml:space="preserve">
+    <value>Bağlandı</value>
+  </data>
+  <data name="Settings_Unlink" xml:space="preserve">
+    <value>Bağlantıyı kaldır</value>
+  </data>
+  <data name="Settings_NoLinkedAccounts" xml:space="preserve">
+    <value>Bağlı hesap yok.</value>
+  </data>
+  <data name="Settings_LinkNewAccount" xml:space="preserve">
+    <value>Yeni hesap bağla</value>
+  </data>
+  <data name="Settings_Link" xml:space="preserve">
+    <value>Bağla</value>
+  </data>
+  <data name="Settings_Title_TitleLabel" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Settings_Key" xml:space="preserve">
+    <value>Anahtar</value>
+  </data>
+  <data name="Settings_GeneratePersonalAccessToken" xml:space="preserve">
+    <value>Kişisel Erişim Belirteci Oluştur</value>
+  </data>
+  <data name="Settings_TokenName" xml:space="preserve">
+    <value>Belirteç Adı</value>
+  </data>
+  <data name="Settings_Scopes" xml:space="preserve">
+    <value>Kapsamlar</value>
+  </data>
+  <data name="Settings_ScopeRepo" xml:space="preserve">
+    <value>repo - Tam depo erişimi</value>
+  </data>
+  <data name="Settings_ScopeUser" xml:space="preserve">
+    <value>user - Kullanıcı profili erişimi</value>
+  </data>
+  <data name="Settings_ScopeAdmin" xml:space="preserve">
+    <value>admin - Yönetici erişimi</value>
+  </data>
+  <data name="Settings_ExpirationDays" xml:space="preserve">
+    <value>Son kullanma (gün)</value>
+  </data>
+  <data name="Settings_RouteRestrictions" xml:space="preserve">
+    <value>Rota Kısıtlamaları</value>
+  </data>
+  <data name="Settings_RouteRestrictionsHelp" xml:space="preserve">
+    <value>Satır başına bir glob deseni. Boşsa, belirteç kapsamlarıyla eşleşen tüm rotalara erişebilir.</value>
+  </data>
+  <data name="Settings_GPGPublicKey" xml:space="preserve">
+    <value>GPG Genel Anahtarı</value>
+  </data>
+  <data name="Settings_OptionalBadge" xml:space="preserve">
+    <value>İsteğe bağlı</value>
+  </data>
+  <data name="Settings_RouteRestrictionsMatchHelp" xml:space="preserve">
+    <value>Herhangi bir alt yola eşleşmek için &lt;code&gt;**&lt;/code&gt; kullanın (örn. &lt;code&gt;/api/packages/**&lt;/code&gt;).</value>
+  </data>
+  <data name="Settings_GPGPublicKeyHelp" xml:space="preserve">
+    <value>ASCII zırhlı GPG genel anahtarınızı yapıştırın.</value>
+  </data>
+  <data name="Admin_ProjectRootLabel" xml:space="preserve">
+    <value>Proje Kök Dizini:</value>
+  </data>
+  <data name="Admin_AuthenticationLabel" xml:space="preserve">
+    <value>Kimlik Doğrulama:</value>
+  </data>
+  <data name="Admin_UserRegistrationLabel" xml:space="preserve">
+    <value>Kullanıcı Kaydı:</value>
+  </data>
+  <data name="Admin_ActionsCiCdLabel" xml:space="preserve">
+    <value>Actions/CI-CD:</value>
+  </data>
+  <data name="Admin_PrometheusMetricsLabel" xml:space="preserve">
+    <value>Prometheus Metrikleri:</value>
+  </data>
+  <data name="Admin_ActiveProviderLabel" xml:space="preserve">
+    <value>Etkin Sağlayıcı:</value>
+  </data>
+  <data name="Admin_DatabaseProvider" xml:space="preserve">
+    <value>Veritabanı Sağlayıcısı</value>
+  </data>
+  <data name="Admin_SqliteOption" xml:space="preserve">
+    <value>SQLite (varsayılan — yapılandırma gerektirmez)</value>
+  </data>
+  <data name="Admin_PostgresqlOption" xml:space="preserve">
+    <value>PostgreSQL (daha büyük dağıtımlar için)</value>
+  </data>
+  <data name="Admin_ConnectionString" xml:space="preserve">
+    <value>Bağlantı Dizesi</value>
+  </data>
+  <data name="Admin_ExampleLabel" xml:space="preserve">
+    <value>Örnek:</value>
+  </data>
+  <data name="Admin_SaveDatabaseSettings" xml:space="preserve">
+    <value>Veritabanı Ayarlarını Kaydet</value>
+  </data>
+  <data name="Admin_RequiresRestartHint" xml:space="preserve">
+    <value>Etkili olması için uygulamanın yeniden başlatılması gerekir</value>
+  </data>
+  <data name="Admin_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Admin_ProjectRootDirectory" xml:space="preserve">
+    <value>Proje Kök Dizini</value>
+  </data>
+  <data name="Admin_ProjectRootHelp" xml:space="preserve">
+    <value>Depoların saklandığı kök dizin</value>
+  </data>
+  <data name="Admin_RequireAuthentication" xml:space="preserve">
+    <value>Kimlik Doğrulaması Gerektir</value>
+  </data>
+  <data name="Admin_AllowUserRegistration" xml:space="preserve">
+    <value>Kullanıcı Kaydına İzin Ver</value>
+  </data>
+  <data name="Admin_RequireEmailVerification" xml:space="preserve">
+    <value>E-posta Doğrulaması Gerektir</value>
+  </data>
+  <data name="Admin_MaxReposPerUser" xml:space="preserve">
+    <value>Kullanıcı Başına Maks. Depo</value>
+  </data>
+  <data name="Admin_MaxRepoSizeBytes" xml:space="preserve">
+    <value>Maks. Depo Boyutu (bayt)</value>
+  </data>
+  <data name="Admin_CurrentLabel" xml:space="preserve">
+    <value>Geçerli:</value>
+  </data>
+  <data name="Admin_ActionsCiCd" xml:space="preserve">
+    <value>Actions / CI-CD</value>
+  </data>
+  <data name="Admin_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Admin_Issues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Admin_Projects" xml:space="preserve">
+    <value>Projeler</value>
+  </data>
+  <data name="Admin_EnableEmailNotifications" xml:space="preserve">
+    <value>E-posta Bildirimlerini Etkinleştir</value>
+  </data>
+  <data name="Admin_SmtpServer" xml:space="preserve">
+    <value>SMTP Sunucusu</value>
+  </data>
+  <data name="Admin_SmtpPort" xml:space="preserve">
+    <value>SMTP Bağlantı Noktası</value>
+  </data>
+  <data name="Admin_SmtpUsername" xml:space="preserve">
+    <value>SMTP Kullanıcı Adı</value>
+  </data>
+  <data name="Admin_SmtpPassword" xml:space="preserve">
+    <value>SMTP Parolası</value>
+  </data>
+  <data name="Admin_EnableSslTls" xml:space="preserve">
+    <value>SSL/TLS'yi Etkinleştir</value>
+  </data>
+  <data name="Admin_FromAddress" xml:space="preserve">
+    <value>Gönderen Adresi</value>
+  </data>
+  <data name="Admin_FromName" xml:space="preserve">
+    <value>Gönderen Adı</value>
+  </data>
+  <data name="Admin_SendTestEmail" xml:space="preserve">
+    <value>Test E-postası Gönder</value>
+  </data>
+  <data name="Admin_EnablePushNotifications" xml:space="preserve">
+    <value>Anlık Bildirimleri Etkinleştir</value>
+  </data>
+  <data name="Admin_ServerUrl" xml:space="preserve">
+    <value>Sunucu URL'si</value>
+  </data>
+  <data name="Admin_Topic" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="Admin_AccessToken" xml:space="preserve">
+    <value>Erişim Belirteci</value>
+  </data>
+  <data name="Admin_AppToken" xml:space="preserve">
+    <value>Uygulama Belirteci</value>
+  </data>
+  <data name="Admin_SiteName" xml:space="preserve">
+    <value>Site Adı</value>
+  </data>
+  <data name="Admin_Preview" xml:space="preserve">
+    <value>(önizleme)</value>
+  </data>
+  <data name="Admin_Documentation" xml:space="preserve">
+    <value>Dokümantasyon</value>
+  </data>
+  <data name="Admin_Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="Admin_AiCodeCompletion" xml:space="preserve">
+    <value>Yapay Zeka Kod Tamamlama</value>
+  </data>
+  <data name="Admin_AiCompletionHelp" xml:space="preserve">
+    <value>Web IDE'de yapay zeka destekli satır içi kod tamamlamayı etkinleştirin. OpenAI uyumlu bir API uç noktası kullanır.</value>
+  </data>
+  <data name="Admin_EnableAiCompletion" xml:space="preserve">
+    <value>Yapay Zeka Tamamlamayı Etkinleştir</value>
+  </data>
+  <data name="Admin_ApiEndpoint" xml:space="preserve">
+    <value>API Uç Noktası</value>
+  </data>
+  <data name="Admin_ApiEndpointHelp" xml:space="preserve">
+    <value>OpenAI uyumlu API temel URL'si (ör. OpenAI, Ollama, LM Studio)</value>
+  </data>
+  <data name="Admin_ApiKey" xml:space="preserve">
+    <value>API Anahtarı</value>
+  </data>
+  <data name="Admin_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Admin_ModelHelp" xml:space="preserve">
+    <value>Model adı (ör. gpt-4o-mini, codestral-latest, deepseek-coder)</value>
+  </data>
+  <data name="Admin_AiChatAssistant" xml:space="preserve">
+    <value>Yapay Zeka Sohbeti ve Asistanı</value>
+  </data>
+  <data name="Admin_AiChatHelp" xml:space="preserve">
+    <value>Web IDE'de yapay zeka sohbeti, satır içi açıklama, yeniden düzenleme ve test oluşturmayı etkinleştirin. Yukarıdaki yapay zeka tamamlamasının etkin olması gerekir (aynı API uç noktasını kullanır).</value>
+  </data>
+  <data name="Admin_EnableAiChatAssistant" xml:space="preserve">
+    <value>Yapay Zeka Sohbeti ve Asistanını Etkinleştir</value>
+  </data>
+  <data name="Admin_RealtimeCollaboration" xml:space="preserve">
+    <value>Gerçek Zamanlı İşbirliği</value>
+  </data>
+  <data name="Admin_CollaborationHelp" xml:space="preserve">
+    <value>Web IDE'de gerçek zamanlı işbirlikçi düzenlemeyi etkinleştirin. Birden fazla kullanıcı, canlı imleç takibi ve mevcudiyet göstergeleriyle aynı dosyayı aynı anda düzenleyebilir.</value>
+  </data>
+  <data name="Admin_EnableRealtimeCollaboration" xml:space="preserve">
+    <value>Gerçek Zamanlı İşbirliğini Etkinleştir</value>
+  </data>
+  <data name="Admin_SshServerHelp" xml:space="preserve">
+    <value>Sistem OpenSSH'i gerektirmeden Git işlemleri için yerel bir SSH sunucusu çalıştırın. Kullanıcılar şu yolla klonlayabilir/gönderebilir</value>
+  </data>
+  <data name="Admin_EnableBuiltInSsh" xml:space="preserve">
+    <value>Yerleşik SSH Sunucusunu Etkinleştir</value>
+  </data>
+  <data name="Admin_SshPort" xml:space="preserve">
+    <value>SSH Bağlantı Noktası</value>
+  </data>
+  <data name="Admin_SshPortHelp" xml:space="preserve">
+    <value>Varsayılan: 2222. Sistem SSH'i çalışmıyorsa 22 kullanın. Yeniden başlatma gerektirir.</value>
+  </data>
+  <data name="Admin_MergeSigningHelp" xml:space="preserve">
+    <value>Web arayüzü üzerinden oluşturulan birleştirme, squash ve rebase işlemlerini GPG ile imzalayın. GPG anahtarı sunucunun anahtarlığına aktarılmalıdır (</value>
+  </data>
+  <data name="Admin_SignMergeCommits" xml:space="preserve">
+    <value>Birleştirme işlemlerini GPG ile imzala</value>
+  </data>
+  <data name="Admin_ServerGpgKeyId" xml:space="preserve">
+    <value>Sunucu GPG Anahtar Kimliği</value>
+  </data>
+  <data name="Admin_ServerGpgKeyIdHelp" xml:space="preserve">
+    <value>İmzalama için kullanılacak GPG anahtarının uzun veya kısa anahtar kimliği</value>
+  </data>
+  <data name="Admin_LdapAuthHelp" xml:space="preserve">
+    <value>Kullanıcıların etki alanı kimlik bilgileriyle oturum açabilmesi için LDAP/AD kimlik doğrulamasını etkinleştirin. Kullanıcılar ilk girişte otomatik olarak oluşturulur.</value>
+  </data>
+  <data name="Admin_EnableLdapAuth" xml:space="preserve">
+    <value>LDAP Kimlik Doğrulamasını Etkinleştir</value>
+  </data>
+  <data name="Admin_LdapServer" xml:space="preserve">
+    <value>LDAP Sunucusu</value>
+  </data>
+  <data name="Admin_Port" xml:space="preserve">
+    <value>Bağlantı Noktası</value>
+  </data>
+  <data name="Admin_LdapPortHelp" xml:space="preserve">
+    <value>389 (LDAP) veya 636 (LDAPS)</value>
+  </data>
+  <data name="Admin_UseSslLdaps" xml:space="preserve">
+    <value>SSL (LDAPS) Kullan</value>
+  </data>
+  <data name="Admin_UseStartTls" xml:space="preserve">
+    <value>StartTLS Kullan</value>
+  </data>
+  <data name="Admin_SkipCertValidation" xml:space="preserve">
+    <value>Sertifika Doğrulamasını Atla</value>
+  </data>
+  <data name="Admin_BindDn" xml:space="preserve">
+    <value>Bind DN</value>
+  </data>
+  <data name="Admin_ServiceAccount" xml:space="preserve">
+    <value>(hizmet hesabı)</value>
+  </data>
+  <data name="Admin_AnonymousBindHelp" xml:space="preserve">
+    <value>Anonim bind için boş bırakın</value>
+  </data>
+  <data name="Admin_BindPassword" xml:space="preserve">
+    <value>Bind Parolası</value>
+  </data>
+  <data name="Admin_SearchBaseDn" xml:space="preserve">
+    <value>Arama Temel DN</value>
+  </data>
+  <data name="Admin_UserSearchFilter" xml:space="preserve">
+    <value>Kullanıcı Arama Filtresi</value>
+  </data>
+  <data name="Admin_UserFilterHelp" xml:space="preserve">
+    <value>kullanıcı adıyla değiştirilir. Örnekler:</value>
+  </data>
+  <data name="Admin_UsernameAttribute" xml:space="preserve">
+    <value>Kullanıcı Adı Özniteliği</value>
+  </data>
+  <data name="Admin_EmailAttribute" xml:space="preserve">
+    <value>E-posta Özniteliği</value>
+  </data>
+  <data name="Admin_DisplayNameAttribute" xml:space="preserve">
+    <value>Görünen Ad Özniteliği</value>
+  </data>
+  <data name="Admin_AdminGroupDn" xml:space="preserve">
+    <value>Yönetici Grubu DN</value>
+  </data>
+  <data name="Admin_AdminGroupHelp" xml:space="preserve">
+    <value>Bu grubun üyeleri otomatik olarak yöneticiliğe yükseltilir. Atlamak için boş bırakın.</value>
+  </data>
+  <data name="Admin_TestLdapConnection" xml:space="preserve">
+    <value>LDAP Bağlantısını Test Et</value>
+  </data>
+  <data name="Admin_SaveAllSettings" xml:space="preserve">
+    <value>Tüm Ayarları Kaydet</value>
+  </data>
+  <data name="Admin_AdminRole" xml:space="preserve">
+    <value>Yönetici</value>
+  </data>
+  <data name="Admin_UserRole" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Admin_StatusActive" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Admin_StatusInactive" xml:space="preserve">
+    <value>Etkin Değil</value>
+  </data>
+  <data name="Admin_GlobalSecretsHelp" xml:space="preserve">
+    <value>Genel gizli bilgiler tüm iş akışı çalıştırmaları için kullanılabilir. Aynı ada sahip depo düzeyindeki gizli bilgiler genel gizli bilgileri geçersiz kılar.</value>
+  </data>
+  <data name="Admin_UpdatedPrefix" xml:space="preserve">
+    <value>Güncellendi</value>
+  </data>
+  <data name="Admin_NoGlobalSecrets" xml:space="preserve">
+    <value>Yapılandırılmış genel gizli bilgi yok.</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Admin_Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="Admin_SecretValuePlaceholder" xml:space="preserve">
+    <value>Gizli değer</value>
+  </data>
+  <data name="Admin_DownloadBackupHelp" xml:space="preserve">
+    <value>Tüm depoların ve veritabanının tam yedeğini şu biçimde indirin</value>
+  </data>
+  <data name="Admin_BackupArchiveSuffix" xml:space="preserve">
+    <value>arşiv olarak.</value>
+  </data>
+  <data name="Admin_RestoreWarningLabel" xml:space="preserve">
+    <value>Uyarı:</value>
+  </data>
+  <data name="Admin_RestoreWarningText" xml:space="preserve">
+    <value>Bir yedeği geri yüklemek mevcut tüm verilerin üzerine yazar. Geri yüklemeden sonra uygulama yeniden başlatılmalıdır.</value>
+  </data>
+  <data name="Admin_RestoreApiHelp" xml:space="preserve">
+    <value>Geri yükleme için doğrudan API'yi kullanın:</value>
+  </data>
+  <data name="Admin_RestoreApiSuffix" xml:space="preserve">
+    <value>bir tar.gz dosyasıyla.</value>
+  </data>
+  <data name="Admin_OAuthProvidersHelp" xml:space="preserve">
+    <value>Harici kimlik doğrulama sağlayıcılarını yapılandırın. Yalnızca hem Client ID hem de Client Secret doldurulmuş sağlayıcılar giriş sayfasında görünür.</value>
+  </data>
+  <data name="Admin_OAuthEnabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Admin_OAuthNotConfigured" xml:space="preserve">
+    <value>Yapılandırılmamış</value>
+  </data>
+  <data name="Admin_ClientId" xml:space="preserve">
+    <value>İstemci Kimliği</value>
+  </data>
+  <data name="Admin_ClientSecret" xml:space="preserve">
+    <value>İstemci Sırrı</value>
+  </data>
+  <data name="Admin_EnableThisProvider" xml:space="preserve">
+    <value>Bu sağlayıcıyı etkinleştir</value>
+  </data>
+  <data name="Admin_CallbackUrlLabel" xml:space="preserve">
+    <value>Geri Çağrı URL'si:</value>
+  </data>
+  <data name="Admin_CallbackUrlHelp" xml:space="preserve">
+    <value>Her sağlayıcı geri çağrı URL'siyle yapılandırılmalıdır:</value>
+  </data>
+  <data name="Admin_CallbackReplaceHelp" xml:space="preserve">
+    <value>şununla değiştirin: github, google, microsoft, gitlab, bitbucket, facebook, discord veya twitter</value>
+  </data>
+  <data name="Admin_EmailLabel" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Admin_Password" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="Admin_Administrator" xml:space="preserve">
+    <value>Yönetici</value>
+  </data>
+  <data name="Admin_EditUserTitle" xml:space="preserve">
+    <value>Kullanıcıyı Düzenle:</value>
+  </data>
+  <data name="Admin_ActiveLabel" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Admin_NewPassword" xml:space="preserve">
+    <value>Yeni Parola</value>
+  </data>
+  <data name="Admin_LeaveBlankKeep" xml:space="preserve">
+    <value>(geçerli olanı korumak için boş bırakın)</value>
+  </data>
+  <data name="Org_SecretsTab" xml:space="preserve">
+    <value>Gizli Bilgiler</value>
+  </data>
+  <data name="Org_RoleMember" xml:space="preserve">
+    <value>Üye</value>
+  </data>
+  <data name="Org_RoleOwner" xml:space="preserve">
+    <value>Sahip</value>
+  </data>
+  <data name="Org_MembersCount" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Org_RepositoriesCount" xml:space="preserve">
+    <value>Depolar</value>
+  </data>
+  <data name="Org_SecretsHeader" xml:space="preserve">
+    <value>Kuruluş Gizli Bilgileri</value>
+  </data>
+  <data name="Org_SecretsDescription" xml:space="preserve">
+    <value>Kuruluş gizli bilgileri, bu kuruluşa ait tüm depoların iş akışı çalıştırmalarında kullanılabilir. Kullanıcı ve depo düzeyindeki gizli bilgiler bunları geçersiz kılar.</value>
+  </data>
+  <data name="Org_SecretUpdatedPrefix" xml:space="preserve">
+    <value>Güncellendi</value>
+  </data>
+  <data name="Org_NoSecrets" xml:space="preserve">
+    <value>Yapılandırılmış kuruluş gizli bilgisi yok.</value>
+  </data>
+  <data name="Org_UpdateSecret" xml:space="preserve">
+    <value>Gizli Bilgiyi Güncelle</value>
+  </data>
+  <data name="Org_AddSecret" xml:space="preserve">
+    <value>Gizli Bilgi Ekle</value>
+  </data>
+  <data name="Org_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Org_PermRead" xml:space="preserve">
+    <value>Okuma</value>
+  </data>
+  <data name="Org_PermWrite" xml:space="preserve">
+    <value>Yazma</value>
+  </data>
+  <data name="Org_PermAdmin" xml:space="preserve">
+    <value>Yönetici</value>
+  </data>
+  <data name="Wiki_TipSlashes" xml:space="preserve">
+    <value>Alt sayfaları düzenlemek için sayfa adlarında &lt;strong&gt;eğik çizgi&lt;/strong&gt; kullanın (örn. "guides/setup")</value>
+  </data>
+  <data name="Wiki_TipRevisionSuffix" xml:space="preserve">
+    <value>böylece hiçbir şey kaybolmaz</value>
+  </data>
+  <data name="Security_FixedInVersion" xml:space="preserve">
+    <value>Düzeltildiği sürüm:</value>
+  </data>
+  <data name="Security_SeverityLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Todo_FilesSuffix" xml:space="preserve">
+    <value>dosyada.</value>
+  </data>
+  <data name="Actions_Total" xml:space="preserve">
+    <value>Toplam</value>
+  </data>
+  <data name="Security_SeverityMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Actions_Secret" xml:space="preserve">
+    <value>Gizli anahtar</value>
+  </data>
+  <data name="Profile_ContributionsInLastYear" xml:space="preserve">
+    <value>son bir yıldaki katkı</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrentPlaceholder" xml:space="preserve">
+    <value>Mevcut değeri korumak için boş bırakın</value>
+  </data>
+  <data name="Actions_Collapse" xml:space="preserve">
+    <value>Daralt</value>
+  </data>
+  <data name="Profile_DayWed" xml:space="preserve">
+    <value>Çar</value>
+  </data>
+  <data name="Actions_UrlLabel" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Security_Scanning" xml:space="preserve">
+    <value>Taranıyor...</value>
+  </data>
+  <data name="Wiki_On" xml:space="preserve">
+    <value>tarihinde</value>
+  </data>
+  <data name="Actions_Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Wiki_TipRevisionPrefix" xml:space="preserve">
+    <value>Her düzenleme şununla izlenir:</value>
+  </data>
+  <data name="Wiki_ViewingRevision" xml:space="preserve">
+    <value>Revizyon görüntüleniyor</value>
+  </data>
+  <data name="Actions_EventPullRequest" xml:space="preserve">
+    <value>Pull Request</value>
+  </data>
+  <data name="Security_SeverityHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Wiki_Write" xml:space="preserve">
+    <value>Yaz</value>
+  </data>
+  <data name="Security_SeverityCritical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="Actions_Started" xml:space="preserve">
+    <value>Başladı</value>
+  </data>
+  <data name="Actions_PageTitle" xml:space="preserve">
+    <value>Eylemler</value>
+  </data>
+  <data name="Wiki_Words" xml:space="preserve">
+    <value>kelime</value>
+  </data>
+  <data name="Todo_ColMessage" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Actions_LeaveBlankKeep" xml:space="preserve">
+    <value>Mevcut değeri korumak için boş bırakın</value>
+  </data>
+  <data name="Wiki_LastUpdatedBy" xml:space="preserve">
+    <value>Son güncelleyen</value>
+  </data>
+  <data name="Todo_FilesFound" xml:space="preserve">
+    <value>dosya. Bulunan:</value>
+  </data>
+  <data name="Wiki_NoPagesMatch" xml:space="preserve">
+    <value>Aramanızla eşleşen sayfa yok</value>
+  </data>
+  <data name="Wiki_TipHome" xml:space="preserve">
+    <value>Vikiniz için ana giriş noktası olarak bir &lt;strong&gt;Ana Sayfa&lt;/strong&gt; oluşturun</value>
+  </data>
+  <data name="Profile_ContributionsOn" xml:space="preserve">
+    <value>katkı tarihi</value>
+  </data>
+  <data name="Actions_EventCreate" xml:space="preserve">
+    <value>Dal/Etiket Oluşturma</value>
+  </data>
+  <data name="Actions_Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Actions_Finished" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Wiki_TipMarkdown" xml:space="preserve">
+    <value>tablolar, kod blokları ve görseller dahil</value>
+  </data>
+  <data name="Todo_ColFile" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="Wiki_MinRead" xml:space="preserve">
+    <value>dk okuma</value>
+  </data>
+  <data name="Wiki_QuickStartTips" xml:space="preserve">
+    <value>Hızlı başlangıç ipuçları</value>
+  </data>
+  <data name="Actions_EnterWebhookSecret" xml:space="preserve">
+    <value>Webhook gizli anahtarını girin</value>
+  </data>
+  <data name="Actions_AddYmlPrefix" xml:space="preserve">
+    <value>Bir</value>
+  </data>
+  <data name="Security_Patched" xml:space="preserve">
+    <value>Yamalandı:</value>
+  </data>
+  <data name="Profile_DayMon" xml:space="preserve">
+    <value>Pzt</value>
+  </data>
+  <data name="Actions_LastTriggeredLabel" xml:space="preserve">
+    <value>Son tetikleme:</value>
+  </data>
+  <data name="Actions_EventFork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Actions_LastTriggered" xml:space="preserve">
+    <value>Son tetikleme</value>
+  </data>
+  <data name="Wiki_TipHomePage" xml:space="preserve">
+    <value>wiki'nizin ana giriş noktası olarak</value>
+  </data>
+  <data name="Todo_NoTodosFound" xml:space="preserve">
+    <value>TODO bulunamadı</value>
+  </data>
+  <data name="Actions_CreatedLabel" xml:space="preserve">
+    <value>Oluşturuldu:</value>
+  </data>
+  <data name="Todo_ScannedPrefix" xml:space="preserve">
+    <value>Tarandı:</value>
+  </data>
+  <data name="Wiki_BreadcrumbWiki" xml:space="preserve">
+    <value>Viki</value>
+  </data>
+  <data name="Security_PageTitle" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Wiki_TipRevisionHistory" xml:space="preserve">
+    <value>Her düzenleme &lt;strong&gt;revizyon geçmişi&lt;/strong&gt; ile izlenir, böylece hiçbir şey kaybolmaz</value>
+  </data>
+  <data name="Wiki_Revert" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="Wiki_ConfirmDelete" xml:space="preserve">
+    <value>Silmeyi onayla</value>
+  </data>
+  <data name="Projects_IssueNumberPlaceholder" xml:space="preserve">
+    <value>Sorun no</value>
+  </data>
+  <data name="Actions_EventIssues" xml:space="preserve">
+    <value>Sorunlar</value>
+  </data>
+  <data name="Todo_NoneFound" xml:space="preserve">
+    <value>TODO bulunamadı</value>
+  </data>
+  <data name="Security_ReportedBy" xml:space="preserve">
+    <value>Bildiren</value>
+  </data>
+  <data name="Profile_RepositoriesCountLabel" xml:space="preserve">
+    <value>depo</value>
+  </data>
+  <data name="Security_LastScanned" xml:space="preserve">
+    <value>Son tarama:</value>
+  </data>
+  <data name="Todo_ColLine" xml:space="preserve">
+    <value>Satır</value>
+  </data>
+  <data name="Actions_LeaveBlankParen" xml:space="preserve">
+    <value>(mevcut değeri korumak için boş bırakın)</value>
+  </data>
+  <data name="Actions_EditWebhook" xml:space="preserve">
+    <value>Webhook'u Düzenle</value>
+  </data>
+  <data name="Actions_Expand" xml:space="preserve">
+    <value>Genişlet</value>
+  </data>
+  <data name="Actions_Running" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="Actions_AddManualRunHint" xml:space="preserve">
+    <value>Deponuza bir &lt;code&gt;.github/workflows/*.yml&lt;/code&gt; dosyası ekleyin veya manuel bir çalıştırma oluşturun.</value>
+  </data>
+  <data name="Todo_CleanCodebase" xml:space="preserve">
+    <value>Kod tabanınız temiz — TODO, FIXME, HACK veya XXX yorumu bulunamadı.</value>
+  </data>
+  <data name="Wiki_EditPrefix" xml:space="preserve">
+    <value>Düzenle:</value>
+  </data>
+  <data name="Projects_CardTypeIssue" xml:space="preserve">
+    <value>Sorun</value>
+  </data>
+  <data name="Security_Type" xml:space="preserve">
+    <value>Tür:</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrent" xml:space="preserve">
+    <value>(mevcut değeri korumak için boş bırakın)</value>
+  </data>
+  <data name="Wiki_Print" xml:space="preserve">
+    <value>Yazdır</value>
+  </data>
+  <data name="Actions_TriggeredBy" xml:space="preserve">
+    <value>Tetikleyen</value>
+  </data>
+  <data name="Todo_ItemsAcross" xml:space="preserve">
+    <value>öğe,</value>
+  </data>
+  <data name="Todo_ColType" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Wiki_Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Profile_DayFri" xml:space="preserve">
+    <value>Cum</value>
+  </data>
+  <data name="Projects_CardTypeNote" xml:space="preserve">
+    <value>Not</value>
+  </data>
+  <data name="Actions_EventsLabel" xml:space="preserve">
+    <value>Olaylar:</value>
+  </data>
+  <data name="Profile_PinnedRepositories" xml:space="preserve">
+    <value>Sabitlenmiş Depolar</value>
+  </data>
+  <data name="Wiki_Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Actions_EventRelease" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="Profile_Public" xml:space="preserve">
+    <value>Herkese Açık</value>
+  </data>
+  <data name="Security_VulnerabilitiesLabel" xml:space="preserve">
+    <value>güvenlik açığı</value>
+  </data>
+  <data name="Actions_AddYmlSuffix" xml:space="preserve">
+    <value>dosyasını deponuza ekleyin veya manuel bir çalıştırma oluşturun.</value>
+  </data>
+  <data name="Wiki_TipSlashesSuffix" xml:space="preserve">
+    <value>kullanarak (örn. "guides/setup") alt sayfaları düzenleyin</value>
+  </data>
+  <data name="Todo_FilesFoundMid" xml:space="preserve">
+    <value>dosya. Bulundu:</value>
+  </data>
+  <data name="Wiki_OnThisPage" xml:space="preserve">
+    <value>Bu sayfada</value>
+  </data>
+  <data name="Profile_Private" xml:space="preserve">
+    <value>Özel</value>
+  </data>
+  <data name="Security_Affected" xml:space="preserve">
+    <value>Etkilenen:</value>
+  </data>
+  <data name="Actions_EventDelete" xml:space="preserve">
+    <value>Dal/Etiket Silme</value>
+  </data>
+  <data name="Wiki_TipSlashesPrefix" xml:space="preserve">
+    <value>Sayfa adlarında</value>
+  </data>
+  <data name="Actions_EventPush" xml:space="preserve">
+    <value>Push</value>
+  </data>
+  <data name="Actions_EventWorkflowRun" xml:space="preserve">
+    <value>İş Akışı Çalıştırması</value>
+  </data>
+  <data name="Actions_Delivered" xml:space="preserve">
+    <value>Teslim edildi</value>
+  </data>
+  <data name="Dep_ColStatus" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Dep_Vulnerabilities" xml:space="preserve">
+    <value>Güvenlik Açıkları</value>
+  </data>
+  <data name="Dep_VulnScanning" xml:space="preserve">
+    <value>Bilinen güvenlik uyarıları kontrol ediliyor…</value>
+  </data>
+  <data name="Dep_VulnKnown" xml:space="preserve">
+    <value>Bilinen güvenlik uyarısı</value>
+  </data>
+  <data name="Dep_Secure" xml:space="preserve">
+    <value>Bilinen uyarı yok</value>
+  </data>
+  <data name="Dep_DownloadSbom" xml:space="preserve">
+    <value>SBOM indir</value>
+  </data>
+  <data name="Dep_Outdated" xml:space="preserve">
+    <value>Güncel değil</value>
+  </data>
+  <data name="Dep_UpdateAvailable" xml:space="preserve">
+    <value>Güncelleme mevcut</value>
+  </data>
+  <data name="Dep_LastScanned" xml:space="preserve">
+    <value>Son tarama: {0}</value>
+  </data>
+  <data name="Dep_Sev_Critical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="Dep_Sev_High" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Dep_Sev_Moderate" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Dep_Sev_Low" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Dep_Sev_Unknown" xml:space="preserve">
+    <value>Bilinmiyor</value>
+  </data>
+  <data name="Sec_DepAlerts" xml:space="preserve">
+    <value>Bağımlılık uyarıları</value>
+  </data>
+  <data name="Sec_DepAlertsNone" xml:space="preserve">
+    <value>Savunmasız bağımlılık bulunamadı</value>
+  </data>
+  <data name="Sec_DepAlertsNotScanned" xml:space="preserve">
+    <value>Bağımlılıklar henüz taranmadı</value>
+  </data>
+  <data name="Sec_DepViewAll" xml:space="preserve">
+    <value>Tüm bağımlılıkları görüntüle</value>
+  </data>
+  <data name="Sec_DepOutdatedNote" xml:space="preserve">
+    <value>{0} bağımlılık için güncelleme mevcut</value>
+  </data>
+</root>
