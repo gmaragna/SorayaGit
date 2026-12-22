@@ -1,0 +1,4978 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <!-- Navigation -->
+  <data name="Nav_Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Nav_Packages" xml:space="preserve">
+    <value>Pakete</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Ihr Profil</value>
+  </data>
+  <data name="Nav_PullRequests" xml:space="preserve">
+    <value>Pull Requests</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>Registrieren</value>
+  </data>
+  <data name="Nav_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Nav_Search" xml:space="preserve">
+    <value>Suche</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Nav_SignOut" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Nav_Snippets" xml:space="preserve">
+    <value>Snippets</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Nav_Notifications" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <!-- Common -->
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="Common_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Common_Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <!-- Search -->
+  <data name="Search_Button" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Search_Heading" xml:space="preserve">
+    <value>Suche</value>
+  </data>
+  <data name="Search_InitialHeading" xml:space="preserve">
+    <value>Alle Repositorys durchsuchen</value>
+  </data>
+  <data name="Search_InitialSubheading" xml:space="preserve">
+    <value>Repositorys, Code, Issues und Pull Requests finden</value>
+  </data>
+  <data name="Search_InputPlaceholder" xml:space="preserve">
+    <value>Repositorys, Code, Issues und Pull Requests durchsuchen...</value>
+  </data>
+  <data name="Search_NoCode" xml:space="preserve">
+    <value>Kein Code zu Ihrer Suche gefunden.</value>
+  </data>
+  <data name="Search_NoIssues" xml:space="preserve">
+    <value>Keine Issues zu Ihrer Suche gefunden.</value>
+  </data>
+  <data name="Search_NoPullRequests" xml:space="preserve">
+    <value>Keine Pull Requests zu Ihrer Suche gefunden.</value>
+  </data>
+  <data name="Search_NoRepositories" xml:space="preserve">
+    <value>Keine Repositorys zu Ihrer Suche gefunden.</value>
+  </data>
+  <data name="Search_PageTitle" xml:space="preserve">
+    <value>Suche · SorayaGit</value>
+  </data>
+  <data name="Search_Placeholder" xml:space="preserve">
+    <value>Suchen oder springen zu...</value>
+  </data>
+  <data name="Search_Searching" xml:space="preserve">
+    <value>Alle Repositorys werden durchsucht...</value>
+  </data>
+  <data name="Search_TabCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Search_TabIssues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Search_TabPullRequests" xml:space="preserve">
+    <value>Pull Requests</value>
+  </data>
+  <data name="Search_TabRepositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <!-- Footer -->
+  <data name="Footer_Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Footer_Docs" xml:space="preserve">
+    <value>Doku</value>
+  </data>
+  <data name="Footer_Documentation" xml:space="preserve">
+    <value>Dokumentation</value>
+  </data>
+  <data name="Footer_Page" xml:space="preserve">
+    <value>Seite</value>
+  </data>
+  <data name="Footer_PageNotFound" xml:space="preserve">
+    <value>Seite nicht gefunden</value>
+  </data>
+  <data name="Footer_Privacy" xml:space="preserve">
+    <value>Datenschutz</value>
+  </data>
+  <data name="Footer_PrivacyPolicy" xml:space="preserve">
+    <value>Datenschutzrichtlinie</value>
+  </data>
+  <data name="Footer_Terms" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <data name="Footer_TermsOfService" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <!-- Home -->
+  <data name="Home_Archived" xml:space="preserve">
+    <value>Archiviert</value>
+  </data>
+  <data name="Home_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Home_CreateNewRepo" xml:space="preserve">
+    <value>Neues Repository erstellen</value>
+  </data>
+  <data name="Home_CreateRepository" xml:space="preserve">
+    <value>Repository erstellen</value>
+  </data>
+  <data name="Home_Creating" xml:space="preserve">
+    <value>Wird erstellt...</value>
+  </data>
+  <data name="Home_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Home_FindRepoPlaceholder" xml:space="preserve">
+    <value>Repository suchen...</value>
+  </data>
+  <data name="Home_Import" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="Home_InitializeWithFiles" xml:space="preserve">
+    <value>Mit Dateien initialisieren</value>
+  </data>
+  <data name="Home_NewRepo" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Home_NoMatchingResults" xml:space="preserve">
+    <value>Keine übereinstimmenden Ergebnisse</value>
+  </data>
+  <data name="Home_NoReposYet" xml:space="preserve">
+    <value>Noch keine Repositorys</value>
+  </data>
+  <data name="Home_NoRepositoriesFound" xml:space="preserve">
+    <value>Keine Repositorys gefunden</value>
+  </data>
+  <data name="Home_NoTemplate" xml:space="preserve">
+    <value>Keine Vorlage</value>
+  </data>
+  <data name="Home_Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="Home_PageTitle" xml:space="preserve">
+    <value>Repositorys · SorayaGit</value>
+  </data>
+  <data name="Home_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Home_PrivateDescription" xml:space="preserve">
+    <value>Nur Sie (und Mitarbeiter) können dieses Repository sehen.</value>
+  </data>
+  <data name="Home_Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Home_PublicDescription" xml:space="preserve">
+    <value>Jeder kann dieses Repository sehen.</value>
+  </data>
+  <data name="Home_RecentActivity" xml:space="preserve">
+    <value>Letzte Aktivität</value>
+  </data>
+  <data name="Home_RecentRepositories" xml:space="preserve">
+    <value>Letzte Repositorys</value>
+  </data>
+  <data name="Home_RepoName" xml:space="preserve">
+    <value>Repository-Name</value>
+  </data>
+  <data name="Home_RepoTemplate" xml:space="preserve">
+    <value>Repository-Vorlage</value>
+  </data>
+  <data name="Home_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Home_SearchRepos" xml:space="preserve">
+    <value>Repository suchen...</value>
+  </data>
+  <data name="Home_NoRepos" xml:space="preserve">
+    <value>Keine Repositorys gefunden</value>
+  </data>
+  <data name="Home_CreateFirst" xml:space="preserve">
+    <value>Erstellen Sie Ihr erstes Repository, um loszulegen.</value>
+  </data>
+  <data name="Home_StorageLocation" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="Home_StorageLocationHint" xml:space="preserve">
+    <value>Vollständiger Pfad, unter dem das Bare-Repository erstellt wird.</value>
+  </data>
+  <data name="Home_Template" xml:space="preserve">
+    <value>Vorlage</value>
+  </data>
+  <data name="Home_UploadFolder" xml:space="preserve">
+    <value>Ordner hochladen</value>
+  </data>
+  <data name="Home_UploadZip" xml:space="preserve">
+    <value>Zip hochladen</value>
+  </data>
+  <data name="Home_UseThisTemplate" xml:space="preserve">
+    <value>Diese Vorlage verwenden</value>
+  </data>
+  <!-- Login -->
+  <data name="Login_CreateAccount" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Login_EnterCode" xml:space="preserve">
+    <value>Geben Sie den 6-stelligen Code Ihrer Authentifizierungs-App ein</value>
+  </data>
+  <data name="Login_OrSignInWith" xml:space="preserve">
+    <value>Oder anmelden mit</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Login_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Bei SorayaGit anmelden</value>
+  </data>
+  <data name="Login_TwoFactor" xml:space="preserve">
+    <value>Zwei-Faktor-Authentifizierung</value>
+  </data>
+  <data name="Login_UseRecoveryCode" xml:space="preserve">
+    <value>Wiederherstellungscode verwenden</value>
+  </data>
+  <data name="Login_Username" xml:space="preserve">
+    <value>Benutzername oder E-Mail</value>
+  </data>
+  <data name="Login_Verify" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <!-- Register -->
+  <data name="Register_AlreadyHaveAccount" xml:space="preserve">
+    <value>Haben Sie bereits ein Konto?</value>
+  </data>
+  <data name="Register_ConfirmPassword" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Register_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Register_CreateAccount" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Register_CreateAccountButton" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Register_CreatingAccount" xml:space="preserve">
+    <value>Konto wird erstellt...</value>
+  </data>
+  <data name="Register_Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="Register_EmailPlaceholder" xml:space="preserve">
+    <value>E-Mail-Adresse eingeben</value>
+  </data>
+  <data name="Register_FullName" xml:space="preserve">
+    <value>Vollständiger Name (optional)</value>
+  </data>
+  <data name="Register_FullNamePlaceholder" xml:space="preserve">
+    <value>Vollständigen Namen eingeben</value>
+  </data>
+  <data name="Register_PageTitle" xml:space="preserve">
+    <value>Registrieren - SorayaGit</value>
+  </data>
+  <data name="Register_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Register_PasswordPlaceholder" xml:space="preserve">
+    <value>Passwort erstellen</value>
+  </data>
+  <data name="Register_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Register_Subtitle" xml:space="preserve">
+    <value>Treten Sie SorayaGit noch heute bei</value>
+  </data>
+  <data name="Register_Username" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="Register_UsernamePlaceholder" xml:space="preserve">
+    <value>Benutzernamen wählen</value>
+  </data>
+  <!-- Explore -->
+  <data name="Explore_Archived" xml:space="preserve">
+    <value>Archiviert</value>
+  </data>
+  <data name="Explore_ClearFilter" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Explore_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Explore_Heading" xml:space="preserve">
+    <value>Repositorys erkunden</value>
+  </data>
+  <data name="Explore_NoResults" xml:space="preserve">
+    <value>Keine Repositorys gefunden, die Ihren Kriterien entsprechen.</value>
+  </data>
+  <data name="Explore_PageTitle" xml:space="preserve">
+    <value>Erkunden · SorayaGit</value>
+  </data>
+  <data name="Explore_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Explore_SearchPlaceholder" xml:space="preserve">
+    <value>Repositorys durchsuchen...</value>
+  </data>
+  <data name="Explore_SortMostForks" xml:space="preserve">
+    <value>Meiste Forks</value>
+  </data>
+  <data name="Explore_SortMostStars" xml:space="preserve">
+    <value>Meiste Sterne</value>
+  </data>
+  <data name="Explore_SortName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Explore_SortRecentlyUpdated" xml:space="preserve">
+    <value>Kürzlich aktualisiert</value>
+  </data>
+  <data name="Explore_Topics" xml:space="preserve">
+    <value>Themen</value>
+  </data>
+  <!-- Repository -->
+  <data name="Repo_About" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="Repo_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Repo_ActiveBranches" xml:space="preserve">
+    <value>Aktive Branches</value>
+  </data>
+  <data name="Repo_AddFile" xml:space="preserve">
+    <value>Datei hinzufügen</value>
+  </data>
+  <data name="Repo_AddFiles" xml:space="preserve">
+    <value>Dateien hinzufügen</value>
+  </data>
+  <data name="Repo_BackToDashboard" xml:space="preserve">
+    <value>Zurück zum Dashboard</value>
+  </data>
+  <data name="Repo_Blame" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repo_Branches" xml:space="preserve">
+    <value>Branches</value>
+  </data>
+  <data name="Repo_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Repo_Clone" xml:space="preserve">
+    <value>Klonen</value>
+  </data>
+  <data name="Repo_Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Repo_CommitGraph" xml:space="preserve">
+    <value>Commit-Graph</value>
+  </data>
+  <data name="Repo_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Repo_ConfirmDeleteFile" xml:space="preserve">
+    <value>Möchten Sie diese Datei wirklich löschen?</value>
+  </data>
+  <data name="Repo_ConfirmDeleteRepo" xml:space="preserve">
+    <value>Möchten Sie dieses Repository wirklich löschen?</value>
+  </data>
+  <data name="Repo_ContainerImages" xml:space="preserve">
+    <value>Container-Images</value>
+  </data>
+  <data name="Repo_ContainerImagesDescription" xml:space="preserve">
+    <value>Container-Images für dieses Repository</value>
+  </data>
+  <data name="Repo_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Repo_CreateBranch" xml:space="preserve">
+    <value>Branch erstellen</value>
+  </data>
+  <data name="Repo_CreateNewRelease" xml:space="preserve">
+    <value>Neues Release erstellen</value>
+  </data>
+  <data name="Repo_CreateTag" xml:space="preserve">
+    <value>Tag erstellen</value>
+  </data>
+  <data name="Repo_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Repo_DeleteFile" xml:space="preserve">
+    <value>Datei löschen</value>
+  </data>
+  <data name="Repo_DeleteRepository" xml:space="preserve">
+    <value>Repository löschen</value>
+  </data>
+  <data name="Repo_DescribeRelease" xml:space="preserve">
+    <value>Dieses Release beschreiben</value>
+  </data>
+  <data name="Repo_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Repo_Discussions" xml:space="preserve">
+    <value>Diskussionen</value>
+  </data>
+  <data name="Repo_Download" xml:space="preserve">
+    <value>Herunterladen</value>
+  </data>
+  <data name="Repo_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Repo_GoToFile" xml:space="preserve">
+    <value>Zur Datei</value>
+  </data>
+  <data name="Repo_Graph" xml:space="preserve">
+    <value>Graph</value>
+  </data>
+  <data name="Repo_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Repo_Insights" xml:space="preserve">
+    <value>Einblicke</value>
+  </data>
+  <data name="Repo_Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Repo_Languages" xml:space="preserve">
+    <value>Sprachen</value>
+  </data>
+  <data name="Repo_NewBranch" xml:space="preserve">
+    <value>Neuer Branch</value>
+  </data>
+  <data name="Repo_NewRelease" xml:space="preserve">
+    <value>Neues Release</value>
+  </data>
+  <data name="Repo_NewTag" xml:space="preserve">
+    <value>Neuer Tag</value>
+  </data>
+  <data name="Repo_NoBranches" xml:space="preserve">
+    <value>Keine Branches</value>
+  </data>
+  <data name="Repo_NoCommits" xml:space="preserve">
+    <value>Keine Commits</value>
+  </data>
+  <data name="Repo_NoContainerImages" xml:space="preserve">
+    <value>Keine Container-Images</value>
+  </data>
+  <data name="Repo_NoReleases" xml:space="preserve">
+    <value>Keine Releases</value>
+  </data>
+  <data name="Repo_NoReleasesDescription" xml:space="preserve">
+    <value>Es wurden noch keine Releases veröffentlicht.</value>
+  </data>
+  <data name="Repo_NoTags" xml:space="preserve">
+    <value>Keine Tags</value>
+  </data>
+  <data name="Repo_NotFound" xml:space="preserve">
+    <value>Repository nicht gefunden</value>
+  </data>
+  <data name="Repo_Packages" xml:space="preserve">
+    <value>Pakete</value>
+  </data>
+  <data name="Repo_Projects" xml:space="preserve">
+    <value>Projekte</value>
+  </data>
+  <data name="Repo_PublishRelease" xml:space="preserve">
+    <value>Release veröffentlichen</value>
+  </data>
+  <data name="Repo_PullRequests" xml:space="preserve">
+    <value>Pull Requests</value>
+  </data>
+  <data name="Repo_QuickSetup" xml:space="preserve">
+    <value>Schnelleinrichtung</value>
+  </data>
+  <data name="Repo_ReleaseTags" xml:space="preserve">
+    <value>Release-Tags</value>
+  </data>
+  <data name="Repo_ReleaseTitle" xml:space="preserve">
+    <value>Release-Titel</value>
+  </data>
+  <data name="Repo_Releases" xml:space="preserve">
+    <value>Releases</value>
+  </data>
+  <data name="Repo_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Repo_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Repo_SettingsDescription" xml:space="preserve">
+    <value>Repository-Einstellungen verwalten</value>
+  </data>
+  <data name="Repo_SwitchBranches" xml:space="preserve">
+    <value>Branch wechseln</value>
+  </data>
+  <data name="Repo_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Repo_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Repo_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Repo_Website" xml:space="preserve">
+    <value>Webseite</value>
+  </data>
+  <data name="Repo_Visibility" xml:space="preserve">
+    <value>Sichtbarkeit</value>
+  </data>
+  <data name="Repo_PublicDesc" xml:space="preserve">
+    <value>Öffentlich — jeder kann dieses Repository sehen</value>
+  </data>
+  <data name="Repo_PrivateDesc" xml:space="preserve">
+    <value>Privat — nur du kannst dieses Repository sehen</value>
+  </data>
+  <data name="Repo_Topics" xml:space="preserve">
+    <value>Themen</value>
+  </data>
+  <data name="Repo_AddTopic" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Repo_AddTopicPlaceholder" xml:space="preserve">
+    <value>Thema hinzufügen...</value>
+  </data>
+  <data name="Repo_TopicsHelp" xml:space="preserve">
+    <value>Themen helfen Benutzern, dein Repository zu entdecken.</value>
+  </data>
+  <data name="Repo_TemplateRepo" xml:space="preserve">
+    <value>Vorlagen-Repository</value>
+  </data>
+  <data name="Repo_TemplateRepoDesc" xml:space="preserve">
+    <value>dieses Repository als Vorlage verwenden lassen</value>
+  </data>
+  <data name="Repo_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Repo_DescriptionPlaceholder" xml:space="preserve">
+    <value>Kurze Beschreibung deines Repositorys</value>
+  </data>
+  <data name="Repo_DefaultBranch" xml:space="preserve">
+    <value>Standardbranch</value>
+  </data>
+  <data name="Repo_DefaultBranchHelp" xml:space="preserve">
+    <value>Der Standardbranch gilt als „Basis"-Branch für Pull-Requests und die Code-Anzeige.</value>
+  </data>
+  <data name="Repo_Update" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Repo_TransferRepo" xml:space="preserve">
+    <value>Repository übertragen</value>
+  </data>
+  <data name="Repo_TransferDesc" xml:space="preserve">
+    <value>Dieses Repository an einen anderen Benutzer oder eine Organisation übertragen.</value>
+  </data>
+  <data name="Repo_TransferPlaceholder" xml:space="preserve">
+    <value>Benutzername des neuen Besitzers</value>
+  </data>
+  <data name="Repo_Transfer" xml:space="preserve">
+    <value>Übertragen</value>
+  </data>
+  <!-- Issues -->
+  <data name="Issues_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Issues_AddAssignee" xml:space="preserve">
+    <value>Zuständigen hinzufügen</value>
+  </data>
+  <data name="Issues_AddComment" xml:space="preserve">
+    <value>Kommentar hinzufügen</value>
+  </data>
+  <data name="Issues_AddDependency" xml:space="preserve">
+    <value>Abhängigkeit hinzufügen</value>
+  </data>
+  <data name="Issues_AllMilestones" xml:space="preserve">
+    <value>Alle Meilensteine</value>
+  </data>
+  <data name="Issues_Assignees" xml:space="preserve">
+    <value>Zuständige</value>
+  </data>
+  <data name="Issues_BlockedBy" xml:space="preserve">
+    <value>Blockiert durch</value>
+  </data>
+  <data name="Issues_Blocks" xml:space="preserve">
+    <value>Blockiert</value>
+  </data>
+  <data name="Issues_BlocksOther" xml:space="preserve">
+    <value>Blockiert andere Issues</value>
+  </data>
+  <data name="Issues_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Issues_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Issues_CloseIssue" xml:space="preserve">
+    <value>Issue schließen</value>
+  </data>
+  <data name="Issues_Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="Issues_Comment" xml:space="preserve">
+    <value>Kommentar</value>
+  </data>
+  <data name="Issues_ConvertToIssue" xml:space="preserve">
+    <value>In Issue umwandeln</value>
+  </data>
+  <data name="Issues_CreateAsDraft" xml:space="preserve">
+    <value>Als Entwurf erstellen</value>
+  </data>
+  <data name="Issues_CreateDraft" xml:space="preserve">
+    <value>Entwurf erstellen</value>
+  </data>
+  <data name="Issues_CreateIssue" xml:space="preserve">
+    <value>Issue erstellen</value>
+  </data>
+  <data name="Issues_CreateMilestone" xml:space="preserve">
+    <value>Meilenstein erstellen</value>
+  </data>
+  <data name="Issues_CreateTemplate" xml:space="preserve">
+    <value>Vorlage erstellen</value>
+  </data>
+  <data name="Issues_DefaultLabels" xml:space="preserve">
+    <value>Standard-Labels</value>
+  </data>
+  <data name="Issues_Dependencies" xml:space="preserve">
+    <value>Abhängigkeiten</value>
+  </data>
+  <data name="Issues_DescribeMilestone" xml:space="preserve">
+    <value>Meilenstein beschreiben</value>
+  </data>
+  <data name="Issues_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Issues_Draft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="Issues_DraftDescription" xml:space="preserve">
+    <value>Entwurfs-Issues sind für andere nicht sichtbar, bis sie veröffentlicht werden.</value>
+  </data>
+  <data name="Issues_DueDate" xml:space="preserve">
+    <value>Fälligkeitsdatum</value>
+  </data>
+  <data name="Issues_IsBlockedBy" xml:space="preserve">
+    <value>Wird blockiert durch</value>
+  </data>
+  <data name="Issues_IssueTemplates" xml:space="preserve">
+    <value>Issue-Vorlagen</value>
+  </data>
+  <data name="Issues_IssueTitlePlaceholder" xml:space="preserve">
+    <value>Issue-Titel</value>
+  </data>
+  <data name="Issues_LabelsLabel" xml:space="preserve">
+    <value>Labels</value>
+  </data>
+  <data name="Issues_LeaveComment" xml:space="preserve">
+    <value>Kommentar hinterlassen</value>
+  </data>
+  <data name="Issues_LockedMessage" xml:space="preserve">
+    <value>Dieses Issue ist gesperrt.</value>
+  </data>
+  <data name="Issues_Milestone" xml:space="preserve">
+    <value>Meilenstein</value>
+  </data>
+  <data name="Issues_Milestones" xml:space="preserve">
+    <value>Meilensteine</value>
+  </data>
+  <data name="Issues_NewIssue" xml:space="preserve">
+    <value>Neues Issue</value>
+  </data>
+  <data name="Issues_NewIssueTemplate" xml:space="preserve">
+    <value>Neue Issue-Vorlage</value>
+  </data>
+  <data name="Issues_NewMilestone" xml:space="preserve">
+    <value>Neuer Meilenstein</value>
+  </data>
+  <data name="Issues_NewTemplate" xml:space="preserve">
+    <value>Neue Vorlage</value>
+  </data>
+  <data name="Issues_NoDescription" xml:space="preserve">
+    <value>Keine Beschreibung vorhanden.</value>
+  </data>
+  <data name="Issues_NoMilestone" xml:space="preserve">
+    <value>Kein Meilenstein</value>
+  </data>
+  <data name="Issues_NoTemplate" xml:space="preserve">
+    <value>Keine Vorlage</value>
+  </data>
+  <data name="Issues_NoTemplates" xml:space="preserve">
+    <value>Keine Vorlagen</value>
+  </data>
+  <data name="Issues_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="Issues_Pinned" xml:space="preserve">
+    <value>Angepinnt</value>
+  </data>
+  <data name="Issues_Reopen" xml:space="preserve">
+    <value>Wieder öffnen</value>
+  </data>
+  <data name="Issues_ReopenIssue" xml:space="preserve">
+    <value>Issue wieder öffnen</value>
+  </data>
+  <data name="Issues_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Issues_StartTimer" xml:space="preserve">
+    <value>Timer starten</value>
+  </data>
+  <data name="Issues_Template" xml:space="preserve">
+    <value>Vorlage</value>
+  </data>
+  <data name="Issues_TemplateBody" xml:space="preserve">
+    <value>Vorlagentext</value>
+  </data>
+  <data name="Issues_TemplateDescPlaceholder" xml:space="preserve">
+    <value>Vorlage beschreiben</value>
+  </data>
+  <data name="Issues_TemplateName" xml:space="preserve">
+    <value>Vorlagenname</value>
+  </data>
+  <data name="Issues_Templates" xml:space="preserve">
+    <value>Vorlagen</value>
+  </data>
+  <data name="Issues_TimeTracking" xml:space="preserve">
+    <value>Zeiterfassung</value>
+  </data>
+  <data name="Issues_Title" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Issues_TitleLabel" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <!-- Pull Requests -->
+  <data name="PR_Approve" xml:space="preserve">
+    <value>Genehmigen</value>
+  </data>
+  <data name="PR_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="PR_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="PR_Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="PR_Comment" xml:space="preserve">
+    <value>Kommentar</value>
+  </data>
+  <data name="PR_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="PR_Conversation" xml:space="preserve">
+    <value>Konversation</value>
+  </data>
+  <data name="PR_ConvertToDraft" xml:space="preserve">
+    <value>In Entwurf umwandeln</value>
+  </data>
+  <data name="PR_CreateAsDraft" xml:space="preserve">
+    <value>Als Entwurf erstellen</value>
+  </data>
+  <data name="PR_CreatePullRequest" xml:space="preserve">
+    <value>Pull Request erstellen</value>
+  </data>
+  <data name="PR_DescribePlaceholder" xml:space="preserve">
+    <value>Beschreiben Sie Ihre Änderungen...</value>
+  </data>
+  <data name="PR_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="PR_DisableAutoMerge" xml:space="preserve">
+    <value>Auto-Merge deaktivieren</value>
+  </data>
+  <data name="PR_Draft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="PR_EnableAutoMerge" xml:space="preserve">
+    <value>Auto-Merge aktivieren</value>
+  </data>
+  <data name="PR_AutoMergeEnabled" xml:space="preserve">
+    <value>Auto-Merge aktiviert</value>
+  </data>
+  <data name="PR_FilesChanged" xml:space="preserve">
+    <value>Geänderte Dateien</value>
+  </data>
+  <data name="PR_Labels" xml:space="preserve">
+    <value>Labels</value>
+  </data>
+  <data name="PR_LeaveReviewComment" xml:space="preserve">
+    <value>Review-Kommentar hinterlassen</value>
+  </data>
+  <data name="PR_MarkAsResolved" xml:space="preserve">
+    <value>Als gelöst markieren</value>
+  </data>
+  <data name="PR_MergeCommit" xml:space="preserve">
+    <value>Merge Commit</value>
+  </data>
+  <data name="PR_MergePullRequest" xml:space="preserve">
+    <value>Pull Request zusammenführen</value>
+  </data>
+  <data name="PR_Merged" xml:space="preserve">
+    <value>Zusammengeführt</value>
+  </data>
+  <data name="PR_NewPullRequest" xml:space="preserve">
+    <value>Neuer Pull Request</value>
+  </data>
+  <data name="PR_NoDescription" xml:space="preserve">
+    <value>Keine Beschreibung vorhanden.</value>
+  </data>
+  <data name="PR_NoLabels" xml:space="preserve">
+    <value>Keine Labels</value>
+  </data>
+  <data name="PR_NoReviewers" xml:space="preserve">
+    <value>Keine Reviewer</value>
+  </data>
+  <data name="PR_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="PR_ReadyForReview" xml:space="preserve">
+    <value>Bereit zur Überprüfung</value>
+  </data>
+  <data name="PR_RebaseAndMerge" xml:space="preserve">
+    <value>Rebase und Merge</value>
+  </data>
+  <data name="PR_RequestChanges" xml:space="preserve">
+    <value>Änderungen anfordern</value>
+  </data>
+  <data name="PR_ResolveConflicts" xml:space="preserve">
+    <value>Konflikte lösen</value>
+  </data>
+  <data name="PR_ResolveMergeConflicts" xml:space="preserve">
+    <value>Merge-Konflikte lösen</value>
+  </data>
+  <data name="PR_ReviewChanges" xml:space="preserve">
+    <value>Änderungen überprüfen</value>
+  </data>
+  <data name="PR_Reviewers" xml:space="preserve">
+    <value>Reviewer</value>
+  </data>
+  <data name="PR_SelectBranch" xml:space="preserve">
+    <value>Branch auswählen</value>
+  </data>
+  <data name="PR_SourceBranch" xml:space="preserve">
+    <value>Quell-Branch</value>
+  </data>
+  <data name="PR_Split" xml:space="preserve">
+    <value>Geteilt</value>
+  </data>
+  <data name="PR_SquashAndMerge" xml:space="preserve">
+    <value>Squash und Merge</value>
+  </data>
+  <data name="PR_TargetBranch" xml:space="preserve">
+    <value>Ziel-Branch</value>
+  </data>
+  <data name="PR_Title" xml:space="preserve">
+    <value>Pull Requests</value>
+  </data>
+  <data name="PR_TitleLabel" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="PR_TitlePlaceholder" xml:space="preserve">
+    <value>Pull-Request-Titel</value>
+  </data>
+  <data name="PR_Unified" xml:space="preserve">
+    <value>Einheitlich</value>
+  </data>
+  <data name="PR_ViewComparison" xml:space="preserve">
+    <value>Vergleich anzeigen</value>
+  </data>
+  <data name="PR_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="PR_Viewed" xml:space="preserve">
+    <value>Gesehen</value>
+  </data>
+  <data name="PR_FilesViewed" xml:space="preserve">
+    <value>Dateien angesehen</value>
+  </data>
+  <data name="PR_Before" xml:space="preserve">
+    <value>Vorher</value>
+  </data>
+  <data name="PR_After" xml:space="preserve">
+    <value>Nachher</value>
+  </data>
+  <data name="PR_ImageDiff" xml:space="preserve">
+    <value>Bildvergleich</value>
+  </data>
+  <data name="Repo_RequireSignedCommits" xml:space="preserve">
+    <value>Signierte Commits erforderlich — alle Commits müssen mit GPG signiert sein</value>
+  </data>
+  <data name="Repo_SignedCommits" xml:space="preserve">
+    <value>Signierte Commits</value>
+  </data>
+  <data name="Repo_ProtectedFilePatterns" xml:space="preserve">
+    <value>Geschützte Dateimuster</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsPlaceholder" xml:space="preserve">
+    <value>*.lock, migrations/**, .github/workflows/*</value>
+  </data>
+  <data name="Repo_ProtectedFilePatternsHelp" xml:space="preserve">
+    <value>Kommagetrennte Glob-Muster. Änderungen an übereinstimmenden Dateien erfordern eine Review-Genehmigung.</value>
+  </data>
+  <data name="Repo_GitHooks" xml:space="preserve">
+    <value>Git Hooks</value>
+  </data>
+  <data name="Repo_HookType" xml:space="preserve">
+    <value>Hook-Typ</value>
+  </data>
+  <data name="Repo_SaveHook" xml:space="preserve">
+    <value>Hook speichern</value>
+  </data>
+  <data name="Repo_DeleteHook" xml:space="preserve">
+    <value>Hook löschen</value>
+  </data>
+  <data name="Profile_PinnedRepos" xml:space="preserve">
+    <value>Angeheftete Repositories</value>
+  </data>
+  <data name="Profile_Unpin" xml:space="preserve">
+    <value>Loslösen</value>
+  </data>
+  <data name="Profile_Pin" xml:space="preserve">
+    <value>Anheften</value>
+  </data>
+  <!-- Compare -->
+  <data name="Compare_Base" xml:space="preserve">
+    <value>Basis</value>
+  </data>
+  <data name="Compare_BranchesIdentical" xml:space="preserve">
+    <value>Diese Branches sind identisch.</value>
+  </data>
+  <data name="Compare_ChooseBranches" xml:space="preserve">
+    <value>Branches auswählen</value>
+  </data>
+  <data name="Compare_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Compare_Compare" xml:space="preserve">
+    <value>Vergleichen</value>
+  </data>
+  <data name="Compare_CompareButton" xml:space="preserve">
+    <value>Vergleichen</value>
+  </data>
+  <data name="Compare_ComparingChanges" xml:space="preserve">
+    <value>Änderungen vergleichen</value>
+  </data>
+  <data name="Compare_CreatePullRequest" xml:space="preserve">
+    <value>Pull Request erstellen</value>
+  </data>
+  <data name="Compare_FilesChanged" xml:space="preserve">
+    <value>Geänderte Dateien</value>
+  </data>
+  <data name="Compare_Split" xml:space="preserve">
+    <value>Geteilt</value>
+  </data>
+  <data name="Compare_Title" xml:space="preserve">
+    <value>Vergleichen</value>
+  </data>
+  <data name="Compare_Unified" xml:space="preserve">
+    <value>Einheitlich</value>
+  </data>
+  <!-- Actions -->
+  <data name="Actions_AddWebhook" xml:space="preserve">
+    <value>Webhook hinzufügen</value>
+  </data>
+  <data name="Actions_Artifacts" xml:space="preserve">
+    <value>Artefakte</value>
+  </data>
+  <data name="Actions_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Actions_BackToRuns" xml:space="preserve">
+    <value>Zurück zu den Ausführungen</value>
+  </data>
+  <data name="Actions_BackToWebhooks" xml:space="preserve">
+    <value>Zurück zu Webhooks</value>
+  </data>
+  <data name="Actions_Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Actions_BranchPlaceholder" xml:space="preserve">
+    <value>Branch-Name</value>
+  </data>
+  <data name="Actions_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Actions_CommitMessage" xml:space="preserve">
+    <value>Commit-Nachricht</value>
+  </data>
+  <data name="Actions_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit-Nachricht eingeben</value>
+  </data>
+  <data name="Actions_CommitSHA" xml:space="preserve">
+    <value>Commit-SHA</value>
+  </data>
+  <data name="Actions_CommitSHAPlaceholder" xml:space="preserve">
+    <value>Commit-SHA eingeben</value>
+  </data>
+  <data name="Actions_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Actions_CreateWorkflowRun" xml:space="preserve">
+    <value>Workflow-Ausführung erstellen</value>
+  </data>
+  <data name="Actions_Download" xml:space="preserve">
+    <value>Herunterladen</value>
+  </data>
+  <data name="Actions_Events" xml:space="preserve">
+    <value>Ereignisse</value>
+  </data>
+  <data name="Actions_NoDeliveries" xml:space="preserve">
+    <value>Keine Zustellungen</value>
+  </data>
+  <data name="Actions_NoRunsYet" xml:space="preserve">
+    <value>Noch keine Ausführungen</value>
+  </data>
+  <data name="Actions_NoWebhooks" xml:space="preserve">
+    <value>Keine Webhooks</value>
+  </data>
+  <data name="Actions_NoWebhooksDescription" xml:space="preserve">
+    <value>Es wurden noch keine Webhooks konfiguriert.</value>
+  </data>
+  <data name="Actions_PayloadURL" xml:space="preserve">
+    <value>Payload-URL</value>
+  </data>
+  <data name="Actions_RecentDeliveries" xml:space="preserve">
+    <value>Letzte Zustellungen</value>
+  </data>
+  <data name="Actions_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Actions_RequestPayload" xml:space="preserve">
+    <value>Anfrage-Payload</value>
+  </data>
+  <data name="Actions_Rerun" xml:space="preserve">
+    <value>Erneut ausführen</value>
+  </data>
+  <data name="Actions_Response" xml:space="preserve">
+    <value>Antwort</value>
+  </data>
+  <data name="Actions_Run" xml:space="preserve">
+    <value>Ausführung</value>
+  </data>
+  <data name="Actions_RunNotFound" xml:space="preserve">
+    <value>Ausführung nicht gefunden</value>
+  </data>
+  <data name="Actions_RunWorkflow" xml:space="preserve">
+    <value>Workflow ausführen</value>
+  </data>
+  <data name="Actions_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Actions_SelectWorkflow" xml:space="preserve">
+    <value>Workflow auswählen</value>
+  </data>
+  <data name="Actions_Title" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_WebhookDetails" xml:space="preserve">
+    <value>Webhook-Details</value>
+  </data>
+  <data name="Actions_Webhooks" xml:space="preserve">
+    <value>Webhooks</value>
+  </data>
+  <data name="Actions_WorkflowName" xml:space="preserve">
+    <value>Workflow-Name</value>
+  </data>
+  <data name="Actions_WorkflowNamePlaceholder" xml:space="preserve">
+    <value>Workflow-Name eingeben</value>
+  </data>
+  <data name="Actions_WorkflowRuns" xml:space="preserve">
+    <value>Workflow-Ausführungen</value>
+  </data>
+  <!-- Blame -->
+  <data name="Blame_BackToFile" xml:space="preserve">
+    <value>Zurück zur Datei</value>
+  </data>
+  <data name="Blame_FileNotFound" xml:space="preserve">
+    <value>Datei nicht gefunden</value>
+  </data>
+  <data name="Blame_Loading" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="Blame_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Blame_Title" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Blame_UnableToLoad" xml:space="preserve">
+    <value>Blame-Daten konnten nicht geladen werden</value>
+  </data>
+  <!-- Discussions -->
+  <data name="Discussions_AcceptedAnswer" xml:space="preserve">
+    <value>Akzeptierte Antwort</value>
+  </data>
+  <data name="Discussions_AddComment" xml:space="preserve">
+    <value>Kommentar hinzufügen</value>
+  </data>
+  <data name="Discussions_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Discussions_Announcements" xml:space="preserve">
+    <value>Ankündigungen</value>
+  </data>
+  <data name="Discussions_Answered" xml:space="preserve">
+    <value>Beantwortet</value>
+  </data>
+  <data name="Discussions_BackToList" xml:space="preserve">
+    <value>Zurück zur Liste</value>
+  </data>
+  <data name="Discussions_Body" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="Discussions_BodyPlaceholder" xml:space="preserve">
+    <value>Schreiben Sie Ihren Diskussionsinhalt...</value>
+  </data>
+  <data name="Discussions_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Discussions_Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Discussions_Comment" xml:space="preserve">
+    <value>Kommentar</value>
+  </data>
+  <data name="Discussions_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Discussions_Empty" xml:space="preserve">
+    <value>Noch keine Diskussionen</value>
+  </data>
+  <data name="Discussions_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Discussions_Ideas" xml:space="preserve">
+    <value>Ideen</value>
+  </data>
+  <data name="Discussions_LeaveComment" xml:space="preserve">
+    <value>Kommentar hinterlassen</value>
+  </data>
+  <data name="Discussions_Lock" xml:space="preserve">
+    <value>Sperren</value>
+  </data>
+  <data name="Discussions_Locked" xml:space="preserve">
+    <value>Gesperrt</value>
+  </data>
+  <data name="Discussions_LockedMessage" xml:space="preserve">
+    <value>Diese Diskussion ist gesperrt.</value>
+  </data>
+  <data name="Discussions_MarkAsAnswer" xml:space="preserve">
+    <value>Als Antwort markieren</value>
+  </data>
+  <data name="Discussions_NewDiscussion" xml:space="preserve">
+    <value>Neue Diskussion</value>
+  </data>
+  <data name="Discussions_Pin" xml:space="preserve">
+    <value>Anheften</value>
+  </data>
+  <data name="Discussions_Pinned" xml:space="preserve">
+    <value>Angeheftet</value>
+  </data>
+  <data name="Discussions_Polls" xml:space="preserve">
+    <value>Umfragen</value>
+  </data>
+  <data name="Discussions_QAndA" xml:space="preserve">
+    <value>Fragen &amp; Antworten</value>
+  </data>
+  <data name="Discussions_Reply" xml:space="preserve">
+    <value>Antworten</value>
+  </data>
+  <data name="Discussions_ShowAndTell" xml:space="preserve">
+    <value>Zeigen und erzählen</value>
+  </data>
+  <data name="Discussions_StartDiscussion" xml:space="preserve">
+    <value>Diskussion starten</value>
+  </data>
+  <data name="Discussions_Title" xml:space="preserve">
+    <value>Diskussionen</value>
+  </data>
+  <data name="Discussions_TitleLabel" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Discussions_TitlePlaceholder" xml:space="preserve">
+    <value>Diskussionstitel</value>
+  </data>
+  <data name="Discussions_Unlock" xml:space="preserve">
+    <value>Entsperren</value>
+  </data>
+  <data name="Discussions_Unmark" xml:space="preserve">
+    <value>Markierung aufheben</value>
+  </data>
+  <data name="Discussions_Unpin" xml:space="preserve">
+    <value>Lösen</value>
+  </data>
+  <data name="Discussions_WriteReply" xml:space="preserve">
+    <value>Antwort schreiben...</value>
+  </data>
+  <!-- Insights -->
+  <data name="Insights_ActiveBranches" xml:space="preserve">
+    <value>Aktive Branches</value>
+  </data>
+  <data name="Insights_Additions" xml:space="preserve">
+    <value>Hinzufügungen</value>
+  </data>
+  <data name="Insights_Branches" xml:space="preserve">
+    <value>Branches</value>
+  </data>
+  <data name="Insights_CodeFrequency" xml:space="preserve">
+    <value>Code-Häufigkeit</value>
+  </data>
+  <data name="Insights_CodeFrequencyDescription" xml:space="preserve">
+    <value>Hinzufügungen und Löschungen im Zeitverlauf</value>
+  </data>
+  <data name="Insights_CommitActivity" xml:space="preserve">
+    <value>Commit-Aktivität</value>
+  </data>
+  <data name="Insights_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Insights_CommitsPerWeek" xml:space="preserve">
+    <value>Commits pro Woche</value>
+  </data>
+  <data name="Insights_Contributors" xml:space="preserve">
+    <value>Mitwirkende</value>
+  </data>
+  <data name="Insights_Deletions" xml:space="preserve">
+    <value>Löschungen</value>
+  </data>
+  <data name="Insights_LinesAdded" xml:space="preserve">
+    <value>Hinzugefügte Zeilen</value>
+  </data>
+  <data name="Insights_LinesDeleted" xml:space="preserve">
+    <value>Gelöschte Zeilen</value>
+  </data>
+  <data name="Insights_Network" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Insights_NetworkDescription" xml:space="preserve">
+    <value>Netzwerkgraph von Forks und Branches</value>
+  </data>
+  <data name="Insights_NetworkGraph" xml:space="preserve">
+    <value>Netzwerkgraph</value>
+  </data>
+  <data name="Insights_NetworkInfo" xml:space="preserve">
+    <value>Netzwerkinformationen</value>
+  </data>
+  <data name="Insights_NoCodeFrequency" xml:space="preserve">
+    <value>Keine Code-Häufigkeitsdaten verfügbar.</value>
+  </data>
+  <data name="Insights_NoCommitActivity" xml:space="preserve">
+    <value>Keine Commit-Aktivitätsdaten verfügbar.</value>
+  </data>
+  <data name="Insights_NoContributors" xml:space="preserve">
+    <value>Keine Mitwirkenden-Daten verfügbar.</value>
+  </data>
+  <data name="Insights_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Insights_Title" xml:space="preserve">
+    <value>Einblicke</value>
+  </data>
+  <data name="Insights_TotalCommits" xml:space="preserve">
+    <value>Commits insgesamt</value>
+  </data>
+  <!-- Wiki -->
+  <data name="Wiki_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Wiki_CommitMessage" xml:space="preserve">
+    <value>Commit-Nachricht</value>
+  </data>
+  <data name="Wiki_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit-Nachricht eingeben</value>
+  </data>
+  <data name="Wiki_ContentMarkdown" xml:space="preserve">
+    <value>Inhalt (Markdown)</value>
+  </data>
+  <data name="Wiki_CreateFirstPage" xml:space="preserve">
+    <value>Erste Seite erstellen</value>
+  </data>
+  <data name="Wiki_CreateFirstPrompt" xml:space="preserve">
+    <value>Erstellen Sie die erste Wiki-Seite, um loszulegen.</value>
+  </data>
+  <data name="Wiki_CreateNewPage" xml:space="preserve">
+    <value>Neue Seite erstellen</value>
+  </data>
+  <data name="Wiki_CreatePage" xml:space="preserve">
+    <value>Seite erstellen</value>
+  </data>
+  <data name="Wiki_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Wiki_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Wiki_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Wiki_NoPagesYet" xml:space="preserve">
+    <value>Noch keine Seiten</value>
+  </data>
+  <data name="Wiki_PageNotFound" xml:space="preserve">
+    <value>Seite nicht gefunden</value>
+  </data>
+  <data name="Wiki_PageTitle" xml:space="preserve">
+    <value>Seitentitel</value>
+  </data>
+  <data name="Wiki_PageTitlePlaceholder" xml:space="preserve">
+    <value>Seitentitel eingeben</value>
+  </data>
+  <data name="Wiki_Pages" xml:space="preserve">
+    <value>Seiten</value>
+  </data>
+  <data name="Wiki_RevisionHistory" xml:space="preserve">
+    <value>Änderungsverlauf</value>
+  </data>
+  <data name="Wiki_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Wiki_Title" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Wiki_View" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="Wiki_ViewCurrentVersion" xml:space="preserve">
+    <value>Aktuelle Version ansehen</value>
+  </data>
+  <data name="Wiki_Welcome" xml:space="preserve">
+    <value>Willkommen im Wiki</value>
+  </data>
+  <!-- Projects -->
+  <data name="Projects_AddCard" xml:space="preserve">
+    <value>Karte hinzufügen</value>
+  </data>
+  <data name="Projects_AddColumn" xml:space="preserve">
+    <value>Spalte hinzufügen</value>
+  </data>
+  <data name="Projects_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Projects_CardTitle" xml:space="preserve">
+    <value>Kartentitel</value>
+  </data>
+  <data name="Projects_CardTitlePlaceholder" xml:space="preserve">
+    <value>Kartentitel eingeben</value>
+  </data>
+  <data name="Projects_CardType" xml:space="preserve">
+    <value>Kartentyp</value>
+  </data>
+  <data name="Projects_CloseProject" xml:space="preserve">
+    <value>Projekt schließen</value>
+  </data>
+  <data name="Projects_Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="Projects_ClosedProjects" xml:space="preserve">
+    <value>Geschlossene Projekte</value>
+  </data>
+  <data name="Projects_Column" xml:space="preserve">
+    <value>Spalte</value>
+  </data>
+  <data name="Projects_ColumnName" xml:space="preserve">
+    <value>Spaltenname</value>
+  </data>
+  <data name="Projects_ColumnNamePlaceholder" xml:space="preserve">
+    <value>Spaltennamen eingeben</value>
+  </data>
+  <data name="Projects_CreateFirstProject" xml:space="preserve">
+    <value>Erstes Projekt erstellen</value>
+  </data>
+  <data name="Projects_CreateNewProject" xml:space="preserve">
+    <value>Neues Projekt erstellen</value>
+  </data>
+  <data name="Projects_CreateProject" xml:space="preserve">
+    <value>Projekt erstellen</value>
+  </data>
+  <data name="Projects_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Projects_DescriptionPlaceholder" xml:space="preserve">
+    <value>Projektbeschreibung eingeben</value>
+  </data>
+  <data name="Projects_DropHere" xml:space="preserve">
+    <value>Hier ablegen</value>
+  </data>
+  <data name="Projects_IssueNumber" xml:space="preserve">
+    <value>Issue-Nummer</value>
+  </data>
+  <data name="Projects_NewProject" xml:space="preserve">
+    <value>Neues Projekt</value>
+  </data>
+  <data name="Projects_NoProjectsDescription" xml:space="preserve">
+    <value>Projekte helfen Ihnen, Ihre Arbeit zu organisieren und zu verfolgen.</value>
+  </data>
+  <data name="Projects_NoProjectsYet" xml:space="preserve">
+    <value>Noch keine Projekte</value>
+  </data>
+  <data name="Projects_Note" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="Projects_NotePlaceholder" xml:space="preserve">
+    <value>Notiz eingeben</value>
+  </data>
+  <data name="Projects_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="Projects_Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Projects_ProjectName" xml:space="preserve">
+    <value>Projektname</value>
+  </data>
+  <data name="Projects_ProjectNamePlaceholder" xml:space="preserve">
+    <value>Projektnamen eingeben</value>
+  </data>
+  <data name="Projects_ReopenProject" xml:space="preserve">
+    <value>Projekt wieder öffnen</value>
+  </data>
+  <data name="Projects_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Projects_Title" xml:space="preserve">
+    <value>Projekte</value>
+  </data>
+  <!-- Security -->
+  <data name="Security_Advisories" xml:space="preserve">
+    <value>Sicherheitshinweise</value>
+  </data>
+  <data name="Security_AdvisoryDescription" xml:space="preserve">
+    <value>Beschreibung des Sicherheitshinweises</value>
+  </data>
+  <data name="Security_AdvisoryDescriptionPlaceholder" xml:space="preserve">
+    <value>Sicherheitshinweis beschreiben</value>
+  </data>
+  <data name="Security_AdvisoryTitle" xml:space="preserve">
+    <value>Titel des Sicherheitshinweises</value>
+  </data>
+  <data name="Security_AdvisoryTitlePlaceholder" xml:space="preserve">
+    <value>Titel des Sicherheitshinweises eingeben</value>
+  </data>
+  <data name="Security_AffectedVersions" xml:space="preserve">
+    <value>Betroffene Versionen</value>
+  </data>
+  <data name="Security_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Security_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Security_Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="Security_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Security_CreateAdvisory" xml:space="preserve">
+    <value>Sicherheitshinweis erstellen</value>
+  </data>
+  <data name="Security_CreateSecurityAdvisory" xml:space="preserve">
+    <value>Sicherheitshinweis erstellen</value>
+  </data>
+  <data name="Security_Critical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="Security_Dependencies" xml:space="preserve">
+    <value>Abhängigkeiten</value>
+  </data>
+  <data name="Security_Draft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="Security_High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Security_Low" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Security_Medium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Security_NoAdvisories" xml:space="preserve">
+    <value>Keine Sicherheitshinweise</value>
+  </data>
+  <data name="Security_NoAdvisoriesDescription" xml:space="preserve">
+    <value>Es wurden keine Sicherheitshinweise veröffentlicht.</value>
+  </data>
+  <data name="Security_NoDependenciesDescription" xml:space="preserve">
+    <value>Keine Abhängigkeitsinformationen verfügbar.</value>
+  </data>
+  <data name="Security_NoDependenciesScanned" xml:space="preserve">
+    <value>Keine Abhängigkeiten gescannt</value>
+  </data>
+  <data name="Security_NoKnownVulnerabilities" xml:space="preserve">
+    <value>Keine bekannten Schwachstellen</value>
+  </data>
+  <data name="Security_NoScansYet" xml:space="preserve">
+    <value>Noch keine Scans</value>
+  </data>
+  <data name="Security_Overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Security_Publish" xml:space="preserve">
+    <value>Veröffentlichen</value>
+  </data>
+  <data name="Security_Published" xml:space="preserve">
+    <value>Veröffentlicht</value>
+  </data>
+  <data name="Security_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Security_RunSecurityScan" xml:space="preserve">
+    <value>Sicherheitsscan ausführen</value>
+  </data>
+  <data name="Security_SecurityAdvisories" xml:space="preserve">
+    <value>Sicherheitshinweise</value>
+  </data>
+  <data name="Security_SecurityOverview" xml:space="preserve">
+    <value>Sicherheitsübersicht</value>
+  </data>
+  <data name="Security_Severity" xml:space="preserve">
+    <value>Schweregrad</value>
+  </data>
+  <data name="Security_Title" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Security_TotalVulnerabilities" xml:space="preserve">
+    <value>Schwachstellen insgesamt</value>
+  </data>
+  <!-- Packages -->
+  <data name="Packages_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Packages_Install" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="Packages_NoPackages" xml:space="preserve">
+    <value>Keine Pakete</value>
+  </data>
+  <data name="Packages_NoPackagesDescription" xml:space="preserve">
+    <value>Es wurden noch keine Pakete veröffentlicht.</value>
+  </data>
+  <data name="Packages_SearchPlaceholder" xml:space="preserve">
+    <value>Pakete durchsuchen...</value>
+  </data>
+  <data name="Packages_Title" xml:space="preserve">
+    <value>Pakete</value>
+  </data>
+  <data name="Packages_Versions" xml:space="preserve">
+    <value>Versionen</value>
+  </data>
+  <!-- Snippets -->
+  <data name="Snippets_AddFile" xml:space="preserve">
+    <value>Datei hinzufügen</value>
+  </data>
+  <data name="Snippets_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Snippets_CreateSnippet" xml:space="preserve">
+    <value>Snippet erstellen</value>
+  </data>
+  <data name="Snippets_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Snippets_DescriptionPlaceholder" xml:space="preserve">
+    <value>Beschreiben Sie Ihr Snippet...</value>
+  </data>
+  <data name="Snippets_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Snippets_EditSnippet" xml:space="preserve">
+    <value>Snippet bearbeiten</value>
+  </data>
+  <data name="Snippets_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Snippets_FormDescription" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Snippets_FormTitle" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Snippets_NewSnippet" xml:space="preserve">
+    <value>Neues Snippet</value>
+  </data>
+  <data name="Snippets_NoSnippetsDescription" xml:space="preserve">
+    <value>Es wurden noch keine Snippets erstellt.</value>
+  </data>
+  <data name="Snippets_NoSnippetsYet" xml:space="preserve">
+    <value>Noch keine Snippets</value>
+  </data>
+  <data name="Snippets_Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="Snippets_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Snippets_Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Snippets_PublicSnippet" xml:space="preserve">
+    <value>Öffentliches Snippet</value>
+  </data>
+  <data name="Snippets_Title" xml:space="preserve">
+    <value>Snippets</value>
+  </data>
+  <data name="Snippets_TitlePlaceholder" xml:space="preserve">
+    <value>Snippet-Titel eingeben</value>
+  </data>
+  <data name="Snippets_UpdateSnippet" xml:space="preserve">
+    <value>Snippet aktualisieren</value>
+  </data>
+  <!-- Notifications -->
+  <data name="Notif_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Notif_AuthRequired" xml:space="preserve">
+    <value>Authentifizierung erforderlich</value>
+  </data>
+  <data name="Notif_AuthRequiredMessage" xml:space="preserve">
+    <value>Sie müssen angemeldet sein, um Benachrichtigungen anzuzeigen.</value>
+  </data>
+  <data name="Notif_MarkAllRead" xml:space="preserve">
+    <value>Alle als gelesen markieren</value>
+  </data>
+  <data name="Notif_New" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Notif_NoNotifications" xml:space="preserve">
+    <value>Keine Benachrichtigungen</value>
+  </data>
+  <data name="Notif_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Notif_Title" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <data name="Notif_Unread" xml:space="preserve">
+    <value>Ungelesen</value>
+  </data>
+  <!-- Import -->
+  <data name="Import_About" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="Import_AuthRequired" xml:space="preserve">
+    <value>Authentifizierung erforderlich</value>
+  </data>
+  <data name="Import_AuthRequiredMessage" xml:space="preserve">
+    <value>Sie müssen angemeldet sein, um Repositorys zu importieren.</value>
+  </data>
+  <data name="Import_AuthToken" xml:space="preserve">
+    <value>Auth-Token</value>
+  </data>
+  <data name="Import_BeginImport" xml:space="preserve">
+    <value>Import starten</value>
+  </data>
+  <data name="Import_FromExternalSource" xml:space="preserve">
+    <value>Aus externer Quelle</value>
+  </data>
+  <data name="Import_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Import_ImportIssues" xml:space="preserve">
+    <value>Issues importieren</value>
+  </data>
+  <data name="Import_ImportPullRequests" xml:space="preserve">
+    <value>Pull Requests importieren</value>
+  </data>
+  <data name="Import_MakePrivate" xml:space="preserve">
+    <value>Privat machen</value>
+  </data>
+  <data name="Import_Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="Import_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Import_Progress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Import_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Import_RepositoryName" xml:space="preserve">
+    <value>Repository-Name</value>
+  </data>
+  <data name="Import_RepositoryUrl" xml:space="preserve">
+    <value>Repository-URL</value>
+  </data>
+  <data name="Import_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Import_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Import_SourceType" xml:space="preserve">
+    <value>Quelltyp</value>
+  </data>
+  <data name="Import_Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Import_StartingImport" xml:space="preserve">
+    <value>Import wird gestartet...</value>
+  </data>
+  <data name="Import_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <!-- Profile -->
+  <data name="Profile_Activity" xml:space="preserve">
+    <value>Aktivität</value>
+  </data>
+  <data name="Profile_AllActivity" xml:space="preserve">
+    <value>Alle Aktivitäten</value>
+  </data>
+  <data name="Profile_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Profile_EditProfile" xml:space="preserve">
+    <value>Profil bearbeiten</value>
+  </data>
+  <data name="Profile_Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Profile_Less" xml:space="preserve">
+    <value>Weniger</value>
+  </data>
+  <data name="Profile_More" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="Profile_NoActivity" xml:space="preserve">
+    <value>Keine Aktivität</value>
+  </data>
+  <data name="Profile_NoRecentActivity" xml:space="preserve">
+    <value>Keine kürzliche Aktivität</value>
+  </data>
+  <data name="Profile_NoRepositories" xml:space="preserve">
+    <value>Keine Repositorys</value>
+  </data>
+  <data name="Profile_Overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Profile_PullRequests" xml:space="preserve">
+    <value>Pull Requests</value>
+  </data>
+  <data name="Profile_RecentActivity" xml:space="preserve">
+    <value>Letzte Aktivität</value>
+  </data>
+  <data name="Profile_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <!-- Organizations -->
+  <data name="Org_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Org_AddMemberPlaceholder" xml:space="preserve">
+    <value>Mitglied hinzufügen...</value>
+  </data>
+  <data name="Org_AddRepoPlaceholder" xml:space="preserve">
+    <value>Repository hinzufügen...</value>
+  </data>
+  <data name="Org_BackToOrganizations" xml:space="preserve">
+    <value>Zurück zu Organisationen</value>
+  </data>
+  <data name="Org_BackToTeams" xml:space="preserve">
+    <value>Zurück zu Teams</value>
+  </data>
+  <data name="Org_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Org_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Org_CreateOrganization" xml:space="preserve">
+    <value>Organisation erstellen</value>
+  </data>
+  <data name="Org_CreateTeam" xml:space="preserve">
+    <value>Team erstellen</value>
+  </data>
+  <data name="Org_DangerZone" xml:space="preserve">
+    <value>Gefahrenzone</value>
+  </data>
+  <data name="Org_DeleteOrganization" xml:space="preserve">
+    <value>Organisation löschen</value>
+  </data>
+  <data name="Org_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Org_DisplayName" xml:space="preserve">
+    <value>Anzeigename</value>
+  </data>
+  <data name="Org_DisplayNamePlaceholder" xml:space="preserve">
+    <value>Anzeigenamen eingeben</value>
+  </data>
+  <data name="Org_Members" xml:space="preserve">
+    <value>Mitglieder</value>
+  </data>
+  <data name="Org_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Org_NameHint" xml:space="preserve">
+    <value>Organisationsname (wird in URLs verwendet)</value>
+  </data>
+  <data name="Org_NewOrganization" xml:space="preserve">
+    <value>Neue Organisation</value>
+  </data>
+  <data name="Org_NewTeam" xml:space="preserve">
+    <value>Neues Team</value>
+  </data>
+  <data name="Org_NoOrganizations" xml:space="preserve">
+    <value>Keine Organisationen</value>
+  </data>
+  <data name="Org_NoTeams" xml:space="preserve">
+    <value>Keine Teams</value>
+  </data>
+  <data name="Org_NotFound" xml:space="preserve">
+    <value>Organisation nicht gefunden</value>
+  </data>
+  <data name="Org_Permission" xml:space="preserve">
+    <value>Berechtigung</value>
+  </data>
+  <data name="Org_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Org_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Org_SettingsHeader" xml:space="preserve">
+    <value>Organisationseinstellungen</value>
+  </data>
+  <data name="Org_TeamName" xml:space="preserve">
+    <value>Teamname</value>
+  </data>
+  <data name="Org_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Org_Title" xml:space="preserve">
+    <value>Organisationen</value>
+  </data>
+  <!-- Settings -->
+  <data name="Settings_AccessTokens" xml:space="preserve">
+    <value>Zugriffstoken</value>
+  </data>
+  <data name="Settings_AccountSecurity" xml:space="preserve">
+    <value>Kontosicherheit</value>
+  </data>
+  <data name="Settings_AuthRequired" xml:space="preserve">
+    <value>Authentifizierung erforderlich</value>
+  </data>
+  <data name="Settings_AuthRequiredMessage" xml:space="preserve">
+    <value>Sie müssen angemeldet sein, um auf die Einstellungen zuzugreifen.</value>
+  </data>
+  <data name="Settings_AvatarUrl" xml:space="preserve">
+    <value>Avatar-URL</value>
+  </data>
+  <data name="Settings_Bio" xml:space="preserve">
+    <value>Biografie</value>
+  </data>
+  <data name="Settings_ChangePassword" xml:space="preserve">
+    <value>Passwort ändern</value>
+  </data>
+  <data name="Settings_Company" xml:space="preserve">
+    <value>Unternehmen</value>
+  </data>
+  <data name="Settings_ConfirmNewPassword" xml:space="preserve">
+    <value>Neues Passwort bestätigen</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>Aktuelles Passwort</value>
+  </data>
+  <data name="Settings_FullName" xml:space="preserve">
+    <value>Vollständiger Name</value>
+  </data>
+  <data name="Settings_GPGKeys" xml:space="preserve">
+    <value>GPG-Schlüssel</value>
+  </data>
+  <data name="Settings_LinkedAccounts" xml:space="preserve">
+    <value>Verknüpfte Konten</value>
+  </data>
+  <data name="Settings_Location" xml:space="preserve">
+    <value>Standort</value>
+  </data>
+  <data name="Settings_MakeProfilePublic" xml:space="preserve">
+    <value>Profil öffentlich machen</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>Neues Passwort</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <data name="Settings_Passkeys" xml:space="preserve">
+    <value>Passkeys</value>
+  </data>
+  <data name="Settings_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Settings_PublicProfile" xml:space="preserve">
+    <value>Öffentliches Profil</value>
+  </data>
+  <data name="Settings_SSHKeys" xml:space="preserve">
+    <value>SSH-Schlüssel</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>Profil speichern</value>
+  </data>
+  <data name="Settings_Sessions" xml:space="preserve">
+    <value>Sitzungen</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_TwitterUsername" xml:space="preserve">
+    <value>Twitter-Benutzername</value>
+  </data>
+  <data name="Settings_TwoFactorAuth" xml:space="preserve">
+    <value>Zwei-Faktor-Authentifizierung</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>Passwort aktualisieren</value>
+  </data>
+  <data name="Settings_Website" xml:space="preserve">
+    <value>Webseite</value>
+  </data>
+  <!-- Admin -->
+  <data name="Admin_AccessDenied" xml:space="preserve">
+    <value>Zugriff verweigert</value>
+  </data>
+  <data name="Admin_AccessDeniedMessage" xml:space="preserve">
+    <value>Sie haben keine Berechtigung, auf das Admin-Panel zuzugreifen.</value>
+  </data>
+  <data name="Admin_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Admin_Active24h" xml:space="preserve">
+    <value>Aktiv (24 Std.)</value>
+  </data>
+  <data name="Admin_AddNewUser" xml:space="preserve">
+    <value>Neuen Benutzer hinzufügen</value>
+  </data>
+  <data name="Admin_AddSecret" xml:space="preserve">
+    <value>Geheimnis hinzufügen</value>
+  </data>
+  <data name="Admin_AddUser" xml:space="preserve">
+    <value>Benutzer hinzufügen</value>
+  </data>
+  <data name="Admin_AuditLogs" xml:space="preserve">
+    <value>Audit-Protokolle</value>
+  </data>
+  <data name="Admin_AuthRequired" xml:space="preserve">
+    <value>Authentifizierung erforderlich</value>
+  </data>
+  <data name="Admin_AuthRequiredMessage" xml:space="preserve">
+    <value>Sie müssen angemeldet sein, um auf das Admin-Panel zuzugreifen.</value>
+  </data>
+  <data name="Admin_BackToHome" xml:space="preserve">
+    <value>Zurück zur Startseite</value>
+  </data>
+  <data name="Admin_Backups" xml:space="preserve">
+    <value>Sicherungen</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Admin_Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Admin_Database" xml:space="preserve">
+    <value>Datenbank</value>
+  </data>
+  <data name="Admin_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Admin_DownloadBackup" xml:space="preserve">
+    <value>Sicherung herunterladen</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="Admin_EmailNotifications" xml:space="preserve">
+    <value>E-Mail-Benachrichtigungen</value>
+  </data>
+  <data name="Admin_FeatureToggles" xml:space="preserve">
+    <value>Funktionsschalter</value>
+  </data>
+  <data name="Admin_GlobalSecrets" xml:space="preserve">
+    <value>Globale Geheimnisse</value>
+  </data>
+  <data name="Admin_IPAddress" xml:space="preserve">
+    <value>IP-Adresse</value>
+  </data>
+  <data name="Admin_LDAPAuth" xml:space="preserve">
+    <value>LDAP-Authentifizierung</value>
+  </data>
+  <data name="Admin_MergeCommitSigning" xml:space="preserve">
+    <value>Merge-Commit-Signierung</value>
+  </data>
+  <data name="Admin_NoRecentActivity" xml:space="preserve">
+    <value>Keine kürzliche Aktivität</value>
+  </data>
+  <data name="Admin_OAuthSSO" xml:space="preserve">
+    <value>OAuth SSO</value>
+  </data>
+  <data name="Admin_OAuthSSOProviders" xml:space="preserve">
+    <value>OAuth-SSO-Anbieter</value>
+  </data>
+  <data name="Admin_Overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Admin_PushNotifications" xml:space="preserve">
+    <value>Push-Benachrichtigungen</value>
+  </data>
+  <data name="Admin_RecentActivity" xml:space="preserve">
+    <value>Letzte Aktivität</value>
+  </data>
+  <data name="Admin_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Admin_RestoreBackup" xml:space="preserve">
+    <value>Sicherung wiederherstellen</value>
+  </data>
+  <data name="Admin_Role" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="Admin_SSHServer" xml:space="preserve">
+    <value>SSH-Server</value>
+  </data>
+  <data name="Admin_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Admin_SiteBranding" xml:space="preserve">
+    <value>Website-Branding</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Admin_StorageUsed" xml:space="preserve">
+    <value>Verwendeter Speicher</value>
+  </data>
+  <data name="Admin_SystemInformation" xml:space="preserve">
+    <value>Systeminformationen</value>
+  </data>
+  <data name="Admin_SystemSettings" xml:space="preserve">
+    <value>Systemeinstellungen</value>
+  </data>
+  <data name="Admin_Timestamp" xml:space="preserve">
+    <value>Zeitstempel</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin_TotalUsers" xml:space="preserve">
+    <value>Benutzer insgesamt</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Admin_UserManagement" xml:space="preserve">
+    <value>Benutzerverwaltung</value>
+  </data>
+  <data name="Admin_Username" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <!-- Error -->
+  <data name="Error_DevModeDescription" xml:space="preserve">
+    <value>Wenn Sie zur Entwicklungsumgebung wechseln, werden detailliertere Informationen über den aufgetretenen Fehler angezeigt.</value>
+  </data>
+  <data name="Error_DevModeTitle" xml:space="preserve">
+    <value>Entwicklungsmodus</value>
+  </data>
+  <data name="Error_DevModeWarning" xml:space="preserve">
+    <value>Die Entwicklungsumgebung sollte für bereitgestellte Anwendungen nicht aktiviert werden. Sie kann dazu führen, dass sensible Informationen aus Ausnahmen an Endbenutzer angezeigt werden. Für lokales Debugging aktivieren Sie die Entwicklungsumgebung, indem Sie die Umgebungsvariable ASPNETCORE_ENVIRONMENT auf Development setzen und die App neu starten.</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Fehler.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>Anfrage-ID:</value>
+  </data>
+  <data name="Error_Subheading" xml:space="preserve">
+    <value>Bei der Verarbeitung Ihrer Anfrage ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <!-- Not Found -->
+  <data name="NotFound_Message" xml:space="preserve">
+    <value>Der gesuchte Inhalt existiert leider nicht.</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Nicht gefunden</value>
+  </data>
+  <!-- Language names (for the language picker) -->
+  <data name="Language_en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_fr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Language_de" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Language_zh" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language_pt" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Language_ko" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="Language_ru" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Language_it" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_tr" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <!-- PR (new keys) -->
+  <data name="PR_Showing" xml:space="preserve">
+    <value>Anzeige von</value>
+  </data>
+  <data name="PR_ChangedFiles" xml:space="preserve">
+    <value>geänderte Datei</value>
+  </data>
+  <data name="PR_Additions" xml:space="preserve">
+    <value>Hinzufügungen</value>
+  </data>
+  <data name="PR_Deletions" xml:space="preserve">
+    <value>Löschungen</value>
+  </data>
+  <!-- Compare (new keys) -->
+  <data name="Compare_SelectBothBranches" xml:space="preserve">
+    <value>Bitte wählen Sie beide Branches aus.</value>
+  </data>
+  <data name="Compare_RepoNotFound" xml:space="preserve">
+    <value>Repository nicht gefunden.</value>
+  </data>
+  <data name="Compare_NoCommits" xml:space="preserve">
+    <value>Einer oder beide Branches haben keine Commits.</value>
+  </data>
+  <!-- Actions (new keys) -->
+  <data name="Actions_Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Actions_Inactive" xml:space="preserve">
+    <value>Inaktiv</value>
+  </data>
+  <data name="Actions_ClickRunWorkflow" xml:space="preserve">
+    <value>Klicken Sie auf "Run workflow", um einen Workflow aus .github/workflows/ auszuführen</value>
+  </data>
+  <!-- Admin (new keys) -->
+  <data name="Admin_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Admin_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Admin_EnterClientId" xml:space="preserve">
+    <value>Client ID eingeben</value>
+  </data>
+  <data name="Admin_EnterClientSecret" xml:space="preserve">
+    <value>Client Secret eingeben</value>
+  </data>
+  <data name="Admin_SettingsSaved" xml:space="preserve">
+    <value>Einstellungen erfolgreich gespeichert!</value>
+  </data>
+  <!-- Organizations (new keys) -->
+  <data name="Org_AlreadyMember" xml:space="preserve">
+    <value>Benutzer ist bereits Mitglied.</value>
+  </data>
+  <data name="Org_MemberAdded" xml:space="preserve">
+    <value>Mitglied hinzugefügt.</value>
+  </data>
+  <data name="Org_SettingsSaved" xml:space="preserve">
+    <value>Einstellungen gespeichert.</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_InitializePrompt" xml:space="preserve">
+    <value>Initialisieren Sie ein Repository in {0}, um zu beginnen.</value>
+  </data>
+  <data name="Home_NoMatchingSearch" xml:space="preserve">
+    <value>Wir konnten keine Repositories finden, die '{0}' entsprechen</value>
+  </data>
+  <data name="Home_NoDescription" xml:space="preserve">
+    <value>Keine Beschreibung vorhanden.</value>
+  </data>
+  <!-- Login page -->
+  <data name="Login_InvalidCredentials" xml:space="preserve">
+    <value>Ungültiger Benutzername/E-Mail oder Passwort</value>
+  </data>
+  <data name="Login_Error" xml:space="preserve">
+    <value>Bei der Anmeldung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Login_InvalidRecoveryCode" xml:space="preserve">
+    <value>Ungültiger Wiederherstellungscode. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Login_InvalidAuthCode" xml:space="preserve">
+    <value>Ungültiger Authentifizierungscode. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Login_VerificationError" xml:space="preserve">
+    <value>Bei der Überprüfung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Login_SessionError" xml:space="preserve">
+    <value>Sitzung konnte nicht erstellt werden.</value>
+  </data>
+  <data name="Login_PasskeyFailed" xml:space="preserve">
+    <value>Passkey-Überprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Login_PasskeyAuthFailed" xml:space="preserve">
+    <value>Passkey-Authentifizierung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Login_SignInWith" xml:space="preserve">
+    <value>Anmelden mit {0}</value>
+  </data>
+  <data name="Login_RecoveryCode" xml:space="preserve">
+    <value>Wiederherstellungscode</value>
+  </data>
+  <data name="Login_RecoveryCodePlaceholder" xml:space="preserve">
+    <value>8-stelligen Wiederherstellungscode eingeben</value>
+  </data>
+  <data name="Login_RecoveryCodeHelp" xml:space="preserve">
+    <value>Geben Sie einen Ihrer Wiederherstellungscodes ein.</value>
+  </data>
+  <data name="Login_AuthenticationCode" xml:space="preserve">
+    <value>Authentifizierungscode</value>
+  </data>
+  <data name="Login_AuthCodeHelp" xml:space="preserve">
+    <value>Geben Sie den 6-stelligen Code Ihrer Authenticator-App ein.</value>
+  </data>
+  <data name="Login_UsePasskey" xml:space="preserve">
+    <value>Passkey verwenden</value>
+  </data>
+  <data name="Login_UseAuthenticatorInstead" xml:space="preserve">
+    <value>Stattdessen Authenticator-Code verwenden</value>
+  </data>
+  <data name="Login_BackToLogin" xml:space="preserve">
+    <value>Zurück zur Anmeldung</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>Noch kein Konto?</value>
+  </data>
+  <data name="Login_UsernamePlaceholder" xml:space="preserve">
+    <value>Benutzername oder E-Mail eingeben</value>
+  </data>
+  <data name="Login_PasswordPlaceholder" xml:space="preserve">
+    <value>Passwort eingeben</value>
+  </data>
+  <!-- Import page (new keys) -->
+  <data name="Import_GitUrl" xml:space="preserve">
+    <value>Git-URL (nur Code)</value>
+  </data>
+  <data name="Import_GitHub" xml:space="preserve">
+    <value>GitHub (mit optionalen Issues/PRs)</value>
+  </data>
+  <data name="Import_GitLab" xml:space="preserve">
+    <value>GitLab (mit optionalen Issues/PRs)</value>
+  </data>
+  <data name="Import_Bitbucket" xml:space="preserve">
+    <value>Bitbucket (mit optionalen Issues)</value>
+  </data>
+  <data name="Import_Gitea" xml:space="preserve">
+    <value>Gitea / Forgejo / Gogs (mit optionalen Issues/PRs)</value>
+  </data>
+  <data name="Import_GitHubExample" xml:space="preserve">
+    <value>z.B., https://github.com/owner/repo</value>
+  </data>
+  <data name="Import_GitLabExample" xml:space="preserve">
+    <value>z.B., https://gitlab.com/owner/repo</value>
+  </data>
+  <data name="Import_BitbucketExample" xml:space="preserve">
+    <value>z.B., https://bitbucket.org/owner/repo</value>
+  </data>
+  <data name="Import_GiteaExample" xml:space="preserve">
+    <value>z.B., https://gitea.example.com/owner/repo</value>
+  </data>
+  <data name="Import_GitUrlExample" xml:space="preserve">
+    <value>Jede gültige Git-URL (HTTPS oder SSH)</value>
+  </data>
+  <data name="Import_RepoNameHelp" xml:space="preserve">
+    <value>Der Name für das neue lokale Repository</value>
+  </data>
+  <data name="Import_AuthTokenHelp" xml:space="preserve">
+    <value>Erforderlich für private Repositories. Verwenden Sie einen persönlichen Zugriffstoken mit Lesezugriff.</value>
+  </data>
+  <data name="Import_AuthTokenPlaceholder" xml:space="preserve">
+    <value>Persönlicher Zugriffstoken für private Repos</value>
+  </data>
+  <data name="Import_EnterUrl" xml:space="preserve">
+    <value>Bitte geben Sie eine Repository-URL ein.</value>
+  </data>
+  <data name="Import_EnterName" xml:space="preserve">
+    <value>Bitte geben Sie einen Repository-Namen ein.</value>
+  </data>
+  <data name="Import_FailedToStart" xml:space="preserve">
+    <value>Import konnte nicht gestartet werden: {0}</value>
+  </data>
+  <data name="Import_StatusPending" xml:space="preserve">
+    <value>Ausstehend</value>
+  </data>
+  <data name="Import_StatusCloning" xml:space="preserve">
+    <value>Klonen</value>
+  </data>
+  <data name="Import_StatusImportingIssues" xml:space="preserve">
+    <value>Issues importieren</value>
+  </data>
+  <data name="Import_StatusImportingPRs" xml:space="preserve">
+    <value>PRs importieren</value>
+  </data>
+  <data name="Import_StatusCompleted" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="Import_StatusFailed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Import_AboutDescription" xml:space="preserve">
+    <value>Importieren Sie Repositories von GitHub, GitLab, Bitbucket oder einer beliebigen Git-URL. Das Repository wird mit seinem vollständigen Verlauf geklont.</value>
+  </data>
+  <data name="Import_AboutInclude" xml:space="preserve">
+    <value>GitHub / GitLab-Importe können auch Folgendes enthalten:</value>
+  </data>
+  <data name="Import_AboutIssues" xml:space="preserve">
+    <value>Issues mit ihren Beschreibungen und Status</value>
+  </data>
+  <data name="Import_AboutPRs" xml:space="preserve">
+    <value>Pull Requests / Merge Requests (als Issues importiert)</value>
+  </data>
+  <data name="Import_AboutPrivate" xml:space="preserve">
+    <value>Für private Repositories geben Sie einen persönlichen Zugriffstoken mit den entsprechenden Leseberechtigungen an.</value>
+  </data>
+  <!-- Environments -->
+  <data name="Env_Title" xml:space="preserve">
+    <value>Umgebungen</value>
+  </data>
+  <data name="Env_Repositories" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Env_NewEnvironment" xml:space="preserve">
+    <value>Neue Umgebung</value>
+  </data>
+  <data name="Env_RequiredReviewers" xml:space="preserve">
+    <value>Erforderliche Prüfer:</value>
+  </data>
+  <data name="Env_WaitTimer" xml:space="preserve">
+    <value>Wartezeit:</value>
+  </data>
+  <data name="Env_WaitTimerMin" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="Env_Branches" xml:space="preserve">
+    <value>Branches:</value>
+  </data>
+  <data name="Env_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Env_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Env_Ref" xml:space="preserve">
+    <value>Ref</value>
+  </data>
+  <data name="Env_Creator" xml:space="preserve">
+    <value>Ersteller</value>
+  </data>
+  <data name="Env_Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Env_Approve" xml:space="preserve">
+    <value>Genehmigen</value>
+  </data>
+  <data name="Env_Reject" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="Env_NoDeployments" xml:space="preserve">
+    <value>Noch keine Bereitstellungen vorhanden.</value>
+  </data>
+  <data name="Env_NoEnvironments" xml:space="preserve">
+    <value>Noch keine Umgebungen konfiguriert.</value>
+  </data>
+  <data name="Env_NoEnvironmentsDescription" xml:space="preserve">
+    <value>Mit Umgebungen können Sie Bereitstellungsziele mit Schutzregeln wie erforderlichen Prüfern und Wartezeiten konfigurieren.</value>
+  </data>
+  <data name="Env_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Env_NamePlaceholder" xml:space="preserve">
+    <value>z. B. production, staging</value>
+  </data>
+  <data name="Env_UrlOptional" xml:space="preserve">
+    <value>URL (optional)</value>
+  </data>
+  <data name="Env_WaitTimerMinutes" xml:space="preserve">
+    <value>Wartezeit (Minuten)</value>
+  </data>
+  <data name="Env_RequireApproval" xml:space="preserve">
+    <value>Genehmigung erforderlich</value>
+  </data>
+  <data name="Env_RequiredReviewersInput" xml:space="preserve">
+    <value>Erforderliche Prüfer (kommagetrennte Benutzernamen)</value>
+  </data>
+  <data name="Env_AllowedBranches" xml:space="preserve">
+    <value>Erlaubte Branches (kommagetrennt, leer = alle)</value>
+  </data>
+  <!-- Secret Scanning -->
+  <data name="SecretScan_Title" xml:space="preserve">
+    <value>Geheimnis-Scanning</value>
+  </data>
+  <data name="SecretScan_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SecretScan_Open" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="SecretScan_Resolved" xml:space="preserve">
+    <value>Behoben</value>
+  </data>
+  <data name="SecretScan_FullScan" xml:space="preserve">
+    <value>Vollständiger Scan</value>
+  </data>
+  <data name="SecretScan_Scanning" xml:space="preserve">
+    <value>Wird gescannt...</value>
+  </data>
+  <data name="SecretScan_NoSecrets" xml:space="preserve">
+    <value>Keine Geheimnisse erkannt</value>
+  </data>
+  <data name="SecretScan_NoSecretsDescription" xml:space="preserve">
+    <value>Das Geheimnis-Scanning überprüft Ihren Code auf versehentlich committete Anmeldedaten wie API-Schlüssel, Token und Passwörter.</value>
+  </data>
+  <data name="SecretScan_Line" xml:space="preserve">
+    <value>Zeile</value>
+  </data>
+  <data name="SecretScan_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="SecretScan_ResolvedBy" xml:space="preserve">
+    <value>Behoben von</value>
+  </data>
+  <data name="SecretScan_On" xml:space="preserve">
+    <value>am</value>
+  </data>
+  <data name="SecretScan_MarkResolved" xml:space="preserve">
+    <value>Als behoben markieren</value>
+  </data>
+  <data name="SecretScan_MarkFalsePositive" xml:space="preserve">
+    <value>Als Fehlalarm markieren</value>
+  </data>
+  <!-- Traffic / Insights -->
+  <data name="Traffic_Title" xml:space="preserve">
+    <value>Datenverkehr</value>
+  </data>
+  <data name="Traffic_Clones14Days" xml:space="preserve">
+    <value>Klone (14 Tage)</value>
+  </data>
+  <data name="Traffic_UniqueCloners" xml:space="preserve">
+    <value>Eindeutige Kloner</value>
+  </data>
+  <data name="Traffic_PageViews" xml:space="preserve">
+    <value>Seitenaufrufe</value>
+  </data>
+  <data name="Traffic_UniqueVisitors" xml:space="preserve">
+    <value>Eindeutige Besucher</value>
+  </data>
+  <data name="Traffic_Clones" xml:space="preserve">
+    <value>Klone</value>
+  </data>
+  <data name="Traffic_NoData" xml:space="preserve">
+    <value>Noch keine Verkehrsdaten verfügbar. Verkehrsdaten werden erfasst, wenn Benutzer Repository-Seiten klonen, abrufen oder anzeigen.</value>
+  </data>
+  <data name="Traffic_TopReferrers" xml:space="preserve">
+    <value>Top-Verweiser</value>
+  </data>
+  <data name="Traffic_Referrer" xml:space="preserve">
+    <value>Verweiser</value>
+  </data>
+  <data name="Traffic_Views" xml:space="preserve">
+    <value>Aufrufe</value>
+  </data>
+  <data name="Traffic_PopularContent" xml:space="preserve">
+    <value>Beliebte Inhalte</value>
+  </data>
+  <data name="Traffic_Path" xml:space="preserve">
+    <value>Pfad</value>
+  </data>
+  <!-- Cherry-pick / Revert -->
+  <data name="CherryPick_Title" xml:space="preserve">
+    <value>Cherry-pick nach...</value>
+  </data>
+  <data name="Revert_Title" xml:space="preserve">
+    <value>Rückgängig machen</value>
+  </data>
+  <data name="PR_MergedBy" xml:space="preserve">
+    <value>Zusammengeführt von</value>
+  </data>
+  <!-- Issue Transfer -->
+  <data name="Issues_TransferIssue" xml:space="preserve">
+    <value>Issue übertragen</value>
+  </data>
+  <data name="Issues_TransferDescription" xml:space="preserve">
+    <value>Dieses Issue in ein anderes Repository verschieben. Kommentare und passende Labels werden kopiert.</value>
+  </data>
+  <data name="Issues_TargetRepository" xml:space="preserve">
+    <value>Ziel-Repository</value>
+  </data>
+  <data name="Issues_TargetRepoPlaceholder" xml:space="preserve">
+    <value>z.B. MeinAnderesRepo</value>
+  </data>
+  <!-- Contributing / Download -->
+  <data name="Issues_ContributingAlert" xml:space="preserve">
+    <value>Bitte lesen Sie die Beitragsrichtlinien, bevor Sie ein Issue erstellen.</value>
+  </data>
+  <data name="Issues_ViewContributing" xml:space="preserve">
+    <value>Beitragsrichtlinien anzeigen</value>
+  </data>
+  <!-- Pulse page -->
+  <data name="Pulse_Title" xml:space="preserve">
+    <value>Pulse</value>
+  </data>
+  <data name="Pulse_Last7Days" xml:space="preserve">
+    <value>Pulse — letzte 7 Tage</value>
+  </data>
+  <data name="Pulse_PRsMerged" xml:space="preserve">
+    <value>PRs zusammengeführt</value>
+  </data>
+  <data name="Pulse_IssuesOpened" xml:space="preserve">
+    <value>Issues eröffnet</value>
+  </data>
+  <data name="Pulse_IssuesClosed" xml:space="preserve">
+    <value>Issues geschlossen</value>
+  </data>
+  <data name="Pulse_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Pulse_TopContributors" xml:space="preserve">
+    <value>Top-Beitragende diese Woche</value>
+  </data>
+  <data name="Pulse_Contributor" xml:space="preserve">
+    <value>Beitragender</value>
+  </data>
+  <data name="Pulse_ActiveBranches" xml:space="preserve">
+    <value>Aktive Branches</value>
+  </data>
+  <data name="Pulse_Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Pulse_LastCommit" xml:space="preserve">
+    <value>Letzter Commit</value>
+  </data>
+  <data name="Pulse_Ahead" xml:space="preserve">
+    <value>Voraus</value>
+  </data>
+  <data name="Pulse_RecentActivity" xml:space="preserve">
+    <value>Letzte Aktivität</value>
+  </data>
+  <data name="Pulse_NoActivity" xml:space="preserve">
+    <value>Keine Aktivität in den letzten 7 Tagen.</value>
+  </data>
+  <!-- Keyboard shortcuts -->
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <data name="Shortcuts_FocusSearch" xml:space="preserve">
+    <value>Suche fokussieren</value>
+  </data>
+  <data name="Shortcuts_ShowHelp" xml:space="preserve">
+    <value>Diese Hilfe anzeigen</value>
+  </data>
+  <data name="Shortcuts_GoHome" xml:space="preserve">
+    <value>Zur Startseite</value>
+  </data>
+  <data name="Shortcuts_GoIssues" xml:space="preserve">
+    <value>Zu Issues</value>
+  </data>
+  <data name="Shortcuts_GoPRs" xml:space="preserve">
+    <value>Zu Pull Requests</value>
+  </data>
+  <data name="Shortcuts_GoActions" xml:space="preserve">
+    <value>Zu Actions</value>
+  </data>
+  <data name="Shortcuts_GoSettings" xml:space="preserve">
+    <value>Zu Einstellungen</value>
+  </data>
+  <data name="Shortcuts_GoNotifications" xml:space="preserve">
+    <value>Zu Benachrichtigungen</value>
+  </data>
+  <data name="Shortcuts_CloseModal" xml:space="preserve">
+    <value>Modal schließen / Eingabe verlassen</value>
+  </data>
+  <!-- Dependabot settings -->
+  <data name="Depbot_Title" xml:space="preserve">
+    <value>Dependabot — Automatische Abhängigkeitsaktualisierungen</value>
+  </data>
+  <data name="Depbot_Description" xml:space="preserve">
+    <value>Automatisch nach veralteten Abhängigkeiten suchen und Pull Requests zur Aktualisierung erstellen.</value>
+  </data>
+  <data name="Depbot_Ecosystem" xml:space="preserve">
+    <value>Ökosystem</value>
+  </data>
+  <data name="Depbot_Schedule" xml:space="preserve">
+    <value>Zeitplan</value>
+  </data>
+  <data name="Depbot_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Depbot_LastRun" xml:space="preserve">
+    <value>Letzter Lauf</value>
+  </data>
+  <data name="Depbot_Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Depbot_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Depbot_Never" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="Depbot_Daily" xml:space="preserve">
+    <value>Täglich</value>
+  </data>
+  <data name="Depbot_Weekly" xml:space="preserve">
+    <value>Wöchentlich</value>
+  </data>
+  <data name="Depbot_Monthly" xml:space="preserve">
+    <value>Monatlich</value>
+  </data>
+  <data name="Depbot_Enable" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <!-- Release editing -->
+  <data name="Release_NotesPlaceholder" xml:space="preserve">
+    <value>Versionshinweise (Markdown)</value>
+  </data>
+  <data name="Release_Draft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="Release_PreRelease" xml:space="preserve">
+    <value>Vorabversion</value>
+  </data>
+  <!-- Saved replies / Batch / Squash -->
+  <data name="SavedReply_Insert" xml:space="preserve">
+    <value>Gespeicherte Antworten</value>
+  </data>
+  <data name="Issues_BatchSelect" xml:space="preserve">
+    <value>Stapelauswahl</value>
+  </data>
+  <data name="Issues_Selected" xml:space="preserve">
+    <value>ausgewählt</value>
+  </data>
+  <data name="Issues_CloseSelected" xml:space="preserve">
+    <value>Ausgewählte schließen</value>
+  </data>
+  <data name="Issues_ReopenSelected" xml:space="preserve">
+    <value>Ausgewählte wiedereröffnen</value>
+  </data>
+  <data name="PR_SquashMessagePlaceholder" xml:space="preserve">
+    <value>Benutzerdefinierte Squash-Commit-Nachricht (optional)</value>
+  </data>
+  <!-- Branch delete -->
+  <data name="PR_DeleteBranchAfterMerge" xml:space="preserve">
+    <value>Quellbranch nach dem Zusammenführen löschen</value>
+  </data>
+  <!-- IDE-Layout -->
+  <data name="Ide_BackToRepo" xml:space="preserve">
+    <value>Zurück zum Repository</value>
+  </data>
+  <data name="Ide_NewBranch" xml:space="preserve">
+    <value>Neuer Branch</value>
+  </data>
+  <data name="Ide_ToggleTheme" xml:space="preserve">
+    <value>Design umschalten</value>
+  </data>
+  <data name="Ide_CreateNewBranch" xml:space="preserve">
+    <value>Neuen Branch erstellen</value>
+  </data>
+  <data name="Ide_BranchFrom" xml:space="preserve">
+    <value>Branch von</value>
+  </data>
+  <data name="Ide_NewBranchName" xml:space="preserve">
+    <value>Name des neuen Branches</value>
+  </data>
+  <data name="Ide_BranchNameRequired" xml:space="preserve">
+    <value>Der Branch-Name ist erforderlich.</value>
+  </data>
+  <data name="Ide_CreateBranch" xml:space="preserve">
+    <value>Branch erstellen</value>
+  </data>
+  <!-- IDE-Seitenleiste -->
+  <data name="Ide_Explorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Ide_Search" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Ide_SourceControl" xml:space="preserve">
+    <value>Quellcodeverwaltung</value>
+  </data>
+  <data name="Ide_Outline" xml:space="preserve">
+    <value>Gliederung</value>
+  </data>
+  <data name="Ide_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Ide_NoChanges" xml:space="preserve">
+    <value>Keine Änderungen</value>
+  </data>
+  <data name="Ide_ClickViewDiff" xml:space="preserve">
+    <value>Klicken, um Unterschiede anzuzeigen</value>
+  </data>
+  <data name="Ide_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Ide_OpenFileOutline" xml:space="preserve">
+    <value>Öffnen Sie eine Datei, um ihre Gliederung zu sehen</value>
+  </data>
+  <data name="Ide_NoSymbolsFound" xml:space="preserve">
+    <value>Keine Symbole gefunden</value>
+  </data>
+  <!-- IDE-Tabs und Aktionen -->
+  <data name="Ide_TogglePreview" xml:space="preserve">
+    <value>Vorschau umschalten</value>
+  </data>
+  <data name="Ide_ShowGitBlame" xml:space="preserve">
+    <value>Git Blame anzeigen</value>
+  </data>
+  <data name="Ide_HideGitBlame" xml:space="preserve">
+    <value>Git Blame ausblenden</value>
+  </data>
+  <data name="Ide_FileHistory" xml:space="preserve">
+    <value>Dateiverlauf</value>
+  </data>
+  <data name="Ide_ToggleMinimap" xml:space="preserve">
+    <value>Minimap umschalten</value>
+  </data>
+  <data name="Ide_SplitEditor" xml:space="preserve">
+    <value>Editor teilen</value>
+  </data>
+  <data name="Ide_CloseSplit" xml:space="preserve">
+    <value>Teilung schließen</value>
+  </data>
+  <!-- IDE-Willkommen -->
+  <data name="Ide_WebIde" xml:space="preserve">
+    <value>Web IDE</value>
+  </data>
+  <data name="Ide_WelcomeMessage" xml:space="preserve">
+    <value>Öffnen Sie eine Datei vom Explorer oder drücken Sie</value>
+  </data>
+  <data name="Ide_ToGetStarted" xml:space="preserve">
+    <value>um zu beginnen</value>
+  </data>
+  <data name="Ide_Commands" xml:space="preserve">
+    <value>Befehle</value>
+  </data>
+  <data name="Ide_QuickOpen" xml:space="preserve">
+    <value>Schnellöffnung</value>
+  </data>
+  <data name="Ide_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Ide_Shortcuts" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <!-- IDE-Editor -->
+  <data name="Ide_Loading" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="Ide_Diff" xml:space="preserve">
+    <value>Unterschiede</value>
+  </data>
+  <data name="Ide_Preview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="Ide_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <!-- IDE-Unterer Bereich -->
+  <data name="Ide_Commits" xml:space="preserve">
+    <value>Commits</value>
+  </data>
+  <data name="Ide_Graph" xml:space="preserve">
+    <value>Graph</value>
+  </data>
+  <data name="Ide_NoCommits" xml:space="preserve">
+    <value>Keine Commits</value>
+  </data>
+  <data name="Ide_NewTerminal" xml:space="preserve">
+    <value>Neues Terminal</value>
+  </data>
+  <data name="Ide_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Ide_NoHistoryFound" xml:space="preserve">
+    <value>Kein Verlauf gefunden</value>
+  </data>
+  <!-- IDE-Statusleiste -->
+  <data name="Ide_Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Ide_UnsavedChanges" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen</value>
+  </data>
+  <data name="Ide_CursorPosition" xml:space="preserve">
+    <value>Cursorposition</value>
+  </data>
+  <data name="Ide_Selection" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
+  <data name="Ide_Selected" xml:space="preserve">
+    <value>ausgewählt</value>
+  </data>
+  <data name="Ide_ToggleWordWrap" xml:space="preserve">
+    <value>Zeilenumbruch umschalten</value>
+  </data>
+  <data name="Ide_WrapOn" xml:space="preserve">
+    <value>Umbruch: Ein</value>
+  </data>
+  <data name="Ide_WrapOff" xml:space="preserve">
+    <value>Umbruch: Aus</value>
+  </data>
+  <data name="Ide_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Ide_Encoding" xml:space="preserve">
+    <value>Kodierung</value>
+  </data>
+  <data name="Ide_ZenMode" xml:space="preserve">
+    <value>Zen-Modus</value>
+  </data>
+  <data name="Ide_KeyboardShortcuts" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <data name="Ide_Change" xml:space="preserve">
+    <value>Änderung(en)</value>
+  </data>
+  <!-- IDE-Tab-Leiste -->
+  <data name="Ide_NoFilesOpen" xml:space="preserve">
+    <value>Keine Dateien geöffnet</value>
+  </data>
+  <data name="Ide_ScrollLeft" xml:space="preserve">
+    <value>Nach links scrollen</value>
+  </data>
+  <data name="Ide_ScrollRight" xml:space="preserve">
+    <value>Nach rechts scrollen</value>
+  </data>
+  <data name="Ide_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Ide_PinTab" xml:space="preserve">
+    <value>Tab anheften</value>
+  </data>
+  <data name="Ide_UnpinTab" xml:space="preserve">
+    <value>Tab lösen</value>
+  </data>
+  <data name="Ide_CloseTab" xml:space="preserve">
+    <value>Tab schließen</value>
+  </data>
+  <data name="Ide_CloseOtherTabs" xml:space="preserve">
+    <value>Andere Tabs schließen</value>
+  </data>
+  <data name="Ide_CloseTabsToRight" xml:space="preserve">
+    <value>Tabs rechts schließen</value>
+  </data>
+  <data name="Ide_CloseSavedTabs" xml:space="preserve">
+    <value>Gespeicherte Tabs schließen</value>
+  </data>
+  <!-- IDE-Dateibaum -->
+  <data name="Ide_FilterFiles" xml:space="preserve">
+    <value>Dateien filtern...</value>
+  </data>
+  <data name="Ide_NewFile" xml:space="preserve">
+    <value>Neue Datei</value>
+  </data>
+  <data name="Ide_NewFolder" xml:space="preserve">
+    <value>Neuer Ordner</value>
+  </data>
+  <data name="Ide_Rename" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="Ide_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Ide_Modified" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <!-- IDE-Einstellungen -->
+  <data name="Ide_EditorSettings" xml:space="preserve">
+    <value>Editor-Einstellungen</value>
+  </data>
+  <data name="Ide_FontFamily" xml:space="preserve">
+    <value>Schriftfamilie</value>
+  </data>
+  <data name="Ide_FontSize" xml:space="preserve">
+    <value>Schriftgröße</value>
+  </data>
+  <data name="Ide_TabSize" xml:space="preserve">
+    <value>Tab-Größe</value>
+  </data>
+  <data name="Ide_WordWrap" xml:space="preserve">
+    <value>Zeilenumbruch</value>
+  </data>
+  <data name="Ide_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Ide_On" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="Ide_WordWrapColumn" xml:space="preserve">
+    <value>Zeilenumbruch-Spalte</value>
+  </data>
+  <data name="Ide_Minimap" xml:space="preserve">
+    <value>Minimap</value>
+  </data>
+  <data name="Ide_Visible" xml:space="preserve">
+    <value>Sichtbar</value>
+  </data>
+  <data name="Ide_Hidden" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="Ide_LineNumbers" xml:space="preserve">
+    <value>Zeilennummern</value>
+  </data>
+  <data name="Ide_RenderWhitespace" xml:space="preserve">
+    <value>Leerzeichen anzeigen</value>
+  </data>
+  <data name="Ide_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Ide_Boundary" xml:space="preserve">
+    <value>Grenze</value>
+  </data>
+  <data name="Ide_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Ide_CodeFolding" xml:space="preserve">
+    <value>Code-Faltung</value>
+  </data>
+  <data name="Ide_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Ide_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Ide_StickyScroll" xml:space="preserve">
+    <value>Fixiertes Scrollen</value>
+  </data>
+  <data name="Ide_BracketPairGuides" xml:space="preserve">
+    <value>Klammerpaare-Hilfslinien</value>
+  </data>
+  <data name="Ide_FontLigatures" xml:space="preserve">
+    <value>Schriftligaturen</value>
+  </data>
+  <data name="Ide_FormatOnPaste" xml:space="preserve">
+    <value>Beim Einfügen formatieren</value>
+  </data>
+  <data name="Ide_AutoSave" xml:space="preserve">
+    <value>Automatisch speichern</value>
+  </data>
+  <data name="Ide_AutoSaveDelay" xml:space="preserve">
+    <value>Verzögerung beim automatischen Speichern</value>
+  </data>
+  <!-- IDE-Befehlspalette -->
+  <data name="Ide_TypeCommand" xml:space="preserve">
+    <value>Befehl eingeben...</value>
+  </data>
+  <data name="Ide_NoMatchingCommands" xml:space="preserve">
+    <value>Keine passenden Befehle</value>
+  </data>
+  <data name="Ide_CmdQuickOpen" xml:space="preserve">
+    <value>Datei schnell öffnen</value>
+  </data>
+  <data name="Ide_CmdSearchFiles" xml:space="preserve">
+    <value>In Dateien suchen</value>
+  </data>
+  <data name="Ide_CmdToggleTerminal" xml:space="preserve">
+    <value>Terminal umschalten</value>
+  </data>
+  <data name="Ide_CmdToggleSplit" xml:space="preserve">
+    <value>Geteilten Editor umschalten</value>
+  </data>
+  <data name="Ide_CmdToggleTheme" xml:space="preserve">
+    <value>Design umschalten (Hell/Dunkel)</value>
+  </data>
+  <data name="Ide_CmdShowBlame" xml:space="preserve">
+    <value>Git Blame anzeigen</value>
+  </data>
+  <data name="Ide_CmdHideBlame" xml:space="preserve">
+    <value>Git Blame ausblenden</value>
+  </data>
+  <data name="Ide_CmdFileHistory" xml:space="preserve">
+    <value>Dateiverlauf anzeigen</value>
+  </data>
+  <data name="Ide_CmdFindReplace" xml:space="preserve">
+    <value>Suchen und Ersetzen im Editor</value>
+  </data>
+  <data name="Ide_CmdGoToLine" xml:space="preserve">
+    <value>Gehe zu Zeile</value>
+  </data>
+  <data name="Ide_CmdToggleMinimap" xml:space="preserve">
+    <value>Minimap umschalten</value>
+  </data>
+  <data name="Ide_CmdCloseTab" xml:space="preserve">
+    <value>Aktuellen Tab schließen</value>
+  </data>
+  <data name="Ide_CmdCloseAllTabs" xml:space="preserve">
+    <value>Alle Tabs schließen</value>
+  </data>
+  <data name="Ide_CmdSourceControl" xml:space="preserve">
+    <value>Quellcodeverwaltung öffnen</value>
+  </data>
+  <data name="Ide_CmdOutline" xml:space="preserve">
+    <value>Gliederung öffnen</value>
+  </data>
+  <data name="Ide_CmdSettings" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="Ide_CmdExplorer" xml:space="preserve">
+    <value>Datei-Explorer öffnen</value>
+  </data>
+  <data name="Ide_CmdZenMode" xml:space="preserve">
+    <value>Zen-Modus umschalten</value>
+  </data>
+  <data name="Ide_CmdWordWrap" xml:space="preserve">
+    <value>Zeilenumbruch umschalten</value>
+  </data>
+  <data name="Ide_CmdFoldAll" xml:space="preserve">
+    <value>Alle Bereiche falten</value>
+  </data>
+  <data name="Ide_CmdUnfoldAll" xml:space="preserve">
+    <value>Alle Bereiche entfalten</value>
+  </data>
+  <data name="Ide_CmdShortcuts" xml:space="preserve">
+    <value>Tastenkürzel anzeigen</value>
+  </data>
+  <data name="Ide_CmdToggleAutoSave" xml:space="preserve">
+    <value>Automatisches Speichern umschalten</value>
+  </data>
+  <!-- IDE-Tastenkürzel-Hilfe -->
+  <data name="Ide_ShortGeneral" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Ide_ShortCommandPalette" xml:space="preserve">
+    <value>Befehlspalette</value>
+  </data>
+  <data name="Ide_ShortQuickOpen" xml:space="preserve">
+    <value>Datei schnell öffnen</value>
+  </data>
+  <data name="Ide_ShortSearchFiles" xml:space="preserve">
+    <value>In Dateien suchen</value>
+  </data>
+  <data name="Ide_ShortToggleTerminal" xml:space="preserve">
+    <value>Terminal umschalten</value>
+  </data>
+  <data name="Ide_ShortShowHelp" xml:space="preserve">
+    <value>Diese Hilfe anzeigen</value>
+  </data>
+  <data name="Ide_ShortEditor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Ide_ShortSave" xml:space="preserve">
+    <value>Speichern (im Editor)</value>
+  </data>
+  <data name="Ide_ShortFind" xml:space="preserve">
+    <value>In Datei suchen</value>
+  </data>
+  <data name="Ide_ShortFindReplace" xml:space="preserve">
+    <value>Suchen und Ersetzen</value>
+  </data>
+  <data name="Ide_ShortGoToLine" xml:space="preserve">
+    <value>Gehe zu Zeile</value>
+  </data>
+  <data name="Ide_ShortSelectNext" xml:space="preserve">
+    <value>Nächstes Vorkommen auswählen</value>
+  </data>
+  <data name="Ide_ShortToggleComment" xml:space="preserve">
+    <value>Kommentar umschalten</value>
+  </data>
+  <data name="Ide_ShortMoveLine" xml:space="preserve">
+    <value>Zeile nach oben/unten verschieben</value>
+  </data>
+  <data name="Ide_ShortDeleteLine" xml:space="preserve">
+    <value>Zeile löschen</value>
+  </data>
+  <data name="Ide_ShortNavigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="Ide_ShortSwitchTab" xml:space="preserve">
+    <value>Tab wechseln (Browser)</value>
+  </data>
+  <data name="Ide_ShortCloseTab" xml:space="preserve">
+    <value>Tab schließen (Browser)</value>
+  </data>
+  <data name="Ide_ShortView" xml:space="preserve">
+    <value>Ansicht</value>
+  </data>
+  <data name="Ide_ShortZenMode" xml:space="preserve">
+    <value>Ablenkungsfreies Bearbeiten (Esc zum Beenden)</value>
+  </data>
+  <data name="Ide_ShortFoldAll" xml:space="preserve">
+    <value>Alles falten (Monaco integriert)</value>
+  </data>
+  <data name="Ide_ShortUnfoldAll" xml:space="preserve">
+    <value>Alles entfalten (Monaco integriert)</value>
+  </data>
+  <data name="Ide_ShortFoldRegion" xml:space="preserve">
+    <value>Bereich falten</value>
+  </data>
+  <data name="Ide_ShortUnfoldRegion" xml:space="preserve">
+    <value>Bereich entfalten</value>
+  </data>
+  <!-- IDE-Suchpanel -->
+  <data name="Ide_ToggleReplace" xml:space="preserve">
+    <value>Ersetzen umschalten</value>
+  </data>
+  <data name="Ide_SearchInFiles" xml:space="preserve">
+    <value>In Dateien suchen...</value>
+  </data>
+  <data name="Ide_ReplaceWith" xml:space="preserve">
+    <value>Ersetzen durch...</value>
+  </data>
+  <data name="Ide_FileExtFilter" xml:space="preserve">
+    <value>Dateiendungsfilter (z.B. .cs)</value>
+  </data>
+  <data name="Ide_Searching" xml:space="preserve">
+    <value>Suche läuft...</value>
+  </data>
+  <data name="Ide_NoResults" xml:space="preserve">
+    <value>Keine Ergebnisse gefunden</value>
+  </data>
+  <data name="Ide_ReplaceAll" xml:space="preserve">
+    <value>Alle ersetzen</value>
+  </data>
+  <data name="Ide_ReplaceAllInFile" xml:space="preserve">
+    <value>Alle in dieser Datei ersetzen</value>
+  </data>
+  <!-- IDE-Schnellöffnung -->
+  <data name="Ide_SearchFilesByName" xml:space="preserve">
+    <value>Dateien nach Namen suchen...</value>
+  </data>
+  <data name="Ide_NoMatchingFiles" xml:space="preserve">
+    <value>Keine passenden Dateien gefunden</value>
+  </data>
+  <!-- IDE-Commit-Panel -->
+  <data name="Ide_NoChangesToCommit" xml:space="preserve">
+    <value>Keine Änderungen zum Committen</value>
+  </data>
+  <data name="Ide_ChangedFiles" xml:space="preserve">
+    <value>Geänderte Dateien</value>
+  </data>
+  <data name="Ide_SelectAll" xml:space="preserve">
+    <value>Alle auswählen</value>
+  </data>
+  <data name="Ide_DeselectAll" xml:space="preserve">
+    <value>Alle abwählen</value>
+  </data>
+  <data name="Ide_CommitMessage" xml:space="preserve">
+    <value>Commit-Nachricht...</value>
+  </data>
+  <data name="Ide_Committing" xml:space="preserve">
+    <value>Wird committet...</value>
+  </data>
+  <data name="Ide_Commit" xml:space="preserve">
+    <value>Committen</value>
+  </data>
+  <!-- Admin TLS / HTTPS -->
+  <data name="Admin_TlsHttps" xml:space="preserve">
+    <value>TLS / HTTPS</value>
+  </data>
+  <data name="Admin_TlsDescription" xml:space="preserve">
+    <value>HTTPS für sichere Verbindungen aktivieren. Erforderlich für WebAuthn/Passkeys und empfohlen für alle Bereitstellungen.</value>
+  </data>
+  <data name="Admin_RequiresRestart" xml:space="preserve">
+    <value>Erfordert einen Neustart der Anwendung.</value>
+  </data>
+  <data name="Admin_EnableHttps" xml:space="preserve">
+    <value>HTTPS aktivieren</value>
+  </data>
+  <data name="Admin_InternalHttpsPort" xml:space="preserve">
+    <value>Interner HTTPS-Port</value>
+  </data>
+  <data name="Admin_InternalPortHelp" xml:space="preserve">
+    <value>Der Port, auf dem Kestrel innerhalb des Containers lauscht. Standard: 8443.</value>
+  </data>
+  <data name="Admin_ExternalHttpsPort" xml:space="preserve">
+    <value>Externer HTTPS-Port</value>
+  </data>
+  <data name="Admin_ExternalPortHelp" xml:space="preserve">
+    <value>Der Port, über den Benutzer von außen zugreifen (Docker -p Zuordnung). Wird für Weiterleitungen verwendet.</value>
+  </data>
+  <data name="Admin_RedirectHttps" xml:space="preserve">
+    <value>HTTP zu HTTPS umleiten</value>
+  </data>
+  <data name="Admin_CertSource" xml:space="preserve">
+    <value>Zertifikatsquelle</value>
+  </data>
+  <data name="Admin_CertSelfSigned" xml:space="preserve">
+    <value>Selbstsigniertes Zertifikat (automatisch generiert)</value>
+  </data>
+  <data name="Admin_CertFile" xml:space="preserve">
+    <value>Zertifikatsdatei (PEM oder PFX)</value>
+  </data>
+  <data name="Admin_SelfSignedInfo" xml:space="preserve">
+    <value>Ein selbstsigniertes Zertifikat wird automatisch generiert und unter /data/tls/selfsigned.pfx gespeichert. Browser zeigen eine Sicherheitswarnung an — Sie können eine Ausnahme hinzufügen oder das Zertifikat in Ihren vertrauenswürdigen Speicher importieren. Gültig für 2 Jahre, wird beim Neustart automatisch erneuert.</value>
+  </data>
+  <data name="Admin_RegenerateCert" xml:space="preserve">
+    <value>Zertifikat jetzt neu generieren</value>
+  </data>
+  <data name="Admin_CertFileInfo" xml:space="preserve">
+    <value>Stellen Sie entweder eine PFX-Datei oder ein PEM-Zertifikat + Schlüsselpaar bereit. Binden Sie die Dateien in den Container ein.</value>
+  </data>
+  <data name="Admin_OptionPfx" xml:space="preserve">
+    <value>Option 1: PFX / PKCS#12</value>
+  </data>
+  <data name="Admin_PfxFilePath" xml:space="preserve">
+    <value>PFX-Dateipfad</value>
+  </data>
+  <data name="Admin_PfxPassword" xml:space="preserve">
+    <value>PFX-Passwort</value>
+  </data>
+  <data name="Admin_OptionPem" xml:space="preserve">
+    <value>Option 2: PEM-Zertifikat + Schlüssel (z.B. Let's Encrypt)</value>
+  </data>
+  <data name="Admin_CertPath" xml:space="preserve">
+    <value>Zertifikatspfad</value>
+  </data>
+  <data name="Admin_PrivateKeyPath" xml:space="preserve">
+    <value>Pfad zum privaten Schlüssel</value>
+  </data>
+  <!-- Settings Passkeys -->
+  <data name="Settings_PasskeysTitle" xml:space="preserve">
+    <value>Passkeys und Sicherheitsschlüssel</value>
+  </data>
+  <data name="Settings_RegisterNewKey" xml:space="preserve">
+    <value>Neuen Schlüssel registrieren</value>
+  </data>
+  <data name="Settings_KeyName" xml:space="preserve">
+    <value>Schlüsselname</value>
+  </data>
+  <data name="Settings_KeyNamePlaceholder" xml:space="preserve">
+    <value>z.B. YubiKey 5, iPhone</value>
+  </data>
+  <data name="Settings_Register" xml:space="preserve">
+    <value>Registrieren</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Settings_NoPasskeys" xml:space="preserve">
+    <value>Keine Passkeys oder Sicherheitsschlüssel registriert.</value>
+  </data>
+  <data name="Settings_PasskeysHelp" xml:space="preserve">
+    <value>Fügen Sie einen Passkey (Face ID, Windows Hello, Touch ID) oder einen Hardware-Sicherheitsschlüssel (YubiKey) für sichere Zwei-Faktor-Authentifizierung hinzu.</value>
+  </data>
+  <data name="Settings_EnterKeyName" xml:space="preserve">
+    <value>Bitte geben Sie einen Namen für diesen Schlüssel ein.</value>
+  </data>
+  <data name="Settings_PasskeyRegistered" xml:space="preserve">
+    <value>Passkey erfolgreich registriert.</value>
+  </data>
+  <data name="Settings_PasskeyRemoved" xml:space="preserve">
+    <value>Passkey entfernt.</value>
+  </data>
+  <!-- Register error/success messages -->
+  <data name="Register_PasswordsDontMatch" xml:space="preserve">
+    <value>Passwörter stimmen nicht überein</value>
+  </data>
+  <data name="Register_PasswordTooShort" xml:space="preserve">
+    <value>Das Passwort muss mindestens 6 Zeichen lang sein</value>
+  </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>Konto erfolgreich erstellt! Weiterleitung zur Anmeldung...</value>
+  </data>
+  <data name="Register_UserExists" xml:space="preserve">
+    <value>Benutzername oder E-Mail existiert bereits</value>
+  </data>
+  <data name="Register_Error" xml:space="preserve">
+    <value>Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <!-- RepoDetails: badges and action buttons -->
+  <data name="Repo_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Repo_Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Repo_TemplateBadge" xml:space="preserve">
+    <value>Vorlage</value>
+  </data>
+  <data name="Repo_ArchivedBadge" xml:space="preserve">
+    <value>Archiviert</value>
+  </data>
+  <data name="Repo_Watch" xml:space="preserve">
+    <value>Beobachten</value>
+  </data>
+  <data name="Repo_Unwatch" xml:space="preserve">
+    <value>Nicht mehr beobachten</value>
+  </data>
+  <data name="Repo_Star" xml:space="preserve">
+    <value>Stern</value>
+  </data>
+  <data name="Repo_Starred" xml:space="preserve">
+    <value>Markiert</value>
+  </data>
+  <data name="Repo_Fork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Repo_Forked" xml:space="preserve">
+    <value>Geforkt</value>
+  </data>
+  <!-- RepoDetails: clone/download section -->
+  <data name="Repo_CopyToClipboard" xml:space="preserve">
+    <value>In die Zwischenablage kopieren</value>
+  </data>
+  <data name="Repo_CloneHelp" xml:space="preserve">
+    <value>Verwenden Sie die Git HTTP-URL, um dieses Repository zu klonen.</value>
+  </data>
+  <data name="Repo_DownloadZip" xml:space="preserve">
+    <value>ZIP herunterladen</value>
+  </data>
+  <data name="Repo_DownloadTarGz" xml:space="preserve">
+    <value>TAR.GZ herunterladen</value>
+  </data>
+  <!-- RepoDetails: file actions -->
+  <data name="Repo_CreateNewFile" xml:space="preserve">
+    <value>Neue Datei erstellen</value>
+  </data>
+  <data name="Repo_UploadFiles" xml:space="preserve">
+    <value>Dateien hochladen</value>
+  </data>
+  <data name="Repo_UploadFolder" xml:space="preserve">
+    <value>Ordner hochladen</value>
+  </data>
+  <!-- RepoDetails: commit signatures -->
+  <data name="Repo_Verified" xml:space="preserve">
+    <value>Verifiziert</value>
+  </data>
+  <data name="Repo_SignedBadge" xml:space="preserve">
+    <value>Signiert</value>
+  </data>
+  <!-- RepoDetails: danger zone -->
+  <data name="Repo_DangerZone" xml:space="preserve">
+    <value>Gefahrenzone</value>
+  </data>
+  <data name="Repo_DeleteThisRepo" xml:space="preserve">
+    <value>Dieses Repository löschen</value>
+  </data>
+  <data name="Repo_DeleteRepoWarning" xml:space="preserve">
+    <value>Einmal gelöscht, kann ein Repository nicht wiederhergestellt werden.</value>
+  </data>
+  <!-- RepoDetails: editor/commit -->
+  <data name="Repo_CommitChanges" xml:space="preserve">
+    <value>Änderungen committen</value>
+  </data>
+  <data name="Repo_CommitMessagePlaceholder" xml:space="preserve">
+    <value>Commit-Nachricht</value>
+  </data>
+  <data name="Repo_AddDescriptionPlaceholder" xml:space="preserve">
+    <value>Beschreibung hinzufügen...</value>
+  </data>
+  <data name="Repo_MustBeLoggedIn" xml:space="preserve">
+    <value>Sie müssen angemeldet sein, um Dateien zu bearbeiten.</value>
+  </data>
+  <data name="Repo_ClearFilter" xml:space="preserve">
+    <value>Filter löschen</value>
+  </data>
+  <data name="Repo_UnableToLoadBlame" xml:space="preserve">
+    <value>Blame-Informationen konnten nicht geladen werden.</value>
+  </data>
+  <!-- RepoDetails: diff view -->
+  <data name="Repo_Unified" xml:space="preserve">
+    <value>Vereint</value>
+  </data>
+  <data name="Repo_Split" xml:space="preserve">
+    <value>Geteilt</value>
+  </data>
+  <data name="Repo_ChangedFiles" xml:space="preserve">
+    <value>Geänderte Dateien</value>
+  </data>
+  <!-- RepoDetails: commit comments -->
+  <data name="Repo_AddComment" xml:space="preserve">
+    <value>Kommentar hinzufügen</value>
+  </data>
+  <data name="Repo_CommentPlaceholder" xml:space="preserve">
+    <value>Hinterlassen Sie einen Kommentar zu diesem Commit...</value>
+  </data>
+  <data name="Repo_CommentButton" xml:space="preserve">
+    <value>Kommentieren</value>
+  </data>
+  <!-- RepoDetails: archive -->
+  <data name="Repo_ArchiveHeader" xml:space="preserve">
+    <value>Archivieren</value>
+  </data>
+  <data name="Repo_ArchiveThisRepo" xml:space="preserve">
+    <value>Dieses Repository archivieren</value>
+  </data>
+  <data name="Repo_UnarchiveThisRepo" xml:space="preserve">
+    <value>Dieses Repository dearchivieren</value>
+  </data>
+  <data name="Repo_ArchiveDesc" xml:space="preserve">
+    <value>Archivieren macht das Repository schreibgeschützt. Keine neuen Pushes, Issues oder PRs.</value>
+  </data>
+  <data name="Repo_UnarchiveDesc" xml:space="preserve">
+    <value>Dearchivieren aktiviert Pushes, Issues und PRs wieder.</value>
+  </data>
+  <data name="Repo_ArchiveButton" xml:space="preserve">
+    <value>Archivieren</value>
+  </data>
+  <data name="Repo_UnarchiveButton" xml:space="preserve">
+    <value>Dearchivieren</value>
+  </data>
+  <!-- RepoDetails: upload modals -->
+  <data name="Repo_DragDropFiles" xml:space="preserve">
+    <value>Dateien hierher ziehen und ablegen</value>
+  </data>
+  <data name="Repo_Or" xml:space="preserve">
+    <value>oder</value>
+  </data>
+  <data name="Repo_ChooseFiles" xml:space="preserve">
+    <value>Dateien auswählen</value>
+  </data>
+  <data name="Repo_SelectedFiles" xml:space="preserve">
+    <value>Ausgewählte Dateien:</value>
+  </data>
+  <data name="Repo_CommitMessageLabel" xml:space="preserve">
+    <value>Commit-Nachricht</value>
+  </data>
+  <data name="Repo_AddFilesViaUpload" xml:space="preserve">
+    <value>Dateien per Upload hinzufügen</value>
+  </data>
+  <data name="Repo_UploadFolderTo" xml:space="preserve">
+    <value>Ordner hochladen nach</value>
+  </data>
+  <data name="Repo_SelectFolderToUpload" xml:space="preserve">
+    <value>Wählen Sie einen Ordner zum Hochladen</value>
+  </data>
+  <data name="Repo_AllFilesWillBeAdded" xml:space="preserve">
+    <value>Alle Dateien im Ordner werden dem Repository hinzugefügt</value>
+  </data>
+  <data name="Repo_ChooseFolder" xml:space="preserve">
+    <value>Ordner auswählen</value>
+  </data>
+  <!-- RepoDetails: C# error messages -->
+  <data name="Repo_AutolinkPrefixRequired" xml:space="preserve">
+    <value>Präfix ist erforderlich.</value>
+  </data>
+  <data name="Repo_AutolinkUrlRequired" xml:space="preserve">
+    <value>URL-Vorlage ist erforderlich und muss {0} enthalten.</value>
+  </data>
+  <data name="Repo_InvalidSecretName" xml:space="preserve">
+    <value>Ungültiger Secret-Name. Verwenden Sie nur Großbuchstaben, Zahlen und Unterstriche (z.B. MY_SECRET).</value>
+  </data>
+  <data name="Repo_DeployKeyRequired" xml:space="preserve">
+    <value>Titel und öffentlicher Schlüssel sind erforderlich.</value>
+  </data>
+  <data name="Repo_RepoNotFound" xml:space="preserve">
+    <value>Repository nicht gefunden.</value>
+  </data>
+  <data name="Repo_DeployKeyFailed" xml:space="preserve">
+    <value>Deploy-Schlüssel konnte nicht hinzugefügt werden. Ein Schlüssel mit diesem Fingerabdruck existiert möglicherweise bereits.</value>
+  </data>
+  <!-- NavMenu -->
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="Nav_Explore" xml:space="preserve">
+    <value>Entdecken</value>
+  </data>
+  <data name="Nav_Organizations" xml:space="preserve">
+    <value>Organisationen</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Nav_ToggleDarkMode" xml:space="preserve">
+    <value>Dunkelmodus umschalten</value>
+  </data>
+  <data name="Nav_NewRepository" xml:space="preserve">
+    <value>Neues Repository</value>
+  </data>
+  <data name="Footer_Stats" xml:space="preserve">
+    <value>Statistiken</value>
+  </data>
+  <!-- PullRequests inline comments -->
+  <data name="PR_AddComment" xml:space="preserve">
+    <value>Kommentar hinzufügen</value>
+  </data>
+  <data name="PR_Reply" xml:space="preserve">
+    <value>Antworten</value>
+  </data>
+  <data name="PR_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="PR_ReplyPlaceholder" xml:space="preserve">
+    <value>Antworten...</value>
+  </data>
+  <data name="PR_LeaveComment" xml:space="preserve">
+    <value>Einen Kommentar hinterlassen...</value>
+  </data>
+  <data name="PR_LeaveCommentOnLine" xml:space="preserve">
+    <value>Einen Kommentar zu dieser Zeile hinterlassen...</value>
+  </data>
+  <data name="PR_SuggestChanges" xml:space="preserve">
+    <value>Änderungen vorschlagen</value>
+  </data>
+  <data name="PR_ExplainSuggestion" xml:space="preserve">
+    <value>Den Vorschlag erklären...</value>
+  </data>
+  <data name="PR_Suggest" xml:space="preserve">
+    <value>Vorschlagen</value>
+  </data>
+  <data name="PR_SuggestedChange" xml:space="preserve">
+    <value>Vorgeschlagene Änderung</value>
+  </data>
+  <data name="PR_SuggestedReplacementCode" xml:space="preserve">
+    <value>Vorgeschlagener Ersatzcode...</value>
+  </data>
+  <!-- Discussions detail -->
+  <data name="Discussion_StartedBy" xml:space="preserve">
+    <value>Gestartet von</value>
+  </data>
+  <data name="Discussion_Posted" xml:space="preserve">
+    <value>veröffentlicht</value>
+  </data>
+  <data name="Discussion_Commented" xml:space="preserve">
+    <value>hat kommentiert</value>
+  </data>
+  <!-- IDE -->
+  <data name="Ide_CommitSuccessful" xml:space="preserve">
+    <value>Commit erfolgreich</value>
+  </data>
+  <!-- Settings page -->
+  <data name="Settings_Confirm" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Settings_Verify" xml:space="preserve">
+    <value>Überprüfen</value>
+  </data>
+  <data name="Settings_SecretValue" xml:space="preserve">
+    <value>Geheimwert</value>
+  </data>
+  <data name="Settings_SshKeyPlaceholder" xml:space="preserve">
+    <value>Mein SSH-Schlüssel</value>
+  </data>
+  <data name="Settings_AddKey" xml:space="preserve">
+    <value>Schlüssel hinzufügen</value>
+  </data>
+  <data name="Settings_TokenPlaceholder" xml:space="preserve">
+    <value>Mein Token</value>
+  </data>
+  <data name="Settings_GenerateToken" xml:space="preserve">
+    <value>Token generieren</value>
+  </data>
+  <!-- Admin page -->
+  <data name="Admin_SmtpFromDefault" xml:space="preserve">
+    <value>Verwendet standardmäßig den SMTP-Benutzernamen wenn leer</value>
+  </data>
+  <data name="Admin_BrandingHelp" xml:space="preserve">
+    <value>Seitenname und Fußzeileninhalt anpassen. Verwendet Markdown.</value>
+  </data>
+  <data name="Admin_TermsOfService" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <data name="Admin_PrivacyPolicy" xml:space="preserve">
+    <value>Datenschutzrichtlinie</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <!-- Actions page -->
+  <data name="Actions_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Actions_Disable" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="Actions_Enable" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <data name="Actions_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Actions_Redeliver" xml:space="preserve">
+    <value>Erneut senden</value>
+  </data>
+  <!-- Issues page -->
+  <data name="Issues_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Issues_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Issues_Locked" xml:space="preserve">
+    <value>Gesperrt</value>
+  </data>
+  <!-- Stats page -->
+  <data name="Stats_Title" xml:space="preserve">
+    <value>Plattformstatistiken</value>
+  </data>
+  <data name="Stats_LinesOfCode" xml:space="preserve">
+    <value>Codezeilen</value>
+  </data>
+  <data name="Stats_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <!-- Wiki page -->
+  <data name="Wiki_SearchPages" xml:space="preserve">
+    <value>Seiten durchsuchen...</value>
+  </data>
+  <data name="Wiki_RevertRevision" xml:space="preserve">
+    <value>Auf diese Revision zurücksetzen</value>
+  </data>
+  <!-- Snippets page -->
+  <data name="Snippets_PastePlaceholder" xml:space="preserve">
+    <value>Fügen Sie Ihren Code hier ein...</value>
+  </data>
+  <!-- UserProfilePage -->
+  <data name="Profile_UnpinRepo" xml:space="preserve">
+    <value>Repository loslösen</value>
+  </data>
+  <data name="Profile_PinRepo" xml:space="preserve">
+    <value>Repository anheften</value>
+  </data>
+  <!-- Notifications page -->
+  <data name="Notifications_AllCaughtUp" xml:space="preserve">
+    <value>Sie sind auf dem neuesten Stand!</value>
+  </data>
+  <data name="Notifications_NoNotifications" xml:space="preserve">
+    <value>Sie haben noch keine Benachrichtigungen</value>
+  </data>
+  <!-- Organizations page -->
+  <data name="Org_AddUserPlaceholder" xml:space="preserve">
+    <value>Benutzername zum Hinzufügen...</value>
+  </data>
+  <data name="Org_SecretValue" xml:space="preserve">
+    <value>Geheimwert</value>
+  </data>
+  <!-- Projects page -->
+  <data name="Projects_Cards" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <!-- Home page -->
+  <data name="Home_ProjectDescription" xml:space="preserve">
+    <value>Kurze Beschreibung Ihres Projekts</value>
+  </data>
+  <!-- TodoScanner page -->
+  <data name="Todo_Title" xml:space="preserve">
+    <value>TODOs</value>
+  </data>
+  <data name="Todo_Scanning" xml:space="preserve">
+    <value>Code wird nach TODOs durchsucht...</value>
+  </data>
+  <data name="Todo_ScannerHeading" xml:space="preserve">
+    <value>TODO-Scanner</value>
+  </data>
+  <!-- FooterPage -->
+  <data name="Footer_NoContent" xml:space="preserve">
+    <value>Noch kein Inhalt konfiguriert. Administratoren können dies unter Admin &gt; Einstellungen bearbeiten.</value>
+  </data>
+  <!-- IDE Go to Definition -->
+  <data name="Ide_GoToDefinition" xml:space="preserve">
+    <value>Zur Definition springen</value>
+  </data>
+  <data name="Ide_NoDefinitionFound" xml:space="preserve">
+    <value>Keine Definition gefunden</value>
+  </data>
+  <data name="Ide_DefinitionFoundIn" xml:space="preserve">
+    <value>Gefunden in</value>
+  </data>
+  <data name="Ide_CmdGoToDefinition" xml:space="preserve">
+    <value>Zur Definition springen</value>
+  </data>
+  <!-- IDE Git Stash -->
+  <data name="Ide_Stash" xml:space="preserve">
+    <value>Stash</value>
+  </data>
+  <data name="Ide_StashChanges" xml:space="preserve">
+    <value>Änderungen in Stash ablegen</value>
+  </data>
+  <data name="Ide_PopStash" xml:space="preserve">
+    <value>Pop Stash</value>
+  </data>
+  <data name="Ide_ApplyStash" xml:space="preserve">
+    <value>Stash anwenden</value>
+  </data>
+  <data name="Ide_DropStash" xml:space="preserve">
+    <value>Stash verwerfen</value>
+  </data>
+  <data name="Ide_NoStashes" xml:space="preserve">
+    <value>Keine Stashes</value>
+  </data>
+  <data name="Ide_StashMessage" xml:space="preserve">
+    <value>Stash-Nachricht (optional)</value>
+  </data>
+  <data name="Ide_StashCreated" xml:space="preserve">
+    <value>Änderungen in Stash abgelegt</value>
+  </data>
+  <data name="Ide_StashApplied" xml:space="preserve">
+    <value>Stash angewendet</value>
+  </data>
+  <data name="Ide_StashPopped" xml:space="preserve">
+    <value>Stash wiederhergestellt</value>
+  </data>
+  <data name="Ide_StashDropped" xml:space="preserve">
+    <value>Stash verworfen</value>
+  </data>
+  <data name="Ide_CmdStash" xml:space="preserve">
+    <value>Änderungen in Stash ablegen</value>
+  </data>
+  <data name="Ide_CmdPopStash" xml:space="preserve">
+    <value>Letzten Stash wiederherstellen</value>
+  </data>
+  <!-- IDE Breadcrumb Dropdown -->
+  <data name="Ide_BreadcrumbSiblings" xml:space="preserve">
+    <value>Zu Geschwisterelement navigieren</value>
+  </data>
+  <!-- IDE Recent Files -->
+  <data name="Ide_RecentFiles" xml:space="preserve">
+    <value>Zuletzt verwendete Dateien</value>
+  </data>
+  <data name="A11y_SkipToContent" xml:space="preserve">
+    <value>Zum Hauptinhalt springen</value>
+  </data>
+  <data name="A11y_ToggleNav" xml:space="preserve">
+    <value>Navigationsmenü umschalten</value>
+  </data>
+  <data name="A11y_CreateNew" xml:space="preserve">
+    <value>Neu erstellen</value>
+  </data>
+  <data name="A11y_AccountMenu" xml:space="preserve">
+    <value>Kontomenü</value>
+  </data>
+  <data name="A11y_ClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="A11y_MarkRead" xml:space="preserve">
+    <value>Als gelesen markieren</value>
+  </data>
+  <data name="A11y_SetDueDate" xml:space="preserve">
+    <value>Fälligkeitsdatum festlegen</value>
+  </data>
+  <data name="A11y_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="A11y_Filename" xml:space="preserve">
+    <value>Dateiname</value>
+  </data>
+  <data name="A11y_PrimaryNav" xml:space="preserve">
+    <value>Hauptnavigation</value>
+  </data>
+  <data name="Setup_Welcome" xml:space="preserve">
+    <value>Willkommen bei SorayaGit</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>Ersteinrichtung – erstellen Sie das Administratorkonto, um zu beginnen.</value>
+  </data>
+  <data name="Setup_SiteName" xml:space="preserve">
+    <value>Website-Name</value>
+  </data>
+  <data name="Setup_AdminAccount" xml:space="preserve">
+    <value>Administratorkonto</value>
+  </data>
+  <data name="Setup_Username" xml:space="preserve">
+    <value>Administrator-Benutzername</value>
+  </data>
+  <data name="Setup_Email" xml:space="preserve">
+    <value>Administrator-E-Mail</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="Setup_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Setup_PasswordHint" xml:space="preserve">
+    <value>Mindestens 8 Zeichen.</value>
+  </data>
+  <data name="Setup_ConfirmPassword" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Setup_InProgress" xml:space="preserve">
+    <value>Wird eingerichtet…</value>
+  </data>
+  <data name="Setup_Submit" xml:space="preserve">
+    <value>Administrator erstellen &amp; abschließen</value>
+  </data>
+  <data name="Setup_ErrUsername" xml:space="preserve">
+    <value>Benutzername ist erforderlich.</value>
+  </data>
+  <data name="Setup_ErrPasswordLen" xml:space="preserve">
+    <value>Das Passwort muss mindestens 8 Zeichen lang sein.</value>
+  </data>
+  <data name="Setup_ErrPasswordMatch" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Dep_Title" xml:space="preserve">
+    <value>Abhängigkeiten</value>
+  </data>
+  <data name="Dep_Subtitle" xml:space="preserve">
+    <value>Pakete, die dieses Repository in seinen Manifesten deklariert</value>
+  </data>
+  <data name="Dep_Loading" xml:space="preserve">
+    <value>Abhängigkeiten werden geladen…</value>
+  </data>
+  <data name="Dep_Empty" xml:space="preserve">
+    <value>Keine Abhängigkeitsmanifeste in diesem Repository gefunden.</value>
+  </data>
+  <data name="Dep_EmptyHint" xml:space="preserve">
+    <value>Fügen Sie eine package.json, *.csproj, requirements.txt, go.mod, Cargo.toml, composer.json, Gemfile oder pom.xml hinzu.</value>
+  </data>
+  <data name="Dep_TotalDeps" xml:space="preserve">
+    <value>Abhängigkeiten</value>
+  </data>
+  <data name="Dep_Ecosystems" xml:space="preserve">
+    <value>Ökosysteme</value>
+  </data>
+  <data name="Dep_Manifests" xml:space="preserve">
+    <value>Manifeste</value>
+  </data>
+  <data name="Dep_ColName" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="Dep_ColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Dep_ColEcosystem" xml:space="preserve">
+    <value>Ökosystem</value>
+  </data>
+  <data name="Dep_Dev" xml:space="preserve">
+    <value>dev</value>
+  </data>
+  <data name="Stats_Contributors" xml:space="preserve">
+    <value>Mitwirkende</value>
+  </data>
+  <data name="Stats_Users" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Stats_Releases" xml:space="preserve">
+    <value>Releases</value>
+  </data>
+  <data name="Stats_WorkflowRuns" xml:space="preserve">
+    <value>Workflow-Ausführungen</value>
+  </data>
+  <data name="Stats_Health" xml:space="preserve">
+    <value>Repository-Zustand</value>
+  </data>
+  <data name="Stats_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Stats_RecentCommits" xml:space="preserve">
+    <value>Aktuelle Commits</value>
+  </data>
+  <data name="Stats_Suggestions" xml:space="preserve">
+    <value>Vorschläge</value>
+  </data>
+  <data name="Stats_Languages" xml:space="preserve">
+    <value>Sprachen</value>
+  </data>
+  <data name="Stats_FileTypes" xml:space="preserve">
+    <value>Dateitypen</value>
+  </data>
+  <data name="Stats_Extension" xml:space="preserve">
+    <value>Erweiterung</value>
+  </data>
+  <data name="Stats_Lines" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
+  <data name="Stats_LinesSuffix" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
+  <data name="Stats_Size" xml:space="preserve">
+    <value>Repository-Größe</value>
+  </data>
+  <data name="Stats_LargestDirs" xml:space="preserve">
+    <value>Größte Verzeichnisse</value>
+  </data>
+  <data name="Stats_LargestFiles" xml:space="preserve">
+    <value>Größte Dateien</value>
+  </data>
+  <data name="Stats_FilesSuffix" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Stats_TopContributors" xml:space="preserve">
+    <value>Top-Mitwirkende</value>
+  </data>
+  <data name="Stats_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Stats_Additions" xml:space="preserve">
+    <value>Hinzufügungen</value>
+  </data>
+  <data name="Stats_Deletions" xml:space="preserve">
+    <value>Löschungen</value>
+  </data>
+  <data name="Stats_Subtitle" xml:space="preserve">
+    <value>Live-Statistiken für diese Personal-Git-Instanz</value>
+  </data>
+  <data name="Settings_Secrets" xml:space="preserve">
+    <value>Geheimnisse</value>
+  </data>
+  <data name="Settings_AvatarPreview" xml:space="preserve">
+    <value>Avatar-Vorschau</value>
+  </data>
+  <data name="Settings_Or" xml:space="preserve">
+    <value>oder</value>
+  </data>
+  <data name="Settings_UploadImage" xml:space="preserve">
+    <value>Bild hochladen</value>
+  </data>
+  <data name="Settings_AvatarFormatHelp" xml:space="preserve">
+    <value>JPEG, PNG, GIF oder WebP. Max. 5 MB.</value>
+  </data>
+  <data name="Settings_TwoFactorEnabled" xml:space="preserve">
+    <value>Die Zwei-Faktor-Authentifizierung ist aktiviert</value>
+  </data>
+  <data name="Settings_EnabledOn" xml:space="preserve">
+    <value>Aktiviert am</value>
+  </data>
+  <data name="Settings_RecoveryCodes" xml:space="preserve">
+    <value>Wiederherstellungscodes</value>
+  </data>
+  <data name="Settings_RecoveryCodesSaveHint" xml:space="preserve">
+    <value>Bewahren Sie diese Codes an einem sicheren Ort auf. Jeder Code kann nur einmal verwendet werden.</value>
+  </data>
+  <data name="Settings_RegenerateRecoveryCodes" xml:space="preserve">
+    <value>Wiederherstellungscodes neu generieren</value>
+  </data>
+  <data name="Settings_Disable2FA" xml:space="preserve">
+    <value>2FA deaktivieren</value>
+  </data>
+  <data name="Settings_Disable2FAPrompt" xml:space="preserve">
+    <value>Geben Sie Ihren aktuellen TOTP-Code ein, um 2FA zu deaktivieren:</value>
+  </data>
+  <data name="Settings_2FAStep1" xml:space="preserve">
+    <value>Schritt 1: Zu Ihrer Authentifizierungs-App hinzufügen</value>
+  </data>
+  <data name="Settings_2FAScanPrompt" xml:space="preserve">
+    <value>Scannen Sie den QR-Code mit Ihrer Authentifizierungs-App:</value>
+  </data>
+  <data name="Settings_2FACantScan" xml:space="preserve">
+    <value>Kann nicht scannen? Manuell eingeben</value>
+  </data>
+  <data name="Settings_SecretKey" xml:space="preserve">
+    <value>Geheimer Schlüssel:</value>
+  </data>
+  <data name="Settings_FullUri" xml:space="preserve">
+    <value>Vollständige URI:</value>
+  </data>
+  <data name="Settings_2FAStep2" xml:space="preserve">
+    <value>Schritt 2: Einrichtung überprüfen</value>
+  </data>
+  <data name="Settings_2FAVerifyPrompt" xml:space="preserve">
+    <value>Geben Sie den 6-stelligen Code aus Ihrer Authentifizierungs-App ein, um die Einrichtung zu bestätigen:</value>
+  </data>
+  <data name="Settings_SaveRecoveryCodes" xml:space="preserve">
+    <value>Speichern Sie Ihre Wiederherstellungscodes!</value>
+  </data>
+  <data name="Settings_RecoveryCodesLongHint" xml:space="preserve">
+    <value>Diese Codes können verwendet werden, um auf Ihr Konto zuzugreifen, falls Sie Ihr Authentifizierungsgerät verlieren. Jeder Code kann nur einmal verwendet werden. Bewahren Sie sie sicher auf.</value>
+  </data>
+  <data name="Settings_TwoFactorNotEnabled" xml:space="preserve">
+    <value>Die Zwei-Faktor-Authentifizierung ist nicht aktiviert</value>
+  </data>
+  <data name="Settings_TwoFactorIntro" xml:space="preserve">
+    <value>Fügen Sie Ihrem Konto eine zusätzliche Sicherheitsebene hinzu, indem Sie die Zwei-Faktor-Authentifizierung aktivieren.</value>
+  </data>
+  <data name="Settings_Enable2FA" xml:space="preserve">
+    <value>2FA aktivieren</value>
+  </data>
+  <data name="Settings_AddSSHKey" xml:space="preserve">
+    <value>SSH-Schlüssel hinzufügen</value>
+  </data>
+  <data name="Settings_NoSSHKeys" xml:space="preserve">
+    <value>Keine SSH-Schlüssel konfiguriert</value>
+  </data>
+  <data name="Settings_Added" xml:space="preserve">
+    <value>Hinzugefügt</value>
+  </data>
+  <data name="Settings_AddGPGKey" xml:space="preserve">
+    <value>GPG-Schlüssel hinzufügen</value>
+  </data>
+  <data name="Settings_NoGPGKeys" xml:space="preserve">
+    <value>Keine GPG-Schlüssel konfiguriert. Fügen Sie einen GPG-Schlüssel hinzu, um Commits zu signieren und zu verifizieren.</value>
+  </data>
+  <data name="Settings_Verified" xml:space="preserve">
+    <value>Verifiziert</value>
+  </data>
+  <data name="Settings_KeyId" xml:space="preserve">
+    <value>Schlüssel-ID:</value>
+  </data>
+  <data name="Settings_Email" xml:space="preserve">
+    <value>E-Mail:</value>
+  </data>
+  <data name="Settings_Expires" xml:space="preserve">
+    <value>Läuft ab</value>
+  </data>
+  <data name="Settings_PersonalAccessTokens" xml:space="preserve">
+    <value>Persönliche Zugriffstokens</value>
+  </data>
+  <data name="Settings_YourNewToken" xml:space="preserve">
+    <value>Ihr neues Token:</value>
+  </data>
+  <data name="Settings_CopyTokenNow" xml:space="preserve">
+    <value>Kopieren Sie es jetzt – Sie sehen es nicht noch einmal.</value>
+  </data>
+  <data name="Settings_NoTokens" xml:space="preserve">
+    <value>Keine persönlichen Zugriffstokens</value>
+  </data>
+  <data name="Settings_Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Settings_ActiveSessions" xml:space="preserve">
+    <value>Aktive Sitzungen</value>
+  </data>
+  <data name="Settings_NoActiveSessions" xml:space="preserve">
+    <value>Keine aktiven Sitzungen</value>
+  </data>
+  <data name="Settings_Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Settings_Revoke" xml:space="preserve">
+    <value>Widerrufen</value>
+  </data>
+  <data name="Settings_WebAuthnUnsupported" xml:space="preserve">
+    <value>Ihr Browser unterstützt WebAuthn/Passkeys nicht.</value>
+  </data>
+  <data name="Settings_Registered" xml:space="preserve">
+    <value>Registriert</value>
+  </data>
+  <data name="Settings_NotificationPreferences" xml:space="preserve">
+    <value>Benachrichtigungseinstellungen</value>
+  </data>
+  <data name="Settings_PushNotifications" xml:space="preserve">
+    <value>Push-Benachrichtigungen (ntfy/Gotify)</value>
+  </data>
+  <data name="Settings_PushNotificationsHelp" xml:space="preserve">
+    <value>Benachrichtigungen an externe Push-Dienste senden, wenn vom Administrator konfiguriert</value>
+  </data>
+  <data name="Settings_EmailNotifications" xml:space="preserve">
+    <value>E-Mail-Benachrichtigungen</value>
+  </data>
+  <data name="Settings_EmailNotificationsHelp" xml:space="preserve">
+    <value>E-Mail-Benachrichtigungen erhalten, wenn SMTP vom Administrator konfiguriert ist</value>
+  </data>
+  <data name="Settings_PullRequestNotifications" xml:space="preserve">
+    <value>Pull-Request-Benachrichtigungen</value>
+  </data>
+  <data name="Settings_IssueNotifications" xml:space="preserve">
+    <value>Issue-Benachrichtigungen</value>
+  </data>
+  <data name="Settings_MentionNotifications" xml:space="preserve">
+    <value>Erwähnungs-Benachrichtigungen</value>
+  </data>
+  <data name="Settings_CommentNotifications" xml:space="preserve">
+    <value>Kommentar-Benachrichtigungen</value>
+  </data>
+  <data name="Settings_SavePreferences" xml:space="preserve">
+    <value>Einstellungen speichern</value>
+  </data>
+  <data name="Settings_UserSecrets" xml:space="preserve">
+    <value>Benutzergeheimnisse</value>
+  </data>
+  <data name="Settings_UserSecretsHelp" xml:space="preserve">
+    <value>Geheimnisse auf Benutzerebene sind in allen Workflow-Läufen Ihrer Repositories verfügbar. Geheimnisse auf Repository-Ebene überschreiben diese.</value>
+  </data>
+  <data name="Settings_Updated" xml:space="preserve">
+    <value>Aktualisiert</value>
+  </data>
+  <data name="Settings_NoUserSecrets" xml:space="preserve">
+    <value>Keine Benutzergeheimnisse konfiguriert.</value>
+  </data>
+  <data name="Settings_UpdateSecret" xml:space="preserve">
+    <value>Geheimnis aktualisieren</value>
+  </data>
+  <data name="Settings_AddSecret" xml:space="preserve">
+    <value>Geheimnis hinzufügen</value>
+  </data>
+  <data name="Settings_Update" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Settings_LinkedAccountsHelp" xml:space="preserve">
+    <value>Verwalten Sie externe Konten, die für Single Sign-On mit Ihrem SorayaGit-Profil verknüpft sind.</value>
+  </data>
+  <data name="Settings_Linked" xml:space="preserve">
+    <value>Verknüpft</value>
+  </data>
+  <data name="Settings_Unlink" xml:space="preserve">
+    <value>Trennen</value>
+  </data>
+  <data name="Settings_NoLinkedAccounts" xml:space="preserve">
+    <value>Keine verknüpften Konten.</value>
+  </data>
+  <data name="Settings_LinkNewAccount" xml:space="preserve">
+    <value>Neues Konto verknüpfen</value>
+  </data>
+  <data name="Settings_Link" xml:space="preserve">
+    <value>Verknüpfen</value>
+  </data>
+  <data name="Settings_Title_TitleLabel" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Settings_Key" xml:space="preserve">
+    <value>Schlüssel</value>
+  </data>
+  <data name="Settings_GeneratePersonalAccessToken" xml:space="preserve">
+    <value>Persönliches Zugriffstoken generieren</value>
+  </data>
+  <data name="Settings_TokenName" xml:space="preserve">
+    <value>Token-Name</value>
+  </data>
+  <data name="Settings_Scopes" xml:space="preserve">
+    <value>Geltungsbereiche</value>
+  </data>
+  <data name="Settings_ScopeRepo" xml:space="preserve">
+    <value>repo - Vollständiger Repository-Zugriff</value>
+  </data>
+  <data name="Settings_ScopeUser" xml:space="preserve">
+    <value>user - Zugriff auf Benutzerprofil</value>
+  </data>
+  <data name="Settings_ScopeAdmin" xml:space="preserve">
+    <value>admin - Administrativer Zugriff</value>
+  </data>
+  <data name="Settings_ExpirationDays" xml:space="preserve">
+    <value>Ablauf (Tage)</value>
+  </data>
+  <data name="Settings_RouteRestrictions" xml:space="preserve">
+    <value>Routenbeschränkungen</value>
+  </data>
+  <data name="Settings_RouteRestrictionsHelp" xml:space="preserve">
+    <value>Ein Glob-Muster pro Zeile. Wenn leer, kann das Token auf alle Routen zugreifen, die seinen Geltungsbereichen entsprechen.</value>
+  </data>
+  <data name="Settings_GPGPublicKey" xml:space="preserve">
+    <value>Öffentlicher GPG-Schlüssel</value>
+  </data>
+  <data name="Settings_OptionalBadge" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Settings_RouteRestrictionsMatchHelp" xml:space="preserve">
+    <value>Verwenden Sie &lt;code&gt;**&lt;/code&gt;, um einen beliebigen Unterpfad abzugleichen (z. B. &lt;code&gt;/api/packages/**&lt;/code&gt;).</value>
+  </data>
+  <data name="Settings_GPGPublicKeyHelp" xml:space="preserve">
+    <value>Fügen Sie Ihren ASCII-gepanzerten öffentlichen GPG-Schlüssel ein.</value>
+  </data>
+  <data name="Admin_ProjectRootLabel" xml:space="preserve">
+    <value>Projektstammverzeichnis:</value>
+  </data>
+  <data name="Admin_AuthenticationLabel" xml:space="preserve">
+    <value>Authentifizierung:</value>
+  </data>
+  <data name="Admin_UserRegistrationLabel" xml:space="preserve">
+    <value>Benutzerregistrierung:</value>
+  </data>
+  <data name="Admin_ActionsCiCdLabel" xml:space="preserve">
+    <value>Actions/CI-CD:</value>
+  </data>
+  <data name="Admin_PrometheusMetricsLabel" xml:space="preserve">
+    <value>Prometheus-Metriken:</value>
+  </data>
+  <data name="Admin_ActiveProviderLabel" xml:space="preserve">
+    <value>Aktiver Anbieter:</value>
+  </data>
+  <data name="Admin_DatabaseProvider" xml:space="preserve">
+    <value>Datenbankanbieter</value>
+  </data>
+  <data name="Admin_SqliteOption" xml:space="preserve">
+    <value>SQLite (Standard – keine Konfiguration)</value>
+  </data>
+  <data name="Admin_PostgresqlOption" xml:space="preserve">
+    <value>PostgreSQL (für größere Bereitstellungen)</value>
+  </data>
+  <data name="Admin_ConnectionString" xml:space="preserve">
+    <value>Verbindungszeichenfolge</value>
+  </data>
+  <data name="Admin_ExampleLabel" xml:space="preserve">
+    <value>Beispiel:</value>
+  </data>
+  <data name="Admin_SaveDatabaseSettings" xml:space="preserve">
+    <value>Datenbankeinstellungen speichern</value>
+  </data>
+  <data name="Admin_RequiresRestartHint" xml:space="preserve">
+    <value>Erfordert einen Neustart der Anwendung, um wirksam zu werden</value>
+  </data>
+  <data name="Admin_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Admin_ProjectRootDirectory" xml:space="preserve">
+    <value>Projektstammverzeichnis</value>
+  </data>
+  <data name="Admin_ProjectRootHelp" xml:space="preserve">
+    <value>Das Stammverzeichnis, in dem die Repositorys gespeichert werden</value>
+  </data>
+  <data name="Admin_RequireAuthentication" xml:space="preserve">
+    <value>Authentifizierung erforderlich</value>
+  </data>
+  <data name="Admin_AllowUserRegistration" xml:space="preserve">
+    <value>Benutzerregistrierung zulassen</value>
+  </data>
+  <data name="Admin_RequireEmailVerification" xml:space="preserve">
+    <value>E-Mail-Verifizierung erforderlich</value>
+  </data>
+  <data name="Admin_MaxReposPerUser" xml:space="preserve">
+    <value>Max. Repositorys pro Benutzer</value>
+  </data>
+  <data name="Admin_MaxRepoSizeBytes" xml:space="preserve">
+    <value>Max. Repository-Größe (Byte)</value>
+  </data>
+  <data name="Admin_CurrentLabel" xml:space="preserve">
+    <value>Aktuell:</value>
+  </data>
+  <data name="Admin_ActionsCiCd" xml:space="preserve">
+    <value>Actions / CI-CD</value>
+  </data>
+  <data name="Admin_Wiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Admin_Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Admin_Projects" xml:space="preserve">
+    <value>Projekte</value>
+  </data>
+  <data name="Admin_EnableEmailNotifications" xml:space="preserve">
+    <value>E-Mail-Benachrichtigungen aktivieren</value>
+  </data>
+  <data name="Admin_SmtpServer" xml:space="preserve">
+    <value>SMTP-Server</value>
+  </data>
+  <data name="Admin_SmtpPort" xml:space="preserve">
+    <value>SMTP-Port</value>
+  </data>
+  <data name="Admin_SmtpUsername" xml:space="preserve">
+    <value>SMTP-Benutzername</value>
+  </data>
+  <data name="Admin_SmtpPassword" xml:space="preserve">
+    <value>SMTP-Passwort</value>
+  </data>
+  <data name="Admin_EnableSslTls" xml:space="preserve">
+    <value>SSL/TLS aktivieren</value>
+  </data>
+  <data name="Admin_FromAddress" xml:space="preserve">
+    <value>Absenderadresse</value>
+  </data>
+  <data name="Admin_FromName" xml:space="preserve">
+    <value>Absendername</value>
+  </data>
+  <data name="Admin_SendTestEmail" xml:space="preserve">
+    <value>Test-E-Mail senden</value>
+  </data>
+  <data name="Admin_EnablePushNotifications" xml:space="preserve">
+    <value>Push-Benachrichtigungen aktivieren</value>
+  </data>
+  <data name="Admin_ServerUrl" xml:space="preserve">
+    <value>Server-URL</value>
+  </data>
+  <data name="Admin_Topic" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="Admin_AccessToken" xml:space="preserve">
+    <value>Zugriffstoken</value>
+  </data>
+  <data name="Admin_AppToken" xml:space="preserve">
+    <value>App-Token</value>
+  </data>
+  <data name="Admin_SiteName" xml:space="preserve">
+    <value>Site-Name</value>
+  </data>
+  <data name="Admin_Preview" xml:space="preserve">
+    <value>(Vorschau)</value>
+  </data>
+  <data name="Admin_Documentation" xml:space="preserve">
+    <value>Dokumentation</value>
+  </data>
+  <data name="Admin_Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="Admin_AiCodeCompletion" xml:space="preserve">
+    <value>KI-Codevervollständigung</value>
+  </data>
+  <data name="Admin_AiCompletionHelp" xml:space="preserve">
+    <value>Aktivieren Sie die KI-gestützte Inline-Codevervollständigung in der Web-IDE. Verwendet einen OpenAI-kompatiblen API-Endpunkt.</value>
+  </data>
+  <data name="Admin_EnableAiCompletion" xml:space="preserve">
+    <value>KI-Vervollständigung aktivieren</value>
+  </data>
+  <data name="Admin_ApiEndpoint" xml:space="preserve">
+    <value>API-Endpunkt</value>
+  </data>
+  <data name="Admin_ApiEndpointHelp" xml:space="preserve">
+    <value>OpenAI-kompatible API-Basis-URL (z. B. OpenAI, Ollama, LM Studio)</value>
+  </data>
+  <data name="Admin_ApiKey" xml:space="preserve">
+    <value>API-Schlüssel</value>
+  </data>
+  <data name="Admin_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Admin_ModelHelp" xml:space="preserve">
+    <value>Modellname (z. B. gpt-4o-mini, codestral-latest, deepseek-coder)</value>
+  </data>
+  <data name="Admin_AiChatAssistant" xml:space="preserve">
+    <value>KI-Chat &amp; -Assistent</value>
+  </data>
+  <data name="Admin_AiChatHelp" xml:space="preserve">
+    <value>Aktivieren Sie KI-Chat, Inline-Erklärungen, Refactoring und Testgenerierung in der Web-IDE. Erfordert, dass die KI-Vervollständigung oben aktiviert ist (verwendet denselben API-Endpunkt).</value>
+  </data>
+  <data name="Admin_EnableAiChatAssistant" xml:space="preserve">
+    <value>KI-Chat &amp; -Assistent aktivieren</value>
+  </data>
+  <data name="Admin_RealtimeCollaboration" xml:space="preserve">
+    <value>Echtzeit-Zusammenarbeit</value>
+  </data>
+  <data name="Admin_CollaborationHelp" xml:space="preserve">
+    <value>Aktivieren Sie die kollaborative Echtzeit-Bearbeitung in der Web-IDE. Mehrere Benutzer können dieselbe Datei gleichzeitig bearbeiten, mit Live-Cursorverfolgung und Anwesenheitsanzeigen.</value>
+  </data>
+  <data name="Admin_EnableRealtimeCollaboration" xml:space="preserve">
+    <value>Echtzeit-Zusammenarbeit aktivieren</value>
+  </data>
+  <data name="Admin_SshServerHelp" xml:space="preserve">
+    <value>Führen Sie einen nativen SSH-Server für Git-Operationen aus, ohne System-OpenSSH zu benötigen. Benutzer können klonen/pushen über</value>
+  </data>
+  <data name="Admin_EnableBuiltInSsh" xml:space="preserve">
+    <value>Integrierten SSH-Server aktivieren</value>
+  </data>
+  <data name="Admin_SshPort" xml:space="preserve">
+    <value>SSH-Port</value>
+  </data>
+  <data name="Admin_SshPortHelp" xml:space="preserve">
+    <value>Standard: 2222. Verwenden Sie 22, wenn kein System-SSH läuft. Erfordert Neustart.</value>
+  </data>
+  <data name="Admin_MergeSigningHelp" xml:space="preserve">
+    <value>Signieren Sie über die Web-Oberfläche erstellte Merge-, Squash- und Rebase-Commits mit GPG. Der GPG-Schlüssel muss in den Schlüsselbund des Servers importiert werden (</value>
+  </data>
+  <data name="Admin_SignMergeCommits" xml:space="preserve">
+    <value>Merge-Commits mit GPG signieren</value>
+  </data>
+  <data name="Admin_ServerGpgKeyId" xml:space="preserve">
+    <value>Server-GPG-Schlüssel-ID</value>
+  </data>
+  <data name="Admin_ServerGpgKeyIdHelp" xml:space="preserve">
+    <value>Die lange oder kurze Schlüssel-ID des GPG-Schlüssels, der zum Signieren verwendet wird</value>
+  </data>
+  <data name="Admin_LdapAuthHelp" xml:space="preserve">
+    <value>Aktivieren Sie die LDAP/AD-Authentifizierung, damit sich Benutzer mit ihren Domänenanmeldedaten anmelden können. Benutzer werden bei der ersten Anmeldung automatisch bereitgestellt.</value>
+  </data>
+  <data name="Admin_EnableLdapAuth" xml:space="preserve">
+    <value>LDAP-Authentifizierung aktivieren</value>
+  </data>
+  <data name="Admin_LdapServer" xml:space="preserve">
+    <value>LDAP-Server</value>
+  </data>
+  <data name="Admin_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Admin_LdapPortHelp" xml:space="preserve">
+    <value>389 (LDAP) oder 636 (LDAPS)</value>
+  </data>
+  <data name="Admin_UseSslLdaps" xml:space="preserve">
+    <value>SSL (LDAPS) verwenden</value>
+  </data>
+  <data name="Admin_UseStartTls" xml:space="preserve">
+    <value>StartTLS verwenden</value>
+  </data>
+  <data name="Admin_SkipCertValidation" xml:space="preserve">
+    <value>Zertifikatsvalidierung überspringen</value>
+  </data>
+  <data name="Admin_BindDn" xml:space="preserve">
+    <value>Bind-DN</value>
+  </data>
+  <data name="Admin_ServiceAccount" xml:space="preserve">
+    <value>(Dienstkonto)</value>
+  </data>
+  <data name="Admin_AnonymousBindHelp" xml:space="preserve">
+    <value>Für anonymen Bind leer lassen</value>
+  </data>
+  <data name="Admin_BindPassword" xml:space="preserve">
+    <value>Bind-Passwort</value>
+  </data>
+  <data name="Admin_SearchBaseDn" xml:space="preserve">
+    <value>Such-Basis-DN</value>
+  </data>
+  <data name="Admin_UserSearchFilter" xml:space="preserve">
+    <value>Benutzer-Suchfilter</value>
+  </data>
+  <data name="Admin_UserFilterHelp" xml:space="preserve">
+    <value>wird durch den Benutzernamen ersetzt. Beispiele:</value>
+  </data>
+  <data name="Admin_UsernameAttribute" xml:space="preserve">
+    <value>Benutzername-Attribut</value>
+  </data>
+  <data name="Admin_EmailAttribute" xml:space="preserve">
+    <value>E-Mail-Attribut</value>
+  </data>
+  <data name="Admin_DisplayNameAttribute" xml:space="preserve">
+    <value>Anzeigename-Attribut</value>
+  </data>
+  <data name="Admin_AdminGroupDn" xml:space="preserve">
+    <value>Admin-Gruppen-DN</value>
+  </data>
+  <data name="Admin_AdminGroupHelp" xml:space="preserve">
+    <value>Mitglieder dieser Gruppe werden automatisch zum Admin befördert. Zum Überspringen leer lassen.</value>
+  </data>
+  <data name="Admin_TestLdapConnection" xml:space="preserve">
+    <value>LDAP-Verbindung testen</value>
+  </data>
+  <data name="Admin_SaveAllSettings" xml:space="preserve">
+    <value>Alle Einstellungen speichern</value>
+  </data>
+  <data name="Admin_AdminRole" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin_UserRole" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Admin_StatusActive" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Admin_StatusInactive" xml:space="preserve">
+    <value>Inaktiv</value>
+  </data>
+  <data name="Admin_GlobalSecretsHelp" xml:space="preserve">
+    <value>Globale Geheimnisse stehen allen Workflow-Ausführungen zur Verfügung. Repository-Geheimnisse mit demselben Namen überschreiben globale Geheimnisse.</value>
+  </data>
+  <data name="Admin_UpdatedPrefix" xml:space="preserve">
+    <value>Aktualisiert</value>
+  </data>
+  <data name="Admin_NoGlobalSecrets" xml:space="preserve">
+    <value>Keine globalen Geheimnisse konfiguriert.</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Admin_Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Admin_SecretValuePlaceholder" xml:space="preserve">
+    <value>Geheimniswert</value>
+  </data>
+  <data name="Admin_DownloadBackupHelp" xml:space="preserve">
+    <value>Laden Sie eine vollständige Sicherung aller Repositorys und der Datenbank als</value>
+  </data>
+  <data name="Admin_BackupArchiveSuffix" xml:space="preserve">
+    <value>-Archiv herunter.</value>
+  </data>
+  <data name="Admin_RestoreWarningLabel" xml:space="preserve">
+    <value>Warnung:</value>
+  </data>
+  <data name="Admin_RestoreWarningText" xml:space="preserve">
+    <value>Beim Wiederherstellen einer Sicherung werden alle aktuellen Daten überschrieben. Die Anwendung sollte nach einer Wiederherstellung neu gestartet werden.</value>
+  </data>
+  <data name="Admin_RestoreApiHelp" xml:space="preserve">
+    <value>Verwenden Sie zum Wiederherstellen die API direkt:</value>
+  </data>
+  <data name="Admin_RestoreApiSuffix" xml:space="preserve">
+    <value>mit einer tar.gz-Datei.</value>
+  </data>
+  <data name="Admin_OAuthProvidersHelp" xml:space="preserve">
+    <value>Konfigurieren Sie externe Authentifizierungsanbieter. Nur Anbieter mit ausgefüllter Client-ID und Client-Secret erscheinen auf der Anmeldeseite.</value>
+  </data>
+  <data name="Admin_OAuthEnabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Admin_OAuthNotConfigured" xml:space="preserve">
+    <value>Nicht konfiguriert</value>
+  </data>
+  <data name="Admin_ClientId" xml:space="preserve">
+    <value>Client-ID</value>
+  </data>
+  <data name="Admin_ClientSecret" xml:space="preserve">
+    <value>Client-Secret</value>
+  </data>
+  <data name="Admin_EnableThisProvider" xml:space="preserve">
+    <value>Diesen Anbieter aktivieren</value>
+  </data>
+  <data name="Admin_CallbackUrlLabel" xml:space="preserve">
+    <value>Callback-URL:</value>
+  </data>
+  <data name="Admin_CallbackUrlHelp" xml:space="preserve">
+    <value>Jeder Anbieter sollte mit der Callback-URL konfiguriert werden:</value>
+  </data>
+  <data name="Admin_CallbackReplaceHelp" xml:space="preserve">
+    <value>durch: github, google, microsoft, gitlab, bitbucket, facebook, discord oder twitter</value>
+  </data>
+  <data name="Admin_EmailLabel" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="Admin_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Admin_Administrator" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Admin_EditUserTitle" xml:space="preserve">
+    <value>Benutzer bearbeiten:</value>
+  </data>
+  <data name="Admin_ActiveLabel" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Admin_NewPassword" xml:space="preserve">
+    <value>Neues Passwort</value>
+  </data>
+  <data name="Admin_LeaveBlankKeep" xml:space="preserve">
+    <value>(leer lassen, um das aktuelle beizubehalten)</value>
+  </data>
+  <data name="Org_SecretsTab" xml:space="preserve">
+    <value>Geheimnisse</value>
+  </data>
+  <data name="Org_RoleMember" xml:space="preserve">
+    <value>Mitglied</value>
+  </data>
+  <data name="Org_RoleOwner" xml:space="preserve">
+    <value>Eigentümer</value>
+  </data>
+  <data name="Org_MembersCount" xml:space="preserve">
+    <value>Mitglieder</value>
+  </data>
+  <data name="Org_RepositoriesCount" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Org_SecretsHeader" xml:space="preserve">
+    <value>Organisationsgeheimnisse</value>
+  </data>
+  <data name="Org_SecretsDescription" xml:space="preserve">
+    <value>Organisationsgeheimnisse stehen in Workflow-Ausführungen für alle Repositorys dieser Organisation zur Verfügung. Geheimnisse auf Benutzer- und Repository-Ebene haben Vorrang.</value>
+  </data>
+  <data name="Org_SecretUpdatedPrefix" xml:space="preserve">
+    <value>Aktualisiert</value>
+  </data>
+  <data name="Org_NoSecrets" xml:space="preserve">
+    <value>Keine Organisationsgeheimnisse konfiguriert.</value>
+  </data>
+  <data name="Org_UpdateSecret" xml:space="preserve">
+    <value>Geheimnis aktualisieren</value>
+  </data>
+  <data name="Org_AddSecret" xml:space="preserve">
+    <value>Geheimnis hinzufügen</value>
+  </data>
+  <data name="Org_Update" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Org_PermRead" xml:space="preserve">
+    <value>Lesen</value>
+  </data>
+  <data name="Org_PermWrite" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Org_PermAdmin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Wiki_TipSlashes" xml:space="preserve">
+    <value>Verwenden Sie &lt;strong&gt;Schrägstriche&lt;/strong&gt; in Seitennamen (z. B. "guides/setup"), um Unterseiten zu organisieren</value>
+  </data>
+  <data name="Wiki_TipRevisionSuffix" xml:space="preserve">
+    <value>verfolgt, damit nichts verloren geht</value>
+  </data>
+  <data name="Security_FixedInVersion" xml:space="preserve">
+    <value>Behoben in Version:</value>
+  </data>
+  <data name="Security_SeverityLow" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Todo_FilesSuffix" xml:space="preserve">
+    <value>Dateien.</value>
+  </data>
+  <data name="Actions_Total" xml:space="preserve">
+    <value>Gesamt</value>
+  </data>
+  <data name="Security_SeverityMedium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Actions_Secret" xml:space="preserve">
+    <value>Geheimnis</value>
+  </data>
+  <data name="Profile_ContributionsInLastYear" xml:space="preserve">
+    <value>Beiträge im letzten Jahr</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrentPlaceholder" xml:space="preserve">
+    <value>Leer lassen, um aktuellen beizubehalten</value>
+  </data>
+  <data name="Actions_Collapse" xml:space="preserve">
+    <value>Einklappen</value>
+  </data>
+  <data name="Profile_DayWed" xml:space="preserve">
+    <value>Mi</value>
+  </data>
+  <data name="Actions_UrlLabel" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Security_Scanning" xml:space="preserve">
+    <value>Scannen...</value>
+  </data>
+  <data name="Wiki_On" xml:space="preserve">
+    <value>am</value>
+  </data>
+  <data name="Actions_Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Wiki_TipRevisionPrefix" xml:space="preserve">
+    <value>Jede Bearbeitung wird mit</value>
+  </data>
+  <data name="Wiki_ViewingRevision" xml:space="preserve">
+    <value>Revision wird angezeigt</value>
+  </data>
+  <data name="Actions_EventPullRequest" xml:space="preserve">
+    <value>Pull Request</value>
+  </data>
+  <data name="Security_SeverityHigh" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Wiki_Write" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Security_SeverityCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="Actions_Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Actions_PageTitle" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Wiki_Words" xml:space="preserve">
+    <value>Wörter</value>
+  </data>
+  <data name="Todo_ColMessage" xml:space="preserve">
+    <value>Nachricht</value>
+  </data>
+  <data name="Actions_LeaveBlankKeep" xml:space="preserve">
+    <value>Leer lassen, um aktuelles beizubehalten</value>
+  </data>
+  <data name="Wiki_LastUpdatedBy" xml:space="preserve">
+    <value>Zuletzt aktualisiert von</value>
+  </data>
+  <data name="Todo_FilesFound" xml:space="preserve">
+    <value>Dateien. Gefunden:</value>
+  </data>
+  <data name="Wiki_NoPagesMatch" xml:space="preserve">
+    <value>Keine Seiten entsprechen Ihrer Suche</value>
+  </data>
+  <data name="Wiki_TipHome" xml:space="preserve">
+    <value>Erstellen Sie eine &lt;strong&gt;Startseite&lt;/strong&gt; als Haupteinstiegspunkt für Ihr Wiki</value>
+  </data>
+  <data name="Profile_ContributionsOn" xml:space="preserve">
+    <value>Beiträge am</value>
+  </data>
+  <data name="Actions_EventCreate" xml:space="preserve">
+    <value>Branch/Tag erstellen</value>
+  </data>
+  <data name="Actions_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Actions_Finished" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="Wiki_TipMarkdown" xml:space="preserve">
+    <value>einschließlich Tabellen, Codeblöcken und Bildern</value>
+  </data>
+  <data name="Todo_ColFile" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Wiki_MinRead" xml:space="preserve">
+    <value>Min. Lesezeit</value>
+  </data>
+  <data name="Wiki_QuickStartTips" xml:space="preserve">
+    <value>Schnellstart-Tipps</value>
+  </data>
+  <data name="Actions_EnterWebhookSecret" xml:space="preserve">
+    <value>Webhook-Geheimnis eingeben</value>
+  </data>
+  <data name="Actions_AddYmlPrefix" xml:space="preserve">
+    <value>Fügen Sie eine</value>
+  </data>
+  <data name="Security_Patched" xml:space="preserve">
+    <value>Gepatcht:</value>
+  </data>
+  <data name="Profile_DayMon" xml:space="preserve">
+    <value>Mo</value>
+  </data>
+  <data name="Actions_LastTriggeredLabel" xml:space="preserve">
+    <value>Zuletzt ausgelöst:</value>
+  </data>
+  <data name="Actions_EventFork" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="Actions_LastTriggered" xml:space="preserve">
+    <value>Zuletzt ausgelöst</value>
+  </data>
+  <data name="Wiki_TipHomePage" xml:space="preserve">
+    <value>als Haupteinstiegspunkt für Ihr Wiki</value>
+  </data>
+  <data name="Todo_NoTodosFound" xml:space="preserve">
+    <value>Keine TODOs gefunden</value>
+  </data>
+  <data name="Actions_CreatedLabel" xml:space="preserve">
+    <value>Erstellt:</value>
+  </data>
+  <data name="Todo_ScannedPrefix" xml:space="preserve">
+    <value>Gescannt:</value>
+  </data>
+  <data name="Wiki_BreadcrumbWiki" xml:space="preserve">
+    <value>Wiki</value>
+  </data>
+  <data name="Security_PageTitle" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Wiki_TipRevisionHistory" xml:space="preserve">
+    <value>Jede Bearbeitung wird mit &lt;strong&gt;Versionsverlauf&lt;/strong&gt; erfasst, sodass nichts verloren geht</value>
+  </data>
+  <data name="Wiki_Revert" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Wiki_ConfirmDelete" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="Projects_IssueNumberPlaceholder" xml:space="preserve">
+    <value>Issue-Nr.</value>
+  </data>
+  <data name="Actions_EventIssues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Todo_NoneFound" xml:space="preserve">
+    <value>Keine TODOs gefunden</value>
+  </data>
+  <data name="Security_ReportedBy" xml:space="preserve">
+    <value>Gemeldet von</value>
+  </data>
+  <data name="Profile_RepositoriesCountLabel" xml:space="preserve">
+    <value>Repositorys</value>
+  </data>
+  <data name="Security_LastScanned" xml:space="preserve">
+    <value>Zuletzt gescannt:</value>
+  </data>
+  <data name="Todo_ColLine" xml:space="preserve">
+    <value>Zeile</value>
+  </data>
+  <data name="Actions_LeaveBlankParen" xml:space="preserve">
+    <value>(leer lassen, um aktuelles beizubehalten)</value>
+  </data>
+  <data name="Actions_EditWebhook" xml:space="preserve">
+    <value>Webhook bearbeiten</value>
+  </data>
+  <data name="Actions_Expand" xml:space="preserve">
+    <value>Erweitern</value>
+  </data>
+  <data name="Actions_Running" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="Actions_AddManualRunHint" xml:space="preserve">
+    <value>Fügen Sie Ihrem Repository eine &lt;code&gt;.github/workflows/*.yml&lt;/code&gt;-Datei hinzu oder erstellen Sie eine manuelle Ausführung.</value>
+  </data>
+  <data name="Todo_CleanCodebase" xml:space="preserve">
+    <value>Ihre Codebasis ist sauber — keine TODO-, FIXME-, HACK- oder XXX-Kommentare gefunden.</value>
+  </data>
+  <data name="Wiki_EditPrefix" xml:space="preserve">
+    <value>Bearbeiten:</value>
+  </data>
+  <data name="Projects_CardTypeIssue" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="Security_Type" xml:space="preserve">
+    <value>Typ:</value>
+  </data>
+  <data name="Actions_LeaveBlankToKeepCurrent" xml:space="preserve">
+    <value>(leer lassen, um aktuellen beizubehalten)</value>
+  </data>
+  <data name="Wiki_Print" xml:space="preserve">
+    <value>Drucken</value>
+  </data>
+  <data name="Actions_TriggeredBy" xml:space="preserve">
+    <value>Ausgelöst von</value>
+  </data>
+  <data name="Todo_ItemsAcross" xml:space="preserve">
+    <value>Einträge in</value>
+  </data>
+  <data name="Todo_ColType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Wiki_Home" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="Profile_DayFri" xml:space="preserve">
+    <value>Fr</value>
+  </data>
+  <data name="Projects_CardTypeNote" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="Actions_EventsLabel" xml:space="preserve">
+    <value>Ereignisse:</value>
+  </data>
+  <data name="Profile_PinnedRepositories" xml:space="preserve">
+    <value>Angeheftete Repositorys</value>
+  </data>
+  <data name="Wiki_Preview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="Actions_EventRelease" xml:space="preserve">
+    <value>Release</value>
+  </data>
+  <data name="Profile_Public" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Security_VulnerabilitiesLabel" xml:space="preserve">
+    <value>Schwachstellen</value>
+  </data>
+  <data name="Actions_AddYmlSuffix" xml:space="preserve">
+    <value>Datei zu Ihrem Repository hinzu oder erstellen Sie eine manuelle Ausführung.</value>
+  </data>
+  <data name="Wiki_TipSlashesSuffix" xml:space="preserve">
+    <value>in Seitennamen (z. B. "guides/setup"), um Unterseiten zu organisieren</value>
+  </data>
+  <data name="Todo_FilesFoundMid" xml:space="preserve">
+    <value>Dateien. Gefunden:</value>
+  </data>
+  <data name="Wiki_OnThisPage" xml:space="preserve">
+    <value>Auf dieser Seite</value>
+  </data>
+  <data name="Profile_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Security_Affected" xml:space="preserve">
+    <value>Betroffen:</value>
+  </data>
+  <data name="Actions_EventDelete" xml:space="preserve">
+    <value>Branch/Tag löschen</value>
+  </data>
+  <data name="Wiki_TipSlashesPrefix" xml:space="preserve">
+    <value>Verwenden Sie</value>
+  </data>
+  <data name="Actions_EventPush" xml:space="preserve">
+    <value>Push</value>
+  </data>
+  <data name="Actions_EventWorkflowRun" xml:space="preserve">
+    <value>Workflow-Ausführung</value>
+  </data>
+  <data name="Actions_Delivered" xml:space="preserve">
+    <value>Zugestellt</value>
+  </data>
+  <data name="Dep_ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Dep_Vulnerabilities" xml:space="preserve">
+    <value>Schwachstellen</value>
+  </data>
+  <data name="Dep_VulnScanning" xml:space="preserve">
+    <value>Suche nach bekannten Sicherheitshinweisen…</value>
+  </data>
+  <data name="Dep_VulnKnown" xml:space="preserve">
+    <value>Bekannter Sicherheitshinweis</value>
+  </data>
+  <data name="Dep_Secure" xml:space="preserve">
+    <value>Keine bekannten Hinweise</value>
+  </data>
+  <data name="Dep_DownloadSbom" xml:space="preserve">
+    <value>SBOM herunterladen</value>
+  </data>
+  <data name="Dep_Outdated" xml:space="preserve">
+    <value>Veraltet</value>
+  </data>
+  <data name="Dep_UpdateAvailable" xml:space="preserve">
+    <value>Update verfügbar</value>
+  </data>
+  <data name="Dep_LastScanned" xml:space="preserve">
+    <value>Zuletzt geprüft: {0}</value>
+  </data>
+  <data name="Dep_Sev_Critical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="Dep_Sev_High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Dep_Sev_Moderate" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Dep_Sev_Low" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Dep_Sev_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Sec_DepAlerts" xml:space="preserve">
+    <value>Abhängigkeitswarnungen</value>
+  </data>
+  <data name="Sec_DepAlertsNone" xml:space="preserve">
+    <value>Keine anfälligen Abhängigkeiten erkannt</value>
+  </data>
+  <data name="Sec_DepAlertsNotScanned" xml:space="preserve">
+    <value>Abhängigkeiten noch nicht geprüft</value>
+  </data>
+  <data name="Sec_DepViewAll" xml:space="preserve">
+    <value>Alle Abhängigkeiten anzeigen</value>
+  </data>
+  <data name="Sec_DepOutdatedNote" xml:space="preserve">
+    <value>{0} Abhängigkeiten haben verfügbare Updates</value>
+  </data>
+</root>

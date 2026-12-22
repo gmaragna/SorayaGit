@@ -1,20 +1,20 @@
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: sorayagit:local
     build: .
-    container_name: mypersonalgit
+    container_name: sorayagit
     restart: always
     ports:
       - "8080:8080"
     volumes:
-      - mypersonalgit-repos:/repos
-      - mypersonalgit-data:/data
-      - mypersonalgit-uploads:/app/wwwroot/uploads
+      - sorayagit-repos:/repos
+      - sorayagit-data:/data
+      - sorayagit-uploads:/app/wwwroot/uploads
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      - ConnectionStrings__Default=Data Source=/data/mypersonalgit.db
+      - ConnectionStrings__Default=Data Source=/data/sorayagit.db
 
 volumes:
-  mypersonalgit-repos:
-  mypersonalgit-data:
-  mypersonalgit-uploads:
+  sorayagit-repos:
+  sorayagit-data:
+  sorayagit-uploads:

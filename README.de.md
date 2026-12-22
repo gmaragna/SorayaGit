@@ -1,14 +1,14 @@
 🌐 **Language / Idioma / Langue:** [English](README.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md)
 
-# MyPersonalGit
+# SorayaGit
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/fennch/mypersonalgit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/ChrisDFennell/MyPersonalGit)](https://github.com/ChrisDFennell/MyPersonalGit)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://github.com/gmaragna/SorayaGit/pkgs/container/sorayagit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/gmaragna/SorayaGit)](https://github.com/gmaragna/SorayaGit)
 
 Ein selbst gehosteter Git-Server mit einer GitHub-ähnlichen Weboberfläche, gebaut mit ASP.NET Core und Blazor Server. Durchsuchen Sie Repositories, verwalten Sie Issues, Pull Requests, Wikis, Projekte und mehr — alles auf Ihrem eigenen Rechner oder Server.
 
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot2.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot3.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot2.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot3.png)
 
 ---
 
@@ -147,7 +147,7 @@ Ein selbst gehosteter Git-Server mit einer GitHub-ähnlichen Weboberfläche, geb
 
 ### CI/CD & DevOps
 - **CI/CD Runner** — Definieren Sie Workflows in `.github/workflows/*.yml` und führen Sie sie in Docker-Containern aus. Automatische Auslösung bei Push- und Pull-Request-Events
-- **GitHub Actions-Kompatibilität** — Dasselbe Workflow-YAML funktioniert sowohl auf MyPersonalGit als auch auf GitHub Actions. Übersetzt `uses:`-Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-node`, `actions/setup-python`, `actions/setup-java`, `docker/login-action`, `docker/build-push-action`, `softprops/action-gh-release`) in äquivalente Shell-Befehle
+- **GitHub Actions-Kompatibilität** — Dasselbe Workflow-YAML funktioniert sowohl auf SorayaGit als auch auf GitHub Actions. Übersetzt `uses:`-Actions (`actions/checkout`, `actions/setup-dotnet`, `actions/setup-node`, `actions/setup-python`, `actions/setup-java`, `docker/login-action`, `docker/build-push-action`, `softprops/action-gh-release`) in äquivalente Shell-Befehle
 - **Parallele Jobs mit `needs:`** — Jobs deklarieren Abhängigkeiten über `needs:` und laufen parallel, wenn sie unabhängig sind. Abhängige Jobs warten auf ihre Voraussetzungen und werden automatisch abgebrochen, wenn eine Abhängigkeit fehlschlägt
 - **Bedingte Schritte (`if:`)** — Schritte unterstützen `if:`-Ausdrücke: `always()`, `success()`, `failure()`, `cancelled()`, `true`, `false`. Aufräumschritte mit `if: failure()` oder `if: always()` laufen auch nach früheren Fehlern
 - **Schritt-Ausgaben (`$GITHUB_OUTPUT`)** — Schritte können `key=value`- oder `key<<DELIMITER`-Multiline-Paare in `$GITHUB_OUTPUT` schreiben, und nachfolgende Schritte erhalten sie als Umgebungsvariablen, kompatibel mit `${{ steps.X.outputs.Y }}`-Syntax
@@ -204,7 +204,7 @@ Ein selbst gehosteter Git-Server mit einer GitHub-ähnlichen Weboberfläche, geb
 
 ### Authentifizierung
 - **OAuth2 / SSO** — Anmeldung mit GitHub, Google, Microsoft, GitLab, Bitbucket, Facebook, Discord oder Twitter/X. Administratoren konfigurieren Client-ID und Secret pro Anbieter im Admin-Dashboard — nur Anbieter mit ausgefüllten Anmeldeinformationen werden den Benutzern angezeigt
-- **OAuth2-Provider** — Fungieren Sie als Identitätsanbieter, damit andere Apps "Mit MyPersonalGit anmelden" verwenden können. Implementiert Authorization Code Flow mit PKCE, Token-Refresh, Userinfo-Endpunkt und OpenID Connect Discovery (`.well-known/openid-configuration`)
+- **OAuth2-Provider** — Fungieren Sie als Identitätsanbieter, damit andere Apps "Mit SorayaGit anmelden" verwenden können. Implementiert Authorization Code Flow mit PKCE, Token-Refresh, Userinfo-Endpunkt und OpenID Connect Discovery (`.well-known/openid-configuration`)
 - **LDAP / Active Directory** — Authentifizieren Sie Benutzer gegen ein LDAP-Verzeichnis oder eine Active Directory-Domäne. Benutzer werden beim ersten Login automatisch mit synchronisierten Attributen (E-Mail, Anzeigename) angelegt. Unterstützt gruppenbasierte Admin-Beförderung, SSL/TLS und StartTLS
 - **SSPI / Windows Integrated Auth** — Transparentes Single Sign-On für Windows-Domänenbenutzer über Negotiate/NTLM. Benutzer in einer Domäne werden automatisch ohne Eingabe von Anmeldeinformationen authentifiziert. Aktivierung unter Admin > Einstellungen (nur Windows)
 - **Zwei-Faktor-Authentifizierung** — TOTP-basierte 2FA mit Authenticator-App-Unterstützung und Wiederherstellungscodes
@@ -275,11 +275,11 @@ Ein selbst gehosteter Git-Server mit einer GitHub-ähnlichen Weboberfläche, geb
 Von Docker Hub herunterladen und ausführen:
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v mypersonalgit-repos:/repos \
-  -v mypersonalgit-data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v sorayagit-repos:/repos \
+  -v sorayagit-data:/data \
   -e Git__Users__admin=admin \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 > Port 2222 ist optional — wird nur benötigt, wenn Sie den integrierten SSH-Server unter Admin > Einstellungen aktivieren.
@@ -287,8 +287,8 @@ docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
 Oder verwenden Sie Docker Compose:
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit
 docker compose up -d
 ```
 
@@ -301,8 +301,8 @@ Die Anwendung ist unter **http://localhost:8080** verfügbar.
 ### Lokal ausführen
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit/MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit/SorayaGit
 dotnet run
 ```
 
@@ -313,13 +313,13 @@ Die Anwendung startet unter **http://localhost:5146**.
 | Variable | Beschreibung | Standard |
 |----------|-------------|---------|
 | `Database__Provider` | Datenbank-Engine: `sqlite` oder `postgresql` | `sqlite` |
-| `ConnectionStrings__Default` | Datenbank-Verbindungszeichenfolge | `Data Source=/data/mypersonalgit.db` |
+| `ConnectionStrings__Default` | Datenbank-Verbindungszeichenfolge | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Verzeichnis, in dem Git-Repos gespeichert werden | `/repos` |
 | `Git__RequireAuth` | Authentifizierung für Git-HTTP-Operationen erforderlich | `true` |
 | `Git__Users__<username>` | Passwort für Git-HTTP-Basic-Auth-Benutzer festlegen | — |
 | `RESET_ADMIN_PASSWORD` | Notfall-Admin-Passwort-Reset beim Start | — |
 | `Secrets__EncryptionKey` | Benutzerdefinierter Verschlüsselungsschlüssel für Repository-Secrets | Abgeleitet von der DB-Verbindungszeichenfolge |
-| `Ssh__DataDir` | Verzeichnis für SSH-Daten (Host-Schlüssel, authorized_keys) | `~/.mypersonalgit/ssh` |
+| `Ssh__DataDir` | Verzeichnis für SSH-Daten (Host-Schlüssel, authorized_keys) | `~/.sorayagit/ssh` |
 | `Ssh__AuthorizedKeysPath` | Pfad zur generierten authorized_keys-Datei | `<DataDir>/authorized_keys` |
 
 > **Hinweis:** Der integrierte SSH-Server-Port und die LDAP-Einstellungen werden über das Admin-Dashboard (Admin > Einstellungen) konfiguriert, nicht über Umgebungsvariablen. So können Sie diese ohne erneutes Deployment ändern.
@@ -468,7 +468,7 @@ Verwenden Sie SSH-Schlüssel für passwortlose Git-Operationen. Es gibt zwei Opt
 
 #### Option A: Integrierter SSH-Server (Empfohlen)
 
-Kein externer SSH-Daemon erforderlich — MyPersonalGit betreibt seinen eigenen SSH-Server:
+Kein externer SSH-Daemon erforderlich — SorayaGit betreibt seinen eigenen SSH-Server:
 
 1. Gehen Sie zu **Admin > Einstellungen** und aktivieren Sie den **Integrierten SSH-Server**
 2. Legen Sie den SSH-Port fest (Standard: 2222) — verwenden Sie 22, wenn kein System-SSH läuft
@@ -486,11 +486,11 @@ Der integrierte SSH-Server unterstützt ECDH-SHA2-NISTP256-Schlüsselaustausch, 
 Wenn Sie den SSH-Daemon Ihres Systems bevorzugen:
 
 1. Gehen Sie zu **Einstellungen > SSH-Schlüssel** und fügen Sie Ihren öffentlichen Schlüssel hinzu
-2. MyPersonalGit pflegt automatisch eine `authorized_keys`-Datei aus allen registrierten SSH-Schlüsseln
+2. SorayaGit pflegt automatisch eine `authorized_keys`-Datei aus allen registrierten SSH-Schlüsseln
 3. Konfigurieren Sie den OpenSSH Ihres Servers zur Verwendung der generierten authorized_keys-Datei:
    ```
    # In /etc/ssh/sshd_config
-   AuthorizedKeysFile /path/to/.mypersonalgit/ssh/authorized_keys
+   AuthorizedKeysFile /path/to/.sorayagit/ssh/authorized_keys
    ```
 4. Klonen über SSH:
    ```bash
@@ -576,7 +576,7 @@ Forken Sie ein Repository und halten Sie es synchron:
 
 ### 16. CI/CD Auto-Release
 
-MyPersonalGit enthält eine integrierte CI/CD-Pipeline, die bei jedem Push auf main automatisch taggt, releast und Docker-Images pusht. Workflows werden automatisch bei Push ausgelöst — kein externer CI-Dienst erforderlich.
+SorayaGit enthält eine integrierte CI/CD-Pipeline, die bei jedem Push auf main automatisch taggt, releast und Docker-Images pusht. Workflows werden automatisch bei Push ausgelöst — kein externer CI-Dienst erforderlich.
 
 **So funktioniert es:**
 1. Push auf `main` löst automatisch `.github/workflows/release.yml` aus
@@ -584,15 +584,15 @@ MyPersonalGit enthält eine integrierte CI/CD-Pipeline, die bei jedem Push auf m
 3. Meldet sich bei Docker Hub an, baut das Image und pusht es als `:latest` und `:vX.Y.Z`
 
 **Einrichtung:**
-1. Gehen Sie zu den **Einstellungen > Secrets** Ihres Repos in MyPersonalGit
+1. Gehen Sie zu den **Einstellungen > Secrets** Ihres Repos in SorayaGit
 2. Fügen Sie ein Secret namens `DOCKERHUB_TOKEN` mit Ihrem Docker Hub-Zugriffstoken hinzu
-3. Stellen Sie sicher, dass der MyPersonalGit-Container den Docker-Socket gemountet hat (`-v /var/run/docker.sock:/var/run/docker.sock`)
+3. Stellen Sie sicher, dass der SorayaGit-Container den Docker-Socket gemountet hat (`-v /var/run/docker.sock:/var/run/docker.sock`)
 4. Pushen Sie auf main — der Workflow wird automatisch ausgelöst
 
 **GitHub Actions-Kompatibilität:**
-Dasselbe Workflow-YAML funktioniert auch auf GitHub Actions — keine Änderungen nötig. MyPersonalGit übersetzt `uses:`-Actions zur Laufzeit in äquivalente Shell-Befehle:
+Dasselbe Workflow-YAML funktioniert auch auf GitHub Actions — keine Änderungen nötig. SorayaGit übersetzt `uses:`-Actions zur Laufzeit in äquivalente Shell-Befehle:
 
-| GitHub Action | MyPersonalGit-Übersetzung |
+| GitHub Action | SorayaGit-Übersetzung |
 |---|---|
 | `actions/checkout@v4` | Repo bereits nach `/workspace` geklont |
 | `actions/setup-dotnet@v4` | Installiert .NET SDK über offizielles Installationsskript |
@@ -843,7 +843,7 @@ Keine Authentifizierung für öffentliche Repositories erforderlich. Fügen Sie 
 
 ## Datenbankkonfiguration
 
-MyPersonalGit verwendet standardmäßig **SQLite** — keine Konfiguration erforderlich, Einzeldatei-Datenbank, perfekt für den persönlichen Gebrauch und kleine Teams.
+SorayaGit verwendet standardmäßig **SQLite** — keine Konfiguration erforderlich, Einzeldatei-Datenbank, perfekt für den persönlichen Gebrauch und kleine Teams.
 
 Für größere Deployments (viele gleichzeitige Benutzer, Hochverfügbarkeit oder wenn Sie bereits PostgreSQL betreiben) können Sie zu **PostgreSQL** wechseln:
 
@@ -852,14 +852,14 @@ Für größere Deployments (viele gleichzeitige Benutzer, Hochverfügbarkeit ode
 **Docker Compose** (empfohlen für PostgreSQL):
 ```yaml
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: ghcr.io/gmaragna/sorayagit:latest
     ports:
       - "8080:8080"
       - "2222:2222"
     environment:
       - Database__Provider=postgresql
-      - ConnectionStrings__Default=Host=db;Database=mypersonalgit;Username=mypg;Password=secret
+      - ConnectionStrings__Default=Host=db;Database=sorayagit;Username=mypg;Password=secret
     depends_on:
       - db
     volumes:
@@ -868,7 +868,7 @@ services:
   db:
     image: postgres:17
     environment:
-      - POSTGRES_DB=mypersonalgit
+      - POSTGRES_DB=sorayagit
       - POSTGRES_USER=mypg
       - POSTGRES_PASSWORD=secret
     volumes:
@@ -881,11 +881,11 @@ volumes:
 
 **Nur Umgebungsvariablen** (wenn Sie bereits einen PostgreSQL-Server haben):
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 \
-  -v mypersonalgit-repos:/repos \
+docker run -d --name sorayagit -p 8080:8080 \
+  -v sorayagit-repos:/repos \
   -e Database__Provider=postgresql \
-  -e ConnectionStrings__Default="Host=your-pg-server;Database=mypersonalgit;Username=mypg;Password=secret" \
-  fennch/mypersonalgit:latest
+  -e ConnectionStrings__Default="Host=your-pg-server;Database=sorayagit;Username=mypg;Password=secret" \
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 EF Core-Migrationen werden beim Start für beide Anbieter automatisch ausgeführt. Kein manuelles Schema-Setup erforderlich.
@@ -896,11 +896,11 @@ Sie können den Datenbankanbieter auch direkt über die Weboberfläche wechseln:
 
 1. Gehen Sie zu **Admin > Einstellungen** — die **Datenbank**-Karte ist oben
 2. Wählen Sie **PostgreSQL** aus dem Anbieter-Dropdown
-3. Geben Sie Ihre PostgreSQL-Verbindungszeichenfolge ein (z.B. `Host=localhost;Database=mypersonalgit;Username=mypg;Password=secret`)
+3. Geben Sie Ihre PostgreSQL-Verbindungszeichenfolge ein (z.B. `Host=localhost;Database=sorayagit;Username=mypg;Password=secret`)
 4. Klicken Sie auf **Datenbankeinstellungen speichern**
 5. Starten Sie die Anwendung neu, damit die Änderung wirksam wird
 
-Die Konfiguration wird in `~/.mypersonalgit/database.json` gespeichert (außerhalb der Datenbank selbst, damit sie vor dem Verbinden gelesen werden kann).
+Die Konfiguration wird in `~/.sorayagit/database.json` gespeichert (außerhalb der Datenbank selbst, damit sie vor dem Verbinden gelesen werden kann).
 
 ### Datenbank auswählen
 
@@ -914,16 +914,16 @@ Die Konfiguration wird in `~/.mypersonalgit/database.json` gespeichert (außerha
 
 ## Deployment auf einem NAS
 
-MyPersonalGit funktioniert hervorragend auf einem NAS (QNAP, Synology usw.) über Docker:
+SorayaGit funktioniert hervorragend auf einem NAS (QNAP, Synology usw.) über Docker:
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v /share/Container/mypersonalgit/repos:/repos \
-  -v /share/Container/mypersonalgit/data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v /share/Container/sorayagit/repos:/repos \
+  -v /share/Container/sorayagit/data:/data \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -e ConnectionStrings__Default="Data Source=/data/mypersonalgit.db" \
+  -e ConnectionStrings__Default="Data Source=/data/sorayagit.db" \
   -e Git__Users__admin=yourpassword \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 Der Docker-Socket-Mount ist optional — wird nur benötigt, wenn Sie CI/CD-Workflow-Ausführung wünschen. Port 2222 wird nur benötigt, wenn Sie den integrierten SSH-Server aktivieren.
@@ -947,7 +947,7 @@ Alle Einstellungen können in `appsettings.json`, über Umgebungsvariablen oder 
 ## Projektstruktur
 
 ```
-MyPersonalGit/
+SorayaGit/
   Components/
     Layout/          # MainLayout, NavMenu
     Pages/           # Blazor-Seiten (Home, RepoDetails, Issues, PRs, Packages usw.)
@@ -958,7 +958,7 @@ MyPersonalGit/
   Services/          # Middleware (Auth, Git HTTP-Backend, Pages, Registry-Auth)
     SshServer/       # Integrierter SSH-Server (SSH2-Protokoll, ECDH, AES-CTR)
   Program.cs         # App-Start, DI, Middleware-Pipeline
-MyPersonalGit.Tests/
+SorayaGit.Tests/
   UnitTest1.cs       # xUnit-Tests mit InMemory-Datenbank
 ```
 

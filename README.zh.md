@@ -1,14 +1,14 @@
 🌐 **Language / Idioma / Langue:** [English](README.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md)
 
-# MyPersonalGit
+# SorayaGit
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/fennch/mypersonalgit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/ChrisDFennell/MyPersonalGit)](https://github.com/ChrisDFennell/MyPersonalGit)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://github.com/gmaragna/SorayaGit/pkgs/container/sorayagit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/gmaragna/SorayaGit)](https://github.com/gmaragna/SorayaGit)
 
 一个自托管的 Git 服务器，带有类似 GitHub 的 Web 界面，基于 ASP.NET Core 和 Blazor Server 构建。可以在您自己的机器或服务器上浏览仓库、管理 Issue、Pull Request、Wiki、项目等。
 
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot2.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot3.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot2.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot3.png)
 
 ---
 
@@ -147,7 +147,7 @@
 
 ### CI/CD 与 DevOps
 - **CI/CD 运行器** — 在 `.github/workflows/*.yml` 中定义工作流并在 Docker 容器中运行。在 push 和 pull request 事件时自动触发
-- **GitHub Actions 兼容性** — 相同的工作流 YAML 在 MyPersonalGit 和 GitHub Actions 上都能运行。将 `uses:` 动作（`actions/checkout`、`actions/setup-dotnet`、`actions/setup-node`、`actions/setup-python`、`actions/setup-java`、`docker/login-action`、`docker/build-push-action`、`softprops/action-gh-release`）翻译为等效的 shell 命令
+- **GitHub Actions 兼容性** — 相同的工作流 YAML 在 SorayaGit 和 GitHub Actions 上都能运行。将 `uses:` 动作（`actions/checkout`、`actions/setup-dotnet`、`actions/setup-node`、`actions/setup-python`、`actions/setup-java`、`docker/login-action`、`docker/build-push-action`、`softprops/action-gh-release`）翻译为等效的 shell 命令
 - **并行作业与 `needs:`** — 作业通过 `needs:` 声明依赖关系，独立时并行运行。依赖作业等待其先决条件，如果依赖失败则自动取消
 - **条件步骤 (`if:`)** — 步骤支持 `if:` 表达式：`always()`、`success()`、`failure()`、`cancelled()`、`true`、`false`。带有 `if: failure()` 或 `if: always()` 的清理步骤在之前的失败后仍会运行
 - **步骤输出 (`$GITHUB_OUTPUT`)** — 步骤可以将 `key=value` 或 `key<<DELIMITER` 多行对写入 `$GITHUB_OUTPUT`，后续步骤将其作为环境变量接收，兼容 `${{ steps.X.outputs.Y }}` 语法
@@ -204,7 +204,7 @@
 
 ### 认证
 - **OAuth2 / SSO** — 使用 GitHub、Google、Microsoft、GitLab、Bitbucket、Facebook、Discord 或 Twitter/X 登录。管理员在管理后台为每个提供商配置 Client ID 和 Secret——只有填写了凭据的提供商才会对用户显示
-- **OAuth2 提供商** — 作为身份提供商，让其他应用可以使用"使用 MyPersonalGit 登录"。实现带 PKCE 的授权码流程、令牌刷新、用户信息端点和 OpenID Connect 发现（`.well-known/openid-configuration`）
+- **OAuth2 提供商** — 作为身份提供商，让其他应用可以使用"使用 SorayaGit 登录"。实现带 PKCE 的授权码流程、令牌刷新、用户信息端点和 OpenID Connect 发现（`.well-known/openid-configuration`）
 - **LDAP / Active Directory** — 针对 LDAP 目录或 Active Directory 域对用户进行认证。用户在首次登录时自动创建并同步属性（邮箱、显示名称）。支持基于组的管理员提升、SSL/TLS 和 StartTLS
 - **SSPI / Windows 集成认证** — 通过 Negotiate/NTLM 为 Windows 域用户提供透明的单点登录。域用户无需输入凭据即可自动认证。在管理 > 设置中启用（仅限 Windows）
 - **双因素认证** — 基于 TOTP 的双因素认证，支持验证器应用和恢复码
@@ -275,11 +275,11 @@
 从 Docker Hub 拉取并运行：
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v mypersonalgit-repos:/repos \
-  -v mypersonalgit-data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v sorayagit-repos:/repos \
+  -v sorayagit-data:/data \
   -e Git__Users__admin=admin \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 > 端口 2222 是可选的——仅在您在管理 > 设置中启用内置 SSH 服务器时需要。
@@ -287,8 +287,8 @@ docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
 或使用 Docker Compose：
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit
 docker compose up -d
 ```
 
@@ -301,8 +301,8 @@ docker compose up -d
 ### 本地运行
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit/MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit/SorayaGit
 dotnet run
 ```
 
@@ -313,13 +313,13 @@ dotnet run
 | 变量 | 描述 | 默认值 |
 |------|------|--------|
 | `Database__Provider` | 数据库引擎：`sqlite` 或 `postgresql` | `sqlite` |
-| `ConnectionStrings__Default` | 数据库连接字符串 | `Data Source=/data/mypersonalgit.db` |
+| `ConnectionStrings__Default` | 数据库连接字符串 | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Git 仓库存储目录 | `/repos` |
 | `Git__RequireAuth` | Git HTTP 操作是否需要认证 | `true` |
 | `Git__Users__<username>` | 设置 Git HTTP Basic Auth 用户的密码 | — |
 | `RESET_ADMIN_PASSWORD` | 启动时紧急重置管理员密码 | — |
 | `Secrets__EncryptionKey` | 仓库密钥的自定义加密密钥 | 从数据库连接字符串派生 |
-| `Ssh__DataDir` | SSH 数据目录（主机密钥、authorized_keys） | `~/.mypersonalgit/ssh` |
+| `Ssh__DataDir` | SSH 数据目录（主机密钥、authorized_keys） | `~/.sorayagit/ssh` |
 | `Ssh__AuthorizedKeysPath` | 生成的 authorized_keys 文件路径 | `<DataDir>/authorized_keys` |
 
 > **注意：** 内置 SSH 服务器端口和 LDAP 设置通过管理后台（管理 > 设置）配置，而非环境变量。这允许您无需重新部署即可更改它们。
@@ -468,7 +468,7 @@ curl -u youruser:yourPAT -X PUT \
 
 #### 选项 A：内置 SSH 服务器（推荐）
 
-无需外部 SSH 守护进程——MyPersonalGit 运行自己的 SSH 服务器：
+无需外部 SSH 守护进程——SorayaGit 运行自己的 SSH 服务器：
 
 1. 进入**管理 > 设置**并启用**内置 SSH 服务器**
 2. 设置 SSH 端口（默认：2222）——如果您没有运行系统 SSH，可以使用 22
@@ -486,11 +486,11 @@ curl -u youruser:yourPAT -X PUT \
 如果您偏好使用系统的 SSH 守护进程：
 
 1. 进入**设置 > SSH 密钥**并添加您的公钥
-2. MyPersonalGit 自动从所有注册的 SSH 密钥维护 `authorized_keys` 文件
+2. SorayaGit 自动从所有注册的 SSH 密钥维护 `authorized_keys` 文件
 3. 配置您服务器的 OpenSSH 使用生成的 authorized_keys 文件：
    ```
    # 在 /etc/ssh/sshd_config 中
-   AuthorizedKeysFile /path/to/.mypersonalgit/ssh/authorized_keys
+   AuthorizedKeysFile /path/to/.sorayagit/ssh/authorized_keys
    ```
 4. 通过 SSH 克隆：
    ```bash
@@ -576,7 +576,7 @@ Fork 仓库并保持同步：
 
 ### 16. CI/CD 自动发布
 
-MyPersonalGit 包含一个内置的 CI/CD 流水线，在每次推送到 main 时自动标记、发布并推送 Docker 镜像。工作流在推送时自动触发——无需外部 CI 服务。
+SorayaGit 包含一个内置的 CI/CD 流水线，在每次推送到 main 时自动标记、发布并推送 Docker 镜像。工作流在推送时自动触发——无需外部 CI 服务。
 
 **工作原理：**
 1. 推送到 `main` 自动触发 `.github/workflows/release.yml`
@@ -584,15 +584,15 @@ MyPersonalGit 包含一个内置的 CI/CD 流水线，在每次推送到 main �
 3. 登录 Docker Hub，构建镜像，并推送为 `:latest` 和 `:vX.Y.Z`
 
 **设置：**
-1. 在 MyPersonalGit 中进入仓库的**设置 > 密钥**
+1. 在 SorayaGit 中进入仓库的**设置 > 密钥**
 2. 添加名为 `DOCKERHUB_TOKEN` 的密钥，值为您的 Docker Hub 访问令牌
-3. 确保 MyPersonalGit 容器已挂载 Docker socket（`-v /var/run/docker.sock:/var/run/docker.sock`）
+3. 确保 SorayaGit 容器已挂载 Docker socket（`-v /var/run/docker.sock:/var/run/docker.sock`）
 4. 推送到 main——工作流自动触发
 
 **GitHub Actions 兼容性：**
-相同的工作流 YAML 也可在 GitHub Actions 上运行——无需更改。MyPersonalGit 在运行时将 `uses:` 动作翻译为等效的 shell 命令：
+相同的工作流 YAML 也可在 GitHub Actions 上运行——无需更改。SorayaGit 在运行时将 `uses:` 动作翻译为等效的 shell 命令：
 
-| GitHub Action | MyPersonalGit 翻译 |
+| GitHub Action | SorayaGit 翻译 |
 |---|---|
 | `actions/checkout@v4` | 仓库已克隆到 `/workspace` |
 | `actions/setup-dotnet@v4` | 通过官方安装脚本安装 .NET SDK |
@@ -843,7 +843,7 @@ http://localhost:8080/api/feeds/global/activity.atom
 
 ## 数据库配置
 
-MyPersonalGit 默认使用 **SQLite**——零配置、单文件数据库，非常适合个人使用和小团队。
+SorayaGit 默认使用 **SQLite**——零配置、单文件数据库，非常适合个人使用和小团队。
 
 对于更大的部署（许多并发用户、高可用性，或者您已经在运行 PostgreSQL），可以切换到 **PostgreSQL**：
 
@@ -852,14 +852,14 @@ MyPersonalGit 默认使用 **SQLite**——零配置、单文件数据库，非�
 **Docker Compose**（PostgreSQL 推荐使用）：
 ```yaml
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: ghcr.io/gmaragna/sorayagit:latest
     ports:
       - "8080:8080"
       - "2222:2222"
     environment:
       - Database__Provider=postgresql
-      - ConnectionStrings__Default=Host=db;Database=mypersonalgit;Username=mypg;Password=secret
+      - ConnectionStrings__Default=Host=db;Database=sorayagit;Username=mypg;Password=secret
     depends_on:
       - db
     volumes:
@@ -868,7 +868,7 @@ services:
   db:
     image: postgres:17
     environment:
-      - POSTGRES_DB=mypersonalgit
+      - POSTGRES_DB=sorayagit
       - POSTGRES_USER=mypg
       - POSTGRES_PASSWORD=secret
     volumes:
@@ -881,11 +881,11 @@ volumes:
 
 **仅环境变量**（如果您已有 PostgreSQL 服务器）：
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 \
-  -v mypersonalgit-repos:/repos \
+docker run -d --name sorayagit -p 8080:8080 \
+  -v sorayagit-repos:/repos \
   -e Database__Provider=postgresql \
-  -e ConnectionStrings__Default="Host=your-pg-server;Database=mypersonalgit;Username=mypg;Password=secret" \
-  fennch/mypersonalgit:latest
+  -e ConnectionStrings__Default="Host=your-pg-server;Database=sorayagit;Username=mypg;Password=secret" \
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 EF Core 迁移在两种提供商启动时自动运行。无需手动设置架构。
@@ -896,11 +896,11 @@ EF Core 迁移在两种提供商启动时自动运行。无需手动设置架构
 
 1. 进入**管理 > 设置**——**数据库**卡片在顶部
 2. 从提供商下拉列表中选择 **PostgreSQL**
-3. 输入您的 PostgreSQL 连接字符串（例如 `Host=localhost;Database=mypersonalgit;Username=mypg;Password=secret`）
+3. 输入您的 PostgreSQL 连接字符串（例如 `Host=localhost;Database=sorayagit;Username=mypg;Password=secret`）
 4. 点击**保存数据库设置**
 5. 重启应用程序以使更改生效
 
-配置保存到 `~/.mypersonalgit/database.json`（在数据库外部，以便在连接前可以读取）。
+配置保存到 `~/.sorayagit/database.json`（在数据库外部，以便在连接前可以读取）。
 
 ### 选择数据库
 
@@ -914,16 +914,16 @@ EF Core 迁移在两种提供商启动时自动运行。无需手动设置架构
 
 ## 部署到 NAS
 
-MyPersonalGit 可以通过 Docker 很好地运行在 NAS（QNAP、Synology 等）上：
+SorayaGit 可以通过 Docker 很好地运行在 NAS（QNAP、Synology 等）上：
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v /share/Container/mypersonalgit/repos:/repos \
-  -v /share/Container/mypersonalgit/data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v /share/Container/sorayagit/repos:/repos \
+  -v /share/Container/sorayagit/data:/data \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -e ConnectionStrings__Default="Data Source=/data/mypersonalgit.db" \
+  -e ConnectionStrings__Default="Data Source=/data/sorayagit.db" \
   -e Git__Users__admin=yourpassword \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 Docker socket 挂载是可选的——仅在您需要 CI/CD 工作流执行时需要。端口 2222 仅在您启用内置 SSH 服务器时需要。
@@ -947,7 +947,7 @@ Docker socket 挂载是可选的——仅在您需要 CI/CD 工作流执行时�
 ## 项目结构
 
 ```
-MyPersonalGit/
+SorayaGit/
   Components/
     Layout/          # MainLayout、NavMenu
     Pages/           # Blazor 页面（首页、仓库详情、Issue、PR、软件包等）
@@ -958,7 +958,7 @@ MyPersonalGit/
   Services/          # 中间件（认证、Git HTTP 后端、Pages、注册表认证）
     SshServer/       # 内置 SSH 服务器（SSH2 协议、ECDH、AES-CTR）
   Program.cs         # 应用启动、依赖注入、中间件管道
-MyPersonalGit.Tests/
+SorayaGit.Tests/
   UnitTest1.cs       # 使用 InMemory 数据库的 xUnit 测试
 ```
 

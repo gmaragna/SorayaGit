@@ -26,7 +26,7 @@ If applicable, add screenshots.
 - **Deployment**: Docker / Local / NAS
 - **Browser**: Chrome / Firefox / Safari / Edge
 - **OS**: Windows / macOS / Linux
-- **MyPersonalGit version**: (check Admin > Settings or docker image tag)
+- **SorayaGit version**: (check Admin > Settings or docker image tag)
 
 ## Additional context
 Any other details about the problem.

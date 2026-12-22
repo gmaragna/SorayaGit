@@ -1,15 +1,15 @@
 # Build Stage
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY ["MyPersonalGit/MyPersonalGit.csproj", "MyPersonalGit/"]
-RUN dotnet restore "MyPersonalGit/MyPersonalGit.csproj"
-COPY MyPersonalGit/ MyPersonalGit/
-RUN dotnet publish "MyPersonalGit/MyPersonalGit.csproj" -c Release -o /app/publish -maxcpucount:1
+COPY ["SorayaGit/SorayaGit.csproj", "SorayaGit/"]
+RUN dotnet restore "SorayaGit/SorayaGit.csproj"
+COPY SorayaGit/ SorayaGit/
+RUN dotnet publish "SorayaGit/SorayaGit.csproj" -c Release -o /app/publish -maxcpucount:1
 
 # Run Stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 
-LABEL org.opencontainers.image.source="https://github.com/ChrisDFennell/MyPersonalGit" \
+LABEL org.opencontainers.image.source="https://github.com/gmaragna/SorayaGit" \
       org.opencontainers.image.description="Self-hosted Git server"
 
 WORKDIR /app
@@ -90,9 +90,9 @@ ENV APP_VERSION=$APP_VERSION
 ENV APP_COMMIT=$APP_COMMIT
 
 # Configure credentials via environment variables at runtime:
-#   docker run -e Git__Users__fennell=secret -e Git__RequireAuth=true ...
+#   docker run -e Git__Users__myuser=secret -e Git__RequireAuth=true ...
 ENV ASPNETCORE_URLS=http://0.0.0.0:8080
-ENV ConnectionStrings__Default="Data Source=/data/mypersonalgit.db"
+ENV ConnectionStrings__Default="Data Source=/data/sorayagit.db"
 EXPOSE 8080 8443 2222
 
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \

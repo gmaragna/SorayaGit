@@ -1,19 +1,19 @@
-# MyPersonalGit
+# SorayaGit
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](https://github.com/ChrisDFennell/MyPersonalGit) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/ChrisDFennell/MyPersonalGit/blob/main/LICENSE)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](https://github.com/gmaragna/SorayaGit) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/gmaragna/SorayaGit/blob/main/LICENSE)
 
 A self-hosted Git server with a GitHub-like web interface. Browse repositories, manage issues, pull requests, wikis, CI/CD, and more — all from your own machine.
 
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot.png)
 
 ## Quick Start
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v mypersonalgit-repos:/repos \
-  -v mypersonalgit-data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v sorayagit-repos:/repos \
+  -v sorayagit-data:/data \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 Then visit **http://localhost:8080** — default login: `admin` / `admin`
@@ -47,7 +47,7 @@ Then visit **http://localhost:8080** — default login: `admin` / `admin`
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `Database__Provider` | `sqlite` or `postgresql` | `sqlite` |
-| `ConnectionStrings__Default` | Database connection string | `Data Source=/data/mypersonalgit.db` |
+| `ConnectionStrings__Default` | Database connection string | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Repository storage directory | `/repos` |
 | `Git__RequireAuth` | Require auth for Git HTTP | `true` |
 | `RESET_ADMIN_PASSWORD` | Emergency admin password reset | — |
@@ -58,8 +58,8 @@ SSH server, LDAP, and other settings are configured via the Admin dashboard.
 
 ```yaml
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: ghcr.io/gmaragna/sorayagit:latest
     ports:
       - "8080:8080"
       - "2222:2222"
@@ -77,13 +77,13 @@ volumes:
 
 ```yaml
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: ghcr.io/gmaragna/sorayagit:latest
     ports:
       - "8080:8080"
     environment:
       - Database__Provider=postgresql
-      - ConnectionStrings__Default=Host=db;Database=mypersonalgit;Username=mypg;Password=secret
+      - ConnectionStrings__Default=Host=db;Database=sorayagit;Username=mypg;Password=secret
     depends_on:
       - db
     volumes:
@@ -92,7 +92,7 @@ services:
   db:
     image: postgres:17
     environment:
-      - POSTGRES_DB=mypersonalgit
+      - POSTGRES_DB=sorayagit
       - POSTGRES_USER=mypg
       - POSTGRES_PASSWORD=secret
     volumes:
@@ -106,18 +106,18 @@ volumes:
 ## NAS Deployment
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v /share/Container/mypersonalgit/repos:/repos \
-  -v /share/Container/mypersonalgit/data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v /share/Container/sorayagit/repos:/repos \
+  -v /share/Container/sorayagit/data:/data \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 ## Full Documentation
 
 For complete setup guides, SSH configuration, LDAP/AD setup, CI/CD workflows, package registries, and more:
 
-**[Full README on GitHub](https://github.com/ChrisDFennell/MyPersonalGit)**
+**[Full README on GitHub](https://github.com/gmaragna/SorayaGit)**
 
 ## License
 

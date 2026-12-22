@@ -1,0 +1,361 @@
+@page "/import"
+@using SorayaGit.Data
+@using SorayaGit.Models
+@using SorayaGit.Services
+@using Microsoft.Extensions.Localization
+@using SorayaGit.Resources
+@inject IMigrationService MigrationService
+@inject CurrentUserService UserService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResource> L
+@rendermode InteractiveServer
+
+<PageTitle>@L["Import_Title"] - SorayaGit</PageTitle>
+
+@if (!UserService.IsLoggedIn)
+{
+    <div class="container py-5 text-center">
+        <i class="bi bi-box-arrow-in-down" style="font-size: 4rem; color: #6c757d;"></i>
+        <h3 class="mt-3">@L["Import_AuthRequired"]</h3>
+        <p class="text-muted">@L["Import_AuthRequiredMessage"]</p>
+        <a href="/login" class="btn btn-primary">@L["Import_SignIn"]</a>
+    </div>
+}
+else
+{
+    <div class="container-xl px-3 mt-4">
+        <div class="d-flex align-items-center mb-4">
+            <i class="bi bi-box-arrow-in-down h3 mb-0 me-2 text-primary"></i>
+            <h2 class="mb-0">@L["Import_Title"]</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-cloud-download me-1"></i> @L["Import_FromExternalSource"]</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="alert alert-danger">
+                                <i class="bi bi-exclamation-triangle me-1"></i> @errorMessage
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@L["Import_SourceType"]</label>
+                            <select class="form-select" @bind="sourceType">
+                                <option value="GitUrl">@L["Import_GitUrl"]</option>
+                                <option value="GitHub">@L["Import_GitHub"]</option>
+                                <option value="GitLab">@L["Import_GitLab"]</option>
+                                <option value="Bitbucket">@L["Import_Bitbucket"]</option>
+                                <option value="Gitea">@L["Import_Gitea"]</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@L["Import_RepositoryUrl"]</label>
+                            <input type="text" class="form-control" @bind="sourceUrl"
+                                   placeholder="@GetUrlPlaceholder()" />
+                            <div class="form-text">
+                                @if (sourceType == "GitHub") { <span>@L["Import_GitHubExample"]</span> }
+                                else if (sourceType == "GitLab") { <span>@L["Import_GitLabExample"]</span> }
+                                else if (sourceType == "Bitbucket") { <span>@L["Import_BitbucketExample"]</span> }
+                                else if (sourceType == "Gitea") { <span>@L["Import_GiteaExample"]</span> }
+                                else { <span>@L["Import_GitUrlExample"]</span> }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@L["Import_RepositoryName"]</label>
+                            <input type="text" class="form-control" @bind="targetRepoName"
+                                   placeholder="my-imported-repo" />
+                            <div class="form-text">@L["Import_RepoNameHelp"]</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@L["Import_AuthToken"] <span class="text-muted fw-normal">(@L["Import_Optional"])</span></label>
+                            <input type="password" class="form-control" @bind="authToken"
+                                   placeholder="@L["Import_AuthTokenPlaceholder"]" />
+                            <div class="form-text">@L["Import_AuthTokenHelp"]</div>
+                        </div>
+
+                        @if (sourceType != "GitUrl")
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">@L["Import_Options"]</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" @bind="importIssues" id="importIssues" />
+                                    <label class="form-check-label" for="importIssues">
+                                        @L["Import_ImportIssues"]
+                                    </label>
+                                </div>
+                                @if (sourceType != "Bitbucket")
+                                {
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" @bind="importPullRequests" id="importPRs" />
+                                        <label class="form-check-label" for="importPRs">
+                                            @L["Import_ImportPullRequests"]
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" @bind="makePrivate" id="makePrivate" />
+                            <label class="form-check-label" for="makePrivate">
+                                @L["Import_MakePrivate"]
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" @bind="setupMirror" id="setupMirror" />
+                            <label class="form-check-label" for="setupMirror">
+                                Keep synced (pull mirror) — automatically fetch changes from the source every hour
+                            </label>
+                        </div>
+
+                        <button class="btn btn-primary" @onclick="StartImport" disabled="@importing">
+                            @if (importing)
+                            {
+                                <span class="spinner-border spinner-border-sm me-1"></span>
+                                <span>@L["Import_StartingImport"]</span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-box-arrow-in-down me-1"></i>
+                                <span>@L["Import_BeginImport"]</span>
+                            }
+                        </button>
+                    </div>
+                </div>
+
+                @if (migrationTasks.Any())
+                {
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-clock-history me-1"></i> @L["Import_History"]</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>@L["Import_Repository"]</th>
+                                            <th>@L["Import_Source"]</th>
+                                            <th>@L["Import_Status"]</th>
+                                            <th>@L["Import_Progress"]</th>
+                                            <th>@L["Import_Started"]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var task in migrationTasks)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @if (task.Status == MigrationStatus.Completed)
+                                                    {
+                                                        <a href="/repo/@task.TargetRepoName" class="text-decoration-none fw-bold">@task.TargetRepoName</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="fw-bold">@task.TargetRepoName</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-secondary">@task.Source</span>
+                                                    <br /><small class="text-muted text-truncate d-inline-block" style="max-width: 200px;">@task.SourceUrl</small>
+                                                </td>
+                                                <td>
+                                                    @switch (task.Status)
+                                                    {
+                                                        case MigrationStatus.Pending:
+                                                            <span class="badge bg-warning text-dark">@L["Import_StatusPending"]</span>
+                                                            break;
+                                                        case MigrationStatus.Cloning:
+                                                            <span class="badge bg-info">@L["Import_StatusCloning"]</span>
+                                                            break;
+                                                        case MigrationStatus.ImportingIssues:
+                                                            <span class="badge bg-info">@L["Import_StatusImportingIssues"]</span>
+                                                            break;
+                                                        case MigrationStatus.ImportingPullRequests:
+                                                            <span class="badge bg-info">@L["Import_StatusImportingPRs"]</span>
+                                                            break;
+                                                        case MigrationStatus.Completed:
+                                                            <span class="badge bg-success">@L["Import_StatusCompleted"]</span>
+                                                            break;
+                                                        case MigrationStatus.Failed:
+                                                            <span class="badge bg-danger">@L["Import_StatusFailed"]</span>
+                                                            if (!string.IsNullOrEmpty(task.ErrorMessage))
+                                                            {
+                                                                <br /><small class="text-danger">@task.ErrorMessage</small>
+                                                            }
+                                                            break;
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <div class="progress" style="height: 20px; min-width: 100px;">
+                                                        <div class="progress-bar @(task.Status == MigrationStatus.Failed ? "bg-danger" : task.Status == MigrationStatus.Completed ? "bg-success" : "progress-bar-striped progress-bar-animated")"
+                                                             style="width: @(task.ProgressPercent)%">
+                                                            @(task.ProgressPercent)%
+                                                        </div>
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(task.StatusMessage))
+                                                    {
+                                                        <small class="text-muted">@task.StatusMessage</small>
+                                                    }
+                                                </td>
+                                                <td><small class="text-muted">@task.CreatedAt.ToString("g")</small></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-info-circle me-1"></i> @L["Import_About"]</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted">
+                            @L["Import_AboutDescription"]
+                        </p>
+                        <p class="small text-muted mb-2"><strong>@L["Import_AboutInclude"]</strong></p>
+                        <ul class="small text-muted">
+                            <li>@L["Import_AboutIssues"]</li>
+                            <li>@L["Import_AboutPRs"]</li>
+                        </ul>
+                        <p class="small text-muted mb-0">
+                            @L["Import_AboutPrivate"]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private string sourceType = "GitUrl";
+    private string sourceUrl = "";
+    private string targetRepoName = "";
+    private string authToken = "";
+    private bool importIssues = true;
+    private bool importPullRequests;
+    private bool makePrivate;
+    private bool setupMirror;
+    private bool importing;
+    private string? errorMessage;
+    private List<MigrationTask> migrationTasks = new();
+    private System.Threading.Timer? _refreshTimer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTasks();
+    }
+
+    private async Task LoadTasks()
+    {
+        if (!UserService.IsLoggedIn) return;
+        migrationTasks = await MigrationService.GetMigrationTasksAsync(UserService.Username);
+
+        // Auto-refresh if any tasks are in progress
+        var hasActive = migrationTasks.Any(t => t.Status is MigrationStatus.Pending or MigrationStatus.Cloning
+            or MigrationStatus.ImportingIssues or MigrationStatus.ImportingPullRequests);
+
+        if (hasActive && _refreshTimer == null)
+        {
+            _refreshTimer = new System.Threading.Timer(async _ =>
+            {
+                migrationTasks = await MigrationService.GetMigrationTasksAsync(UserService.Username);
+                var stillActive = migrationTasks.Any(t => t.Status is MigrationStatus.Pending or MigrationStatus.Cloning
+                    or MigrationStatus.ImportingIssues or MigrationStatus.ImportingPullRequests);
+
+                if (!stillActive)
+                {
+                    _refreshTimer?.Dispose();
+                    _refreshTimer = null;
+                }
+
+                await InvokeAsync(StateHasChanged);
+            }, null, 3000, 3000);
+        }
+    }
+
+    private async Task StartImport()
+    {
+        errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(sourceUrl))
+        {
+            errorMessage = L["Import_EnterUrl"];
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(targetRepoName))
+        {
+            // Auto-detect name from URL
+            try
+            {
+                var uri = new Uri(sourceUrl.TrimEnd('/').Replace(".git", ""));
+                targetRepoName = uri.Segments.LastOrDefault()?.Trim('/') ?? "";
+            }
+            catch { }
+
+            if (string.IsNullOrWhiteSpace(targetRepoName))
+            {
+                errorMessage = L["Import_EnterName"];
+                return;
+            }
+        }
+
+        importing = true;
+        try
+        {
+            var source = Enum.Parse<MigrationSource>(sourceType);
+            await MigrationService.CreateMigrationTaskAsync(
+                sourceUrl, source, targetRepoName, UserService.Username,
+                importIssues && source != MigrationSource.GitUrl,
+                importPullRequests && source != MigrationSource.GitUrl,
+                makePrivate,
+                string.IsNullOrWhiteSpace(authToken) ? null : authToken,
+                setupMirror);
+
+            // Reset form
+            sourceUrl = "";
+            targetRepoName = "";
+            authToken = "";
+
+            await LoadTasks();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = L["Import_FailedToStart", ex.Message];
+        }
+        finally
+        {
+            importing = false;
+        }
+    }
+
+    private string GetUrlPlaceholder() => sourceType switch
+    {
+        "GitHub" => "https://github.com/owner/repo",
+        "GitLab" => "https://gitlab.com/owner/repo",
+        "Bitbucket" => "https://bitbucket.org/owner/repo",
+        "Gitea" => "https://gitea.example.com/owner/repo",
+        _ => "https://github.com/owner/repo.git"
+    };
+
+    public void Dispose()
+    {
+        _refreshTimer?.Dispose();
+    }
+}

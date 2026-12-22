@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MyPersonalGit are documented here.
+All notable changes to SorayaGit are documented here.
 
 ## [Unreleased]
 

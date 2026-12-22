@@ -11,9 +11,9 @@
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, please report them by emailing **chrisdfennell@gmail.com** or by opening a private advisory on GitHub:
+Instead, please open a private advisory on GitHub:
 
-1. Go to the [Security tab](https://github.com/ChrisDFennell/MyPersonalGit/security)
+1. Go to the [Security tab](https://github.com/gmaragna/SorayaGit/security)
 2. Click **Report a vulnerability**
 3. Fill in the details
 
@@ -39,6 +39,6 @@ Instead, please report them by emailing **chrisdfennell@gmail.com** or by openin
 
 ## Scope
 
-This policy covers the MyPersonalGit application code. It does not cover:
+This policy covers the SorayaGit application code. It does not cover:
 - Third-party dependencies (report those to their maintainers)
 - Infrastructure or hosting issues specific to your deployment

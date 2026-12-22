@@ -28,4 +28,4 @@ This Code of Conduct applies within project spaces (issues, PRs, discussions) an
 
 ## Contact
 
-Report issues to **conduct@fennellfamily.org**.
+Report issues by opening an issue on [GitHub](https://github.com/gmaragna/SorayaGit/issues).

@@ -1,14 +1,14 @@
 🌐 **Language / Idioma / Langue:** [English](README.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Türkçe](README.tr.md)
 
-# MyPersonalGit
+# SorayaGit
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/fennch/mypersonalgit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/ChrisDFennell/MyPersonalGit)](https://github.com/ChrisDFennell/MyPersonalGit)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/) [![Blazor Server](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor) [![SQLite](https://img.shields.io/badge/SQLite-Default-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Hub-2496ED?logo=docker&logoColor=white)](https://github.com/gmaragna/SorayaGit/pkgs/container/sorayagit) [![CI/CD](https://img.shields.io/badge/CI%2FCD-Auto_Release-brightgreen?logo=githubactions&logoColor=white)](#ci-cd) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub last commit](https://img.shields.io/github/last-commit/gmaragna/SorayaGit)](https://github.com/gmaragna/SorayaGit)
 
 ASP.NET Core와 Blazor Server로 구축된 GitHub 스타일의 웹 인터페이스를 갖춘 셀프 호스팅 Git 서버입니다. 리포지토리 탐색, Issue, Pull Request, Wiki, 프로젝트 관리 등을 자신의 머신이나 서버에서 모두 수행할 수 있습니다.
 
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot2.png)
-![MyPersonalGit Screenshot](https://github.com/chrisdfennell/MyPersonalGit/raw/main/assets/images/screenshot3.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot2.png)
+![SorayaGit Screenshot](https://github.com/gmaragna/SorayaGit/raw/main/assets/images/screenshot3.png)
 
 ---
 
@@ -147,7 +147,7 @@ ASP.NET Core와 Blazor Server로 구축된 GitHub 스타일의 웹 인터페이�
 
 ### CI/CD & DevOps
 - **CI/CD 러너** — `.github/workflows/*.yml`에서 워크플로를 정의하고 Docker 컨테이너에서 실행. 푸시 및 Pull Request 이벤트에서 자동 트리거
-- **GitHub Actions 호환** — 동일한 워크플로 YAML이 MyPersonalGit과 GitHub Actions 모두에서 동작. `uses:` 액션(`actions/checkout`, `actions/setup-dotnet`, `actions/setup-node`, `actions/setup-python`, `actions/setup-java`, `docker/login-action`, `docker/build-push-action`, `softprops/action-gh-release`)을 동등한 셸 명령으로 변환
+- **GitHub Actions 호환** — 동일한 워크플로 YAML이 SorayaGit과 GitHub Actions 모두에서 동작. `uses:` 액션(`actions/checkout`, `actions/setup-dotnet`, `actions/setup-node`, `actions/setup-python`, `actions/setup-java`, `docker/login-action`, `docker/build-push-action`, `softprops/action-gh-release`)을 동등한 셸 명령으로 변환
 - **`needs:`를 통한 병렬 작업** — 작업은 `needs:`로 의존성을 선언하고, 독립 작업은 병렬 실행. 의존 작업은 선행 조건을 기다리며, 의존 대상이 실패하면 자동 취소
 - **조건부 스텝 (`if:`)** — 스텝은 `if:` 표현식을 지원: `always()`, `success()`, `failure()`, `cancelled()`, `true`, `false`. `if: failure()` 또는 `if: always()` 클린업 스텝은 이전 실패 후에도 실행
 - **스텝 출력 (`$GITHUB_OUTPUT`)** — 스텝은 `key=value` 또는 `key<<DELIMITER` 다중 행 쌍을 `$GITHUB_OUTPUT`에 작성하고, 후속 스텝은 환경 변수로 수신. `${{ steps.X.outputs.Y }}` 구문과 호환
@@ -204,7 +204,7 @@ ASP.NET Core와 Blazor Server로 구축된 GitHub 스타일의 웹 인터페이�
 
 ### 인증
 - **OAuth2 / SSO** — GitHub, Google, Microsoft, GitLab, Bitbucket, Facebook, Discord 또는 Twitter/X로 로그인. 관리자가 관리 대시보드에서 프로바이더별 Client ID와 Secret을 설정 — 자격 증명이 입력된 프로바이더만 사용자에게 표시
-- **OAuth2 프로바이더** — 다른 앱이 "MyPersonalGit으로 로그인"을 사용할 수 있도록 ID 프로바이더로 동작. PKCE가 포함된 Authorization Code 흐름, 토큰 리프레시, userinfo 엔드포인트, OpenID Connect 디스커버리(`.well-known/openid-configuration`) 구현
+- **OAuth2 프로바이더** — 다른 앱이 "SorayaGit으로 로그인"을 사용할 수 있도록 ID 프로바이더로 동작. PKCE가 포함된 Authorization Code 흐름, 토큰 리프레시, userinfo 엔드포인트, OpenID Connect 디스커버리(`.well-known/openid-configuration`) 구현
 - **LDAP / Active Directory** — LDAP 디렉터리 또는 Active Directory 도메인에 대한 사용자 인증. 첫 로그인 시 동기화된 속성(이메일, 표시 이름)으로 사용자 자동 프로비저닝. 그룹 기반 관리자 승격, SSL/TLS, StartTLS 지원
 - **SSPI / Windows 통합 인증** — Negotiate/NTLM을 통한 Windows 도메인 사용자의 투명한 싱글 사인온. 도메인 사용자는 자격 증명 입력 없이 자동 인증. Admin > Settings에서 활성화(Windows 전용)
 - **2단계 인증** — 인증 앱 지원과 복구 코드를 포함한 TOTP 기반 2FA
@@ -275,11 +275,11 @@ ASP.NET Core와 Blazor Server로 구축된 GitHub 스타일의 웹 인터페이�
 Docker Hub에서 풀하고 실행:
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v mypersonalgit-repos:/repos \
-  -v mypersonalgit-data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v sorayagit-repos:/repos \
+  -v sorayagit-data:/data \
   -e Git__Users__admin=admin \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 > 포트 2222는 선택 사항입니다 — Admin > Settings에서 내장 SSH 서버를 활성화하는 경우에만 필요합니다.
@@ -287,8 +287,8 @@ docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
 또는 Docker Compose 사용:
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit
 docker compose up -d
 ```
 
@@ -301,8 +301,8 @@ docker compose up -d
 ### 로컬 실행
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit/MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit/SorayaGit
 dotnet run
 ```
 
@@ -313,13 +313,13 @@ dotnet run
 | 변수 | 설명 | 기본값 |
 |----------|-------------|---------|
 | `Database__Provider` | 데이터베이스 엔진: `sqlite` 또는 `postgresql` | `sqlite` |
-| `ConnectionStrings__Default` | 데이터베이스 연결 문자열 | `Data Source=/data/mypersonalgit.db` |
+| `ConnectionStrings__Default` | 데이터베이스 연결 문자열 | `Data Source=/data/sorayagit.db` |
 | `Git__ProjectRoot` | Git 리포지토리가 저장되는 디렉터리 | `/repos` |
 | `Git__RequireAuth` | Git HTTP 작업에 인증 필수 | `true` |
 | `Git__Users__<username>` | Git HTTP Basic Auth 사용자의 비밀번호 설정 | — |
 | `RESET_ADMIN_PASSWORD` | 시작 시 긴급 관리자 비밀번호 재설정 | — |
 | `Secrets__EncryptionKey` | 리포지토리 시크릿용 커스텀 암호화 키 | DB 연결 문자열에서 파생 |
-| `Ssh__DataDir` | SSH 데이터(호스트 키, authorized_keys) 디렉터리 | `~/.mypersonalgit/ssh` |
+| `Ssh__DataDir` | SSH 데이터(호스트 키, authorized_keys) 디렉터리 | `~/.sorayagit/ssh` |
 | `Ssh__AuthorizedKeysPath` | 생성된 authorized_keys 파일 경로 | `<DataDir>/authorized_keys` |
 
 > **참고:** 내장 SSH 서버 포트와 LDAP 설정은 환경 변수가 아닌 관리 대시보드(Admin > Settings)에서 설정합니다. 이를 통해 재배포 없이 변경할 수 있습니다.
@@ -468,7 +468,7 @@ curl -u youruser:yourPAT -X PUT \
 
 #### 옵션 A: 내장 SSH 서버 (권장)
 
-외부 SSH 데몬 불필요 — MyPersonalGit이 자체 SSH 서버를 실행합니다:
+외부 SSH 데몬 불필요 — SorayaGit이 자체 SSH 서버를 실행합니다:
 
 1. **Admin > Settings**로 이동하여 **Built-in SSH Server** 활성화
 2. SSH 포트 설정 (기본값: 2222) — 시스템 SSH를 사용하지 않으면 22 사용
@@ -486,11 +486,11 @@ curl -u youruser:yourPAT -X PUT \
 시스템의 SSH 데몬을 사용하는 경우:
 
 1. **Settings > SSH Keys**로 이동하여 공개 키 추가
-2. MyPersonalGit이 등록된 모든 SSH 키에서 `authorized_keys` 파일을 자동 관리
+2. SorayaGit이 등록된 모든 SSH 키에서 `authorized_keys` 파일을 자동 관리
 3. 서버의 OpenSSH가 생성된 authorized_keys 파일을 사용하도록 설정:
    ```
    # /etc/ssh/sshd_config 내
-   AuthorizedKeysFile /path/to/.mypersonalgit/ssh/authorized_keys
+   AuthorizedKeysFile /path/to/.sorayagit/ssh/authorized_keys
    ```
 4. SSH로 클론:
    ```bash
@@ -576,7 +576,7 @@ jobs:
 
 ### 16. CI/CD 자동 릴리스
 
-MyPersonalGit에는 main으로의 푸시마다 자동으로 태깅, 릴리스, Docker 이미지 푸시를 수행하는 내장 CI/CD 파이프라인이 포함되어 있습니다. 워크플로는 푸시 시 자동 트리거 — 외부 CI 서비스가 필요 없습니다.
+SorayaGit에는 main으로의 푸시마다 자동으로 태깅, 릴리스, Docker 이미지 푸시를 수행하는 내장 CI/CD 파이프라인이 포함되어 있습니다. 워크플로는 푸시 시 자동 트리거 — 외부 CI 서비스가 필요 없습니다.
 
 **작동 방식:**
 1. `main`으로의 푸시가 `.github/workflows/release.yml`을 자동 트리거
@@ -584,15 +584,15 @@ MyPersonalGit에는 main으로의 푸시마다 자동으로 태깅, 릴리스, D
 3. Docker Hub에 로그인, 이미지를 빌드하여 `:latest`와 `:vX.Y.Z` 모두로 푸시
 
 **설정:**
-1. MyPersonalGit에서 리포지토리의 **Settings > Secrets**로 이동
+1. SorayaGit에서 리포지토리의 **Settings > Secrets**로 이동
 2. Docker Hub 액세스 토큰으로 `DOCKERHUB_TOKEN`이라는 시크릿 추가
-3. MyPersonalGit 컨테이너에 Docker 소켓이 마운트되어 있는지 확인 (`-v /var/run/docker.sock:/var/run/docker.sock`)
+3. SorayaGit 컨테이너에 Docker 소켓이 마운트되어 있는지 확인 (`-v /var/run/docker.sock:/var/run/docker.sock`)
 4. main에 푸시 — 워크플로가 자동으로 트리거됩니다
 
 **GitHub Actions 호환성:**
-동일한 워크플로 YAML은 GitHub Actions에서도 변경 없이 동작합니다. MyPersonalGit은 런타임에 `uses:` 액션을 동등한 셸 명령으로 변환합니다:
+동일한 워크플로 YAML은 GitHub Actions에서도 변경 없이 동작합니다. SorayaGit은 런타임에 `uses:` 액션을 동등한 셸 명령으로 변환합니다:
 
-| GitHub Action | MyPersonalGit 변환 |
+| GitHub Action | SorayaGit 변환 |
 |---|---|
 | `actions/checkout@v4` | 리포지토리가 이미 `/workspace`에 클론됨 |
 | `actions/setup-dotnet@v4` | 공식 설치 스크립트로 .NET SDK 설치 |
@@ -843,7 +843,7 @@ http://localhost:8080/api/feeds/global/activity.atom
 
 ## 데이터베이스 설정
 
-MyPersonalGit은 기본적으로 **SQLite**를 사용합니다 — 설정 불필요, 단일 파일 데이터베이스, 개인 사용 및 소규모 팀에 적합합니다.
+SorayaGit은 기본적으로 **SQLite**를 사용합니다 — 설정 불필요, 단일 파일 데이터베이스, 개인 사용 및 소규모 팀에 적합합니다.
 
 대규모 배포(다수의 동시 사용자, 고가용성, 또는 이미 PostgreSQL을 운영 중인 경우)의 경우 **PostgreSQL**로 전환할 수 있습니다:
 
@@ -852,14 +852,14 @@ MyPersonalGit은 기본적으로 **SQLite**를 사용합니다 — 설정 불필
 **Docker Compose** (PostgreSQL에 권장):
 ```yaml
 services:
-  mypersonalgit:
-    image: fennch/mypersonalgit:latest
+  sorayagit:
+    image: ghcr.io/gmaragna/sorayagit:latest
     ports:
       - "8080:8080"
       - "2222:2222"
     environment:
       - Database__Provider=postgresql
-      - ConnectionStrings__Default=Host=db;Database=mypersonalgit;Username=mypg;Password=secret
+      - ConnectionStrings__Default=Host=db;Database=sorayagit;Username=mypg;Password=secret
     depends_on:
       - db
     volumes:
@@ -868,7 +868,7 @@ services:
   db:
     image: postgres:17
     environment:
-      - POSTGRES_DB=mypersonalgit
+      - POSTGRES_DB=sorayagit
       - POSTGRES_USER=mypg
       - POSTGRES_PASSWORD=secret
     volumes:
@@ -881,11 +881,11 @@ volumes:
 
 **환경 변수만** (이미 PostgreSQL 서버가 있는 경우):
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 \
-  -v mypersonalgit-repos:/repos \
+docker run -d --name sorayagit -p 8080:8080 \
+  -v sorayagit-repos:/repos \
   -e Database__Provider=postgresql \
-  -e ConnectionStrings__Default="Host=your-pg-server;Database=mypersonalgit;Username=mypg;Password=secret" \
-  fennch/mypersonalgit:latest
+  -e ConnectionStrings__Default="Host=your-pg-server;Database=sorayagit;Username=mypg;Password=secret" \
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 EF Core 마이그레이션은 두 프로바이더 모두에서 시작 시 자동 실행됩니다. 수동 스키마 설정은 필요 없습니다.
@@ -896,11 +896,11 @@ EF Core 마이그레이션은 두 프로바이더 모두에서 시작 시 자동
 
 1. **Admin > Settings**로 이동 — **Database** 카드가 상단에 있습니다
 2. 프로바이더 드롭다운에서 **PostgreSQL** 선택
-3. PostgreSQL 연결 문자열 입력 (예: `Host=localhost;Database=mypersonalgit;Username=mypg;Password=secret`)
+3. PostgreSQL 연결 문자열 입력 (예: `Host=localhost;Database=sorayagit;Username=mypg;Password=secret`)
 4. **Save Database Settings** 클릭
 5. 변경 사항을 적용하려면 애플리케이션 재시작
 
-설정은 `~/.mypersonalgit/database.json`에 저장됩니다 (데이터베이스 자체 외부에 저장되므로 연결 전에 읽을 수 있습니다).
+설정은 `~/.sorayagit/database.json`에 저장됩니다 (데이터베이스 자체 외부에 저장되므로 연결 전에 읽을 수 있습니다).
 
 ### 데이터베이스 선택
 
@@ -914,16 +914,16 @@ EF Core 마이그레이션은 두 프로바이더 모두에서 시작 시 자동
 
 ## NAS에 배포
 
-MyPersonalGit은 Docker를 통해 NAS(QNAP, Synology 등)에서도 잘 동작합니다:
+SorayaGit은 Docker를 통해 NAS(QNAP, Synology 등)에서도 잘 동작합니다:
 
 ```bash
-docker run -d --name mypersonalgit -p 8080:8080 -p 2222:2222 \
-  -v /share/Container/mypersonalgit/repos:/repos \
-  -v /share/Container/mypersonalgit/data:/data \
+docker run -d --name sorayagit -p 8080:8080 -p 2222:2222 \
+  -v /share/Container/sorayagit/repos:/repos \
+  -v /share/Container/sorayagit/data:/data \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -e ConnectionStrings__Default="Data Source=/data/mypersonalgit.db" \
+  -e ConnectionStrings__Default="Data Source=/data/sorayagit.db" \
   -e Git__Users__admin=yourpassword \
-  fennch/mypersonalgit:latest
+  ghcr.io/gmaragna/sorayagit:latest
 ```
 
 Docker 소켓 마운트는 선택 사항입니다 — CI/CD 워크플로 실행이 필요한 경우에만 사용합니다. 포트 2222는 내장 SSH 서버를 활성화하는 경우에만 필요합니다.
@@ -947,7 +947,7 @@ Docker 소켓 마운트는 선택 사항입니다 — CI/CD 워크플로 실행�
 ## 프로젝트 구조
 
 ```
-MyPersonalGit/
+SorayaGit/
   Components/
     Layout/          # MainLayout, NavMenu
     Pages/           # Blazor 페이지 (Home, RepoDetails, Issues, PRs, Packages 등)
@@ -958,7 +958,7 @@ MyPersonalGit/
   Services/          # 미들웨어 (인증, Git HTTP 백엔드, Pages, Registry 인증)
     SshServer/       # 내장 SSH 서버 (SSH2 프로토콜, ECDH, AES-CTR)
   Program.cs         # 앱 시작, DI, 미들웨어 파이프라인
-MyPersonalGit.Tests/
+SorayaGit.Tests/
   UnitTest1.cs       # InMemory 데이터베이스를 사용한 xUnit 테스트
 ```
 

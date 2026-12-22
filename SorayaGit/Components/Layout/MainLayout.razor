@@ -1,0 +1,551 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@using SorayaGit.Data
+@using SorayaGit.Services
+@using Microsoft.JSInterop
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.Extensions.Localization
+@using SorayaGit.Resources
+@inject IAdminService AdminService
+@inject CurrentUserService UserService
+@inject INotificationService NotificationService
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResource> L
+@inject IUserProfileService UserProfileService
+
+<div class="gh-app">
+    <a class="skip-link" href="#main-content">@L["A11y_SkipToContent"]</a>
+    <header class="gh-header">
+        <div class="container-xl d-flex align-items-center py-2 px-3">
+            <button class="btn btn-link text-white p-0 me-2 d-lg-none" type="button"
+                    @onclick="ToggleMobileNav" aria-label="@L["A11y_ToggleNav"]"
+                    aria-controls="mobile-nav" aria-expanded="@(mobileNavOpen ? "true" : "false")">
+                <i class="bi @(mobileNavOpen ? "bi-x-lg" : "bi-list") fs-4" aria-hidden="true"></i>
+            </button>
+            <a class="gh-logo me-3 text-white text-decoration-none d-flex align-items-center" href="/">
+                <svg height="32" aria-hidden="true" viewBox="0 0 16 16" version="1.1" width="32">
+                    <!-- Masked cat: cat head silhouette with superhero domino mask -->
+                    <path fill="currentColor" d="M8,15.5 C4,15.5 1.5,12 1.5,9 C1.5,7 2,5.5 3.5,5 L1,0.5 L5.5,4 C6.3,3.5 7.1,3.2 8,3.2 C8.9,3.2 9.7,3.5 10.5,4 L15,0.5 L12.5,5 C14,5.5 14.5,7 14.5,9 C14.5,12 12,15.5 8,15.5Z"/>
+                    <rect x="2.5" y="7" width="11" height="3.5" rx="1.75" style="fill: var(--gh-header, #24292f)"/>
+                    <circle cx="5.5" cy="8.75" r="1.3" fill="currentColor"/>
+                    <circle cx="10.5" cy="8.75" r="1.3" fill="currentColor"/>
+                    <path style="fill: var(--gh-header, #24292f)" d="M7.5,11.8 L8,12.6 L8.5,11.8Z"/>
+                </svg>
+                <span class="ms-2 fw-semibold">@siteName</span>
+            </a>
+
+            <div class="gh-search-container d-none d-md-flex flex-grow-1 mx-2" style="max-width: 300px;">
+                <div class="input-group input-group-sm bg-dark-subtle rounded-2 border border-secondary border-opacity-50">
+                    <input id="global-search-input" type="text" class="form-control bg-transparent border-0 text-white placeholder-secondary" placeholder="@L["Search_Placeholder"]" aria-label="@L["Search_Placeholder"]" />
+                    <span class="input-group-text bg-transparent border-0 text-secondary">/</span>
+                </div>
+            </div>
+
+            <nav class="gh-nav-links d-none d-lg-flex ms-3 gap-3">
+                <a href="/search?type=pulls" class="text-white text-opacity-75 text-decoration-none small fw-semibold">@L["Nav_PullRequests"]</a>
+                <a href="/search?type=issues" class="text-white text-opacity-75 text-decoration-none small fw-semibold">@L["Nav_Issues"]</a>
+                <a href="/search" class="text-white text-opacity-75 text-decoration-none small fw-semibold">@L["Nav_Search"]</a>
+                <a href="/snippets" class="text-white text-opacity-75 text-decoration-none small fw-semibold">@L["Nav_Snippets"]</a>
+                <a href="/packages" class="text-white text-opacity-75 text-decoration-none small fw-semibold">@L["Nav_Packages"]</a>
+                @if (UserService.IsAdmin)
+                {
+                    <a href="/admin" class="text-white text-opacity-75 text-decoration-none small fw-semibold">
+                        <i class="bi bi-shield-lock me-1"></i>@L["Nav_Admin"]
+                    </a>
+                }
+            </nav>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-link text-white text-opacity-75 p-0" type="button" data-bs-toggle="dropdown" title="@L["Nav_Language"]" aria-label="@L["Nav_Language"]">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" style="min-width: 140px;">
+                        @foreach (var (code, name) in supportedLanguages)
+                        {
+                            <li>
+                                <button class="dropdown-item small @(currentCulture == code ? "active" : "")" @onclick="() => SetLanguage(code)">
+                                    @name
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <button class="btn btn-link text-white text-opacity-75 p-0" @onclick="ToggleTheme" title="@L["Nav_ToggleDarkMode"]" aria-label="@L["Nav_ToggleDarkMode"]" aria-pressed="@(currentTheme == "dark" ? "true" : "false")">
+                    <i class="bi @(currentTheme == "dark" ? "bi-sun-fill" : "bi-moon-fill")" aria-hidden="true"></i>
+                </button>
+                @if (UserService.IsLoggedIn)
+                {
+                    <a href="/notifications" class="text-white text-opacity-75 text-decoration-none position-relative" aria-label="@(unreadNotificationCount > 0 ? $"Notifications, {unreadNotificationCount} unread" : "Notifications")">
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                        @if (unreadNotificationCount > 0)
+                        {
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                                @(unreadNotificationCount > 99 ? "99+" : unreadNotificationCount)
+                            </span>
+                        }
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-link text-white text-opacity-75 text-decoration-none p-0 d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["A11y_CreateNew"]">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                            <i class="bi bi-caret-down-fill ms-1" style="font-size: 0.6rem;" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/">@L["Nav_NewRepository"]</a></li>
+                            <li><a class="dropdown-item" href="/search?type=issues">@L["Nav_Issues"]</a></li>
+                            <li><a class="dropdown-item" href="/search?type=pulls">@L["Nav_PullRequests"]</a></li>
+                        </ul>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link text-white text-decoration-none p-0 d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@L["A11y_AccountMenu"]">
+                            <img src="@(userAvatarUrl ?? GetAvatarUrl(UserService.Username, 24))" alt="" class="rounded-circle border border-white border-opacity-25" style="width: 24px; height: 24px; object-fit: cover;" />
+                            <i class="bi bi-caret-down-fill ms-1 text-white text-opacity-75" style="font-size: 0.6rem;" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text fw-semibold">@UserService.Username</span></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="/profile/@UserService.Username">@L["Nav_Profile"]</a></li>
+                            <li><a class="dropdown-item" href="/settings">@L["Nav_Settings"]</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><button class="dropdown-item" @onclick="HandleLogout">@L["Nav_SignOut"]</button></li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a href="/login" class="btn btn-sm btn-outline-light">@L["Nav_SignIn"]</a>
+                }
+            </div>
+        </div>
+
+        @if (mobileNavOpen)
+        {
+            <nav id="mobile-nav" class="gh-mobile-nav d-lg-none border-top border-secondary border-opacity-25" aria-label="@L["A11y_PrimaryNav"]">
+                <div class="container-xl px-3 py-2">
+                    <a href="/search?type=pulls" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none">@L["Nav_PullRequests"]</a>
+                    <a href="/search?type=issues" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none">@L["Nav_Issues"]</a>
+                    <a href="/search" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none">@L["Nav_Search"]</a>
+                    <a href="/snippets" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none">@L["Nav_Snippets"]</a>
+                    <a href="/packages" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none">@L["Nav_Packages"]</a>
+                    @if (UserService.IsAdmin)
+                    {
+                        <a href="/admin" class="d-block py-2 px-2 text-white text-opacity-75 text-decoration-none"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>@L["Nav_Admin"]</a>
+                    }
+                </div>
+            </nav>
+        }
+    </header>
+
+    @if (showShortcutsHelp)
+    {
+        <div class="modal show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" style="background: rgba(0,0,0,0.5); z-index: 9999;" @onclick="() => showShortcutsHelp = false">
+            <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation="true">
+                <div class="modal-content">
+                    <div class="modal-header py-2">
+                        <h5 class="modal-title" id="shortcuts-title"><i class="bi bi-keyboard me-2" aria-hidden="true"></i>@L["Shortcuts_Title"]</h5>
+                        <button class="btn-close" @onclick="() => showShortcutsHelp = false" aria-label="@L["Common_Close"]"></button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                <tr><td><kbd>/</kbd></td><td>@L["Shortcuts_FocusSearch"]</td></tr>
+                                <tr><td><kbd>?</kbd></td><td>@L["Shortcuts_ShowHelp"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>h</kbd></td><td>@L["Shortcuts_GoHome"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>i</kbd></td><td>@L["Shortcuts_GoIssues"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>@L["Shortcuts_GoPRs"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>a</kbd></td><td>@L["Shortcuts_GoActions"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>s</kbd></td><td>@L["Shortcuts_GoSettings"]</td></tr>
+                                <tr><td><kbd>g</kbd> <kbd>n</kbd></td><td>@L["Shortcuts_GoNotifications"]</td></tr>
+                                <tr><td><kbd>Esc</kbd></td><td>@L["Shortcuts_CloseModal"]</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <main id="main-content" class="gh-main" tabindex="-1">
+        @* @key forces the routed page to be recreated when the session is restored
+           after first render — pages gate on IsLoggedIn during OnInitialized, which
+           runs before the layout can read the sessionId from localStorage. Without
+           this, a direct load / refresh of a gated page (e.g. /settings) shows
+           "Authentication required" forever even though the user is signed in. *@
+        <div @key="_bodyEpoch" class="container-xl py-4 px-3">
+            @Body
+        </div>
+    </main>
+
+    <footer class="gh-footer border-top py-5 mt-auto">
+        <div class="container-xl px-3 d-flex flex-wrap justify-content-center gap-4 small">
+            <span class="text-muted">© @DateTime.Now.Year SorayaGit</span>
+            <a href="/terms" class="text-decoration-none text-primary-emphasis">@L["Footer_Terms"]</a>
+            <a href="/privacy" class="text-decoration-none text-primary-emphasis">@L["Footer_Privacy"]</a>
+            <a href="/docs" class="text-decoration-none text-primary-emphasis">@L["Footer_Docs"]</a>
+            <a href="/contact" class="text-decoration-none text-primary-emphasis">@L["Footer_Contact"]</a>
+            <a href="/stats" class="text-decoration-none text-primary-emphasis">@L["Footer_Stats"]</a>
+            @if (UserService.IsAdmin)
+            {
+                <a href="/admin?tab=settings" class="text-decoration-none text-muted" title="@(Environment.GetEnvironmentVariable("APP_COMMIT") ?? "")">@(Environment.GetEnvironmentVariable("APP_VERSION") ?? "dev")</a>
+            }
+            else
+            {
+                <span class="text-muted" title="@(Environment.GetEnvironmentVariable("APP_COMMIT") ?? "")">@(Environment.GetEnvironmentVariable("APP_VERSION") ?? "dev")</span>
+            }
+        </div>
+    </footer>
+</div>
+
+<style>
+    :root {
+        --gh-header: #24292f;
+        --gh-border: #d0d7de;
+        --gh-text: #1f2328;
+        --gh-bg: #ffffff;
+    }
+
+    body {
+        color: var(--gh-text);
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+        background-color: var(--gh-bg);
+        margin: 0;
+    }
+
+    .gh-app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .gh-header {
+        background-color: var(--gh-header);
+        color: white;
+    }
+
+    .gh-nav-links a:hover {
+        color: white !important;
+    }
+
+    .placeholder-secondary::placeholder {
+        color: rgba(255,255,255,0.5) !important;
+    }
+
+    .btn-gh-primary {
+        background-color: #1f883d;
+        color: white;
+        border: 1px solid rgba(27,31,36,0.15);
+        font-weight: 600;
+        padding: 5px 16px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+        .btn-gh-primary:hover {
+            background-color: #1a7f37;
+            color: white;
+        }
+
+    .gh-main {
+        flex: 1;
+    }
+
+    .gh-mobile-nav a:hover {
+        background-color: rgba(255,255,255,0.08);
+    }
+
+    /* Dark mode overrides */
+    [data-bs-theme="dark"] {
+        --gh-header: #161b22;
+        --gh-border: #30363d;
+        --gh-text: #e6edf3;
+        --gh-bg: #0d1117;
+    }
+
+    [data-bs-theme="dark"] body {
+        background-color: var(--gh-bg);
+        color: var(--gh-text);
+    }
+
+    [data-bs-theme="dark"] .gh-header {
+        background-color: #161b22;
+    }
+
+    [data-bs-theme="dark"] .list-group-item {
+        background-color: #161b22;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .list-group-item:hover,
+    [data-bs-theme="dark"] .list-group-item-action:hover {
+        background-color: #1c2128;
+    }
+
+    [data-bs-theme="dark"] .card {
+        background-color: #161b22;
+        border-color: #30363d;
+    }
+
+    [data-bs-theme="dark"] .card-header {
+        border-color: #30363d;
+    }
+
+    [data-bs-theme="dark"] .modal-content {
+        background-color: #161b22;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .bg-light,
+    [data-bs-theme="dark"] .bg-light-subtle {
+        background-color: #161b22 !important;
+    }
+
+    [data-bs-theme="dark"] .border,
+    [data-bs-theme="dark"] .border-bottom,
+    [data-bs-theme="dark"] .border-top,
+    [data-bs-theme="dark"] .border-end {
+        border-color: #30363d !important;
+    }
+
+    [data-bs-theme="dark"] code {
+        background-color: rgba(110,118,129,0.4);
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .form-control,
+    [data-bs-theme="dark"] .form-select {
+        background-color: #0d1117;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .form-control:focus,
+    [data-bs-theme="dark"] .form-select:focus {
+        background-color: #0d1117;
+        border-color: #58a6ff;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .dropdown-menu {
+        background-color: #161b22;
+        border-color: #30363d;
+    }
+
+    [data-bs-theme="dark"] .dropdown-item {
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .dropdown-item:hover {
+        background-color: #1c2128;
+    }
+
+    [data-bs-theme="dark"] .text-dark {
+        color: #e6edf3 !important;
+    }
+
+    [data-bs-theme="dark"] .text-muted {
+        color: #8b949e !important;
+    }
+
+    [data-bs-theme="dark"] .nav-tabs .nav-link {
+        color: #8b949e;
+    }
+
+    [data-bs-theme="dark"] .nav-tabs .nav-link.active {
+        background-color: #0d1117;
+        border-color: #30363d #30363d #0d1117;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .gh-footer {
+        border-color: #30363d !important;
+    }
+
+    [data-bs-theme="dark"] .input-group-text {
+        background-color: #161b22;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .breadcrumb-item a {
+        color: #58a6ff;
+    }
+
+    [data-bs-theme="dark"] .breadcrumb-item.active {
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .btn-outline-secondary {
+        color: #8b949e;
+        border-color: #30363d;
+    }
+
+    [data-bs-theme="dark"] .btn-outline-secondary:hover {
+        background-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .btn-light {
+        background-color: #21262d;
+        border-color: #30363d;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .btn-light:hover {
+        background-color: #30363d;
+    }
+</style>
+
+@code {
+    private int _bodyEpoch;
+    private string currentTheme = "light";
+    private string currentCulture = "en";
+    private int unreadNotificationCount;
+    private string? userAvatarUrl;
+    private bool showShortcutsHelp;
+    private bool mobileNavOpen;
+    private DotNetObjectReference<MainLayout>? _dotNetRef;
+    private System.Threading.Timer? _notificationTimer;
+    private string siteName = "SorayaGit";
+
+    protected override void OnInitialized()
+    {
+        // Close the mobile nav drawer whenever the user navigates.
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Header brand text reflects the configured site name (Admin > Settings / setup wizard).
+        try
+        {
+            var settings = await AdminService.GetSystemSettingsAsync();
+            if (!string.IsNullOrWhiteSpace(settings.SiteName))
+                siteName = settings.SiteName;
+        }
+        catch { /* settings not ready yet — keep the default */ }
+    }
+
+    private void ToggleMobileNav() => mobileNavOpen = !mobileNavOpen;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        if (mobileNavOpen)
+        {
+            mobileNavOpen = false;
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static readonly (string Code, string Name)[] supportedLanguages = new[]
+    {
+        ("en", "English"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"),
+        ("ja", "日本語"), ("ko", "한국어"), ("zh", "中文"), ("pt", "Português"),
+        ("ru", "Русский"), ("it", "Italiano"), ("tr", "Türkçe")
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                currentTheme = await JS.InvokeAsync<string>("themeHelper.init");
+                currentCulture = await JS.InvokeAsync<string>("eval", "document.cookie.match(/\\.AspNetCore\\.Culture=c%3D([^|&;]+)/)?.[1] || navigator.language?.substring(0,2) || 'en'") ?? "en";
+                var sessionId = await JS.InvokeAsync<string>("sessionHelper.get", "sessionId");
+                if (!string.IsNullOrEmpty(sessionId))
+                {
+                    var wasLoggedIn = UserService.IsLoggedIn;
+                    await UserService.InitializeFromSessionAsync(sessionId);
+                    if (!wasLoggedIn && UserService.IsLoggedIn)
+                    {
+                        // Session restored after the page already rendered anonymously —
+                        // bump the body key so the routed page re-runs its lifecycle.
+                        _bodyEpoch++;
+                    }
+                    if (UserService.IsLoggedIn)
+                    {
+                        try { unreadNotificationCount = await NotificationService.GetUnreadCountAsync(UserService.Username); } catch { }
+                        try { var profile = await UserProfileService.GetProfileAsync(UserService.Username); userAvatarUrl = string.IsNullOrEmpty(profile.AvatarUrl) ? null : profile.AvatarUrl; } catch { }
+
+                        // Auto-refresh notification count every 60 seconds
+                        _notificationTimer = new System.Threading.Timer(async _ =>
+                        {
+                            try
+                            {
+                                var count = await NotificationService.GetUnreadCountAsync(UserService.Username);
+                                if (count != unreadNotificationCount)
+                                {
+                                    unreadNotificationCount = count;
+                                    await InvokeAsync(StateHasChanged);
+                                }
+                            }
+                            catch { }
+                        }, null, TimeSpan.FromSeconds(60), TimeSpan.FromSeconds(60));
+                    }
+                }
+
+                // Initialize keyboard shortcuts
+                _dotNetRef = DotNetObjectReference.Create(this);
+                await JS.InvokeVoidAsync("keyboardShortcuts.init", _dotNetRef);
+
+                StateHasChanged();
+            }
+            catch { }
+        }
+    }
+
+    private async Task SetLanguage(string culture)
+    {
+        currentCulture = culture;
+        await JS.InvokeVoidAsync("eval", $"document.cookie = '.AspNetCore.Culture=c%3D{culture}|uic%3D{culture};path=/;max-age=31536000'");
+        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+    }
+
+    private async Task ToggleTheme()
+    {
+        currentTheme = currentTheme == "dark" ? "light" : "dark";
+        await JS.InvokeVoidAsync("themeHelper.set", currentTheme);
+    }
+
+    private static string GetAvatarUrl(string username, int size = 32)
+    {
+        // Gravatar hash from username (or email if available)
+        var input = (username ?? "anonymous").Trim().ToLowerInvariant();
+        var hash = System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(input));
+        var hex = Convert.ToHexString(hash).ToLowerInvariant();
+        return $"https://www.gravatar.com/avatar/{hex}?s={size}&d=identicon";
+    }
+
+    [JSInvokable]
+    public void OnShortcut(string shortcut)
+    {
+        switch (shortcut)
+        {
+            case "help":
+                showShortcutsHelp = !showShortcutsHelp;
+                InvokeAsync(StateHasChanged);
+                break;
+            case "escape":
+                showShortcutsHelp = false;
+                InvokeAsync(StateHasChanged);
+                break;
+        }
+    }
+
+    private async Task HandleLogout()
+    {
+        await UserService.LogoutAsync();
+        await JS.InvokeVoidAsync("sessionHelper.remove", "sessionId");
+        Navigation.NavigateTo("/login", forceLoad: true);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        _notificationTimer?.Dispose();
+        _dotNetRef?.Dispose();
+    }
+}

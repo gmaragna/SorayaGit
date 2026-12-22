@@ -1,4 +1,4 @@
-# Contributing to MyPersonalGit
+# Contributing to SorayaGit
 
 Thanks for your interest in contributing! This guide will help you get started.
 
@@ -13,8 +13,8 @@ Thanks for your interest in contributing! This guide will help you get started.
 ### Setting Up the Development Environment
 
 ```bash
-git clone https://github.com/ChrisDFennell/MyPersonalGit.git
-cd MyPersonalGit/MyPersonalGit
+git clone https://github.com/gmaragna/SorayaGit.git
+cd SorayaGit/SorayaGit
 dotnet run
 ```
 
@@ -30,7 +30,7 @@ dotnet test
 
 ### Reporting Bugs
 
-- Check [existing issues](https://github.com/ChrisDFennell/MyPersonalGit/issues) first
+- Check [existing issues](https://github.com/gmaragna/SorayaGit/issues) first
 - Include steps to reproduce, expected behavior, and actual behavior
 - Include your .NET version, OS, and browser
 
@@ -61,14 +61,14 @@ dotnet test
 ### Project Structure
 
 ```
-MyPersonalGit/
+SorayaGit/
   Components/Pages/     Blazor pages (one per feature area)
   Controllers/          REST API endpoints
   Data/                 Services + EF Core DbContext
   Models/               Domain models
   Resources/            i18n .resx files (11 languages)
   Services/             Middleware (auth, Git HTTP, SSH)
-MyPersonalGit.Tests/    xUnit tests
+SorayaGit.Tests/    xUnit tests
 ```
 
 ### Adding a New Feature
@@ -80,7 +80,7 @@ MyPersonalGit.Tests/    xUnit tests
 5. **Controller** — Add to `Controllers/` if API endpoints are needed
 6. **UI** — Add/modify Blazor pages in `Components/Pages/`
 7. **i18n** — Add resource keys to all 11 `.resx` files
-8. **Tests** — Add tests to `MyPersonalGit.Tests/`
+8. **Tests** — Add tests to `SorayaGit.Tests/`
 
 ## Code of Conduct
 

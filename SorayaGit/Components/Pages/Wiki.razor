@@ -1,0 +1,671 @@
+@page "/repo/{RepoName}/wiki"
+@page "/repo/{RepoName}/wiki/{**Slug}"
+@using SorayaGit.Data
+@using SorayaGit.Models
+@using SorayaGit.Services
+@using Markdig
+@using Microsoft.Extensions.Localization
+@using SorayaGit.Resources
+@using Markdig.Syntax
+@using Markdig.Syntax.Inlines
+@inject IWikiService WikiService
+@inject CurrentUserService UserService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResource> L
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<PageTitle>@(string.IsNullOrEmpty(Slug) ? "Wiki" : CurrentPage?.Title ?? "Wiki") - @RepoName</PageTitle>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-journal-bookmark text-muted me-2 h4 mb-0"></i>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 h4">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">@L["Nav_Repositories"]</a></li>
+                <li class="breadcrumb-item"><a href="/repo/@RepoName" class="text-decoration-none">@RepoName</a></li>
+                <li class="breadcrumb-item active fw-bold" aria-current="page">@L["Wiki_Title"]</li>
+            </ol>
+        </nav>
+    </div>
+    @if (!string.IsNullOrEmpty(Slug) && Slug.Contains("/"))
+    {
+        <nav aria-label="wiki-breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/repo/@RepoName/wiki" class="text-decoration-none">@L["Wiki_Title"]</a></li>
+                @{
+                    var slugParts = Slug.Split('/');
+                    var accumPath = "";
+                    for (int i = 0; i < slugParts.Length; i++)
+                    {
+                        accumPath += (i > 0 ? "/" : "") + slugParts[i];
+                        if (i < slugParts.Length - 1)
+                        {
+                            <li class="breadcrumb-item"><a href="/repo/@RepoName/wiki/@accumPath" class="text-decoration-none">@slugParts[i]</a></li>
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">@slugParts[i]</li>
+                        }
+                    }
+                }
+            </ol>
+        </nav>
+    }
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">@L["Wiki_Pages"] <span class="badge bg-secondary">@Pages.Count</span></h5>
+                    @if (UserService.IsLoggedIn)
+                    {
+                        <button class="btn btn-sm btn-primary" @onclick="ShowCreateModal">
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    }
+                </div>
+                <div class="p-2">
+                    <input type="text" class="form-control form-control-sm" placeholder="@L["Wiki_SearchPages"]" aria-label="@L["Wiki_SearchPages"]"
+                           @bind="wikiSearchTerm" @bind:event="oninput" />
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/repo/@RepoName/wiki/Home"
+                       class="list-group-item list-group-item-action @(Slug == "Home" || Slug == "home" ? "active" : "")">
+                        <i class="bi bi-house-door me-1"></i> @L["Wiki_Home"]
+                    </a>
+                    @if (FilteredPages.Count == 0 && Pages.Count > 0)
+                    {
+                        <div class="list-group-item text-muted"><small>@L["Wiki_NoPagesMatch"]</small></div>
+                    }
+                    else if (Pages.Count == 0)
+                    {
+                        <div class="list-group-item text-muted">@L["Wiki_NoPagesYet"]</div>
+                    }
+                    else
+                    {
+                        @foreach (var page in FilteredPages.OrderBy(p => p.Title))
+                        {
+                            <a href="@($"/repo/{RepoName}/wiki/{page.Slug}")"
+                               class="list-group-item list-group-item-action @(page.Slug == Slug ? "active" : "")">
+                                <div>@(page.Title)</div>
+                                <small class="@(page.Slug == Slug ? "text-white-50" : "text-muted")">@FormatDate(page.UpdatedAt)</small>
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            @if (string.IsNullOrEmpty(Slug))
+            {
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-book" style="font-size: 4rem; color: #6c757d;"></i>
+                        <h3 class="mt-3">@L["Wiki_Welcome"]</h3>
+                        <p class="text-muted">@L["Wiki_CreateFirstPrompt"]</p>
+                        @if (Pages.Count == 0)
+                        {
+                            <div class="text-start mx-auto" style="max-width: 480px;">
+                                <h5 class="text-muted mb-3">@L["Wiki_QuickStartTips"]</h5>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item"><i class="bi bi-house-door text-primary me-2"></i> Create a <strong>Home</strong> @L["Wiki_TipHomePage"]</li>
+                                    <li class="list-group-item"><i class="bi bi-markdown text-primary me-2"></i> Pages support full <strong>Markdown</strong> @L["Wiki_TipMarkdown"]</li>
+                                    <li class="list-group-item"><i class="bi bi-clock-history text-primary me-2"></i> @L["Wiki_TipRevisionPrefix"] <strong>revision history</strong> @L["Wiki_TipRevisionSuffix"]</li>
+                                    <li class="list-group-item"><i class="bi bi-diagram-3 text-primary me-2"></i> @L["Wiki_TipSlashesPrefix"] <strong>slashes</strong> @L["Wiki_TipSlashesSuffix"]</li>
+                                </ul>
+                            </div>
+                        }
+                        @if (UserService.IsLoggedIn)
+                        {
+                            <button class="btn btn-primary" @onclick="ShowCreateModal">
+                                <i class="bi bi-plus"></i> @L["Wiki_CreateFirstPage"]
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+            else if (CurrentPage != null)
+            {
+                @if (IsEditing)
+                {
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>@L["Wiki_EditPrefix"] @CurrentPage.Title</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <ul class="nav nav-tabs mb-2">
+                                    <li class="nav-item">
+                                        <button class="nav-link @(editPreviewTab == "write" ? "active" : "")" @onclick='() => editPreviewTab = "write"'>
+                                            <i class="bi bi-pencil me-1"></i> @L["Wiki_Write"]
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link @(editPreviewTab == "preview" ? "active" : "")" @onclick='() => editPreviewTab = "preview"'>
+                                            <i class="bi bi-eye me-1"></i> @L["Wiki_Preview"]
+                                        </button>
+                                    </li>
+                                </ul>
+                                @if (editPreviewTab == "write")
+                                {
+                                    <textarea class="form-control font-monospace" rows="20" @bind="EditContent"></textarea>
+                                }
+                                else
+                                {
+                                    <div class="wiki-content border rounded p-3" style="min-height: 200px;">
+                                        @((MarkupString)RenderMarkdown(EditContent))
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">@L["Wiki_CommitMessage"]</label>
+                                <input type="text" class="form-control" @bind="CommitMessage" placeholder="@L["Wiki_CommitMessagePlaceholder"]" />
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" @onclick="SaveEdit">
+                                    <i class="bi bi-check"></i> @L["Wiki_SaveChanges"]
+                                </button>
+                                <button class="btn btn-secondary" @onclick="CancelEdit">
+                                    <i class="bi bi-x"></i> @L["Wiki_Cancel"]
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h3 class="mb-0">@CurrentPage.Title</h3>
+                            <div class="btn-group">
+                                @if (UserService.IsLoggedIn)
+                                {
+                                    <button class="btn btn-sm btn-outline-primary" @onclick="StartEdit">
+                                        <i class="bi bi-pencil"></i> @L["Wiki_Edit"]
+                                    </button>
+                                }
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="() => ShowHistory = !ShowHistory">
+                                    <i class="bi bi-clock-history"></i> @L["Wiki_History"]
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="PrintPage">
+                                    <i class="bi bi-printer"></i> @L["Wiki_Print"]
+                                </button>
+                                @if (UserService.IsLoggedIn)
+                                {
+                                    @if (confirmingDelete)
+                                    {
+                                        <button class="btn btn-sm btn-danger" @onclick="ConfirmDelete">
+                                            <i class="bi bi-exclamation-triangle"></i> @L["Wiki_ConfirmDelete"]
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" @onclick="() => confirmingDelete = false">
+                                            @L["Common_Cancel"]
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-outline-danger" @onclick="DeletePage">
+                                            <i class="bi bi-trash"></i> @L["Wiki_Delete"]
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @if (ShowHistory)
+                            {
+                                <div class="mb-4">
+                                    <h5>@L["Wiki_RevisionHistory"]</h5>
+                                    <div class="list-group">
+                                        @foreach (var revision in CurrentPage.Revisions.OrderByDescending(r => r.CreatedAt))
+                                        {
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between align-items-start">
+                                                    <div>
+                                                        <h6 class="mb-1">@revision.Message</h6>
+                                                        <small class="text-muted">
+                                                            by @revision.Author on @FormatDate(revision.CreatedAt)
+                                                        </small>
+                                                    </div>
+                                                    <div class="btn-group">
+                                                        <button class="btn btn-sm btn-outline-primary" @onclick="() => ViewRevision(revision.Id)">
+                                                            @L["Wiki_View"]
+                                                        </button>
+                                                        @if (UserService.IsLoggedIn)
+                                                        {
+                                                            <button class="btn btn-sm btn-outline-warning" @onclick="() => RevertToRevision(revision.Id)" title="@L["Wiki_RevertRevision"]">
+                                                                <i class="bi bi-arrow-counterclockwise"></i> @L["Wiki_Revert"]
+                                                            </button>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @if (ViewingRevisionId.HasValue)
+                            {
+                                <div class="alert alert-info d-flex justify-content-between align-items-center">
+                                    <span>@L["Wiki_ViewingRevision"] @ViewingRevisionId</span>
+                                    <button class="btn btn-sm btn-primary" @onclick="() => ViewingRevisionId = null">
+                                        @L["Wiki_ViewCurrentVersion"]
+                                    </button>
+                                </div>
+                            }
+
+                            <div class="d-flex">
+                                <div class="wiki-content flex-grow-1">
+                                    @((MarkupString)RenderMarkdown(DisplayContent))
+                                </div>
+                                @{
+                                    var tocHeadings = ExtractHeadings(DisplayContent);
+                                }
+                                @if (tocHeadings.Count > 0)
+                                {
+                                    <nav class="wiki-toc ms-4 flex-shrink-0" style="width: 220px; position: sticky; top: 1rem; align-self: flex-start;">
+                                        <h6 class="text-muted text-uppercase small fw-bold mb-2">@L["Wiki_OnThisPage"]</h6>
+                                        <ul class="list-unstyled small">
+                                            @foreach (var heading in tocHeadings)
+                                            {
+                                                <li style="padding-left: @((heading.Level - 1) * 12)px" class="mb-1">
+                                                    <a href="#@heading.Id" class="text-decoration-none text-muted">@heading.Text</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </nav>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-footer text-muted">
+                            <small>
+                                @L["Wiki_LastUpdatedBy"] @CurrentPage.Author on @FormatDate(CurrentPage.UpdatedAt)
+                                @{
+                                    var wordCount = GetWordCount(DisplayContent);
+                                    var readingMinutes = Math.Max(1, (int)Math.Ceiling(wordCount / 200.0));
+                                }
+                                &mdash; @wordCount @L["Wiki_Words"] &middot; ~@readingMinutes @L["Wiki_MinRead"]
+                            </small>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> @L["Wiki_PageNotFound"]
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (ShowCreatePage)
+{
+    <div class="modal show d-block" tabindex="-1" role="dialog" aria-modal="true" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@L["Wiki_CreateNewPage"]</h5>
+                    <button type="button" class="btn-close" aria-label="@L["Common_Close"]" @onclick="() => ShowCreatePage = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Wiki_PageTitle"]</label>
+                        <input type="text" class="form-control" @bind="NewPageTitle" placeholder="@L["Wiki_PageTitlePlaceholder"]" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@L["Wiki_ContentMarkdown"]</label>
+                        <textarea class="form-control font-monospace" rows="10" @bind="NewPageContent" placeholder="# Your content here..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => ShowCreatePage = false">@L["Wiki_Cancel"]</button>
+                    <button type="button" class="btn btn-primary" @onclick="CreatePage">@L["Wiki_CreatePage"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string RepoName { get; set; } = "";
+    [Parameter] public string? Slug { get; set; }
+
+    private List<WikiPage> Pages { get; set; } = new();
+    private WikiPage? CurrentPage { get; set; }
+    private bool ShowCreatePage { get; set; }
+    private bool IsEditing { get; set; }
+    private bool ShowHistory { get; set; }
+    private int? ViewingRevisionId { get; set; }
+
+    private string NewPageTitle { get; set; } = "";
+    private string NewPageContent { get; set; } = "";
+    private string EditContent { get; set; } = "";
+    private string CommitMessage { get; set; } = "";
+    private string DisplayContent { get; set; } = "";
+    private string wikiSearchTerm = "";
+    private string editPreviewTab = "write";
+    private bool confirmingDelete = false;
+
+    private List<WikiPage> FilteredPages => string.IsNullOrWhiteSpace(wikiSearchTerm)
+        ? Pages
+        : Pages.Where(p => p.Title.Contains(wikiSearchTerm, StringComparison.OrdinalIgnoreCase)
+                        || p.Slug.Contains(wikiSearchTerm, StringComparison.OrdinalIgnoreCase)).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPages();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadPages();
+        if (!string.IsNullOrEmpty(Slug))
+        {
+            CurrentPage = await WikiService.GetPageAsync(RepoName, Slug);
+            DisplayContent = CurrentPage?.Content ?? "";
+            ViewingRevisionId = null;
+            ShowHistory = false;
+            confirmingDelete = false;
+        }
+        else
+        {
+            CurrentPage = null;
+        }
+    }
+
+    private async Task LoadPages()
+    {
+        Pages = await WikiService.GetPagesAsync(RepoName);
+    }
+
+    private void ShowCreateModal()
+    {
+        NewPageTitle = "";
+        NewPageContent = "# New Page\n\nStart writing your content here...";
+        ShowCreatePage = true;
+    }
+
+    private async Task CreatePage()
+    {
+        if (!UserService.IsLoggedIn) return;
+        if (string.IsNullOrWhiteSpace(NewPageTitle))
+            return;
+
+        try
+        {
+            var page = await WikiService.CreatePageAsync(RepoName, NewPageTitle, NewPageContent, UserService.Username);
+            ShowCreatePage = false;
+            await LoadPages();
+            Navigation.NavigateTo($"/repo/{RepoName}/wiki/{page.Slug}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error creating page: {ex.Message}");
+        }
+    }
+
+    private void StartEdit()
+    {
+        if (!UserService.IsLoggedIn) return;
+        if (CurrentPage == null) return;
+        EditContent = CurrentPage.Content;
+        CommitMessage = "";
+        editPreviewTab = "write";
+        IsEditing = true;
+    }
+
+    private async Task SaveEdit()
+    {
+        if (!UserService.IsLoggedIn) return;
+        if (CurrentPage == null || string.IsNullOrWhiteSpace(CommitMessage))
+            return;
+
+        try
+        {
+            await WikiService.UpdatePageAsync(RepoName, CurrentPage.Slug, EditContent, UserService.Username, CommitMessage);
+            IsEditing = false;
+            CurrentPage = await WikiService.GetPageAsync(RepoName, CurrentPage.Slug);
+            DisplayContent = CurrentPage?.Content ?? "";
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error saving page: {ex.Message}");
+        }
+    }
+
+    private void CancelEdit()
+    {
+        IsEditing = false;
+        EditContent = "";
+        CommitMessage = "";
+    }
+
+    private void DeletePage()
+    {
+        if (!UserService.IsLoggedIn) return;
+        if (CurrentPage == null) return;
+        confirmingDelete = true;
+    }
+
+    private async Task ConfirmDelete()
+    {
+        if (!UserService.IsLoggedIn) return;
+        if (CurrentPage == null) return;
+
+        await WikiService.DeletePageAsync(RepoName, CurrentPage.Slug);
+        confirmingDelete = false;
+        Navigation.NavigateTo($"/repo/{RepoName}/wiki");
+    }
+
+    private async Task ViewRevision(int revisionId)
+    {
+        if (CurrentPage == null) return;
+
+        var revision = await WikiService.GetRevisionAsync(RepoName, CurrentPage.Slug, revisionId);
+        if (revision != null)
+        {
+            ViewingRevisionId = revisionId;
+            DisplayContent = revision.Content;
+        }
+    }
+
+    private string FormatDate(DateTime date)
+    {
+        var timeAgo = DateTime.UtcNow - date;
+        if (timeAgo.TotalMinutes < 1) return "just now";
+        if (timeAgo.TotalMinutes < 60) return $"{(int)timeAgo.TotalMinutes} minutes ago";
+        if (timeAgo.TotalHours < 24) return $"{(int)timeAgo.TotalHours} hours ago";
+        if (timeAgo.TotalDays < 7) return $"{(int)timeAgo.TotalDays} days ago";
+        return date.ToString("MMM dd, yyyy");
+    }
+
+    private static readonly MarkdownPipeline _mdPipeline = new MarkdownPipelineBuilder()
+        .UseAdvancedExtensions()
+        .UseEmojiAndSmiley()
+        .Build();
+
+    private string RenderMarkdown(string markdown)
+    {
+        if (string.IsNullOrEmpty(markdown)) return "";
+
+        var document = Markdig.Markdown.Parse(markdown, _mdPipeline);
+
+        foreach (var node in document.Descendants())
+        {
+            if (node is LinkInline link && link.IsImage && !string.IsNullOrEmpty(link.Url))
+            {
+                if (link.Url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                    link.Url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                    link.Url.StartsWith("//") ||
+                    link.Url.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                var resolvedPath = link.Url.TrimStart('/');
+                link.Url = $"/raw/{RepoName}/{resolvedPath}?branch=main";
+            }
+        }
+
+        var writer = new System.IO.StringWriter();
+        var renderer = new Markdig.Renderers.HtmlRenderer(writer);
+        _mdPipeline.Setup(renderer);
+        renderer.Render(document);
+        writer.Flush();
+
+        var html = System.Text.RegularExpressions.Regex.Replace(writer.ToString(),
+            @"(?<!<a[^>]*>)\s*<img\s+([^>]*?)src=""([^""]+)""([^>]*?)/?>",
+            @"<a href=""$2"" target=""_blank"" rel=""noopener""><img src=""$2"" $1$3 /></a>");
+        return html;
+    }
+
+    private async Task RevertToRevision(int revisionId)
+    {
+        if (!UserService.IsLoggedIn || CurrentPage == null) return;
+
+        var revision = await WikiService.GetRevisionAsync(RepoName, CurrentPage.Slug, revisionId);
+        if (revision == null) return;
+
+        await WikiService.UpdatePageAsync(RepoName, CurrentPage.Slug, revision.Content, UserService.Username,
+            $"Reverted to revision #{revisionId} ({revision.Message})");
+        CurrentPage = await WikiService.GetPageAsync(RepoName, CurrentPage.Slug);
+        DisplayContent = CurrentPage?.Content ?? "";
+        ViewingRevisionId = null;
+    }
+
+    private async Task PrintPage()
+    {
+        await JS.InvokeVoidAsync("window.print");
+    }
+
+    private int GetWordCount(string content)
+    {
+        if (string.IsNullOrWhiteSpace(content)) return 0;
+        return content.Split(new[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries).Length;
+    }
+
+    private record TocHeading(int Level, string Text, string Id);
+
+    private List<TocHeading> ExtractHeadings(string markdown)
+    {
+        if (string.IsNullOrEmpty(markdown)) return new();
+
+        var headings = new List<TocHeading>();
+        var lines = markdown.Split('\n');
+        foreach (var line in lines)
+        {
+            var trimmed = line.TrimStart();
+            if (trimmed.StartsWith("### "))
+                headings.Add(new TocHeading(3, trimmed[4..].Trim(), Slugify(trimmed[4..].Trim())));
+            else if (trimmed.StartsWith("## "))
+                headings.Add(new TocHeading(2, trimmed[3..].Trim(), Slugify(trimmed[3..].Trim())));
+            else if (trimmed.StartsWith("# "))
+                headings.Add(new TocHeading(1, trimmed[2..].Trim(), Slugify(trimmed[2..].Trim())));
+        }
+        return headings;
+    }
+
+    private static string Slugify(string text)
+    {
+        return System.Text.RegularExpressions.Regex.Replace(text.ToLowerInvariant(), @"[^\w\- ]", "")
+            .Replace(" ", "-")
+            .Trim('-');
+    }
+}
+
+<style>
+    .wiki-content {
+        line-height: 1.6;
+    }
+    
+    .wiki-content h1, .wiki-content h2, .wiki-content h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .wiki-content pre {
+        background-color: #f6f8fa;
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+    }
+    
+    .wiki-content code {
+        background-color: #f6f8fa;
+        padding: 0.2rem 0.4rem;
+        border-radius: 3px;
+        font-size: 85%;
+    }
+    
+    .wiki-content pre code {
+        background-color: transparent;
+        padding: 0;
+    }
+    
+    .wiki-content blockquote {
+        border-left: 4px solid #dfe2e5;
+        padding-left: 1rem;
+        color: #6a737d;
+        margin: 1rem 0;
+    }
+    
+    .wiki-content table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 1rem 0;
+    }
+    
+    .wiki-content table th,
+    .wiki-content table td {
+        border: 1px solid #dfe2e5;
+        padding: 0.5rem;
+    }
+    
+    .wiki-content table th {
+        background-color: #f6f8fa;
+        font-weight: 600;
+    }
+
+    .wiki-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .wiki-content img:hover {
+        opacity: 0.85;
+    }
+
+    .wiki-content a > img {
+        display: block;
+    }
+
+    .wiki-toc {
+        border-left: 2px solid #e9ecef;
+        padding-left: 1rem;
+    }
+
+    .wiki-toc a:hover {
+        color: #0d6efd !important;
+    }
+
+    @@media print {
+        .btn-group, .card-header .btn, .wiki-toc, .col-md-3 {
+            display: none !important;
+        }
+        .col-md-9 {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .wiki-toc {
+            display: none;
+        }
+    }
+</style>

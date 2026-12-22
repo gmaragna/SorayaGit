@@ -1,12 +1,11 @@
 name: Nightly Build
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  packages: write          # push the image to ghcr.io
   security-events: write   # upload Trivy SARIF to the Security tab
 
 jobs:
@@ -103,7 +102,7 @@ jobs:
 
             ## Docker
             ```bash
-            docker pull fennch/mypersonalgit:${{ steps.tag.outputs.new_tag }}
+            docker pull ghcr.io/gmaragna/sorayagit:${{ steps.tag.outputs.new_tag }}
             ```
 
       - uses: docker/setup-buildx-action@v4
@@ -112,8 +111,9 @@ jobs:
       - uses: docker/login-action@v4
         if: steps.changes.outputs.skip != 'true'
         with:
-          username: fennch
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
         if: steps.changes.outputs.skip != 'true'
@@ -122,8 +122,8 @@ jobs:
           context: .
           push: true
           tags: |
-            fennch/mypersonalgit:nightly
-            fennch/mypersonalgit:${{ steps.tag.outputs.new_tag }}
+            ghcr.io/gmaragna/sorayagit:nightly
+            ghcr.io/gmaragna/sorayagit:${{ steps.tag.outputs.new_tag }}
           # GitHub Actions layer cache: the heavy LSP/toolchain layers are reused
           # between runs, so only the app layers rebuild.
           cache-from: type=gha
@@ -142,7 +142,7 @@ jobs:
         if: steps.changes.outputs.skip != 'true'
         continue-on-error: true
         run: |
-          IMAGE="fennch/mypersonalgit:${{ steps.tag.outputs.new_tag }}"
+          IMAGE="ghcr.io/gmaragna/sorayagit:${{ steps.tag.outputs.new_tag }}"
           # CycloneDX SBOM attached to the GitHub release for downstream consumers.
           trivy image --quiet --format cyclonedx  --output sbom.cyclonedx.json "$IMAGE" || true
           # SARIF report (HIGH/CRITICAL) surfaced in the repo Security tab.

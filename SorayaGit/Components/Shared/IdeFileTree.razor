@@ -1,0 +1,657 @@
+@using SorayaGit.Data
+@using Microsoft.Extensions.Localization
+@using SorayaGit.Resources
+@inject IStringLocalizer<SharedResource> L
+
+<div class="ide-file-tree" id="ide-file-tree-root">
+    <div class="ide-file-tree-filter px-2 py-1">
+        <div class="input-group input-group-sm">
+            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search" style="font-size: 0.75rem;"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="@L["Ide_FilterFiles"]"
+                   @bind="filterText" @bind:event="oninput" />
+        </div>
+    </div>
+
+    <div class="ide-file-tree-content" @oncontextmenu="HandleBackgroundContextMenu" @oncontextmenu:preventDefault="true">
+        @if (filteredNodes != null)
+        {
+            <ul class="tree-list">
+                @foreach (var node in filteredNodes)
+                {
+                    @TreeNodeItem(node)
+                }
+            </ul>
+        }
+    </div>
+
+    @if (showContextMenu)
+    {
+        <div class="ide-context-menu-backdrop" @onclick="CloseContextMenu"></div>
+        <div class="ide-context-menu dropdown-menu show" style="position: fixed; left: @(contextMenuX)px; top: @(contextMenuY)px; z-index: 9999;">
+            @if (contextMenuIsFolder || contextMenuPath == null)
+            {
+                <button class="dropdown-item small" @onclick="HandleContextNewFile">
+                    <i class="bi bi-file-earmark-plus me-2"></i>@L["Ide_NewFile"]
+                </button>
+                <button class="dropdown-item small" @onclick="HandleContextNewFolder">
+                    <i class="bi bi-folder-plus me-2"></i>@L["Ide_NewFolder"]
+                </button>
+            }
+            @if (contextMenuPath != null)
+            {
+                <button class="dropdown-item small" @onclick="HandleContextRename">
+                    <i class="bi bi-pencil me-2"></i>@L["Ide_Rename"]
+                </button>
+                <hr class="dropdown-divider" />
+                <button class="dropdown-item small text-danger" @onclick="HandleContextDelete">
+                    <i class="bi bi-trash me-2"></i>@L["Ide_Delete"]
+                </button>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<TreeNode>? Nodes { get; set; }
+    [Parameter] public string? ActiveFilePath { get; set; }
+    [Parameter] public HashSet<string>? ModifiedFiles { get; set; }
+    [Parameter] public EventCallback<string> OnFileSelected { get; set; }
+    [Parameter] public EventCallback<string> OnNewFile { get; set; }
+    [Parameter] public EventCallback<string> OnNewFolder { get; set; }
+    [Parameter] public EventCallback<string> OnDeletePath { get; set; }
+    [Parameter] public EventCallback<(string oldPath, string newPath)> OnRenamePath { get; set; }
+    [Parameter] public bool CanEdit { get; set; }
+
+    private string filterText = "";
+    private HashSet<string> expandedFolders = new();
+    private bool showContextMenu;
+    private double contextMenuX;
+    private double contextMenuY;
+    private string? contextMenuPath;
+    private bool contextMenuIsFolder;
+
+    private List<TreeNode>? filteredNodes => FilterNodes(NestFiles(Nodes));
+    private HashSet<string> nestedParents = new();
+
+    private List<TreeNode>? NestFiles(List<TreeNode>? nodes)
+    {
+        if (nodes == null) return null;
+
+        var result = new List<TreeNode>();
+        foreach (var node in nodes)
+        {
+            if (node.Type == "tree")
+            {
+                result.Add(node with { Children = NestFiles(node.Children) });
+            }
+            else
+            {
+                result.Add(node);
+            }
+        }
+
+        // Group files that share a base name (e.g., Foo.razor, Foo.razor.cs, Foo.razor.css)
+        var files = result.Where(n => n.Type != "tree").ToList();
+        var folders = result.Where(n => n.Type == "tree").ToList();
+
+        if (files.Count <= 1) return result;
+
+        var nested = new Dictionary<string, List<TreeNode>>(StringComparer.OrdinalIgnoreCase);
+        var remaining = new List<TreeNode>();
+
+        // Find potential parent files and their children
+        // Sort by name length (shortest first) so parents are found before children
+        var sortedFiles = files.OrderBy(f => f.Name.Length).ToList();
+
+        var claimed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var file in sortedFiles)
+        {
+            if (claimed.Contains(file.Name)) continue;
+
+            // Find children: files whose name starts with this file's name + "."
+            var children = sortedFiles
+                .Where(f => f.Name != file.Name &&
+                       !claimed.Contains(f.Name) &&
+                       f.Name.StartsWith(file.Name + ".", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (children.Count > 0)
+            {
+                nested[file.Name] = children;
+                foreach (var c in children) claimed.Add(c.Name);
+                nestedParents.Add(file.Path);
+            }
+        }
+
+        if (nested.Count == 0) return result;
+
+        // Rebuild: folders first, then files with nesting applied
+        var finalFiles = new List<TreeNode>();
+        foreach (var file in files)
+        {
+            if (claimed.Contains(file.Name)) continue; // skip children, they're nested
+
+            if (nested.TryGetValue(file.Name, out var children))
+            {
+                // Create a virtual folder-like node for this group
+                var nestedChildren = children.ToList();
+                finalFiles.Add(file with { Children = nestedChildren });
+            }
+            else
+            {
+                finalFiles.Add(file);
+            }
+        }
+
+        return folders.Concat(finalFiles).ToList();
+    }
+
+    private List<TreeNode>? FilterNodes(List<TreeNode>? nodes)
+    {
+        if (nodes == null) return null;
+        if (string.IsNullOrWhiteSpace(filterText)) return nodes;
+
+        var result = new List<TreeNode>();
+        foreach (var node in nodes)
+        {
+            if (node.Type == "tree")
+            {
+                var filteredChildren = FilterNodes(node.Children);
+                if (filteredChildren != null && filteredChildren.Count > 0)
+                {
+                    result.Add(node with { Children = filteredChildren });
+                    expandedFolders.Add(node.Path);
+                }
+            }
+            else if (node.Name.Contains(filterText, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(node);
+            }
+        }
+        return result;
+    }
+
+    private bool IsExpanded(string path) => expandedFolders.Contains(path);
+
+    private void ToggleFolder(string path)
+    {
+        if (!expandedFolders.Add(path))
+            expandedFolders.Remove(path);
+    }
+
+    private async Task SelectFile(string path)
+    {
+        await OnFileSelected.InvokeAsync(path);
+    }
+
+    private (string icon, string color) GetFileIconAndColor(string name)
+    {
+        var ext = System.IO.Path.GetExtension(name).ToLowerInvariant();
+        var fileName = System.IO.Path.GetFileName(name).ToLowerInvariant();
+
+        // Special file names
+        if (fileName == "dockerfile") return ("bi-filetype-yml", "#2496ED");
+        if (fileName == ".gitignore") return ("bi-git", "#F05032");
+        if (fileName == ".editorconfig") return ("bi-gear", "#888");
+        if (fileName == "makefile" || fileName == "gnumakefile") return ("bi-terminal", "#6d8086");
+        if (fileName == "license" || fileName == "licence") return ("bi-file-earmark-text", "#d4aa00");
+
+        return ext switch
+        {
+            ".cs" => ("bi-filetype-cs", "#68217A"),
+            ".csproj" or ".sln" => ("bi-filetype-cs", "#512BD4"),
+            ".js" => ("bi-filetype-js", "#F7DF1E"),
+            ".jsx" => ("bi-filetype-jsx", "#61DAFB"),
+            ".ts" => ("bi-filetype-tsx", "#3178C6"),
+            ".tsx" => ("bi-filetype-tsx", "#3178C6"),
+            ".py" => ("bi-filetype-py", "#3572A5"),
+            ".go" => ("bi-file-earmark-code", "#00ADD8"),
+            ".rs" => ("bi-file-earmark-code", "#DEA584"),
+            ".java" => ("bi-filetype-java", "#B07219"),
+            ".rb" => ("bi-filetype-rb", "#CC342D"),
+            ".php" => ("bi-filetype-php", "#4F5D95"),
+            ".swift" => ("bi-file-earmark-code", "#F05138"),
+            ".kt" or ".kts" => ("bi-file-earmark-code", "#A97BFF"),
+            ".cpp" or ".cc" or ".cxx" => ("bi-file-earmark-code", "#f34b7d"),
+            ".c" or ".h" => ("bi-file-earmark-code", "#555555"),
+            ".hpp" => ("bi-file-earmark-code", "#f34b7d"),
+            ".lua" => ("bi-file-earmark-code", "#000080"),
+            ".r" => ("bi-file-earmark-code", "#276DC3"),
+            ".sh" or ".bash" => ("bi-terminal", "#4EAA25"),
+            ".ps1" or ".psm1" => ("bi-terminal", "#012456"),
+            ".razor" or ".cshtml" => ("bi-filetype-cs", "#512BD4"),
+            ".vue" => ("bi-file-earmark-code", "#42b883"),
+            ".svelte" => ("bi-file-earmark-code", "#FF3E00"),
+            ".dart" => ("bi-file-earmark-code", "#00B4AB"),
+            ".html" or ".htm" => ("bi-filetype-html", "#E34F26"),
+            ".xml" or ".svg" => ("bi-filetype-xml", "#e37933"),
+            ".css" => ("bi-filetype-css", "#1572B6"),
+            ".scss" => ("bi-filetype-scss", "#CC6699"),
+            ".less" => ("bi-filetype-css", "#1D365D"),
+            ".json" => ("bi-filetype-json", "#292929"),
+            ".md" => ("bi-filetype-md", "#083fa1"),
+            ".yml" or ".yaml" => ("bi-filetype-yml", "#cb171e"),
+            ".toml" or ".ini" or ".cfg" => ("bi-gear", "#9C4221"),
+            ".sql" => ("bi-filetype-sql", "#e38c00"),
+            ".graphql" or ".gql" => ("bi-file-earmark-code", "#E10098"),
+            ".proto" => ("bi-file-earmark-code", "#4285F4"),
+            ".png" or ".jpg" or ".jpeg" or ".gif" or ".ico" or ".webp" or ".bmp" => ("bi-file-earmark-image", "#a074c4"),
+            ".pdf" => ("bi-filetype-pdf", "#FA0F00"),
+            ".zip" or ".tar" or ".gz" or ".rar" or ".7z" => ("bi-file-earmark-zip", "#e8a917"),
+            ".env" => ("bi-file-earmark-lock", "#ECD53F"),
+            ".txt" or ".log" => ("bi-file-earmark-text", "#888"),
+            ".bat" or ".cmd" => ("bi-terminal", "#C1F12E"),
+            _ => ("bi-file-earmark", "#888")
+        };
+    }
+
+    private string GetFileIcon(string name) => GetFileIconAndColor(name).icon;
+
+    private void HandleBackgroundContextMenu(MouseEventArgs e)
+    {
+        contextMenuX = e.ClientX;
+        contextMenuY = e.ClientY;
+        contextMenuPath = null;
+        contextMenuIsFolder = true;
+        showContextMenu = true;
+    }
+
+    private void HandleNodeContextMenu(MouseEventArgs e, TreeNode node)
+    {
+        contextMenuX = e.ClientX;
+        contextMenuY = e.ClientY;
+        contextMenuPath = node.Path;
+        contextMenuIsFolder = node.Type == "tree";
+        showContextMenu = true;
+    }
+
+    private void CloseContextMenu()
+    {
+        showContextMenu = false;
+    }
+
+    private async Task HandleContextNewFile()
+    {
+        showContextMenu = false;
+        var folder = contextMenuPath ?? "";
+        await OnNewFile.InvokeAsync(folder);
+    }
+
+    private async Task HandleContextNewFolder()
+    {
+        showContextMenu = false;
+        var folder = contextMenuPath ?? "";
+        await OnNewFolder.InvokeAsync(folder);
+    }
+
+    private async Task HandleContextRename()
+    {
+        showContextMenu = false;
+        if (contextMenuPath != null)
+            await OnRenamePath.InvokeAsync((contextMenuPath, ""));
+    }
+
+    private async Task HandleContextDelete()
+    {
+        showContextMenu = false;
+        if (contextMenuPath != null)
+            await OnDeletePath.InvokeAsync(contextMenuPath);
+    }
+
+    private RenderFragment<TreeNode> TreeNodeItem => node => __builder =>
+    {
+        if (node.Type == "tree")
+        {
+            var expanded = IsExpanded(node.Path);
+            <li class="tree-node tree-folder">
+                <div class="tree-node-label @(node.Path == ActiveFilePath ? "active" : "")"
+                     @onclick="() => ToggleFolder(node.Path)"
+                     @oncontextmenu="(e) => HandleNodeContextMenu(e, node)"
+                     @oncontextmenu:preventDefault="true">
+                    <i class="bi @(expanded ? "bi-chevron-down" : "bi-chevron-right") tree-arrow"></i>
+                    <i class="bi @(expanded ? "bi-folder2-open" : "bi-folder") tree-icon text-warning"></i>
+                    <span class="tree-name">@node.Name</span>
+                </div>
+                @if (expanded && node.Children != null)
+                {
+                    <ul class="tree-list tree-nested">
+                        @foreach (var child in node.Children)
+                        {
+                            @TreeNodeItem(child)
+                        }
+                    </ul>
+                }
+            </li>
+        }
+        else
+        {
+            var isActive = node.Path == ActiveFilePath;
+            var isModified = ModifiedFiles?.Contains(node.Path) == true;
+            var hasNestedChildren = node.Children != null && node.Children.Count > 0;
+            var isNestedExpanded = hasNestedChildren && IsExpanded("nested:" + node.Path);
+            <li class="tree-node tree-file">
+                <div class="tree-node-label @(isActive ? "active" : "")"
+                     @onclick="() => SelectFile(node.Path)"
+                     @oncontextmenu="(e) => HandleNodeContextMenu(e, node)"
+                     @oncontextmenu:preventDefault="true"
+                     title="@node.Path">
+                    @if (hasNestedChildren)
+                    {
+                        var nestedKey = "nested:" + node.Path;
+                        <i class="bi @(isNestedExpanded ? "bi-chevron-down" : "bi-chevron-right") tree-arrow"
+                           @onclick="() => ToggleFolder(nestedKey)" @onclick:stopPropagation="true"></i>
+                    }
+                    else
+                    {
+                        <span class="tree-arrow-spacer"></span>
+                    }
+                    @{ var iconInfo = GetFileIconAndColor(node.Name); }
+                    <i class="bi @iconInfo.icon tree-icon" style="color: @iconInfo.color;"></i>
+                    <span class="tree-name">@node.Name</span>
+                    @if (hasNestedChildren)
+                    {
+                        <span class="tree-nested-badge">@(node.Children!.Count)</span>
+                    }
+                    @if (isModified)
+                    {
+                        <span class="tree-modified-dot" title="@L["Ide_Modified"]"></span>
+                    }
+                    @if (CanEdit)
+                    {
+                        <button class="tree-action-btn" @onclick="() => OnDeletePath.InvokeAsync(node.Path)" @onclick:stopPropagation="true" title="@L["Ide_Delete"]">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    }
+                </div>
+                @if (hasNestedChildren && isNestedExpanded)
+                {
+                    <ul class="tree-list tree-nested">
+                        @foreach (var child in node.Children!)
+                        {
+                            var childActive = child.Path == ActiveFilePath;
+                            var childModified = ModifiedFiles?.Contains(child.Path) == true;
+                            <li class="tree-node tree-file">
+                                <div class="tree-node-label @(childActive ? "active" : "")"
+                                     @onclick="() => SelectFile(child.Path)"
+                                     title="@child.Path">
+                                    <span class="tree-arrow-spacer"></span>
+                                    <i class="bi @GetFileIcon(child.Name) tree-icon text-muted"></i>
+                                    <span class="tree-name tree-nested-name">@GetNestedSuffix(node.Name, child.Name)</span>
+                                    @if (childModified)
+                                    {
+                                        <span class="tree-modified-dot" title="@L["Ide_Modified"]"></span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    };
+
+    private static string GetNestedSuffix(string parentName, string childName)
+    {
+        // Show only the suffix: "WebIde.razor.css" under "WebIde.razor" shows as ".css"
+        if (childName.StartsWith(parentName, StringComparison.OrdinalIgnoreCase))
+            return childName[parentName.Length..];
+        return childName;
+    }
+}
+
+<style>
+    .ide-file-tree {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        font-size: 13px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .ide-file-tree-filter {
+        padding: 6px 8px;
+        border-bottom: 1px solid #1e1e1e;
+    }
+
+    .ide-file-tree-filter .input-group-text {
+        background: #3c3c3c;
+        border-color: #3c3c3c;
+        color: #858585;
+        padding: 2px 6px;
+    }
+
+    .ide-file-tree-filter .form-control {
+        font-size: 12px;
+        background: #3c3c3c;
+        border-color: #3c3c3c;
+        color: #cccccc;
+        padding: 2px 6px;
+        height: 24px;
+    }
+
+    .ide-file-tree-filter .form-control::placeholder {
+        color: #858585;
+    }
+
+    .ide-file-tree-filter .form-control:focus {
+        border-color: #0078d4;
+        box-shadow: none;
+        background: #3c3c3c;
+    }
+
+    .ide-file-tree-content {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 2px 0;
+    }
+
+    .ide-file-tree-content::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .ide-file-tree-content::-webkit-scrollbar-thumb {
+        background: rgba(121, 121, 121, 0.4);
+        min-height: 30px;
+    }
+
+    .ide-file-tree-content::-webkit-scrollbar-thumb:hover {
+        background: rgba(121, 121, 121, 0.7);
+    }
+
+    .ide-file-tree-content::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .tree-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .tree-nested {
+        padding-left: 12px;
+    }
+
+    .tree-node-label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        height: 22px;
+        color: #cccccc;
+    }
+
+    .tree-node-label:hover {
+        background: #2a2d2e;
+    }
+
+    .tree-node-label.active {
+        background: #094771;
+        color: #ffffff;
+    }
+
+    .tree-node-label.active .text-muted,
+    .tree-node-label.active .text-warning {
+        color: #ffffff !important;
+    }
+
+    .tree-arrow {
+        font-size: 10px;
+        width: 16px;
+        text-align: center;
+        flex-shrink: 0;
+        color: #858585;
+    }
+
+    .tree-arrow-spacer {
+        width: 16px;
+        flex-shrink: 0;
+    }
+
+    .tree-icon {
+        font-size: 14px;
+        flex-shrink: 0;
+        color: #858585;
+    }
+
+    .tree-folder .tree-icon {
+        color: #dcb67a;
+    }
+
+    .tree-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .tree-nested-badge {
+        font-size: 10px;
+        color: #858585;
+        background: #3c3c3c;
+        border-radius: 8px;
+        padding: 0 5px;
+        margin-left: 4px;
+        flex-shrink: 0;
+        line-height: 16px;
+    }
+
+    .tree-nested-name {
+        color: #858585;
+        font-size: 12px;
+    }
+
+    .tree-modified-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e2b93d;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .tree-action-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        border: none;
+        background: none;
+        color: #858585;
+        cursor: pointer;
+        padding: 0 4px;
+        font-size: 11px;
+        flex-shrink: 0;
+        border-radius: 3px;
+    }
+
+    .tree-action-btn:hover {
+        color: #e74c3c;
+        background: rgba(231, 76, 60, 0.15);
+    }
+
+    .tree-node-label:hover .tree-action-btn {
+        display: flex;
+    }
+
+    .ide-context-menu-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9998;
+    }
+
+    .ide-context-menu {
+        min-width: 180px;
+        font-size: 13px;
+        background: #252526;
+        border: 1px solid #454545;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        border-radius: 4px;
+        padding: 4px 0;
+    }
+
+    .ide-context-menu .dropdown-item {
+        color: #cccccc;
+        padding: 4px 20px;
+        font-size: 13px;
+    }
+
+    .ide-context-menu .dropdown-item:hover {
+        background: #094771;
+        color: #ffffff;
+    }
+
+    .ide-context-menu .dropdown-divider {
+        border-color: #454545;
+        margin: 4px 0;
+    }
+
+    /* Light mode overrides */
+    [data-bs-theme="light"] .ide-file-tree-filter {
+        border-bottom-color: #e0e0e0;
+    }
+
+    [data-bs-theme="light"] .ide-file-tree-filter .input-group-text,
+    [data-bs-theme="light"] .ide-file-tree-filter .form-control {
+        background: #ffffff;
+        border-color: #cecece;
+        color: #333333;
+    }
+
+    [data-bs-theme="light"] .ide-file-tree-filter .form-control::placeholder {
+        color: #999999;
+    }
+
+    [data-bs-theme="light"] .tree-node-label {
+        color: #333333;
+    }
+
+    [data-bs-theme="light"] .tree-node-label:hover {
+        background: #e8e8e8;
+    }
+
+    [data-bs-theme="light"] .tree-node-label.active {
+        background: #0060c0;
+        color: #ffffff;
+    }
+
+    [data-bs-theme="light"] .ide-context-menu {
+        background: #f8f8f8;
+        border-color: #c8c8c8;
+    }
+
+    [data-bs-theme="light"] .ide-context-menu .dropdown-item {
+        color: #333333;
+    }
+
+    [data-bs-theme="light"] .ide-context-menu .dropdown-item:hover {
+        background: #0060c0;
+        color: #ffffff;
+    }
+</style>
