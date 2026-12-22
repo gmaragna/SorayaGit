@@ -876,8 +876,8 @@ EXEC usp_Maintenance;                               -- to be scheduled, e.g. wee
 **Ogni riga di codice è una riga** dell'indice, con chi l'ha scritta e, se non c'è più, chi l'ha tolta. Segue il branch principale e si aggiorna in background dopo ogni push (`Git__LineIndex=false` lo spegne). Sono esclusi i file binari e quelli oltre 1 MB.
 
 ```sql
-SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- tutte le righe: CorrelationId = commit che l'ha aggiunta,
-                                                                        -- CancelCorrelationId = commit che l'ha tolta (NULL: c'è ancora)
+SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- tutte le righe: BornIn = commit che l'ha aggiunta,
+                                                                        -- DiedIn = commit che l'ha tolta (NULL: c'è ancora)
 EXEC usp_CommitLines 'main';                                            -- righe aggiunte e tolte da un commit
 SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- chi ha scritto ogni riga
 EXEC usp_FindLines 'TODO', '%.cs';                                      -- cerca nelle righe attuali

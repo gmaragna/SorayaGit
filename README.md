@@ -914,8 +914,8 @@ EXEC usp_Maintenance;                               -- to be scheduled, e.g. wee
 **Every line of code is a row** of the line index, with who wrote it and, if it is gone, who removed it. It follows the main branch and is updated in the background after each push (`Git__LineIndex=false` turns it off). Binary files and files over 1 MB are left out.
 
 ```sql
-SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- every line: CorrelationId = commit that added it,
-                                                                        -- CancelCorrelationId = commit that removed it (NULL: still there)
+SELECT * FROM vw_CodeLines WHERE Path = 'README.md';                     -- every line: BornIn = commit that added it,
+                                                                        -- DiedIn = commit that removed it (NULL: still there)
 EXEC usp_CommitLines 'main';                                            -- lines added and removed by a commit
 SELECT * FROM vw_Blame WHERE Path = 'README.md' ORDER BY LineNumber;     -- who wrote each line
 EXEC usp_FindLines 'TODO', '%.cs';                                      -- search the current lines

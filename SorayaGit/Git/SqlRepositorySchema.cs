@@ -96,20 +96,12 @@ public static class SqlRepositorySchema
         )
         """,
         // The line index: every line of the main branch, from its first commit to the one that removed it
-        // The first version had other column names. The index is rebuilt by itself from the Git objects.
-        """
-        IF COL_LENGTH('dbo.CodeLines', 'BornIn') IS NOT NULL
-        BEGIN
-            DROP TABLE dbo.CodeLines, dbo.CodeFiles, dbo.CodeCommits;
-            DROP TYPE dbo.LineChanges;
-        END
-        """,
         """
         IF OBJECT_ID('dbo.CodeCommits') IS NULL
         CREATE TABLE dbo.CodeCommits
         (
-            CorrelationId int        NOT NULL CONSTRAINT PK_CodeCommits PRIMARY KEY CLUSTERED, -- 1, 2, 3... along the main branch
-            Sha           binary(20) NOT NULL CONSTRAINT UX_CodeCommits_Sha UNIQUE
+            Number int        NOT NULL CONSTRAINT PK_CodeCommits PRIMARY KEY CLUSTERED, -- 1, 2, 3... along the main branch
+            Sha    binary(20) NOT NULL CONSTRAINT UX_CodeCommits_Sha UNIQUE
         )
         """,
         """
@@ -127,32 +119,32 @@ public static class SqlRepositorySchema
             FileId    int            NOT NULL CONSTRAINT FK_CodeLines_FileId REFERENCES dbo.CodeFiles,
             Id        bigint         NOT NULL,
             SortKey   bigint         NOT NULL, -- order of the lines, not the line number
-            CorrelationId       int  NOT NULL CONSTRAINT FK_CodeLines_CorrelationId REFERENCES dbo.CodeCommits,       -- the commit that added the line
-            CancelCorrelationId int  NULL     CONSTRAINT FK_CodeLines_CancelCorrelationId REFERENCES dbo.CodeCommits, -- the commit that removed it; NULL: still there
-            WrittenIn binary(20)     NOT NULL, -- who really wrote it: differs from CorrelationId after merges and renames
+            BornIn    int            NOT NULL CONSTRAINT FK_CodeLines_BornIn REFERENCES dbo.CodeCommits,       -- the commit that added the line
+            DiedIn    int            NULL     CONSTRAINT FK_CodeLines_DiedIn REFERENCES dbo.CodeCommits, -- the commit that removed it; NULL: still there
+            WrittenIn binary(20)     NOT NULL, -- who really wrote it: differs from BornIn after merges and renames
             Text      nvarchar(4000) COLLATE Latin1_General_100_CI_AS NOT NULL,
             CONSTRAINT PK_CodeLines PRIMARY KEY CLUSTERED (FileId, Id)
         ) WITH (DATA_COMPRESSION = PAGE)
         """,
         """
         IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_Alive', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_Alive ON dbo.CodeLines (FileId, SortKey) INCLUDE (WrittenIn, CorrelationId) WHERE CancelCorrelationId IS NULL
+        CREATE NONCLUSTERED INDEX IX_CodeLines_Alive ON dbo.CodeLines (FileId, SortKey) INCLUDE (WrittenIn, BornIn) WHERE DiedIn IS NULL
         """,
         """
         IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_WrittenIn', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_WrittenIn ON dbo.CodeLines (WrittenIn, CorrelationId) INCLUDE (CancelCorrelationId) WITH (DATA_COMPRESSION = PAGE)
+        CREATE NONCLUSTERED INDEX IX_CodeLines_WrittenIn ON dbo.CodeLines (WrittenIn, BornIn) INCLUDE (DiedIn) WITH (DATA_COMPRESSION = PAGE)
         """,
         """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_CorrelationId', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_CorrelationId ON dbo.CodeLines (CorrelationId) WITH (DATA_COMPRESSION = PAGE)
+        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_BornIn', 'IndexID') IS NULL
+        CREATE NONCLUSTERED INDEX IX_CodeLines_BornIn ON dbo.CodeLines (BornIn) WITH (DATA_COMPRESSION = PAGE)
         """,
         """
-        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_CancelCorrelationId', 'IndexID') IS NULL
-        CREATE NONCLUSTERED INDEX IX_CodeLines_CancelCorrelationId ON dbo.CodeLines (CancelCorrelationId) WHERE CancelCorrelationId IS NOT NULL WITH (DATA_COMPRESSION = PAGE)
+        IF INDEXPROPERTY(OBJECT_ID('dbo.CodeLines'), 'IX_CodeLines_DiedIn', 'IndexID') IS NULL
+        CREATE NONCLUSTERED INDEX IX_CodeLines_DiedIn ON dbo.CodeLines (DiedIn) WHERE DiedIn IS NOT NULL WITH (DATA_COMPRESSION = PAGE)
         """,
         """
         IF TYPE_ID('dbo.LineChanges') IS NULL
-        CREATE TYPE dbo.LineChanges AS TABLE (FileId int NOT NULL, Id bigint NOT NULL, SortKey bigint NOT NULL, CancelCorrelationId int NULL, PRIMARY KEY (FileId, Id))
+        CREATE TYPE dbo.LineChanges AS TABLE (FileId int NOT NULL, Id bigint NOT NULL, SortKey bigint NOT NULL, DiedIn int NULL, PRIMARY KEY (FileId, Id))
         """,
         "IF TYPE_ID('dbo.ShaList') IS NULL CREATE TYPE dbo.ShaList AS TABLE (Sha binary(20) NOT NULL PRIMARY KEY)",
         """
@@ -266,28 +258,28 @@ public static class SqlRepositorySchema
         SELECT f.Path, ROW_NUMBER() OVER (PARTITION BY l.FileId ORDER BY l.SortKey) AS LineNumber, l.Text,
                c.AuthorName, c.AuthorEmail, c.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
         FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId LEFT JOIN dbo.Commits c ON c.Sha = l.WrittenIn
-        WHERE l.CancelCorrelationId IS NULL
+        WHERE l.DiedIn IS NULL
         """,
         """
         -- Every line there has ever been, with the commit that added it and the one that removed it
         CREATE OR ALTER VIEW dbo.vw_CodeLines AS
-        SELECT f.Path, l.Id, l.SortKey, l.Text, l.CorrelationId, l.CancelCorrelationId,
+        SELECT f.Path, l.Id, l.SortKey, l.Text, l.BornIn, l.DiedIn,
                dbo.fn_Hex(a.Sha) AS CommitSha, dbo.fn_Hex(d.Sha) AS CancelCommitSha
         FROM dbo.CodeLines l
         JOIN dbo.CodeFiles f ON f.Id = l.FileId
-        JOIN dbo.CodeCommits a ON a.CorrelationId = l.CorrelationId
-        LEFT JOIN dbo.CodeCommits d ON d.CorrelationId = l.CancelCorrelationId
+        JOIN dbo.CodeCommits a ON a.Number = l.BornIn
+        LEFT JOIN dbo.CodeCommits d ON d.Number = l.DiedIn
         """,
         """
         -- Lines added (+) and removed (-) by a commit of the main branch:  EXEC usp_CommitLines 'main'
         CREATE OR ALTER PROCEDURE dbo.usp_CommitLines @Ref nvarchar(400) AS
         BEGIN
             SET NOCOUNT ON;
-            DECLARE @Id int = (SELECT CorrelationId FROM dbo.CodeCommits WHERE Sha = dbo.fn_Resolve(@Ref));
+            DECLARE @Id int = (SELECT Number FROM dbo.CodeCommits WHERE Sha = dbo.fn_Resolve(@Ref));
             SELECT f.Path, x.Change, x.Text
-            FROM (SELECT FileId, SortKey, '+' AS Change, Text FROM dbo.CodeLines WHERE CorrelationId = @Id
+            FROM (SELECT FileId, SortKey, '+' AS Change, Text FROM dbo.CodeLines WHERE BornIn = @Id
                   UNION ALL
-                  SELECT FileId, SortKey, '-', Text FROM dbo.CodeLines WHERE CancelCorrelationId = @Id) x
+                  SELECT FileId, SortKey, '-', Text FROM dbo.CodeLines WHERE DiedIn = @Id) x
             JOIN dbo.CodeFiles f ON f.Id = x.FileId
             ORDER BY f.Path, x.SortKey, x.Change DESC;
         END
@@ -298,7 +290,7 @@ public static class SqlRepositorySchema
             SELECT ROW_NUMBER() OVER (ORDER BY l.SortKey) AS LineNumber, l.Text, dbo.fn_Hex(l.WrittenIn) AS WrittenIn
             FROM dbo.CodeCommits n
             JOIN dbo.CodeFiles f ON f.Path = @Path
-            JOIN dbo.CodeLines l ON l.FileId = f.Id AND l.CorrelationId <= n.CorrelationId AND (l.CancelCorrelationId IS NULL OR l.CancelCorrelationId > n.CorrelationId)
+            JOIN dbo.CodeLines l ON l.FileId = f.Id AND l.BornIn <= n.Number AND (l.DiedIn IS NULL OR l.DiedIn > n.Number)
             WHERE n.Sha = dbo.fn_Resolve(@Ref)
         """,
         """
@@ -307,19 +299,19 @@ public static class SqlRepositorySchema
         BEGIN
             SET NOCOUNT ON;
             SELECT TOP (@Top) f.Path,
-                   CASE WHEN l.CancelCorrelationId IS NULL THEN (SELECT COUNT(*) FROM dbo.CodeLines p WHERE p.FileId = l.FileId AND p.CancelCorrelationId IS NULL AND p.SortKey <= l.SortKey) END AS LineNumber,
+                   CASE WHEN l.DiedIn IS NULL THEN (SELECT COUNT(*) FROM dbo.CodeLines p WHERE p.FileId = l.FileId AND p.DiedIn IS NULL AND p.SortKey <= l.SortKey) END AS LineNumber,
                    l.Text, w.AuthorName AS WrittenBy, w.CommittedAt AS WrittenAt, dbo.fn_Hex(l.WrittenIn) AS WrittenIn,
                    d.AuthorName AS DeletedBy, d.CommittedAt AS DeletedAt, dbo.fn_Hex(d.Sha) AS DeletedIn
             FROM dbo.CodeLines l
             JOIN dbo.CodeFiles f ON f.Id = l.FileId
             LEFT JOIN dbo.Commits w ON w.Sha = l.WrittenIn
-            LEFT JOIN dbo.CodeCommits n ON n.CorrelationId = l.CancelCorrelationId
+            LEFT JOIN dbo.CodeCommits n ON n.Number = l.DiedIn
             LEFT JOIN dbo.Commits d ON d.Sha = n.Sha
             WHERE f.Path LIKE @Path AND CHARINDEX(@Text, l.Text) > 0
-              AND ((@Deleted = 0 AND l.CancelCorrelationId IS NULL)
+              AND ((@Deleted = 0 AND l.DiedIn IS NULL)
                 -- A line that moved because its file was renamed was not deleted
-                OR (@Deleted = 1 AND l.CancelCorrelationId IS NOT NULL AND NOT EXISTS
-                    (SELECT 1 FROM dbo.CodeLines m WHERE m.WrittenIn = l.WrittenIn AND m.CorrelationId = l.CancelCorrelationId AND m.Text = l.Text)))
+                OR (@Deleted = 1 AND l.DiedIn IS NOT NULL AND NOT EXISTS
+                    (SELECT 1 FROM dbo.CodeLines m WHERE m.WrittenIn = l.WrittenIn AND m.BornIn = l.DiedIn AND m.Text = l.Text)))
             ORDER BY CASE WHEN @Deleted = 1 THEN d.CommittedAt END DESC, f.Path, l.SortKey
             OPTION (RECOMPILE);
         END
@@ -332,7 +324,7 @@ public static class SqlRepositorySchema
             SELECT c.AuthorEmail, MAX(c.AuthorName) AS AuthorName, COUNT_BIG(*) AS Lines, COUNT(DISTINCT l.FileId) AS Files,
                    CAST(100.0 * COUNT_BIG(*) / SUM(COUNT_BIG(*)) OVER () AS decimal(5, 2)) AS Percentage
             FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId JOIN dbo.Commits c ON c.Sha = l.WrittenIn
-            WHERE l.CancelCorrelationId IS NULL AND f.Path LIKE @Path
+            WHERE l.DiedIn IS NULL AND f.Path LIKE @Path
             GROUP BY c.AuthorEmail ORDER BY COUNT_BIG(*) DESC;
         END
         """,
@@ -341,11 +333,11 @@ public static class SqlRepositorySchema
         CREATE OR ALTER PROCEDURE dbo.usp_HotSpots @Top int = 20, @Path nvarchar(400) = N'%' AS
         BEGIN
             SET NOCOUNT ON;
-            SELECT TOP (@Top) f.Path, SUM(CASE WHEN l.CancelCorrelationId IS NULL THEN 1 ELSE 0 END) AS Lines,
-                   SUM(CASE WHEN l.CancelCorrelationId IS NOT NULL THEN 1 ELSE 0 END) AS Removed, COUNT(DISTINCT l.CorrelationId) AS Changes
+            SELECT TOP (@Top) f.Path, SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) AS Lines,
+                   SUM(CASE WHEN l.DiedIn IS NOT NULL THEN 1 ELSE 0 END) AS Removed, COUNT(DISTINCT l.BornIn) AS Changes
             FROM dbo.CodeLines l JOIN dbo.CodeFiles f ON f.Id = l.FileId
             WHERE f.Path LIKE @Path
-            GROUP BY f.Path HAVING SUM(CASE WHEN l.CancelCorrelationId IS NULL THEN 1 ELSE 0 END) > 0
+            GROUP BY f.Path HAVING SUM(CASE WHEN l.DiedIn IS NULL THEN 1 ELSE 0 END) > 0
             ORDER BY Removed DESC, f.Path;
         END
         """,
