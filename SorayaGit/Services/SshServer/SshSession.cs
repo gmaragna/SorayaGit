@@ -707,7 +707,11 @@ public sealed class SshSession : IDisposable
     // Channel state
     private uint _clientChannelId;
     private uint _serverChannelId;
-    private uint _clientWindowSize;
+    // Bytes the client is still willing to receive: sending more would break the connection
+    private long _clientWindowSize;
+    private bool _clientGone;
+    private readonly SemaphoreSlim _windowChanged = new(0);
+    private readonly SemaphoreSlim _sending = new(1, 1);
     private uint _clientMaxPacket = 32768;
 
     private async Task HandleChannelOpen(byte[] packet, CancellationToken ct)
@@ -889,14 +893,13 @@ public sealed class SshSession : IDisposable
         }
 
         // Pipe data between SSH channel and git process
-        var readFromClient = PipeClientToProcess(process, ct);
+        var readFromClient = PipeClientTo(System.IO.Pipelines.PipeWriter.Create(process.StandardInput.BaseStream), ct);
         var readFromProcess = PipeProcessToClient(process, channelId, ct);
         var readStderr = PipeStderrToClient(process, channelId, ct);
 
         await Task.WhenAll(readFromProcess, readStderr);
 
         try { await process.WaitForExitAsync(ct); } catch { }
-        try { await readFromClient; } catch { }
 
         var exitCode = process.ExitCode;
 
@@ -915,6 +918,7 @@ public sealed class SshSession : IDisposable
 
         await SendExitStatus(channelId, exitCode, ct);
         await SendChannelEofAndClose(channelId, ct);
+        await readFromClient;
     }
 
     /// <summary>Clone, fetch and push for repositories stored in SQL Server.</summary>
@@ -950,30 +954,58 @@ public sealed class SshSession : IDisposable
         await reading;
     }
 
+    /// <summary>
+    /// Passes on what the client sends. Keeps reading after its EOF, because window adjustments
+    /// still have to arrive for the rest of the output to be sent.
+    /// </summary>
     private async Task PipeClientTo(System.IO.Pipelines.PipeWriter writer, CancellationToken ct)
     {
+        var open = true;
         try
         {
             while (!ct.IsCancellationRequested)
             {
                 var packet = await ReadPacket(ct);
-                if (packet[0] == SSH_MSG_CHANNEL_DATA)
+                var type = packet[0];
+                if (type == SSH_MSG_CHANNEL_DATA)
                 {
                     var reader = new SshDataReader(packet, 1);
                     reader.ReadUint32(); // channel id
-                    await writer.WriteAsync(reader.ReadBinary(), ct);
+                    var data = reader.ReadBinary();
+                    try
+                    {
+                        if (open) open = !(await writer.WriteAsync(data, ct)).IsCompleted;
+                    }
+                    catch (IOException) { open = false; } // nobody is reading any more
+
+                    using var adjust = new MemoryStream();
+                    adjust.WriteByte(SSH_MSG_CHANNEL_WINDOW_ADJUST);
+                    SshDataHelper.WriteUint32(adjust, _clientChannelId);
+                    SshDataHelper.WriteUint32(adjust, (uint)data.Length);
+                    await SendPacket(adjust.ToArray(), ct);
                 }
-                else if (packet[0] == SSH_MSG_CHANNEL_WINDOW_ADJUST)
+                else if (type == SSH_MSG_CHANNEL_WINDOW_ADJUST)
                 {
                     var reader = new SshDataReader(packet, 1);
                     reader.ReadUint32(); // channel id
-                    _clientWindowSize += reader.ReadUint32();
+                    Interlocked.Add(ref _clientWindowSize, reader.ReadUint32());
+                    _windowChanged.Release();
                 }
-                else if (packet[0] is SSH_MSG_CHANNEL_EOF or SSH_MSG_CHANNEL_CLOSE or SSH_MSG_DISCONNECT) break;
+                else if (type == SSH_MSG_CHANNEL_EOF)
+                {
+                    await writer.CompleteAsync();
+                    open = false;
+                }
+                else if (type is SSH_MSG_CHANNEL_CLOSE or SSH_MSG_DISCONNECT) break;
             }
         }
         catch (Exception) { /* connection closed */ }
-        finally { await writer.CompleteAsync(); }
+        finally
+        {
+            _clientGone = true;
+            _windowChanged.Release();
+            await writer.CompleteAsync();
+        }
     }
 
     private sealed class ChannelStream(Action<byte[]> send) : Stream
@@ -993,46 +1025,6 @@ public sealed class SshSession : IDisposable
         public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
         public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
         public override void SetLength(long value) => throw new NotSupportedException();
-    }
-
-    private async Task PipeClientToProcess(Process process, CancellationToken ct)
-    {
-        try
-        {
-            var buf = new byte[32768];
-            while (!ct.IsCancellationRequested && !process.HasExited)
-            {
-                var packet = await ReadPacket(ct);
-                if (packet[0] == SSH_MSG_CHANNEL_DATA)
-                {
-                    var reader = new SshDataReader(packet, 1);
-                    reader.ReadUint32(); // channel id
-                    var data = reader.ReadBinary();
-                    await process.StandardInput.BaseStream.WriteAsync(data, ct);
-                    await process.StandardInput.BaseStream.FlushAsync(ct);
-                }
-                else if (packet[0] == SSH_MSG_CHANNEL_EOF || packet[0] == SSH_MSG_CHANNEL_CLOSE)
-                {
-                    break;
-                }
-                else if (packet[0] == SSH_MSG_CHANNEL_WINDOW_ADJUST)
-                {
-                    var reader = new SshDataReader(packet, 1);
-                    reader.ReadUint32(); // channel id
-                    var bytesToAdd = reader.ReadUint32();
-                    _clientWindowSize += bytesToAdd;
-                }
-                else if (packet[0] == SSH_MSG_DISCONNECT)
-                {
-                    break;
-                }
-            }
-        }
-        catch (Exception) { /* connection closed */ }
-        finally
-        {
-            try { process.StandardInput.Close(); } catch { }
-        }
     }
 
     private async Task PipeProcessToClient(Process process, uint channelId, CancellationToken ct)
@@ -1186,7 +1178,13 @@ public sealed class SshSession : IDisposable
         int offset = 0;
         while (offset < data.Length)
         {
-            var chunkSize = Math.Min(data.Length - offset, (int)Math.Min(_clientMaxPacket - 100, 32000));
+            while (Interlocked.Read(ref _clientWindowSize) <= 0)
+            {
+                if (_clientGone) throw new IOException("Connection closed by the client");
+                await _windowChanged.WaitAsync(ct);
+            }
+            var chunkSize = (int)Math.Min(Math.Min(data.Length - offset, Interlocked.Read(ref _clientWindowSize)), Math.Min(_clientMaxPacket - 100, 32000));
+            Interlocked.Add(ref _clientWindowSize, -chunkSize);
             using var ms = new MemoryStream();
             ms.WriteByte(SSH_MSG_CHANNEL_DATA);
             SshDataHelper.WriteUint32(ms, _clientChannelId);
@@ -1311,6 +1309,14 @@ public sealed class SshSession : IDisposable
     }
 
     private async Task SendPacket(byte[] payload, CancellationToken ct)
+    {
+        // Data and window adjustments come from different tasks, but the packets are numbered
+        await _sending.WaitAsync(ct);
+        try { await SendPacketCore(payload, ct); }
+        finally { _sending.Release(); }
+    }
+
+    private async Task SendPacketCore(byte[] payload, CancellationToken ct)
     {
         var blockSize = _encrypted ? _cipherBlockSize : 8;
 

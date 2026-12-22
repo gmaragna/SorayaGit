@@ -858,7 +858,22 @@ Database__Provider=sqlserver
 ConnectionStrings__Default="Server=localhost;Database=SorayaGit;Trusted_Connection=True;TrustServerCertificate=True"
 ```
 
-Il database viene creato se non esiste, e a ogni avvio si aggiungono tabelle, colonne e indici mancanti. Provato su SQL Server 2022. I dati non vengono migrati da SQLite, e il backup integrato copre solo i repository: il database va salvato con SQL Server.
+Il database viene creato se non esiste, e a ogni avvio si aggiungono tabelle, colonne e indici mancanti. Provato su SQL Server 2022. I dati non vengono migrati da SQLite.
+
+**Ogni repository è un database a sé**, per esempio `SorayaGit_MyRepo`: oggetti Git, branch, tag e file LFS stanno lì e non in cartelle. Issue, pull request e utenti restano nel database principale. L'utente SQL deve poter creare database (ruolo `dbcreator`). Tutti questi database si salvano con SQL Server; il backup integrato è disattivato. Per tenere i repository in cartelle, imposta `Git__Storage=disk`.
+
+Il contenuto si può interrogare (`fn_Files`, `fn_Text` e `usp_SearchCode` richiedono SQL Server 2019 o successivo):
+
+```sql
+SELECT Path, Size FROM fn_Files('main');            -- files of a branch
+SELECT dbo.fn_Text(Sha) FROM fn_Files('main') WHERE Path = 'README.md';
+EXEC usp_SearchCode 'TODO', 'main', '%.cs';         -- search in the code
+EXEC usp_Log 'main', 50;                            -- history
+EXEC usp_Contributors;  EXEC usp_Statistics;
+EXEC usp_Maintenance;                               -- to be scheduled, e.g. weekly
+```
+
+In questa modalità gli script hook personalizzati non sono disponibili. Il terminale web e l'esecuzione dei task lavorano su una copia temporanea, le cui modifiche non vengono salvate.
 
 ### Utilizzare PostgreSQL
 

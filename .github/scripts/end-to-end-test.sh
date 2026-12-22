@@ -46,6 +46,9 @@ timeout 60 git clone -q ssh://admin@localhost:2222/nuovo.git "$RUNNER_TEMP/s1" |
 (cd "$RUNNER_TEMP/s1" && git config user.name t && git config user.email t@t && echo via-ssh > ssh.txt && git add . && git commit -qm ssh && timeout 60 git push -q origin HEAD) || fail "ssh push"
 git clone -q $U/nuovo.git "$RUNNER_TEMP/s2" && [ -f "$RUNNER_TEMP/s2/ssh.txt" ] || fail "ssh push not visible over http"
 
+timeout 120 git push -q ssh://admin@localhost:2222/vuoto.git HEAD:refs/heads/main || fail "large ssh push"
+timeout 120 git clone -q --bare ssh://admin@localhost:2222/vuoto.git "$RUNNER_TEMP/s3" && git -C "$RUNNER_TEMP/s3" fsck || fail "large ssh clone"
+
 DB=SorayaGitE2E_big
 echo "--- SQL"; sql "EXEC usp_Statistics; SELECT TOP 3 Path, Size FROM fn_Files('develop'); EXEC usp_Log 'develop', 3" | cut -c1-200
 stop
