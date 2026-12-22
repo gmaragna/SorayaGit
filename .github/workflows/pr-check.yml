@@ -64,7 +64,7 @@ jobs:
           export Database__Provider=sqlserver ConnectionStrings__Default="$TEST_SQLSERVER;Database=SorayaGitSmoke"
           export Git__ProjectRoot="$RUNNER_TEMP/repos" ASPNETCORE_URLS=http://localhost:8080
           for run in first second; do
-            dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot SorayaGit > app.log 2>&1 &
+            dotnet SorayaGit/bin/Release/net10.0/SorayaGit.dll --contentRoot "$PWD/SorayaGit" > app.log 2>&1 &
             pid=$!
             ok=""
             for i in $(seq 40); do curl -fs http://localhost:8080/health && ok=1 && break; sleep 2; done
